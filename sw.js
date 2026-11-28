@@ -1,4 +1,4 @@
-const V="v31";
+const V="v32";
 const SHELL=["./","index.html","style.css","app.js","manifest.json","icon-192.png","icon-512.png","logo-mark.png","bible.js","content.js","vod.json","quiz.js","extras.js","extras2.js","extras3.js","extras4.js","extras5.js","extras6.js","katameros.js","extras7.js","extras8.js","extras9.js","extras10.js","tk.js","parish.json","version.json"];
 self.addEventListener("install",e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(SHELL)).then(()=>self.skipWaiting()))});
 self.addEventListener("activate",e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==V).map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});

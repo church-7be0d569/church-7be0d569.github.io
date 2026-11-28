@@ -41,3 +41,12 @@ var d=document.getElementById("drw"),r=document.getElementById("drs");if(!d||!r)
 (function(){var y0=0;document.addEventListener("touchstart",function(e){y0=e.touches[0].clientY},{passive:true});
 document.addEventListener("touchmove",function(e){if(!document.documentElement.classList.contains("dro"))return;var d=document.getElementById("drw");if(!d||!d.contains(e.target)){e.preventDefault();return}
 var dy=e.touches[0].clientY-y0,top=d.scrollTop<=0,end=d.scrollTop+d.clientHeight>=d.scrollHeight-1;if((dy>0&&top)||(dy<0&&end))e.preventDefault()},{passive:false})})();
+/* phone Back button: close drawer, then go back one section; only home exits the app */
+(function(){var pop=0,op=0,_g=go,_d=window.dr;
+try{history.replaceState({k:cur},"")}catch(e){}
+go=function(k){var p=cur;_g(k);if(!pop&&k!==p){try{history.pushState({k:k},"")}catch(e){}}};
+window.dr=function(o){if(o&&!op){op=1;try{history.pushState({d:1},"")}catch(e){}}_d(o);if(!o&&op){op=0;try{pop=1;history.back()}catch(e){}setTimeout(function(){pop=0},50)}};
+window.dgo=function(k){if(op){op=0;_d(0);try{history.replaceState({k:k},"")}catch(e){}pop=1;go(k);pop=0}else{go(k)}window.scrollTo(0,0)};
+window.addEventListener("popstate",function(e){var s=e.state||{};if(op){op=0;_d(0)}
+if(s.k&&s.k!==cur){pop=1;try{go(s.k)}finally{pop=0}window.scrollTo(0,0)}});
+})();
