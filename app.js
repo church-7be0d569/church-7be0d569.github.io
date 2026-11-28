@@ -32,16 +32,16 @@ function books(t){if(t)tab=t;const ot=tab==="ot";
 const b=BIBLE.map((x,i)=>i).filter(i=>(i<39)===ot).map(i=>`<button onclick="chs(${i})">${NAMES[i]}</button>`).join("");
 el(`<div class="seg"><button class="${!ot?"on":""}" onclick="books('nt')">العهد الجديد</button><button class="${ot?"on":""}" onclick="books('ot')">العهد القديم</button></div>${vb("books()")}<div class="grid">${b}</div><p class="sub">الأسفار القانونية الثانية غير موجودة بعد في هذا النص.</p>`,"bible")}
 function chs(i){el(`${back("books()","الأسفار")}<h2>${NAMES[i]}</h2><p class="sub">اختر الإصحاح</p>${vb(`chs(${i})`)}<div class="grid ch">${BIBLE[i].ch.map((_,c)=>`<button onclick="rd(${i},${c})">${c+1}</button>`).join("")}</div>`,"bible")}
-const COL={y:["#fff0a8","أصفر"],g:["#cdebcf","أخضر"],b:["#cfe3f7","أزرق"],p:["#f8d3dc","وردي"]};
+const COL={y:["#fff0a8","أصفر"],g:["#cdebcf","أخضر"],b:["#cfe3f7","أزرق"],p:["#f8d3dc","وردي"],o:["#ffdcb8","برتقالي"],v:["#e3d6f5","بنفسجي"],t:["#c6ece8","تركوازي"],r:["#f7c6c0","أحمر فاتح"],e:["#e0e0e0","رمادي"],l:["#e6f0b5","ليموني"]};
 function HL(){try{return JSON.parse(localStorage.getItem("hl1")||"{}")}catch(e){return {}}}
 function setHL(k,c){const h=HL();c?h[k]=c:delete h[k];try{localStorage.setItem("hl1",JSON.stringify(h))}catch(e){window.__hl=h}}
 let sel=null;
 function rd(i,c){const v=BR(i,c),h=HL();sel=null;
 el(`${back(`chs(${i})`,NAMES[i])}<h2>${NAMES[i]} ${c+1}</h2><p class="sub">اضغط على آية لتلوينها</p>${vb(`rd(${i},${c})`)}<div class="txt">${v.map((t,k)=>{const key=hk(i,c,k),col=h[key];return `<p class="v" id="v${k}" style="${col?"background:"+COL[col][0]:""}" onclick="pick(${i},${c},${k})"><span class="vn">${k+1}</span>${t}</p><div class="pal" id="p${k}" hidden></div>`}).join("")}</div>
 <div class="nav"><button ${c===0?"disabled":""} onclick="rd(${i},${c-1})">الإصحاح السابق</button><button ${c===BIBLE[i].ch.length-1?"disabled":""} onclick="rd(${i},${c+1})">الإصحاح التالي</button></div>`,"bible")}
-function pick(i,c,k){document.querySelectorAll(".pal").forEach(p=>{p.hidden=true});if(sel===k){sel=null;return}sel=k;const p=$("#p"+k);
+function pick(i,c,k){document.querySelectorAll(".pal").forEach(p=>{p.hidden=true;p.innerHTML=""});if(sel===k){sel=null;return}sel=k;const p=$("#p"+k);
 p.innerHTML=Object.keys(COL).map(x=>`<button style="background:${COL[x][0]}" onclick="paint(${i},${c},${k},'${x}')">${COL[x][1]}</button>`).join("")+`<button onclick="paint(${i},${c},${k},'')">إزالة التلوين</button>`;p.hidden=false}
-function paint(i,c,k,x){setHL(hk(i,c,k),x);const v=$("#v"+k);v.style.background=x?COL[x][0]:"";$("#p"+k).hidden=true;sel=null}
+function paint(i,c,k,x){setHL(hk(i,c,k),x);const v=$("#v"+k);v.style.background=x?COL[x][0]:"";$("#p"+k).hidden=true;$("#p"+k).innerHTML="";sel=null}
 function vs(b,c,a,z){return BC(b,c-1).slice(a-1,z).map((t,k)=>`<p><span class="vn">${a+k}</span>${t}</p>`).join("")}
 const PG=[
 ["تسابيح الكتاب المقدس",[["تسبحة العذراء مريم (النفخة)",41,1,46,55],["تسبحة زكريا",41,1,68,79],["تسبحة سمعان الشيخ",41,2,29,32],["المجد لله في الأعالي",41,2,14,14],["تحية الملاك لمريم",41,1,28,28],["تطويب إليصابات",41,1,42,45],["الصلاة الربية",39,6,9,13],["التطويبات",39,5,3,12],["تسبحة التجسد (فيلبي ٢)",49,2,5,11],["المسيح صورة الله (كولوسي ١)",50,1,15,20],["تسبحة القديسين (رؤيا ٥)",65,5,9,13],["قدوس قدوس قدوس (إشعياء ٦)",22,6,1,4]]],
