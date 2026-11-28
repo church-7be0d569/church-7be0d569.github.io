@@ -29,3 +29,7 @@ d.innerHTML='<h3>المنظر</h3><div class="seg">'+[["none","بدون"]].conca
 var h=[].slice.call(b.querySelectorAll("h3")).filter(function(x){return /اللون/.test(x.textContent)})[0];var after=h&&h.nextElementSibling;if(after)after.after.apply(after,[].slice.call(d.childNodes));else b.appendChild(d)}}
 window.tstN=function(){try{if(!Native.testNotify())alert("اسمح بالإشعارات ثم اضغط مرة أخرى")}catch(e){}}
 })();
+
+/* calm reading mode must never hide the top bar, menu or search */
+(function(){var s=document.createElement("style");s.textContent="html.calm .tabs{display:flex}html.calm #q{display:block}html.calm:not([data-th=dark]) body{background:transparent}html.calm:not([data-th=dark]){background:#f6efe0}";document.head.appendChild(s)})();
+(function(){var s=document.createElement("style");s.textContent="#cx{display:none}html.calm #cx{display:block;position:fixed;left:12px;bottom:14px;z-index:15;padding:10px 14px;border-radius:999px;border:1px solid var(--line);background:var(--ink);color:var(--bg);font:inherit;font-size:14px;font-weight:700;box-shadow:0 2px 10px rgba(0,0,0,.25)}";document.head.appendChild(s);var b=document.createElement("button");b.id="cx";b.textContent="خروج من الوضع الهادئ";b.onclick=function(){SW("calm",0);calmA();if(cur==="settings")settings()};document.body.appendChild(b)})();
