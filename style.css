@@ -43,3 +43,4 @@ header{display:flex;align-items:center;gap:12px}header .lg{width:56px;height:56p
 .vod{background:#fff8e6;border-color:#e3cf9a}.vod .vt{font-size:1.15em;line-height:2;margin:6px 0}.vt{line-height:2}
 .qq{font-size:1.25rem;font-weight:700;line-height:1.8;margin:10px 0}.qo{display:flex;flex-direction:column;gap:8px}.qo button{padding:12px;border:1px solid var(--line);border-radius:12px;background:#fff;font-size:1.05rem;text-align:right;min-height:48px}.qo button.good{background:#cdebcf;border-color:#5b9a60}.qo button.bad{background:#f8d3dc;border-color:#c0687b}.qg{color:#2d6a32;font-weight:700}.qb{color:#a03050;font-weight:700}
 .pal[hidden]{display:none!important}
+body,.v,.txt,main,.tile,button{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}input,textarea{-webkit-user-select:text;user-select:text}
