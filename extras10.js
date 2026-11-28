@@ -41,12 +41,18 @@ var d=document.getElementById("drw"),r=document.getElementById("drs");if(!d||!r)
 (function(){var y0=0;document.addEventListener("touchstart",function(e){y0=e.touches[0].clientY},{passive:true});
 document.addEventListener("touchmove",function(e){if(!document.documentElement.classList.contains("dro"))return;var d=document.getElementById("drw");if(!d||!d.contains(e.target)){e.preventDefault();return}
 var dy=e.touches[0].clientY-y0,top=d.scrollTop<=0,end=d.scrollTop+d.clientHeight>=d.scrollHeight-1;if((dy>0&&top)||(dy<0&&end))e.preventDefault()},{passive:false})})();
-/* phone Back button: close drawer, then go back one section; only home exits the app */
-(function(){var pop=0,op=0,_g=go,_d=window.dr;
-try{history.replaceState({k:cur},"")}catch(e){}
-go=function(k){var p=cur;_g(k);if(!pop&&k!==p){try{history.pushState({k:k},"")}catch(e){}}};
-window.dr=function(o){if(o&&!op){op=1;try{history.pushState({d:1},"")}catch(e){}}_d(o);if(!o&&op){op=0;try{pop=1;history.back()}catch(e){}setTimeout(function(){pop=0},50)}};
-window.dgo=function(k){if(op){op=0;_d(0);try{history.replaceState({k:k},"")}catch(e){}pop=1;go(k);pop=0}else{go(k)}window.scrollTo(0,0)};
+/* phone Back button: one level up. Every new screen gets a history entry with a snapshot; drawer closes first; home exits the app */
+(function(){var SC={},n=0,curN=0,lastY=0,key="",op=0,pend=0,restoring=0,_d=window.dr,tm;
+var nz=function(x){return (x||"").replace(/[\u064B-\u0652\u0670\u0640]/g,"").replace(/\s+/g," ").trim()};
+function ident(){var h=app.querySelector("#body h2");return cur+"|"+nz(h&&h.textContent)}
+function snap(){return {h:app.innerHTML,k:cur,y:0,id:ident()}}
+key=ident();SC[0]=snap();try{history.replaceState({n:0},"")}catch(e){}
+window.addEventListener("scroll",function(){lastY=window.scrollY},{passive:true});
+new MutationObserver(function(){if(restoring)return;var py=lastY;clearTimeout(tm);tm=setTimeout(function(){var k=ident();if(k===key){if(pend){pend=0;try{history.replaceState({n:curN},"")}catch(e){}}return}if(SC[curN])SC[curN].y=py;key=k;var s=snap();
+if(pend){pend=0;SC[curN]=s;try{history.replaceState({n:curN},"")}catch(e){}return}
+n++;curN=n;SC[n]=s;try{history.pushState({n:n},"")}catch(e){}},60)}).observe(app,{childList:true,subtree:true});
+window.dr=function(o){if(o&&!op){op=1;try{history.pushState({d:1},"")}catch(e){}}_d(o);if(!o&&op){op=0;try{restoring=1;history.back()}catch(e){}setTimeout(function(){restoring=0},120)}};
+var _dgo=window.dgo;window.dgo=function(k){if(op){op=0;_d(0);pend=1;go(k);window.scrollTo(0,0)}else{go(k);window.scrollTo(0,0)}};
 window.addEventListener("popstate",function(e){var s=e.state||{};if(op){op=0;_d(0)}
-if(s.k&&s.k!==cur){pop=1;try{go(s.k)}finally{pop=0}window.scrollTo(0,0)}});
+if(s.n==null||!SC[s.n]||s.n===curN)return;var c=SC[s.n];restoring=1;curN=s.n;app.innerHTML=c.h;cur=c.k;key=c.id;window.scrollTo(0,c.y||0);setTimeout(function(){restoring=0},150)});
 })();
