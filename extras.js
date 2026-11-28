@@ -49,7 +49,7 @@ let fs=64,lines;const maxW=W-260,maxH=700;
 for(;fs>=30;fs-=2){x.font=fs+"px "+F;lines=[];let cur="";for(const w of t.split(/\s+/)){const tt=cur?cur+" "+w:w;if(x.measureText(tt).width>maxW&&cur){lines.push(cur);cur=w}else cur=tt}lines.push(cur);if(lines.length*fs*1.75<=maxH)break}
 x.fillStyle="#fbf4e0";x.font=fs+"px "+F;const lh=fs*1.75,top=300+(maxH-lines.length*lh)/2+fs;lines.forEach((l,n)=>x.fillText(l,W/2,top+n*lh));
 x.fillStyle="#e3cf9a";x.font="bold 46px "+F;x.fillText(r,W/2,1090);
-x.fillStyle="#cdbfb7";x.font="30px "+F;x.fillText("كنيسة مارجرجس للأقباط الكاثوليك بجهينة",W/2,1210);x.font="24px "+F;x.fillText("فان دايك، ملك عام",W/2,1255);
+x.fillStyle="#e3cf9a";x.font="bold 30px "+F;x.textAlign="center";{const l2="للأقباط الكاثوليك بجهينة",cx=W-92-x.measureText(l2).width/2;x.fillText("كنيسة مارجرجس",cx,112);x.fillText(l2,cx,154)}x.fillStyle="#cdbfb7";x.font="26px "+F;x.fillText("فان دايك، ملك عام",W/2,1240);
 const url=cv.toDataURL("image/png");
 if(window.Native&&Native.shareImage){Native.shareImage(url.split(",")[1],r);return}
 cv.toBlob(async b=>{const f=new File([b],"verse.png",{type:"image/png"});
