@@ -2,9 +2,9 @@ function schedCards(){return SCHED.map(c=>`<div class="tile mass"><b>${c.t}</b>$
 const app=document.getElementById("app");
 let tab="nt",cur="home";
 const $=s=>document.querySelector(s);
-const TABS=[["home","الرئيسية"],["bible","الكتاب المقدس"],["khu","الخولاجي"],["lit","القداس"],["rites","الطقوس"],["pascha","البصخة"],["kiahk","كيهك"],["news","أخبار الكنيسة"],["ag","الأجبية"],["year","السنة والأعياد"]];
+const TABS=[["home","الرئيسية"],["bible","الكتاب المقدس"],["khu","الخولاجي"],["lit","القداس"],["rites","الطقوس"],["pascha","البصخة"],["kiahk","كيهك"],["hym","ترانيم"],["news","أخبار الكنيسة"],["ag","الأجبية"],["year","السنة والأعياد"]];
 function bar(){return `<nav class="tabs">${TABS.map(t=>`<button class="${cur===t[0]?"on":""}" onclick="go('${t[0]}')">${t[1]}</button>`).join("")}</nav><input id="q" class="q" placeholder="ابحث عن سفر أو صلاة أو طقس" oninput="srch(this.value)"><div id="res"></div>`}
-function go(k){k==="home"?home():k==="bible"?books():k==="ag"?agl():k==="news"?nws():lst(k)}
+function go(k){k==="hym"?hyl():k==="home"?home():k==="bible"?books():k==="ag"?agl():k==="news"?nws():lst(k)}
 const el=(h,k)=>{if(k)cur=k;app.innerHTML=bar()+`<div id="body">${h}</div>`;window.scrollTo(0,0)};
 const back=(a,l)=>`<button class="back" onclick="${a}">← ${l}</button>`;
 function srch(v){v=v.trim();const r=$("#res"),b=$("#body");if(!v){r.innerHTML="";b.style.display="";return}
@@ -58,4 +58,8 @@ if(o){el(`<h2>${s.t}</h2><div class="note">${OUTN}</div><p class="sub">${o.n}</p
 el(`<h2>${s.t}</h2><div class="note">عرض تجريبي: الأقسام والترتيب للتجربة فقط، والنصوص تجريبية وتستبدل بالنص المعتمد من الكنيسة.</div><ul class="list">${s.items.map((x,n)=>`<li class="lk" onclick="det('${k}',${n})"><span class="n">${n+1}</span><div><strong>${x}</strong><small>${PH}</small></div></li>`).join("")}</ul>`,k)}
 function det(k,n){if((k==="khu"||k==="lit")&&n===0&&BAS.length)return basil(k);const s=SEC[k],m=s.items.length;
 el(`${back(`lst('${k}')`,s.t)}<h2>${s.items[n]}</h2><p class="sub">${s.t}</p><div class="note">${PH}</div>`+["الكاهن","الشماس","الشعب","ترنيمة"].map(r=>`<div class="step"><b>${r}</b><span>${PH}</span></div>`).join("")+`<div class="nav"><button ${n===0?"disabled":""} onclick="det('${k}',${n-1})">السابق</button><button ${n===m-1?"disabled":""} onclick="det('${k}',${n+1})">التالي</button></div>`,k)}
+const HY=[["تسبحة العذراء (ماجنيفيكات)",41,1,46,55,"لوقا ١: ٤٦-٥٥"],["تسبحة زكريا (بندكتوس)",41,1,68,79,"لوقا ١: ٦٨-٧٩"],["تسبحة سمعان الشيخ",41,2,29,32,"لوقا ٢: ٢٩-٣٢"],["تسبحة الملائكة (المجد لله)",41,2,14,14,"لوقا ٢: ١٤"],["تسبحة موسى",1,15,1,19,"الخروج ١٥: ١-١٩"],["مزمور ٢٣",18,23,1,99,"المزامير ٢٣"],["مزمور ٥١",18,51,1,99,"المزامير ٥١"],["مزمور ١٠٠",18,100,1,99,"المزامير ١٠٠"],["مزمور ١١٧",18,117,1,99,"المزامير ١١٧"],["مزمور ١٥٠",18,150,1,99,"المزامير ١٥٠"]];
+const HYN="ترانيم كتابية: نص فان دايك (١٨٦٥)، ملك عام، منسوخ حرفيًا بلا تعديل. لا توجد ألحان. يراجع مع كاهن الرعية لاختيار ما يرتل. لا توجد هنا كلمات ترانيم حديثة لأن حقوقها محفوظة.";
+function hyl(){el(`<h2>ترانيم</h2><div class="note">${HYN}</div><ul class="list">${HY.map((x,n)=>`<li class="lk" onclick="hyd(${n})"><span class="n">${n+1}</span><div><strong>${x[0]}</strong><small>${x[5]}</small></div></li>`).join("")}</ul>`,"hym")}
+function hyd(n){const x=HY[n];el(`${back("hyl()","ترانيم")}<h2>${x[0]}</h2><p class="sub">${x[5]} · فان دايك، ملك عام</p>${vs(x[1],x[2],x[3],x[4])}<div class="nav"><button ${n===0?"disabled":""} onclick="hyd(${n-1})">السابق</button><button ${n===HY.length-1?"disabled":""} onclick="hyd(${n+1})">التالي</button></div>`,"hym")}
 home();
