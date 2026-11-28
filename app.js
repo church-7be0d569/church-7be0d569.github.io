@@ -2,7 +2,7 @@ function schedCards(){return SCHED.map(c=>`<div class="tile mass"><b>${c.t}</b>$
 const app=document.getElementById("app");
 let tab="nt",cur="home";
 const $=s=>document.querySelector(s);
-const TABS=[["home","الرئيسية"],["bible","الكتاب المقدس"],["khu","الخولاجي"],["lit","القداس"],["rites","الطقوس"],["pascha","البصخة"],["kiahk","كيهك"],["hym","ترانيم"],["plan","القراءة اليومية"],["ros","المسبحة"],["way","درب الصليب"],["info","عن الكنيسة"],["news","أخبار الكنيسة"],["ag","الأجبية"],["year","السنة والأعياد"]];
+const TABS=[["home","الرئيسية"],["bible","الكتاب المقدس"],["khu","الخولاجي"],["lit","القداس"],["rites","الطقوس"],["pascha","البصخة"],["kiahk","كيهك"],["hym","ترانيم"],["plan","القراءة اليومية"],["ros","المسبحة"],["way","درب الصليب"],["news","أخبار الكنيسة"],["ag","الأجبية"],["year","السنة والأعياد"]];
 function bar(){return `<nav class="tabs">${TABS.map(t=>`<button class="${cur===t[0]?"on":""}" onclick="go('${t[0]}')">${t[1]}</button>`).join("")}</nav><input id="q" class="q" placeholder="ابحث عن سفر أو صلاة أو طقس" oninput="srch(this.value)"><div id="res"></div>`}
 function go(k){k==="plan"?plan():k==="ros"?ros():k==="way"?way():k==="info"?info():k==="hym"?hyl():k==="home"?home():k==="bible"?books():k==="ag"?agl():k==="news"?nws():lst(k)}
 const el=(h,k)=>{if(k)cur=k;app.innerHTML=bar()+`<div id="body">${h}</div>`;window.scrollTo(0,0)};
