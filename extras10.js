@@ -33,3 +33,11 @@ window.tstN=function(){try{if(!Native.testNotify())alert("اسمح بالإشع�
 /* calm reading mode must never hide the top bar, menu or search */
 (function(){var s=document.createElement("style");s.textContent="html.calm .tabs{display:flex}html.calm #q{display:block}html.calm:not([data-th=dark]) body{background:transparent}html.calm:not([data-th=dark]){background:#f6efe0}";document.head.appendChild(s)})();
 (function(){var s=document.createElement("style");s.textContent="#cx{display:none}html.calm #cx{display:block;position:fixed;left:12px;bottom:14px;z-index:15;padding:10px 14px;border-radius:999px;border:1px solid var(--line);background:var(--ink);color:var(--bg);font:inherit;font-size:14px;font-weight:700;box-shadow:0 2px 10px rgba(0,0,0,.25)}";document.head.appendChild(s);var b=document.createElement("button");b.id="cx";b.textContent="خروج من الوضع الهادئ";b.onclick=function(){SW("calm",0);calmA();if(cur==="settings")settings()};document.body.appendChild(b)})();
+/* drawer: lives on <body> (a blurred parent breaks position:fixed), stops at its last item */
+(function(){var s=document.createElement("style");s.textContent="#drw{height:100vh;height:100dvh;top:0;bottom:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}#drs{overscroll-behavior:contain;touch-action:none}html.dro,html.dro body{overflow:hidden}";document.head.appendChild(s);
+window.dr=function(o){var a=document.querySelectorAll("#drw,#drs"),i,fresh=[];for(i=0;i<a.length;i++){if(a[i].parentNode===document.body){if(!o)continue;a[i].parentNode.removeChild(a[i])}else fresh.push(a[i])}
+fresh.forEach(function(e){document.body.appendChild(e)});
+var d=document.getElementById("drw"),r=document.getElementById("drs");if(!d||!r)return;d.className=o?"open":"";r.className=o?"open":"";document.documentElement.classList.toggle("dro",!!o);if(o)d.scrollTop=0}})();
+(function(){var y0=0;document.addEventListener("touchstart",function(e){y0=e.touches[0].clientY},{passive:true});
+document.addEventListener("touchmove",function(e){if(!document.documentElement.classList.contains("dro"))return;var d=document.getElementById("drw");if(!d||!d.contains(e.target)){e.preventDefault();return}
+var dy=e.touches[0].clientY-y0,top=d.scrollTop<=0,end=d.scrollTop+d.clientHeight>=d.scrollHeight-1;if((dy>0&&top)||(dy<0&&end))e.preventDefault()},{passive:false})})();
