@@ -38,3 +38,5 @@ table.sch{width:100%;border-collapse:collapse;margin:6px 0}.sch td{padding:8px 4
 .gh{margin:18px 0 6px;font-size:17px;color:#3b2a26}
 .gh{margin:18px 0 6px;font-size:17px;color:#3b2a26}
 header{display:flex;align-items:center;gap:12px}header .lg{width:56px;height:56px;border-radius:12px;flex:none}
+.tkb{display:block;margin:6px 0 2px;padding:8px 14px;border:1px solid #cdbfb7;border-radius:999px;background:#fff;font:inherit;font-size:14px;color:#3b2a26}.tkb.on{background:#3b2a26;color:#fff}.tkn{margin:2px 0 10px;font-size:12px}
+.txt .v{font-size:1.15em;line-height:2.2}
