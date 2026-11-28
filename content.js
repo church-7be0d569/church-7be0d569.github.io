@@ -69,3 +69,6 @@ rites:{n:"الأسرار السبعة والطقوس الأخرى بعناوين
 
 /* بيانات الكنيسة: اتركها فارغة "" إلى أن تؤكدها الكنيسة. لا تخمن */
 const INFO={name:"كنيسة مارجرجس للأقباط الكاثوليك بجهينة",address:"",priest:"",phone:"",whatsapp:"",hours:"",map:"",note:""};
+
+// عنوان الـ Worker للتنبيهات وعدّاد الزيارات (يُملأ بعد النشر)
+const PUSH_URL="https://church-push.parish-7be0d569.workers.dev";
