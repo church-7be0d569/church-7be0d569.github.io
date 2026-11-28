@@ -39,7 +39,7 @@ let _del=-1;function bmDel(n){if(_del!==n){_del=n;const b=$("#bd"+n);b.textConte
 {const _r=rd;rd=function(i,c){_r(i,c);mark(i,c)}}
 
 /* ---------- verse as image ---------- */
-function shV(i,c,k){const t=BC(i,c)[k],r=refTxt(i,c+1,k+1);makeImg(t,r)}
+function shV(i,c,k){let t=BC(i,c)[k];const e=document.getElementById("v"+k);if(e){const d=e.textContent.replace(/^\s*[\d\u0660-\u0669]+\s*/,"").trim();if(d)t=d}const r=refTxt(i,c+1,k+1);makeImg(t,r)}
 function makeImg(t,r){const W=1080,H=1350,cv=document.createElement("canvas");cv.width=W;cv.height=H;const x=cv.getContext("2d");
 const g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,"#3b2a26");g.addColorStop(1,"#6b4a40");x.fillStyle=g;x.fillRect(0,0,W,H);
 x.strokeStyle="#e3cf9a";x.lineWidth=6;x.strokeRect(40,40,W-80,H-80);x.lineWidth=2;x.strokeRect(58,58,W-116,H-116);
