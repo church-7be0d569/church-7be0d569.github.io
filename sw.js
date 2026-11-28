@@ -1,5 +1,5 @@
-const V="v4";
-const SHELL=["./","index.html","style.css","app.js","manifest.json","icon-192.png","icon-512.png","bible.js","content.js"];
+const V="v5";
+const SHELL=["./","index.html","style.css","app.js","manifest.json","icon-192.png","icon-512.png","logo-mark.png","bible.js","content.js"];
 self.addEventListener("install",e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(SHELL)).then(()=>self.skipWaiting()))});
 self.addEventListener("activate",e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==V).map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});
 // المحتوى (content.js) من الشبكة أولًا ثم النسخة المحفوظة؛ الباقي من النسخة المحفوظة أولًا

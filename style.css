@@ -36,3 +36,5 @@ footer{padding:14px 18px;color:var(--ink2);font-size:13px;border-top:1px solid v
 table.sch{width:100%;border-collapse:collapse;margin:6px 0}.sch td{padding:8px 4px;border-bottom:1px solid var(--line);font-size:16px}.sch td:first-child{font-weight:700}.sch td:last-child{text-align:left;white-space:nowrap;color:var(--ink)}.sch td:nth-child(2){color:var(--ink2)}
 
 .gh{margin:18px 0 6px;font-size:17px;color:#3b2a26}
+.gh{margin:18px 0 6px;font-size:17px;color:#3b2a26}
+header{display:flex;align-items:center;gap:12px}header .lg{width:56px;height:56px;border-radius:12px;flex:none}
