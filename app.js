@@ -5,7 +5,7 @@ const $=s=>document.querySelector(s);
 const TABS=[["home","الرئيسية"],["bible","الكتاب المقدس"],["khu","الخولاجي"],["lit","القداس"],["rites","الطقوس"],["pascha","البصخة"],["kiahk","كيهك"],["hym","ترانيم"],["plan","القراءة اليومية"],["ros","المسبحة"],["way","درب الصليب"],["news","أخبار الكنيسة"],["ag","الأجبية"],["year","السنة والأعياد"]];
 function bar(){return `<nav class="tabs">${TABS.map(t=>`<button class="${cur===t[0]?"on":""}" onclick="go('${t[0]}')">${t[1]}</button>`).join("")}</nav><input id="q" class="q" placeholder="ابحث عن سفر أو صلاة أو طقس" oninput="srch(this.value)"><div id="res"></div>`}
 function go(k){k==="plan"?plan():k==="ros"?ros():k==="way"?way():k==="info"?info():k==="hym"?hyl():k==="home"?home():k==="bible"?books():k==="ag"?agl():k==="news"?nws():lst(k)}
-const el=(h,k)=>{if(k)cur=k;app.innerHTML=bar()+`<div id="body">${h}</div>`;window.scrollTo(0,0)};
+const el=(h,k)=>{const y=window.scrollY,t=(app.querySelector("#body h2")||{}).textContent;if(k)cur=k;app.innerHTML=bar()+`<div id="body">${h}</div>`;const t2=(app.querySelector("#body h2")||{}).textContent;window.scrollTo(0,t&&t===t2?y:0)};
 const back=(a,l)=>`<button class="back" onclick="${a}">← ${l}</button>`;
 function srch(v){v=v.trim();const r=$("#res"),b=$("#body");if(!v){r.innerHTML="";b.style.display="";return}
 let o=[];BIBLE.forEach((x,i)=>{if(NAMES[i].includes(v))o.push(`<button class="tile" onclick="chs(${i})"><b>${NAMES[i]}</b><span>سفر</span></button>`)});
