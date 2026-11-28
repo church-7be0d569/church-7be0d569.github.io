@@ -5,7 +5,7 @@ const $=s=>document.querySelector(s);
 const TABS=[["home","الرئيسية"],["bible","الكتاب المقدس"],["khu","الخولاجي"],["lit","القداس"],["rites","الطقوس"],["pascha","البصخة"],["kiahk","كيهك"],["hym","ترانيم"],["plan","القراءة اليومية"],["ros","المسبحة"],["way","درب الصليب"],["news","أخبار الكنيسة"],["ag","الأجبية"],["year","السنة والأعياد"]];
 function bar(){return `<nav class="tabs">${TABS.map(t=>`<button class="${cur===t[0]?"on":""}" onclick="go('${t[0]}')">${t[1]}</button>`).join("")}</nav><input id="q" class="q" placeholder="ابحث عن سفر أو صلاة أو طقس" oninput="srch(this.value)"><div id="res"></div>`}
 function go(k){k==="plan"?plan():k==="ros"?ros():k==="way"?way():k==="info"?info():k==="hym"?hyl():k==="home"?home():k==="bible"?books():k==="ag"?agl():k==="news"?nws():lst(k)}
-const el=(h,k)=>{const y=window.scrollY,t=(app.querySelector("#body h2")||{}).textContent;if(k)cur=k;app.innerHTML=bar()+`<div id="body">${h}</div>`;const t2=(app.querySelector("#body h2")||{}).textContent;window.scrollTo(0,t&&t===t2?y:0)};
+const _nz=x=>(x||"").replace(/[\u064B-\u0652\u0670\u0640]/g,"").replace(/\s+/g," ").trim();const el=(h,k)=>{const y=window.scrollY,t=_nz((app.querySelector("#body h2")||{}).textContent);if(k)cur=k;app.innerHTML=bar()+`<div id="body">${h}</div>`;const t2=_nz((app.querySelector("#body h2")||{}).textContent);window.scrollTo(0,t&&t===t2?y:0)};
 const back=(a,l)=>`<button class="back" onclick="${a}">← ${l}</button>`;
 function srch(v){v=v.trim();const r=$("#res"),b=$("#body");if(!v){r.innerHTML="";b.style.display="";return}
 let o=[];BIBLE.forEach((x,i)=>{if(NAMES[i].includes(v))o.push(`<button class="tile" onclick="chs(${i})"><b>${NAMES[i]}</b><span>سفر</span></button>`)});
@@ -80,7 +80,7 @@ function hyd(n){const x=HY[n];el(`${back("hyl()","ترانيم")}<h2>${x[0]}</h2
 const VOD=[[42,3,16],[18,46,10],[18,121,2],[18,27,14],[22,41,10],[22,53,5],[39,5,3],[39,5,9],[39,5,14],[39,6,33],[39,7,7],[39,11,28],[39,28,20],[40,10,45],[40,12,30],[41,6,36],[41,11,9],[41,15,7],[42,1,1],[42,1,14],[42,8,12],[42,10,10],[42,13,34],[42,14,6],[42,14,27],[42,15,5],[42,15,12],[42,16,33],[43,1,8],[44,5,8],[44,8,28],[44,8,38],[44,12,12],[45,13,4],[45,13,13],[46,5,17],[47,2,20],[47,5,22],[48,2,8],[49,4,6],[49,4,13],[50,3,23],[51,5,16],[57,11,1],[57,13,8],[58,1,22],[59,5,7],[61,4,8],[61,4,19],[65,3,20]];
 function dayN(){const d=new Date();return Math.floor((Date.UTC(d.getFullYear(),d.getMonth(),d.getDate()))/864e5)}
 function refTxt(b,c,v1,v2){return NAMES[b]+" "+c+": "+v1+(v2&&v2!==v1?"-"+v2:"")}
-function vodCard(){const x=VOD[dayN()%VOD.length];return `<div class="tile vod"><span class="tag">آية اليوم</span><p class="vt">${BC(x[0],x[1]-1)[x[2]-1]}</p><span>${refTxt(x[0],x[1],x[2])} · فان دايك، ملك عام</span></div>`}
+function vodCard(){const vi=dayN()%VOD.length,x=VOD[vi];return `<div class="tile vod"><span class="tag">آية اليوم</span><p class="vt">${(window.VODTK&&VODTK[vi])||BC(x[0],x[1]-1)[x[2]-1]}</p><span>${refTxt(x[0],x[1],x[2])} · فان دايك، ملك عام</span></div>`}
 /* قراءة الأناجيل: فصل كل يوم بالترتيب (متى ثم مرقس ثم لوقا ثم يوحنا) */
 const PLAN=[];[[39,28],[40,16],[41,24],[42,21]].forEach(a=>{for(let c=1;c<=a[1];c++)PLAN.push([a[0],c])});
 function planI(){let n=0;try{n=parseInt(localStorage.getItem("plan")||"0")}catch(e){}return(n%PLAN.length+PLAN.length)%PLAN.length}
