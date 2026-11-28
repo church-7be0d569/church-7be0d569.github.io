@@ -92,7 +92,7 @@ function qShow(){const x=QZ[qz.a[qz.i]];const o=[x[1],...x[2]].map((t,k)=>[t,k==
 el(`<h2>السؤال ${qz.i+1} من ${qz.n}</h2><p class="sub">النقاط: ${qz.s}</p><p class="qq">${x[0]}</p><div class="qo">${o.map((t,k)=>`<button id="o${k}" onclick="qAns(${k})">${t[0]}</button>`).join("")}</div><div id="qr"></div>`,"quiz")}
 function qAns(k){const x=QZ[qz.a[qz.i]],o=qz.o,r=o[k][1];qz.s+=r?QP:-QM;if(r)qz.ok++;
 document.querySelectorAll(".qo button").forEach((b,j)=>{b.disabled=true;if(o[j][1])b.classList.add("good");else if(j===k)b.classList.add("bad")});
-const v=BIBLE[x[3][0]].ch[x[3][1]-1][x[3][2]-1];
+const v=BC(x[3][0],x[3][1]-1)[x[3][2]-1];
 $("#qr").innerHTML=`<p class="${r?"qg":"qb"}">${r?"إجابة صحيحة! +"+QP:"إجابة خاطئة، -"+QM+". الصحيحة: "+x[1]}</p><p class="sub">النقاط: ${qz.s}</p><div class="note">${NAMES[x[3][0]]} ${x[3][1]}: ${x[3][2]}<br>${v}</div><button class="tile" onclick="qNext()"><b>${qz.i+1<qz.n?"السؤال التالي":"عرض النتيجة"}</b></button>`}
 function qNext(){qz.i++;if(qz.i<qz.n)return qShow();let b;
 if(qz.m==="wk"){const w=SG("qwk",{}),k=wkKey();w[k]=Math.max(w[k]==null?-1e9:w[k],qz.s);SW("qwk",w);b=w[k]}

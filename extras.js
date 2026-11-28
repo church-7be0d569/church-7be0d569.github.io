@@ -33,13 +33,13 @@ const p=$("#p"+k);if(p){p.hidden=true;p.innerHTML=""}sel=null;mark(i,c)}
 function mark(i,c){document.querySelectorAll(".txt .v").forEach((p,k)=>{const n=p.querySelector(".vn");if(n)n.textContent=(k+1)+(bmHas(i,c,k)?" ★":"")})}
 function bms(){const l=bmList();
 el(`${back("home()","الرئيسية")}<h2>آياتي المفضلة</h2><p class="sub">محفوظة على موبايلك فقط. تفتح الآية بالضغط عليها، والنص من فان دايك (ملك عام).</p>`+
-(l.length?l.map((x,n)=>`<div class="step"><b>${refTxt(x[0],x[1]+1,x[2]+1)}</b><p class="vt">${BIBLE[x[0]].ch[x[1]][x[2]]}</p><div class="seg"><button onclick="rd(${x[0]},${x[1]})">افتح الإصحاح</button><button onclick="shV(${x[0]},${x[1]},${x[2]})">صورة</button><button id="bd${n}" onclick="bmDel(${n})">حذف</button></div></div>`).join(""):`<div class="note">لا توجد آيات مفضلة بعد. افتح أي إصحاح، اضغط على آية، ثم اختر «إضافة للمفضلة».</div>`),"bm")}
+(l.length?l.map((x,n)=>`<div class="step"><b>${refTxt(x[0],x[1]+1,x[2]+1)}</b><p class="vt">${BC(x[0],x[1])[x[2]]}</p><div class="seg"><button onclick="rd(${x[0]},${x[1]})">افتح الإصحاح</button><button onclick="shV(${x[0]},${x[1]},${x[2]})">صورة</button><button id="bd${n}" onclick="bmDel(${n})">حذف</button></div></div>`).join(""):`<div class="note">لا توجد آيات مفضلة بعد. افتح أي إصحاح، اضغط على آية، ثم اختر «إضافة للمفضلة».</div>`),"bm")}
 let _del=-1;function bmDel(n){if(_del!==n){_del=n;const b=$("#bd"+n);b.textContent="اضغط للتأكيد";return}_del=-1;const l=bmList();l.splice(n,1);SW("bm1",l);bms()}
 {const _p=pick;pick=function(i,c,k){_p(i,c,k);const p=$("#p"+k);if(p&&!p.hidden){p.innerHTML+=`<button onclick="bmT(${i},${c},${k})">${bmHas(i,c,k)?"إزالة من المفضلة":"إضافة للمفضلة ★"}</button><button onclick="shV(${i},${c},${k})">صورة للمشاركة</button>`}}}
 {const _r=rd;rd=function(i,c){_r(i,c);mark(i,c)}}
 
 /* ---------- verse as image ---------- */
-function shV(i,c,k){const t=BIBLE[i].ch[c][k],r=refTxt(i,c+1,k+1);makeImg(t,r)}
+function shV(i,c,k){const t=BC(i,c)[k],r=refTxt(i,c+1,k+1);makeImg(t,r)}
 function makeImg(t,r){const W=1080,H=1350,cv=document.createElement("canvas");cv.width=W;cv.height=H;const x=cv.getContext("2d");
 const g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,"#3b2a26");g.addColorStop(1,"#6b4a40");x.fillStyle=g;x.fillRect(0,0,W,H);
 x.strokeStyle="#e3cf9a";x.lineWidth=6;x.strokeRect(40,40,W-80,H-80);x.lineWidth=2;x.strokeRect(58,58,W-116,H-116);
