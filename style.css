@@ -68,3 +68,13 @@ html.calm .txt p,html.calm .vt{line-height:2.4}
 html.calm main{max-width:620px}
 html[dir=ltr] .tile,html[dir=ltr] .qo button{text-align:left}
 html[dir=ltr] .sch td:last-child{text-align:right}
+.yg{display:grid;grid-template-columns:repeat(auto-fill,minmax(44px,1fr));gap:6px;margin:8px 0 14px}
+.yg button{padding:8px 0;border:1px solid var(--line);border-radius:10px;background:transparent;min-height:40px;font-size:14px}
+.yg button.ok{background:var(--ink);color:var(--bg)}
+.yg button.sel{outline:2px solid #c0687b}
+.ypb b{font-size:19px}
+.rcb{display:block;margin:18px auto;width:210px;height:210px;border-radius:50%;border:2px solid var(--line);background:transparent}
+.rcb span{font-size:76px;line-height:1;color:var(--ink)}
+.dots{display:flex;gap:6px;justify-content:center;margin:12px 0}
+.dots i{width:16px;height:16px;border-radius:50%;border:1px solid var(--ink2);display:inline-block}
+.dots i.on{background:var(--ink)}
