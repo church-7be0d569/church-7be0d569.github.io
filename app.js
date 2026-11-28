@@ -118,4 +118,4 @@ function pushCard(){if(!pushOk())return;const on=false;const h=document.getEleme
 (function(){if(typeof PUSH_URL!=="string"||!PUSH_URL)return;const t=new Date().toISOString().slice(0,10);if(localStorage.getItem("cnt")===t)return;fetch(PUSH_URL+"/hit",{method:"POST",body:"{}",keepalive:true}).then(r=>{if(r.ok)localStorage.setItem("cnt",t)}).catch(()=>{})})();
 if(document.querySelector(".vod"))pushCard();
 document.addEventListener("selectstart",e=>{const t=e.target&&e.target.nodeType===1?e.target:e.target&&e.target.parentElement;if(t&&t.closest&&t.closest("input,textarea"))return;e.preventDefault()});
-document.addEventListener("contextmenu",e=>{const t=e.target&&e.target.closest?e.target.closest("input,textarea"):null;if(t)return;e.preventDefault();const v=e.target&&e.target.closest?e.target.closest(".v"):null;if(v&&!e.target.closest(".pal"))v.click()});
+document.addEventListener("contextmenu",e=>{const t=e.target&&e.target.closest?e.target.closest("input,textarea"):null;if(t)return;e.preventDefault()});
