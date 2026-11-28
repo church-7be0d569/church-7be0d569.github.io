@@ -1,0 +1,88 @@
+// Extras: settings (dark mode, font size, color themes), bookmarks, prayer journal, examination of conscience, verse image share.
+// All user data stays in this phone's localStorage. No text of prayers is written here.
+const _mem={};
+function SG(k,d){try{const v=localStorage.getItem(k);return v==null?(k in _mem?_mem[k]:d):JSON.parse(v)}catch(e){return k in _mem?_mem[k]:d}}
+function SW(k,v){_mem[k]=v;try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+const AR=n=>String(n).replace(/\d/g,d=>"٠١٢٣٤٥٦٧٨٩"[d]);
+const ESC=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const MN=["يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"];
+
+/* ---------- theme, accent, font size ---------- */
+const ACC=[["brown","بني"],["blue","أزرق"],["green","أخضر"],["purple","بنفسجي"]];
+function applyLook(){const d=document.documentElement,th=SG("th","light"),ac=SG("ac","brown"),z=SG("fz",1);
+let dark=th==="dark"||(th==="auto"&&window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches);
+d.dataset.th=dark?"dark":"light";d.dataset.ac=ac;d.style.setProperty("--z",z);
+const m=document.querySelector('meta[name=theme-color]');if(m)m.content=dark?"#1d1614":"#3b2a26"}
+applyLook();
+function setTh(v){SW("th",v);applyLook();settings()}
+function setAc(v){SW("ac",v);applyLook();settings()}
+function setFz(v){v=Math.max(.85,Math.min(1.5,Math.round(v*100)/100));SW("fz",v);applyLook();settings()}
+function settings(){const th=SG("th","light"),ac=SG("ac","brown"),z=SG("fz",1);
+el(`${back("home()","الرئيسية")}<h2>الإعدادات</h2>
+<h3>المظهر</h3><div class="seg">${[["light","فاتح"],["dark","داكن"],["auto","تلقائي"]].map(x=>`<button class="${th===x[0]?"on":""}" onclick="setTh('${x[0]}')">${x[1]}</button>`).join("")}</div>
+<h3>اللون</h3><div class="seg">${ACC.map(x=>`<button class="${ac===x[0]?"on":""}" onclick="setAc('${x[0]}')">${x[1]}</button>`).join("")}</div>
+<h3>حجم الخط</h3><div class="seg"><button onclick="setFz(${z}-.1)">أصغر  −</button><button onclick="setFz(1)">${AR(Math.round(z*100))}٪</button><button onclick="setFz(${z}+.1)">أكبر  +</button></div>
+<div class="note" style="background:transparent">مثال: في البدء خلق الله السماوات والأرض.</div>
+<h3>التذكيرات</h3>${remUI()}`,"settings")}
+
+/* ---------- bookmarks ---------- */
+const bmList=()=>SG("bm1",[]);
+const bmHas=(i,c,k)=>bmList().some(x=>x[0]===i&&x[1]===c&&x[2]===k);
+function bmT(i,c,k){let l=bmList();if(bmHas(i,c,k))l=l.filter(x=>!(x[0]===i&&x[1]===c&&x[2]===k));else l.push([i,c,k]);SW("bm1",l);
+const p=$("#p"+k);if(p){p.hidden=true;p.innerHTML=""}sel=null;mark(i,c)}
+function mark(i,c){document.querySelectorAll(".txt .v").forEach((p,k)=>{const n=p.querySelector(".vn");if(n)n.textContent=(k+1)+(bmHas(i,c,k)?" ★":"")})}
+function bms(){const l=bmList();
+el(`${back("home()","الرئيسية")}<h2>آياتي المفضلة</h2><p class="sub">محفوظة على موبايلك فقط. تفتح الآية بالضغط عليها، والنص من فان دايك (ملك عام).</p>`+
+(l.length?l.map((x,n)=>`<div class="step"><b>${refTxt(x[0],x[1]+1,x[2]+1)}</b><p class="vt">${BIBLE[x[0]].ch[x[1]][x[2]]}</p><div class="seg"><button onclick="rd(${x[0]},${x[1]})">افتح الإصحاح</button><button onclick="shV(${x[0]},${x[1]},${x[2]})">صورة</button><button id="bd${n}" onclick="bmDel(${n})">حذف</button></div></div>`).join(""):`<div class="note">لا توجد آيات مفضلة بعد. افتح أي إصحاح، اضغط على آية، ثم اختر «إضافة للمفضلة».</div>`),"bm")}
+let _del=-1;function bmDel(n){if(_del!==n){_del=n;const b=$("#bd"+n);b.textContent="اضغط للتأكيد";return}_del=-1;const l=bmList();l.splice(n,1);SW("bm1",l);bms()}
+{const _p=pick;pick=function(i,c,k){_p(i,c,k);const p=$("#p"+k);if(p&&!p.hidden){p.innerHTML+=`<button onclick="bmT(${i},${c},${k})">${bmHas(i,c,k)?"إزالة من المفضلة":"إضافة للمفضلة ★"}</button><button onclick="shV(${i},${c},${k})">صورة للمشاركة</button>`}}}
+{const _r=rd;rd=function(i,c){_r(i,c);mark(i,c)}}
+
+/* ---------- verse as image ---------- */
+function shV(i,c,k){const t=BIBLE[i].ch[c][k],r=refTxt(i,c+1,k+1);makeImg(t,r)}
+function makeImg(t,r){const W=1080,H=1350,cv=document.createElement("canvas");cv.width=W;cv.height=H;const x=cv.getContext("2d");
+const g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,"#3b2a26");g.addColorStop(1,"#6b4a40");x.fillStyle=g;x.fillRect(0,0,W,H);
+x.strokeStyle="#e3cf9a";x.lineWidth=6;x.strokeRect(40,40,W-80,H-80);x.lineWidth=2;x.strokeRect(58,58,W-116,H-116);
+const F='"Noto Naskh Arabic","Droid Arabic Naskh","Traditional Arabic",Tahoma,Arial,sans-serif';x.direction="rtl";x.textAlign="center";
+x.fillStyle="#e3cf9a";x.font="bold 120px "+F;x.fillText("✝",W/2,210);
+let fs=64,lines;const maxW=W-260,maxH=700;
+for(;fs>=30;fs-=2){x.font=fs+"px "+F;lines=[];let cur="";for(const w of t.split(/\s+/)){const tt=cur?cur+" "+w:w;if(x.measureText(tt).width>maxW&&cur){lines.push(cur);cur=w}else cur=tt}lines.push(cur);if(lines.length*fs*1.75<=maxH)break}
+x.fillStyle="#fbf4e0";x.font=fs+"px "+F;const lh=fs*1.75,top=300+(maxH-lines.length*lh)/2+fs;lines.forEach((l,n)=>x.fillText(l,W/2,top+n*lh));
+x.fillStyle="#e3cf9a";x.font="bold 46px "+F;x.fillText(r,W/2,1090);
+x.fillStyle="#cdbfb7";x.font="30px "+F;x.fillText("كنيسة مارجرجس للأقباط الكاثوليك بجهينة",W/2,1210);x.font="24px "+F;x.fillText("فان دايك، ملك عام",W/2,1255);
+const url=cv.toDataURL("image/png");
+if(window.Native&&Native.shareImage){Native.shareImage(url.split(",")[1],r);return}
+cv.toBlob(async b=>{const f=new File([b],"verse.png",{type:"image/png"});
+try{if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f]});return}}catch(e){if(e&&e.name==="AbortError")return}
+showImg(url)},"image/png")}
+function showImg(u){const o=document.createElement("div");o.id="imgov";o.style.cssText="position:fixed;inset:0;background:rgba(0,0,0,.85);z-index:99;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:16px";
+o.innerHTML=`<img src="${u}" style="max-width:100%;max-height:72vh;border-radius:10px"><a download="verse.png" href="${u}" class="tkb" style="text-decoration:none">حفظ الصورة</a><button class="tkb" onclick="document.getElementById('imgov').remove()">إغلاق</button>`;document.body.appendChild(o)}
+
+/* ---------- prayer journal (private) ---------- */
+const jrL=()=>SG("jr1",[]);
+function fmtD(t){const d=new Date(t);return AR(d.getDate())+" "+MN[d.getMonth()]+" "+AR(d.getFullYear())}
+function jr(){const l=jrL();
+el(`${back("home()","الرئيسية")}<h2>مفكرة الصلاة</h2><div class="note">كل ما تكتبه هنا يبقى على موبايلك فقط، ولا يرسل لأي مكان. إذا مسحت بيانات التطبيق أو حذفته تضيع الكتابات.</div>
+<textarea id="jt" class="q" rows="4" placeholder="اكتب صلاتك أو شكرك أو طلبتك"></textarea><button class="tile" onclick="jrAdd()"><b>حفظ</b></button>`+
+l.map((e,n)=>`<div class="step"><span>${fmtD(e.t)}</span><p style="white-space:pre-wrap;margin:6px 0">${ESC(e.x)}</p><div class="seg"><button id="jd${n}" onclick="jrDel(${n})">حذف</button></div></div>`).join(""),"jr")}
+function jrAdd(){const v=$("#jt").value.trim();if(!v)return;const l=jrL();l.unshift({t:Date.now(),x:v});SW("jr1",l);jr()}
+let _jd=-1;function jrDel(n){if(_jd!==n){_jd=n;$("#jd"+n).textContent="اضغط للتأكيد";return}_jd=-1;const l=jrL();l.splice(n,1);SW("jr1",l);jr()}
+
+/* ---------- examination of conscience: questions are own-written prompts, answers private ---------- */
+const EX=[
+["الله أولًا",["هل أعطيت الله وقتًا للصلاة هذا الأسبوع؟","هل شاركت في القداس يوم الأحد بقلبي وانتباهي؟","هل قرأت شيئًا من الكتاب المقدس؟","هل شكرت الله على عطاياه؟"]],
+["القريب",["هل كنت صبورًا ولطيفًا مع أسرتي؟","هل جرحت أحدًا بكلمة أو بصمت؟","هل ساعدت محتاجًا أستطيع مساعدته؟","هل بيني وبين أحد خصام يحتاج إلى مصالحة؟"]],
+["أنا",["هل كنت صادقًا في كلامي وعملي؟","هل ضيعت وقتي أو استسلمت للكسل؟","هل اعتنيت بما أؤتمنت عليه من عمل ودراسة؟","هل عشت الاعتدال في الطعام والشاشات؟"]]];
+function exm(){const st=SG("ex1",{});
+el(`${back("home()","الرئيسية")}<h2>فحص الضمير</h2><div class="note">أسئلة قصيرة تساعدك على الاستعداد لسر التوبة والاعتراف. اجاباتك تحفظ على موبايلك فقط ولا ترسل لأي مكان. هذه مساعدة للتأمل ولا تغني عن الكاهن. يراجع مع كاهن الرعية.</div>`+
+EX.map((g,a)=>`<h3>${g[0]}</h3>`+g[1].map((q,b)=>{const id=a+"_"+b;return `<div class="step"><b>${q}</b><div class="seg"><button class="${st[id]==="y"?"on":""}" onclick="exS('${id}','y')">نعم</button><button class="${st[id]==="n"?"on":""}" onclick="exS('${id}','n')">لا</button><button class="${st[id]==="t"?"on":""}" onclick="exS('${id}','t')">أحتاج أن أفكر</button></div></div>`}).join("")).join("")+`<button class="tile" id="exr" onclick="exR()"><b>مسح الإجابات</b></button>`,"ex")}
+function exS(id,v){const s=SG("ex1",{});s[id]=s[id]===v?"":v;SW("ex1",s);const y=window.scrollY;exm();window.scrollTo(0,y)}
+let _er=0;function exR(){if(!_er){_er=1;$("#exr").innerHTML="<b>اضغط مرة أخرى للتأكيد</b>";return}_er=0;SW("ex1",{});exm()}
+
+/* ---------- home tiles + header gear ---------- */
+{const _h=home;home=function(){_h();const d=document.createElement("div");
+d.innerHTML=`<button class="tile" onclick="bms()"><b>آياتي المفضلة</b><span>${bmList().length?AR(bmList().length)+" آية محفوظة":"احفظ آياتك المحببة"}</span><span class="tag">محفوظة على موبايلك فقط</span></button><button class="tile" onclick="jr()"><b>مفكرة الصلاة</b><span>اكتب صلواتك وشكرك</span><span class="tag">خاصة بك على موبايلك فقط</span></button><button class="tile" onclick="exm()"><b>فحص الضمير</b><span>استعداد للاعتراف بأسئلة قصيرة</span><span class="tag">خاص · يراجع مع كاهن الرعية</span></button><button class="tile" onclick="settings()"><b>الإعدادات</b><span>الوضع الداكن، حجم الخط، الألوان، التذكيرات</span></button>`;
+const t=document.querySelector("#body .tile:not(.vod)");[...d.children].forEach(c=>t?t.before(c):document.getElementById("body").appendChild(c))}}
+function remUI(){return `<p class="sub">قريبًا في هذه الصفحة.</p>`}
+TABS.push(["settings","الإعدادات"]);
+{const _g=go;go=function(k){k==="settings"?settings():_g(k)}}

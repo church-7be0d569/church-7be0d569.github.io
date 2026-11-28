@@ -44,3 +44,27 @@ header{display:flex;align-items:center;gap:12px}header .lg{width:56px;height:56p
 .qq{font-size:1.25rem;font-weight:700;line-height:1.8;margin:10px 0}.qo{display:flex;flex-direction:column;gap:8px}.qo button{padding:12px;border:1px solid var(--line);border-radius:12px;background:#fff;font-size:1.05rem;text-align:right;min-height:48px}.qo button.good{background:#cdebcf;border-color:#5b9a60}.qo button.bad{background:#f8d3dc;border-color:#c0687b}.qg{color:#2d6a32;font-weight:700}.qb{color:#a03050;font-weight:700}
 .pal[hidden]{display:none!important}
 body,.v,.txt,main,.tile,button{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}input,textarea{-webkit-user-select:text;user-select:text}
+main{zoom:var(--z,1)}
+html[data-ac=blue]{--ink:#1f3a5f;--ink2:#5d6f86;--bg:#f8fafd;--line:#d5dfec}
+html[data-ac=green]{--ink:#1f4a30;--ink2:#58705f;--bg:#f7fbf8;--line:#d3e4d8}
+html[data-ac=purple]{--ink:#4a2a5f;--ink2:#7a6486;--bg:#fbf8fd;--line:#e2d6ea}
+html[data-th=dark]{--ink:#f1e8e2;--ink2:#b9aaa2;--bg:#1d1614;--line:#4a3a35}
+html[data-th=dark][data-ac=blue]{--bg:#121a26;--line:#2f4258}
+html[data-th=dark][data-ac=green]{--bg:#121c16;--line:#2f4a38}
+html[data-th=dark][data-ac=purple]{--bg:#1a1320;--line:#443355}
+html[data-th=dark] body{color-scheme:dark}
+html[data-th=dark] .note{background:#2b221f;border-color:#5a4a3c;color:var(--ink)}
+html[data-th=dark] .vod{background:#2b241c;border-color:#5a4a3c}
+html[data-th=dark] .tkb,html[data-th=dark] .qo button{background:transparent;color:var(--ink);border-color:var(--line)}
+html[data-th=dark] .tkb.on{background:var(--ink);color:var(--bg)}
+html[data-th=dark] .gh{color:var(--ink)}
+html[data-th=dark] .v[style*="background"]{color:#3b2a26}
+html[data-th=dark] .v[style*="background"] .vn{color:#5b4a44}
+html[data-th=dark] header{background:transparent}
+html[data-ac=blue]:not([data-th=dark]) .tkb.on{background:var(--ink)}
+html.calm .tabs,html.calm #q{display:none}
+html.calm:not([data-th=dark]) body{background:#f6efe0}
+html.calm .txt p,html.calm .vt{line-height:2.4}
+html.calm main{max-width:620px}
+html[dir=ltr] .tile,html[dir=ltr] .qo button{text-align:left}
+html[dir=ltr] .sch td:last-child{text-align:right}
