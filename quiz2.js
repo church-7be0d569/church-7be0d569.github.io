@@ -1,3 +1,4 @@
+(function(){if(document.getElementById("qz2css"))return;var st=document.createElement("style");st.id="qz2css";st.textContent="html[data-th=dark] .qo button.good{background:#1f4d2a;border-color:#7fcf89;color:#fff}html[data-th=dark] .qo button.bad{background:#5a2231;border-color:#e08a9e;color:#fff}html[data-th=dark] .qg{color:#8fe09b}html[data-th=dark] .qb{color:#ffa3b8}html[data-th=dark] .qo button:disabled{opacity:1}.qo button:disabled{opacity:1}.qo button.good{color:#14301a}.qo button.bad{color:#4a1424}";document.head.appendChild(st)})();
 // Bible quiz. Questions written for this app (facts), each linked to a Van Dyck verse (public domain) shown after answering.
 // q, correct answer, 3 wrong answers, [book index, chapter, verse] in BIBLE, keyword that must appear in that verse.
 const QZ=[

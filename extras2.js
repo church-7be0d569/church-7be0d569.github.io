@@ -216,7 +216,7 @@ if(!ok&&navigator.clipboard){try{navigator.clipboard.writeText(u);ok=true}catch(
 btn.textContent=ok?"تم النسخ ✓":"اضغط مطولًا على الرابط وانسخه";setTimeout(function(){btn.textContent="نسخ الرابط"},2500)};
 d.querySelector(".apkSh").onclick=function(){var u=window.__apkUrl,m="حمّل تطبيق كنيسة مارجرجس للأقباط الكاثوليك بجهينة: "+u;try{if(window.Native&&Native.shareText){Native.shareText(m);return}if(navigator.share){navigator.share({text:m});return}}catch(e){}this.textContent="انسخ الرابط من فوق";var s=this;setTimeout(function(){s.textContent="مشاركة"},2500)};
 return d}
-setInterval(function(){try{var b=document.getElementById("body"),o=document.getElementById("apkl");if(cur!=="home"||!b){if(o&&cur!=="home")o.remove();return}if(o&&o.parentNode===b)return;if(o)o.remove();b.appendChild(apkLinkCard("apkl"))}catch(e){}},900);
+setInterval(function(){try{var b=document.getElementById("body"),o=document.getElementById("apkl");if(window.Native){if(o)o.remove();return}if(cur!=="home"||!b){if(o&&cur!=="home")o.remove();return}if(o&&o.parentNode===b)return;if(o)o.remove();b.appendChild(apkLinkCard("apkl"))}catch(e){}},900);
 {const _sg2=settings;settings=function(){_sg2();try{var b=document.getElementById("body");if(!b||document.getElementById("apkls"))return;b.appendChild(apkLinkCard("apkls"))}catch(e){}}}
 
 /* photo picker: if the app was rebuilt while the gallery was open, reopen the photo sheet */
