@@ -120,3 +120,6 @@ function pushCard(){if(!pushOk())return;const on=false;const h=document.getEleme
 if(document.querySelector(".vod"))pushCard();
 document.addEventListener("selectstart",e=>{const t=e.target&&e.target.nodeType===1?e.target:e.target&&e.target.parentElement;if(t&&t.closest&&t.closest("input,textarea"))return;e.preventDefault()});
 document.addEventListener("contextmenu",e=>{const t=e.target&&e.target.closest?e.target.closest("input,textarea"):null;if(t)return;e.preventDefault()});
+
+/* core fallback: verse card on top even if extras10.js fails to load */
+{const _hc=home;home=function(){_hc();if(window.__x10)return;const b=document.getElementById("body");if(!b)return;const v=b.querySelector(".tile.vod");if(v)b.prepend(v)}}

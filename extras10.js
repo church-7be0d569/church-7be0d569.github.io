@@ -1,4 +1,5 @@
 (function(){
+window.__x10=1;
 function nm(k){var t=TABS.filter(function(x){return x[0]==k})[0];return t?t[1]:k}
 var GR=[["الأساسي",["home","bible","lit"]],["تعلّم وافهم",["faith","mass","acad","ask"]],["القراءات والمسابقة",["plan","quiz"]],["الصلاة والطقوس",["khu","rites","ag","ros","way","hym"]],["المواسم والقديسون",["year","pascha","kiahk","saint"]],["الكنيسة",["news"]],["",["settings"]]];
 window.dr=function(o){var d=document.getElementById("drw");if(!d)return;d.className=o?"open":"";document.getElementById("drs").className=o?"open":""};
