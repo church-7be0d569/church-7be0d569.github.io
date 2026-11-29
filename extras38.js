@@ -1,0 +1,12 @@
+// Extras 38: long-press selection and copy work everywhere; a floating pill offers copy and share-as-image for any selected text.
+(function(){
+var st=document.createElement("style");st.textContent="html body,body main,#body,#body *{-webkit-user-select:text!important;user-select:text!important;-webkit-touch-callout:default!important}#body button,#body .nav,.tabs,.tabs *,#drw,#drw *,#kbar37,#kbar37 *,#sp38,#sp38 *{-webkit-user-select:none!important;user-select:none!important}#sp38{position:fixed;left:50%;transform:translateX(-50%);bottom:84px;z-index:60;display:none;gap:6px;padding:6px;border-radius:999px;background:var(--ink,#3a2a22);box-shadow:0 2px 10px rgba(0,0,0,.35)}#sp38 button{border:0;border-radius:999px;padding:9px 16px;font:inherit;font-size:14px;background:transparent;color:var(--bg,#fff)}";document.head.appendChild(st);
+["selectstart","contextmenu"].forEach(function(t){window.addEventListener(t,function(e){var n=e.target&&e.target.nodeType===1?e.target:e.target&&e.target.parentElement;if(n&&n.closest&&n.closest("button,.tabs,#drw,#kbar37,#sp38"))return;e.stopImmediatePropagation()},true)});
+var sp=document.createElement("div");sp.id="sp38";sp.innerHTML='<button id="spc38">نسخ</button><button id="sps38">مشاركة كصورة</button>';document.body.appendChild(sp);
+function selTxt(){var s=window.getSelection();return s?String(s).replace(/[★☆⭐]/g,"").replace(/\s+/g," ").trim():""}
+var tm=0;document.addEventListener("selectionchange",function(){clearTimeout(tm);tm=setTimeout(function(){var s=window.getSelection(),t=selTxt(),ok=false;try{if(t.length>=2&&s.rangeCount){var n=s.anchorNode;n=n&&n.nodeType===1?n:n&&n.parentElement;ok=!!(n&&n.closest&&n.closest("#body")&&!n.closest("input,textarea,button"))}}catch(e){}sp.style.display=ok?"flex":"none"},250)});
+document.getElementById("spc38").onclick=function(){var t=selTxt();var done=function(){sp.style.display="none";try{window.getSelection().removeAllRanges()}catch(e){}};
+if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(done,function(){legacy38(t);done()})}else{legacy38(t);done()}};
+function legacy38(t){var a=document.createElement("textarea");a.value=t;a.style.cssText="position:fixed;opacity:0;top:0";document.body.appendChild(a);a.select();try{document.execCommand("copy")}catch(e){}a.remove()}
+document.getElementById("sps38").onclick=function(){var t=selTxt();sp.style.display="none";try{window.getSelection().removeAllRanges()}catch(e){}if(typeof shChoose==="function")shChoose(t,"")};
+})();
