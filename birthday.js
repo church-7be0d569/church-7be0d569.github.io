@@ -1,10 +1,10 @@
-/* v106: عيد الميلاد. تسجيل إجباري (الاسم، تاريخ الميلاد، النوع)، ويحتفل التطبيق يوم الميلاد. كل شيء على الجهاز فقط (church_birthday_v2). */
-(function(){var st=document.createElement("style");st.textContent=":root{--bd-maroon:#7A2E2E;--bd-gold:#C9A227;--bd-ink:#3B2A20;--bd-soft:#8A7461;--bd-line:#EADFCB}\n#bdSheetWrap,#bdCelebrate{font-family:inherit;direction:rtl;color:var(--bd-ink)}\n#bdSheetWrap{position:fixed;inset:0;background:rgba(59,42,32,.45);display:none;align-items:flex-end;z-index:60}\n#bdSheetWrap.on{display:flex}\n#bdSheetWrap .sheet{\n  width:100%;max-width:520px;margin:0 auto;background:#fff;border-radius:26px 26px 0 0;\n  padding:10px 18px 24px;box-shadow:0 -8px 30px rgba(0,0,0,.16)\n}\n#bdSheetWrap .grabber{width:44px;height:5px;border-radius:999px;background:#E6DCCB;margin:4px auto 12px}\n#bdSheetWrap .sheet h3{margin:0 0 4px;font-size:20px;color:var(--bd-maroon);font-weight:800}\n#bdSheetWrap .sheet p.lead{margin:0 0 10px;font-size:13.5px;color:var(--bd-soft);line-height:1.6}\n#bdSheetWrap label{display:block;font-size:14px;font-weight:700;margin:12px 0 6px}\n#bdSheetWrap label .opt{font-weight:400;color:var(--bd-soft);font-size:12.5px}\n#bdSheetWrap input[type=text]{\n  width:100%;padding:14px;border:1.5px solid var(--bd-line);border-radius:14px;\n  font-family:inherit;font-size:16px;background:#FFFDF9;color:var(--bd-ink);outline:none\n}\n#bdSheetWrap input[type=text]:focus{border-color:var(--bd-gold);background:#fff}\n#bdSheetWrap input[type=text].bad{border-color:#D9534F;background:#FFF6F5}\n#bdSheetWrap .err{display:none;color:#C0392B;font-size:13px;font-weight:700;margin:6px 2px 0}\n#bdSheetWrap .err.on{display:block}\n#bdSheetWrap .dateRow{display:flex;gap:8px}\n#bdSheetWrap .dateRow select{\n  flex:1;min-width:0;padding:13px 10px;border:1.5px solid var(--bd-line);border-radius:14px;\n  font-family:inherit;font-size:15px;background:#FFFDF9;color:var(--bd-ink);outline:none;\n  appearance:none;-webkit-appearance:none;text-align:center;font-weight:700\n}\n#bdSheetWrap .dateRow select:focus{border-color:var(--bd-gold);background:#fff}\n#bdSheetWrap .dateRow #bdDay{flex:.8}\n#bdSheetWrap .dateRow #bdMonth{flex:1.1}\n#bdSheetWrap .dateRow #bdYear{flex:1.25}\n#bdSheetWrap .seg{display:flex;gap:10px}\n#bdSheetWrap .seg button{\n  flex:1;padding:13px 8px;border-radius:14px;border:1.5px solid var(--bd-line);background:#FFFDF9;\n  font-family:inherit;font-size:16px;font-weight:700;color:var(--bd-soft);cursor:pointer\n}\n#bdSheetWrap .seg button.on{background:#FDF3DC;border-color:var(--bd-gold);color:var(--bd-maroon)}\n#bdSheetWrap .mini{font-size:12.5px;color:#4C7A55;margin:14px 0 0;line-height:1.6}\n#bdSheetWrap button.primary,#bdCelebrate button.primary{\n  width:100%;padding:15px;border-radius:16px;font-family:inherit;font-size:17px;font-weight:800;\n  border:none;cursor:pointer;margin-top:14px;background:var(--bd-maroon);color:#fff;\n  box-shadow:0 8px 18px rgba(122,46,46,.22)\n}\n#bdSheetWrap button.primary:disabled,#bdCelebrate button.primary:disabled{background:#CFC3B6;box-shadow:none;cursor:not-allowed}\n#bdSheetWrap button.ghost,#bdCelebrate button.ghost{\n  width:100%;padding:15px;border-radius:16px;font-family:inherit;font-size:17px;font-weight:800;\n  cursor:pointer;margin-top:12px;background:#fff;color:var(--bd-maroon);border:1.5px solid var(--bd-line)\n}\n#bdCelebrate{position:fixed;inset:0;background:#F6EBDD;overflow-y:auto;display:none;z-index:50}\n#bdCelebrate.on{display:block}\n#bdCelebrate .celebInner{max-width:520px;margin:0 auto;padding:18px 16px 34px;position:relative;z-index:2}\n#bdCelebrate .celebCard{\n  background:#fff;border:2px solid #F0E2C6;border-radius:26px;padding:16px 16px 20px;text-align:center;\n  box-shadow:0 16px 40px rgba(122,46,46,.14)\n}\n#bdCelebrate .kicker{margin:4px 0 2px;font-size:14px;color:var(--bd-gold);font-weight:800}\n#bdCelebrate .bname{font-size:32px;margin:2px 0 12px;color:var(--bd-maroon);font-weight:800;line-height:1.3}\n#bdCelebrate .videoOuter{display:flex;justify-content:center;margin:0 auto}\n#bdCelebrate .videoWrap{\n  position:relative;border-radius:20px;overflow:hidden;background:#F6EBDD;\n  height:min(54vh,580px);aspect-ratio:9/16;box-shadow:0 8px 22px rgba(122,46,46,.12)\n}\n#bdCelebrate .videoWrap video{width:100%;height:100%;object-fit:contain;display:block;background:#F6EBDD}\n#bdCelebrate .nameOverlay{position:absolute;left:0;right:0;bottom:5%;display:flex;justify-content:center;padding:0 10px}\n#bdCelebrate .nameOverlay span{\n  display:inline-block;max-width:100%;padding:9px 22px;border-radius:999px;\n  background:rgba(255,255,255,.94);color:var(--bd-maroon);\n  font-size:27px;font-weight:800;line-height:1.35;box-shadow:0 4px 14px rgba(0,0,0,.18)\n}\n#bdCelebrate .verse{font-size:15px;color:var(--bd-soft);margin:14px 0 2px;line-height:1.6}\n#bdCelebrate .confetti{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:1}\n#bdCelebrate .confetti i{position:absolute;top:-24px;display:block;border-radius:2px;animation:bdfall linear infinite}\n#bdCelebrate keyframes fall{0%{transform:translateY(-30px) rotate(0deg)}\n#bdCelebrate 100%{transform:translateY(105vh) rotate(540deg)}\n@keyframes bdfall{0%{transform:translateY(-30px) rotate(0deg)}100%{transform:translateY(105vh) rotate(540deg)}}\n#bdSheetWrap{z-index:400}#bdCelebrate{z-index:350}.bdl{list-style:none;margin:6px 0 14px;padding:0;border:1px solid var(--line);border-radius:14px;overflow:hidden}.bdl li{display:flex;justify-content:space-between;gap:12px;padding:14px;border-bottom:1px solid var(--line);cursor:pointer;font-weight:700}.bdl li:last-child{border-bottom:none}.bdl .val{font-weight:600;opacity:.75;font-size:14.5px}";document.head.appendChild(st);var w=document.createElement("div");w.innerHTML="<div class=\"sheetWrap\" id=\"bdSheetWrap\">\n  <div class=\"sheet\">\n    <div class=\"grabber\"></div>\n    <h3>بياناتك</h3>\n    <p class=\"lead\">الاسم وتاريخ الميلاد والنوع، مرة واحدة. التطبيق هيحتفل بيك لوحده كل سنة.</p>\n\n    <label for=\"bdName\">الاسم <span class=\"opt\">(ثنائي على الأقل)</span></label>\n    <input id=\"bdName\" type=\"text\" autocomplete=\"name\" placeholder=\"الاسم الأول والأخير\" />\n    <p class=\"err\" id=\"bdNameErr\">اكتب الاسم ثنائي على الأقل.</p>\n\n    <label>تاريخ الميلاد</label>\n    <div class=\"dateRow\">\n      <select id=\"bdDay\" aria-label=\"اليوم\"></select>\n      <select id=\"bdMonth\" aria-label=\"الشهر\"></select>\n      <select id=\"bdYear\" aria-label=\"السنة\"></select>\n    </div>\n\n    <label>النوع</label>\n    <div class=\"seg\" id=\"bdGender\">\n      <button type=\"button\" data-g=\"m\">ذكر</button>\n      <button type=\"button\" data-g=\"f\">أنثى</button>\n    </div>\n\n    <p class=\"mini\">كل ده بيتحفظ على موبايلك بس. مفيش سيرفر ومحدش بيشوفه.</p>\n    <button class=\"primary\" id=\"bdSave\" disabled>احفظ</button>\n  </div>\n</div>\n\n<!-- 4) الاحتفال -->\n<div class=\"celebrate\" id=\"bdCelebrate\">\n  <div class=\"confetti\" id=\"bdConfetti\"></div>\n  <div class=\"celebInner\">\n    <div class=\"celebCard\">\n      <p class=\"kicker\">النهاردة عيد ميلادك</p>\n      <h2 class=\"bname\" id=\"bdCelebName\">كل سنة وأنت طيب</h2>\n      <div class=\"videoOuter\">\n        <div class=\"videoWrap\">\n          <video id=\"bdVideo\" src=\"birthday.mp4\" poster=\"birthday-poster.png\" muted loop playsinline autoplay></video>\n          <div class=\"nameOverlay\"><span id=\"bdVideoName\"></span></div>\n        </div>\n      </div>\n      <p class=\"verse\">«يباركك الرب ويحرسك» — عدد 6: 24</p>\n      <button class=\"primary\" id=\"bdSound\">🔊 اسمع التهنئة</button>\n      <button class=\"ghost\" id=\"bdClose\">اقفل</button>\n    </div>\n  </div>\n</div>";while(w.firstChild)document.body.appendChild(w.firstChild);})();
+/* v107: عيد الميلاد. تسجيل إجباري (الاسم، تاريخ الميلاد، النوع)، ويحتفل التطبيق يوم الميلاد. كل شيء على الجهاز فقط (church_birthday_v2). */
+(function(){var st=document.createElement("style");st.textContent=":root{--bd-maroon:#7A2E2E;--bd-gold:#C9A227;--bd-ink:#3B2A20;--bd-soft:#8A7461;--bd-line:#EADFCB}\n#bdSheetWrap,#bdPhotoWrap,#bdCelebrate{font-family:\"Noto Naskh Arabic\",\"Noto Sans Arabic\",\"Segoe UI\",Tahoma,Arial,sans-serif;direction:rtl;color:var(--bd-ink);box-sizing:border-box}\n#bdSheetWrap *,#bdPhotoWrap *,#bdCelebrate *{box-sizing:border-box}\n#bdSheetWrap,#bdPhotoWrap{position:fixed;inset:0;background:rgba(59,42,32,.45);display:none;align-items:flex-end;z-index:60}\n#bdSheetWrap.on,#bdPhotoWrap.on{display:flex}\n#bdSheetWrap .sheet,#bdPhotoWrap .sheet,#bdCelebrate .sheet{width:100%;max-width:520px;margin:0 auto;background:#fff;border-radius:26px 26px 0 0;\n  padding:10px 18px 24px;box-shadow:0 -8px 30px rgba(0,0,0,.16)}\n#bdSheetWrap .grabber,#bdPhotoWrap .grabber,#bdCelebrate .grabber{width:44px;height:5px;border-radius:999px;background:#E6DCCB;margin:4px auto 12px}\n#bdSheetWrap .sheet h3,#bdPhotoWrap .sheet h3,#bdCelebrate .sheet h3{margin:0 0 4px;font-size:20px;color:var(--bd-maroon);font-weight:800}\n#bdSheetWrap .sheet p.lead,#bdPhotoWrap .sheet p.lead,#bdCelebrate .sheet p.lead{margin:0 0 10px;font-size:13.5px;color:var(--bd-soft);line-height:1.6}\n#bdSheetWrap label,#bdPhotoWrap label,#bdCelebrate label{display:block;font-size:14px;font-weight:700;margin:12px 0 6px}\n#bdSheetWrap label .opt,#bdPhotoWrap label .opt,#bdCelebrate label .opt{font-weight:400;color:var(--bd-soft);font-size:12.5px}\n#bdSheetWrap input[type=text],#bdPhotoWrap input[type=text],#bdCelebrate input[type=text]{width:100%;padding:14px;border:1.5px solid var(--bd-line);border-radius:14px;\n  font-family:inherit;font-size:16px;background:#FFFDF9;color:var(--bd-ink);outline:none}\n#bdSheetWrap input[type=text]:focus,#bdPhotoWrap input[type=text]:focus,#bdCelebrate input[type=text]:focus{border-color:var(--bd-gold);background:#fff}\n#bdSheetWrap input[type=text].bad,#bdPhotoWrap input[type=text].bad,#bdCelebrate input[type=text].bad{border-color:#D9534F;background:#FFF6F5}\n#bdSheetWrap .err,#bdPhotoWrap .err,#bdCelebrate .err{display:none;color:#C0392B;font-size:13px;font-weight:700;margin:6px 2px 0}\n#bdSheetWrap .err.on,#bdPhotoWrap .err.on,#bdCelebrate .err.on{display:block}\n#bdSheetWrap .dateRow,#bdPhotoWrap .dateRow,#bdCelebrate .dateRow{display:flex;gap:8px}\n#bdSheetWrap .dateRow select,#bdPhotoWrap .dateRow select,#bdCelebrate .dateRow select{flex:1;min-width:0;padding:13px 10px;border:1.5px solid var(--bd-line);border-radius:14px;\n  font-family:inherit;font-size:15px;background:#FFFDF9;color:var(--bd-ink);outline:none;\n  appearance:none;-webkit-appearance:none;text-align:center;font-weight:700}\n#bdSheetWrap .dateRow select:focus,#bdPhotoWrap .dateRow select:focus,#bdCelebrate .dateRow select:focus{border-color:var(--bd-gold);background:#fff}\n#bdSheetWrap .dateRow #bdDay,#bdPhotoWrap .dateRow #bdDay,#bdCelebrate .dateRow #bdDay{flex:.8}\n#bdSheetWrap .dateRow #bdMonth,#bdPhotoWrap .dateRow #bdMonth,#bdCelebrate .dateRow #bdMonth{flex:1.1}\n#bdSheetWrap .dateRow #bdYear,#bdPhotoWrap .dateRow #bdYear,#bdCelebrate .dateRow #bdYear{flex:1.25}\n#bdSheetWrap .seg,#bdPhotoWrap .seg,#bdCelebrate .seg{display:flex;gap:10px}\n#bdSheetWrap .seg button,#bdPhotoWrap .seg button,#bdCelebrate .seg button{flex:1;padding:13px 8px;border-radius:14px;border:1.5px solid var(--bd-line);background:#FFFDF9;\n  font-family:inherit;font-size:16px;font-weight:700;color:var(--bd-soft);cursor:pointer}\n#bdSheetWrap .seg button.on,#bdPhotoWrap .seg button.on,#bdCelebrate .seg button.on{background:#FDF3DC;border-color:var(--bd-gold);color:var(--bd-maroon)}\n#bdSheetWrap .mini,#bdPhotoWrap .mini,#bdCelebrate .mini{font-size:12.5px;color:#4C7A55;margin:14px 0 0;line-height:1.6}\n#bdSheetWrap button.primary,#bdPhotoWrap button.primary,#bdCelebrate button.primary{width:100%;padding:15px;border-radius:16px;font-family:inherit;font-size:17px;font-weight:800;\n  border:none;cursor:pointer;margin-top:14px;background:var(--bd-maroon);color:#fff;\n  box-shadow:0 8px 18px rgba(122,46,46,.22)}\n#bdSheetWrap button.primary:disabled,#bdPhotoWrap button.primary:disabled,#bdCelebrate button.primary:disabled{background:#CFC3B6;box-shadow:none;cursor:not-allowed}\n#bdSheetWrap button.ghost,#bdPhotoWrap button.ghost,#bdCelebrate button.ghost{width:100%;padding:15px;border-radius:16px;font-family:inherit;font-size:17px;font-weight:800;\n  cursor:pointer;margin-top:12px;background:#fff;color:var(--bd-maroon);border:1.5px solid var(--bd-line)}\n#bdCelebrate{position:fixed;inset:0;background:#F6EBDD;overflow-y:auto;display:none;z-index:50}\n#bdCelebrate.on{display:block}\n#bdSheetWrap .celebInner,#bdPhotoWrap .celebInner,#bdCelebrate .celebInner{max-width:520px;margin:0 auto;padding:18px 16px 34px;position:relative;z-index:2}\n#bdSheetWrap .celebCard,#bdPhotoWrap .celebCard,#bdCelebrate .celebCard{background:#fff;border:2px solid #F0E2C6;border-radius:26px;padding:16px 16px 20px;text-align:center;\n  box-shadow:0 16px 40px rgba(122,46,46,.14)}\n#bdSheetWrap .churchHead,#bdPhotoWrap .churchHead,#bdCelebrate .churchHead{display:block;text-align:right;margin:0 0 4px;padding:0 2px}\n#bdSheetWrap .churchMark,#bdPhotoWrap .churchMark,#bdCelebrate .churchMark{width:27px;height:27px;border-radius:9px;background:var(--bd-maroon);display:flex;align-items:center;justify-content:center;flex:0 0 auto}\n#bdSheetWrap .churchMark svg,#bdPhotoWrap .churchMark svg,#bdCelebrate .churchMark svg{width:17px;height:17px}\n#bdSheetWrap .churchName,#bdPhotoWrap .churchName,#bdCelebrate .churchName{font-size:10.5px;line-height:1.35;font-weight:700;color:#B08A4C;letter-spacing:.1px;text-align:right}\n#bdSheetWrap .churchName span,#bdPhotoWrap .churchName span,#bdCelebrate .churchName span{display:block;white-space:nowrap}\n#bdSheetWrap .kicker,#bdPhotoWrap .kicker,#bdCelebrate .kicker{margin:6px 0 2px;font-size:14px;color:var(--bd-gold);font-weight:800}\n#bdSheetWrap .bname,#bdPhotoWrap .bname,#bdCelebrate .bname{font-size:32px;margin:2px 0 12px;color:var(--bd-maroon);font-weight:800;line-height:1.3}\n#bdSheetWrap .videoOuter,#bdPhotoWrap .videoOuter,#bdCelebrate .videoOuter{display:flex;justify-content:center;margin:0 auto}\n#bdSheetWrap .videoWrap,#bdPhotoWrap .videoWrap,#bdCelebrate .videoWrap{position:relative;border-radius:20px;overflow:hidden;background:#F6EBDD;\n  height:min(42vh,470px);aspect-ratio:9/16;box-shadow:0 8px 22px rgba(122,46,46,.12)}\n#bdSheetWrap .videoWrap video,#bdPhotoWrap .videoWrap video,#bdCelebrate .videoWrap video{width:100%;height:100%;object-fit:contain;display:block;background:#F6EBDD}\n#bdSheetWrap .nameOverlay,#bdPhotoWrap .nameOverlay,#bdCelebrate .nameOverlay{position:absolute;left:0;right:0;bottom:5%;display:flex;justify-content:center;padding:0 10px}\n#bdSheetWrap .nameOverlay span,#bdPhotoWrap .nameOverlay span,#bdCelebrate .nameOverlay span{display:inline-block;max-width:100%;padding:9px 22px;border-radius:999px;\n  background:rgba(255,255,255,.94);color:var(--bd-maroon);\n  font-size:27px;font-weight:800;line-height:1.35;box-shadow:0 4px 14px rgba(0,0,0,.18)}\n#bdSheetWrap .photoScene,#bdPhotoWrap .photoScene,#bdCelebrate .photoScene{position:absolute;inset:0;display:none}\n#bdSheetWrap .photoScene img,#bdPhotoWrap .photoScene img,#bdCelebrate .photoScene img{width:100%;height:100%;object-fit:cover;display:block}\n#bdSheetWrap .photoFrame,#bdPhotoWrap .photoFrame,#bdCelebrate .photoFrame{position:absolute;left:50%;top:46.875%;width:41.67%;aspect-ratio:1/1;transform:translate(-50%,-50%);\n  border-radius:50%;background:#FDF3DC center/cover no-repeat;\n  box-shadow:0 0 0 6px #fff, 0 12px 28px rgba(122,46,46,.22)}\n#bdSheetWrap .videoWrap.hasPhoto video,#bdPhotoWrap .videoWrap.hasPhoto video,#bdCelebrate .videoWrap.hasPhoto video{display:none}\n#bdSheetWrap .videoWrap.hasPhoto .photoScene,#bdPhotoWrap .videoWrap.hasPhoto .photoScene,#bdCelebrate .videoWrap.hasPhoto .photoScene{display:block}\n#bdSheetWrap .videoWrap.hasPhoto .nameOverlay,#bdPhotoWrap .videoWrap.hasPhoto .nameOverlay,#bdCelebrate .videoWrap.hasPhoto .nameOverlay{display:none}\n#bdSheetWrap .videoWrap.hasPhoto,#bdPhotoWrap .videoWrap.hasPhoto,#bdCelebrate .videoWrap.hasPhoto{height:min(46vh,500px)}\n#bdSheetWrap .verse,#bdPhotoWrap .verse,#bdCelebrate .verse{font-size:15px;color:var(--bd-soft);margin:14px 0 2px;line-height:1.6}\n#bdSheetWrap .fromApp,#bdPhotoWrap .fromApp,#bdCelebrate .fromApp{font-size:12px;color:var(--bd-soft);opacity:.9;margin:6px 0 0;line-height:1.5}\n#bdSheetWrap .ghost.small,#bdPhotoWrap .ghost.small,#bdCelebrate .ghost.small{padding:11px 16px;font-size:15px;border-radius:14px;margin-top:10px}\n#bdSheetWrap .photoHint,#bdPhotoWrap .photoHint,#bdCelebrate .photoHint{font-size:12.5px;color:var(--bd-soft);margin:8px 0 0;line-height:1.5}\n#bdSheetWrap .avatar,#bdPhotoWrap .avatar,#bdCelebrate .avatar{width:92px;height:92px;border-radius:50%;margin:2px auto 10px;position:relative;flex:none;\n  background:#FDF3DC;border:2px dashed var(--bd-gold);display:flex;align-items:center;justify-content:center;\n  overflow:hidden;cursor:pointer}\n#bdSheetWrap .avatar.has,#bdPhotoWrap .avatar.has,#bdCelebrate .avatar.has{border:2px solid #fff;box-shadow:0 6px 16px rgba(122,46,46,.18);cursor:default}\n#bdSheetWrap .avatar img,#bdPhotoWrap .avatar img,#bdCelebrate .avatar img{width:100%;height:100%;object-fit:cover;display:block}\n#bdSheetWrap .avatar .ph,#bdPhotoWrap .avatar .ph,#bdCelebrate .avatar .ph{display:flex;flex-direction:column;align-items:center;gap:1px;color:#B98A3E;font-size:11px;font-weight:800}\n#bdSheetWrap .avatar .ph svg,#bdPhotoWrap .avatar .ph svg,#bdCelebrate .avatar .ph svg{width:24px;height:24px}\n#bdSheetWrap .avatar.big,#bdPhotoWrap .avatar.big,#bdCelebrate .avatar.big{width:130px;height:130px;margin:6px auto 4px}\n#bdSheetWrap .linkbtn,#bdPhotoWrap .linkbtn,#bdCelebrate .linkbtn{background:none;border:none;color:var(--bd-soft);font-size:15px;font-weight:700;margin:8px 0 0;width:100%;padding:8px;cursor:pointer}\n#bdSheetWrap .confetti,#bdPhotoWrap .confetti,#bdCelebrate .confetti{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:1}\n#bdSheetWrap .confetti i,#bdPhotoWrap .confetti i,#bdCelebrate .confetti i{position:absolute;top:-24px;display:block;border-radius:2px;animation:bdfall linear infinite}\n@keyframes bdfall{0%{transform:translateY(-30px) rotate(0deg)}100%{transform:translateY(105vh) rotate(540deg)}}\n#bdCelebrate .nameOverlay span{font-size:24px;padding:8px 18px}#bdSheetWrap{z-index:400}#bdPhotoWrap{z-index:410}#bdCelebrate{z-index:350}\n#bdSheetWrap label{display:block}\n.bdl{list-style:none;margin:6px 0 14px;padding:0}.bdl li{display:flex;justify-content:space-between;align-items:center;padding:14px 16px;margin-bottom:8px;border:1px solid #e5dccd;border-radius:14px;background:#fff;cursor:pointer;font-size:16px}.bdl .val{color:#7a6a5a;font-weight:700}";document.head.appendChild(st);var w=document.createElement("div");w.innerHTML="<div id=\"bdRowsBox\" style=\"display:none\"><h3>بيانات عيد الميلاد</h3><ul class=\"bdl\"><li id=\"bdRowName\"><span>الاسم</span><span class=\"val\" id=\"bdRowNameVal\">مش محدد ›</span></li><li id=\"bdRowBirth\"><span>تاريخ الميلاد</span><span class=\"val\" id=\"bdRowBirthVal\">مش محدد ›</span></li><li id=\"bdRowGender\"><span>النوع</span><span class=\"val\" id=\"bdRowGenderVal\">مش محدد ›</span></li><li id=\"bdRowPhoto\"><span>صورتي في الكارت</span><span class=\"val\" id=\"bdRowPhotoVal\">مش مضافة ›</span></li></ul></div><div class=\"sheetWrap\" id=\"bdSheetWrap\">\n  <div class=\"sheet\">\n    <div class=\"grabber\"></div>\n    <h3>بياناتك</h3>\n    <p class=\"lead\">الاسم وتاريخ الميلاد والنوع، مرة واحدة. التطبيق هيحتفل بيك لوحده كل سنة.</p>\n\n    <label for=\"bdName\">الاسم <span class=\"opt\">(ثنائي على الأقل)</span></label>\n    <input id=\"bdName\" type=\"text\" autocomplete=\"name\" placeholder=\"الاسم الأول والأخير\" />\n    <p class=\"err\" id=\"bdNameErr\">اكتب الاسم ثنائي على الأقل.</p>\n\n    <label>تاريخ الميلاد</label>\n    <div class=\"dateRow\">\n      <select id=\"bdDay\" aria-label=\"اليوم\"></select>\n      <select id=\"bdMonth\" aria-label=\"الشهر\"></select>\n      <select id=\"bdYear\" aria-label=\"السنة\"></select>\n    </div>\n\n    <label>النوع</label>\n    <div class=\"seg\" id=\"bdGender\">\n      <button type=\"button\" data-g=\"m\">ذكر</button>\n      <button type=\"button\" data-g=\"f\">أنثى</button>\n    </div>\n\n    <p class=\"mini\">كل ده بيتحفظ على موبايلك بس. مفيش سيرفر ومحدش بيشوفه.</p>\n    <button class=\"primary\" id=\"bdSave\" disabled>احفظ</button>\n  </div>\n</div>\n\n<!-- 4) الاحتفال -->\n<div class=\"celebrate\" id=\"bdCelebrate\">\n  <div class=\"confetti\" id=\"bdConfetti\"></div>\n  <div class=\"celebInner\">\n    <div class=\"celebCard\">\n      <div class=\"churchHead\"><span class=\"churchName\"><span>كنيسة مارجرجس</span><span>للأقباط الكاثوليك بجهينة</span></span></div>\n      <p class=\"kicker\">النهاردة عيد ميلادك</p>\n      <h2 class=\"bname\" id=\"bdCelebName\">كل سنة وأنت طيب</h2>\n      <div class=\"videoOuter\">\n        <div class=\"videoWrap\">\n          <video id=\"bdVideo\" src=\"birthday.mp4\" poster=\"birthday-poster.png\" muted loop playsinline autoplay></video>\n          <div class=\"photoScene\" id=\"bdPhotoScene\" aria-hidden=\"true\">\n            <img src=\"birthday-scene.png\" alt=\"\" />\n            <div class=\"photoFrame\" id=\"bdPhotoFrame\"></div>\n          </div>\n          <div class=\"nameOverlay\"><span id=\"bdVideoName\"></span></div>\n        </div>\n      </div>\n      <p class=\"verse\">«يباركك الرب ويحرسك» — عدد 6: 24</p>\n      <p class=\"fromApp\">من ابليكشن الكنيسة</p>\n      <button class=\"primary\" id=\"bdSound\">🔊 اسمع التهنئة</button>\n      <button class=\"ghost small\" id=\"bdPhotoBtn\">ضيف صورتك 📷</button>\n      <p class=\"photoHint\" id=\"bdPhotoHint\">تقدر تحط صورتك في الكارت — بتتخزن على موبايلك بس.</p>\n      <button class=\"ghost\" id=\"bdShare\">شارك الكارت</button>\n      <button class=\"linkbtn\" id=\"bdClose\">اقفل</button>\n    </div>\n  </div>\n</div>\n<!-- 5) صورة الكارت -->\n<input type=\"file\" accept=\"image/*\" id=\"bdPhotoInput\" style=\"display:none\" />\n<div class=\"sheetWrap\" id=\"bdPhotoWrap\">\n  <div class=\"sheet\">\n    <div class=\"grabber\"></div>\n    <h3>صورتك في الكارت</h3>\n    <p class=\"lead\">بتتخزن على موبايلك بس، ومش بتترفع على أي سيرفر.</p>\n    <div class=\"avatar big\" id=\"bdPhotoPreview\"></div>\n    <button class=\"primary\" id=\"bdPickPhoto\">اختار صورة من المعرض</button>\n    <button class=\"ghost\" id=\"bdRemovePhoto\">امسح الصورة</button>\n  </div>\n</div>\n";while(w.firstChild)document.body.appendChild(w.firstChild);})();
 (function () {
   var KEY = 'church_birthday_v2';      /* v2: أي بيانات قديمة بتتمسح والناس بتتسجل من الأول */
   var OLD_KEY = 'church_birthday_v1';
   var MONTHS = ['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
-  var $ = function (id) { return document.getElementById(id); };
+  var _c = {}; var $ = function (id) { var e = document.getElementById(id); if (e) { _c[id] = e; return e; } return _c[id] || null; };
   var audio = null;
 
   try { localStorage.removeItem(OLD_KEY); } catch (e) {}
@@ -122,6 +122,9 @@
   });
 
   $('bdSheetWrap').addEventListener('click', function (e) { if (e.target === $('bdSheetWrap') && complete()) closeSheet(); });
+  $('bdRowName').addEventListener('click', openSheet);
+  $('bdRowBirth').addEventListener('click', openSheet);
+  $('bdRowGender').addEventListener('click', openSheet);
 
   /* ---- celebration ---- */
   function confetti() {
@@ -152,10 +155,13 @@
     var name = nameOverride || state.name || '';
     $('bdCelebName').textContent = name || (state.voice === 'f' ? 'كل سنة وأنتِ طيبة' : 'كل سنة وأنت طيب');
     $('bdVideoName').textContent = name;
-    $('bdVideoName').parentNode.style.display = name ? 'flex' : 'none';
-    confetti(); show('bdCelebrate');
+    $('bdVideoName').parentNode.style.display = (name && !state.photo) ? 'flex' : 'none';
+    confetti(); refreshPhoto(); show('bdCelebrate');
     var v = $('bdVideo');
-    try { v.currentTime = 0; var pr = v.play(); if (pr && pr.catch) pr.catch(function () {}); } catch (e) {}
+    try {
+      if (state.photo) { v.pause(); }
+      else { v.currentTime = 0; var pr = v.play(); if (pr && pr.catch) pr.catch(function () {}); }
+    } catch (e) {}
     playGreeting();
     if (isReal) { state.lastCelebrated = todayKey(); write(state); }
   }
@@ -169,21 +175,195 @@
   $('bdSound').addEventListener('click', playGreeting);
   $('bdClose').addEventListener('click', closeCelebration);
 
+  /* ---- photo ---- */
+  function avatarHTML(photo) {
+    if (photo) return '<img src="' + photo + '" alt="" />';
+    return '<div class="ph"><svg viewBox="0 0 24 24" fill="none">' +
+      '<rect x="3" y="6.5" width="18" height="13" rx="3" stroke="#B98A3E" stroke-width="1.8"/>' +
+      '<circle cx="12" cy="13" r="3.4" stroke="#B98A3E" stroke-width="1.8"/>' +
+      '<path d="M9 6.5l1.2-2h3.6L15 6.5" stroke="#B98A3E" stroke-width="1.8" stroke-linejoin="round"/>' +
+      '</svg><span>صورتك</span></div>';
+  }
+
+  function refreshPhoto() {
+    var a = $('bdAvatar');
+    if (a) {
+      a.innerHTML = avatarHTML(state.photo);
+      a.classList.toggle('has', !!state.photo);
+    }
+    var wrap = document.querySelector('.videoWrap');
+    if (wrap) wrap.classList.toggle('hasPhoto', !!state.photo);
+    var fr = $('bdPhotoFrame');
+    if (fr) fr.style.backgroundImage = state.photo ? 'url("' + state.photo + '")' : 'none';
+    var pb = $('bdPhotoBtn');
+    if (pb) pb.textContent = state.photo ? 'غيّر الصورة' : 'ضيف صورتك 📷';
+    var ph = $('bdPhotoHint');
+    if (ph) ph.style.display = (!state.photo && !state.photoHint) ? 'block' : 'none';
+    $('bdPhotoPreview').innerHTML = avatarHTML(state.photo);
+    $('bdPhotoPreview').classList.toggle('has', !!state.photo);
+    $('bdRemovePhoto').style.display = state.photo ? 'block' : 'none';
+    $('bdRowPhotoVal').textContent = state.photo ? 'مضافة ›' : 'مش مضافة ›';
+  }
+
+  function pickPhoto() { $('bdPhotoInput').click(); }
+
+  $('bdPhotoInput').addEventListener('change', function (e) {
+    var f = e.target.files && e.target.files[0];
+    if (!f) return;
+    var url = URL.createObjectURL(f);
+    var img = new Image();
+    img.onload = function () {
+      var side = Math.min(img.width, img.height);
+      var c = document.createElement('canvas');
+      c.width = c.height = 512;
+      c.getContext('2d').drawImage(img, (img.width - side) / 2, (img.height - side) / 2, side, side, 0, 0, 512, 512);
+      state.photo = c.toDataURL('image/jpeg', 0.85);
+      write(state); refreshPhoto();
+      URL.revokeObjectURL(url);
+    };
+    img.onerror = function () { URL.revokeObjectURL(url); };
+    img.src = url;
+    e.target.value = '';
+  });
+
+  $('bdPickPhoto').addEventListener('click', pickPhoto);
+  var av0 = $('bdAvatar');
+  if (av0) av0.addEventListener('click', function () { if (!state.photo) pickPhoto(); });
+  $('bdRowPhoto').addEventListener('click', function () { $('bdPhotoWrap').classList.add('on'); });
+  $('bdRemovePhoto').addEventListener('click', function () {
+    state.photo = ''; write(state); refreshPhoto();
+    $('bdPhotoWrap').classList.remove('on');
+  });
+
+  /* ---- share the card as an image ---- */
+  function rr(ctx, x, y, w, h, r) {
+    ctx.beginPath();
+    ctx.moveTo(x + r, y);
+    ctx.arcTo(x + w, y, x + w, y + h, r);
+    ctx.arcTo(x + w, y + h, x, y + h, r);
+    ctx.arcTo(x, y + h, x, y, r);
+    ctx.arcTo(x, y, x + w, y, r);
+    ctx.closePath();
+  }
+
+  function loadImg(src) {
+    return new Promise(function (res) {
+      if (!src) return res(null);
+      var im = new Image();
+      im.onload = function () { res(im); };
+      im.onerror = function () { res(null); };
+      im.src = src;
+    });
+  }
+
+  function buildCard() {
+    var W = 1080, H = 1620;
+    var c = document.createElement('canvas');
+    c.width = W; c.height = H;
+    var ctx = c.getContext('2d');
+    var AR = '"Noto Naskh Arabic","Noto Sans Arabic",Tahoma,Arial,sans-serif';
+    return Promise.all([loadImg('birthday-poster.png'), loadImg('birthday-scene.png'), loadImg(state.photo)]).then(function (imgs) {
+      var poster = imgs[0], scene = imgs[1], photo = imgs[2];
+      ctx.fillStyle = '#F6EBDD'; ctx.fillRect(0, 0, W, H);
+      rr(ctx, 60, 60, W - 120, H - 120, 54);
+      ctx.fillStyle = '#FFFFFF'; ctx.fill();
+      ctx.lineWidth = 6; ctx.strokeStyle = '#F0E2C6'; ctx.stroke();
+
+      ctx.textAlign = 'center';
+      ctx.direction = 'rtl';
+      /* church header: two small right-aligned lines at the top corner (no cross) */
+      ctx.textAlign = 'right';
+      ctx.fillStyle = '#B08A4C';
+      ctx.font = '700 25px ' + AR;
+      ctx.fillText('كنيسة مارجرجس', W - 112, 138);
+      ctx.fillText('للأقباط الكاثوليك بجهينة', W - 112, 170);
+      ctx.textAlign = 'center';
+      ctx.fillStyle = '#C9A227';
+      ctx.font = '700 34px ' + AR;
+      ctx.fillText('النهاردة عيد ميلادك', W / 2, 244);
+
+      var name = state.name || (state.voice === 'f' ? 'كل سنة وأنتِ طيبة' : 'كل سنة وأنت طيب');
+      var size = 76;
+      ctx.font = '700 ' + size + 'px ' + AR;
+      while (ctx.measureText(name).width > 900 && size > 40) {
+        size -= 4; ctx.font = '700 ' + size + 'px ' + AR;
+      }
+      ctx.fillStyle = '#7A2E2E';
+      ctx.fillText(name, W / 2, 366);
+
+      var shot = photo ? scene : poster;
+      if (shot) {
+        var pw = 480, ph = pw * shot.height / shot.width;
+        if (ph > 900) { ph = 900; pw = ph * shot.width / shot.height; }
+        var px = (W - pw) / 2, py = 424;
+        ctx.save();
+        rr(ctx, px, py, pw, ph, 40); ctx.clip();
+        ctx.drawImage(shot, px, py, pw, ph);
+        if (photo) {
+          var fr = pw * 0.2083, fcx = px + pw / 2, fcy = py + ph * 0.46875;
+          ctx.save();
+          ctx.beginPath(); ctx.arc(fcx, fcy, fr, 0, Math.PI * 2); ctx.closePath(); ctx.clip();
+          ctx.drawImage(photo, fcx - fr, fcy - fr, fr * 2, fr * 2);
+          ctx.restore();
+          ctx.beginPath(); ctx.arc(fcx, fcy, fr, 0, Math.PI * 2);
+          ctx.lineWidth = 10; ctx.strokeStyle = '#FFFFFF'; ctx.stroke();
+        }
+        ctx.restore();
+      }
+
+      ctx.fillStyle = '#8A7461';
+      ctx.font = '600 30px ' + AR;
+      ctx.fillText('«يباركك الرب ويحرسك» — عدد 6: 24', W / 2, 1400);
+      ctx.fillStyle = '#B49B7E';
+      ctx.font = '600 24px ' + AR;
+      ctx.fillText('من ابليكشن الكنيسة', W / 2, 1462);
+      return c;
+    });
+  }
+
+  function shareCard() {
+    buildCard().then(function (c) {
+      c.toBlob(function (blob) {
+        if (!blob) return;
+        var file = new File([blob], 'birthday-card.jpg', { type: 'image/jpeg' });
+        if (navigator.canShare && navigator.canShare({ files: [file] })) {
+          navigator.share({ files: [file], title: 'عيد ميلاد' }).catch(function () {});
+          return;
+        }
+        var a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = 'birthday-card.jpg';
+        a.click();
+        setTimeout(function () { URL.revokeObjectURL(a.href); }, 5000);
+      }, 'image/jpeg', 0.92);
+    });
+  }
+
+  $('bdPhotoBtn').addEventListener('click', function () {
+    if (!state.photoHint) { state.photoHint = 1; write(state); }
+    refreshPhoto(); pickPhoto();
+  });
+  $('bdClose').addEventListener('click', function () {
+    if (!state.photoHint) { state.photoHint = 1; write(state); }
+  });
+  $('bdShare').addEventListener('click', shareCard);
+
   /* ---- boot ---- */
   buildPickers();
+  refreshRows();
+  refreshPhoto();
   function rows() {
     var b = document.getElementById('body');
-    if (!b || b.querySelector('#bdRowName')) return;
+    var box = $('bdRowsBox');
+    if (!b || !box || b.contains(box)) return;
     var t = b.querySelector('h2');
     if (!t || t.textContent.replace(/[\u064B-\u0652\u0670]/g, '').indexOf('عداد') < 0) return;
-    var d = document.createElement('div');
-    d.innerHTML = '<h3>بيانات عيد الميلاد</h3><ul class="bdl" style="list-style:none;padding:0;margin:0 0 14px"><li style="display:flex;justify-content:space-between;align-items:center;padding:14px 16px;margin-bottom:8px;border:1px solid #e5dccd;border-radius:14px;background:#fff;cursor:pointer;font-size:16px" id="bdRowName"><span>الاسم</span><span class="val" style="color:#7a6a5a;font-weight:700" id="bdRowNameVal"></span></li><li style="display:flex;justify-content:space-between;align-items:center;padding:14px 16px;margin-bottom:8px;border:1px solid #e5dccd;border-radius:14px;background:#fff;cursor:pointer;font-size:16px" id="bdRowBirth"><span>تاريخ الميلاد</span><span class="val" style="color:#7a6a5a;font-weight:700" id="bdRowBirthVal"></span></li><li style="display:flex;justify-content:space-between;align-items:center;padding:14px 16px;margin-bottom:8px;border:1px solid #e5dccd;border-radius:14px;background:#fff;cursor:pointer;font-size:16px" id="bdRowGender"><span>النوع</span><span class="val" style="color:#7a6a5a;font-weight:700" id="bdRowGenderVal"></span></li></ul>';
+    box.style.display = '';
     var h3 = b.querySelector('h3');
-    if (h3) h3.parentNode.insertBefore(d, h3); else b.appendChild(d);
-    ['bdRowName', 'bdRowBirth', 'bdRowGender'].forEach(function (id) { $(id).addEventListener('click', openSheet); });
+    if (h3) h3.parentNode.insertBefore(box, h3); else b.appendChild(box);
     refreshRows();
   }
-  try { var _st = settings; settings = function () { _st.apply(this, arguments); try { rows(); } catch (e) { window.__bderr = String(e); } }; } catch (e) {}
+  try { var _st = settings; settings = function () { _st.apply(this, arguments); try { rows(); } catch (e) {} }; } catch (e) {}
   function start() {
     if (isBirthdayToday(state.birth) && complete() && state.lastCelebrated !== todayKey()) { celebrate(true); }
     else if (!complete()) { openSheet(); }
