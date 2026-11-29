@@ -205,7 +205,7 @@
     $('bdRowPhotoVal').textContent = state.photo ? 'مضافة ›' : 'مش مضافة ›';
   }
 
-  function pickPhoto() { $('bdPhotoInput').click(); }
+  function pickPhoto() { if (window.NativePh && NativePh.pickPhoto) { try { NativePh.pickPhoto(); return; } catch (e) {} } $('bdPhotoInput').click(); }
 
   $('bdPhotoInput').addEventListener('change', function (e) {
     var f = e.target.files && e.target.files[0];
@@ -225,6 +225,22 @@
     img.src = url;
     e.target.value = '';
   });
+
+  window.bdNativePhoto = function (d) {
+    try {
+      if (!d || d.indexOf('data:image') !== 0) { toast('الصورة دي مش مفتوحة، جرّب صورة تانية'); return; }
+      state.photo = d; write(state); refreshPhoto(); prepCard(); toast('تمام، الصورة اتضافت'); try { localStorage.removeItem('bd_pend'); } catch (e) {}
+      var w = $('bdPhotoWrap'); if (w) w.classList.remove('on');
+    } catch (e) {}
+  };
+  document.addEventListener('click', function (ev) {
+    if (!(window.NativePh && NativePh.pickPhoto)) return;
+    var t = ev.target;
+    while (t && t !== document) {
+      if (t.id === 'bdPhotoBtn' || t.id === 'bdPickPhoto') { ev.preventDefault(); ev.stopPropagation(); pickPhoto(); return; }
+      t = t.parentNode;
+    }
+  }, true);
 
   var av0 = $('bdAvatar');
   if (av0) av0.addEventListener('click', function () { if (!state.photo) pickPhoto(); });

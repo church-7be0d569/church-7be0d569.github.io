@@ -183,7 +183,7 @@ try{if(localStorage.getItem("updd")){localStorage.removeItem("updd");setTimeout(
 window.__dg={a:"-",l:"-",r:"لم يبدأ",t:""};function apkCheck(){if(!(window.Native&&Native.version)){window.__dg.r="لا يوجد جسر التطبيق (نسخة قديمة أو متصفح)";return}try{window.__dg.a=Native.version()}catch(e){window.__dg.r="خطأ في قراءة النسخة"}fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.json()).then(j=>{window.__dg.l=j.apk;window.__dg.r=j.apk>Native.version()?"يوجد تحديث":"لا يوجد تحديث";window.__dg.t=new Date().toLocaleTimeString("ar-EG");if(j.apk>Native.version()){var fst=!window.__apkNew;window.__apkNew=j;if(fst&&cur==="home")home()}}).catch(e=>{window.__dg.r="فشل الفحص: "+(e&&e.message||e)})}
 apkCheck();
 document.addEventListener("visibilitychange",function(){if(!document.hidden)apkCheck()});window.addEventListener("focus",apkCheck);
-function apkBanner(){return window.__apkNew?`<button class="tile" style="border-color:#c0687b" onclick="Native.download('${window.__apkNew.url}')"><b>يتوفر تحديث جديد، اضغط للتحميل</b><span>امسح النسخة القديمة من الموبايل الأول، وبعدين ثبّت النسخة الجديدة</span></button>`:""}
+function apkBanner(){return window.__apkNew?`<button class="tile" style="border-color:#c0687b" onclick="Native.download('${window.__apkNew.url}')"><b>يتوفر تحديث، اضغط للتحديث</b><span>هيتثبّت فوق النسخة الحالية من غير ما تمسح حاجة</span></button>`:""}
 
 /* home tiles */
 {const _h=home;home=function(){_h();apkCheck();const n=nextEv(),s=saintFor().s,d=document.createElement("div");
@@ -224,4 +224,34 @@ setInterval(function(){try{var b=document.getElementById("body"),o=document.getE
 document.addEventListener("click",function(e){var t=e.target;while(t&&t!==document){if((t.id==="bdPhotoBtn"||t.id==="bdPickPhoto"||t.id==="bdPhotoInput")){try{localStorage.setItem("bd_pend",String(Date.now()))}catch(x){}break}t=t.parentNode}},true);
 document.addEventListener("change",function(e){if(e.target&&e.target.id==="bdPhotoInput"){try{localStorage.removeItem("bd_pend")}catch(x){}}},true);
 setTimeout(function(){try{var p=+localStorage.getItem("bd_pend")||0;if(!p)return;localStorage.removeItem("bd_pend");if(Date.now()-p>600000)return;var w=document.getElementById("bdPhotoWrap");if(!w)return;w.classList.add("on");var t=document.getElementById("bdToast");if(t){t.textContent="التطبيق اتفتح من جديد. اختار الصورة تاني";t.style.display="block";setTimeout(function(){t.style.display="none"},4500)}}catch(x){}},2200);
+}catch(e){}})();
+
+/* verse menu: copy / share as image (search results tap, reader long-press) */
+(function(){try{
+function closeM(){var m=document.getElementById("vmenu");if(m)m.remove()}
+function copyTxt(t){var ok=false;try{if(window.NativePh&&NativePh.copy){ok=NativePh.copy(t)}}catch(e){}
+if(!ok){try{var a=document.createElement("textarea");a.value=t;a.style.cssText="position:fixed;opacity:0;top:0;left:0";document.body.appendChild(a);a.focus();a.select();a.setSelectionRange(0,t.length);ok=document.execCommand("copy");a.remove()}catch(e){}}
+if(!ok&&navigator.clipboard){try{navigator.clipboard.writeText(t);ok=true}catch(e){}}return ok}
+function toastM(s){var t=document.getElementById("vmtoast");if(!t){t=document.createElement("div");t.id="vmtoast";t.style.cssText="position:fixed;left:50%;bottom:28px;transform:translateX(-50%);z-index:9999;background:#3B2A20;color:#fff;padding:11px 18px;border-radius:999px;font-size:14px;direction:rtl;font-family:inherit";document.body.appendChild(t)}t.textContent=s;t.style.display="block";clearTimeout(t._t);t._t=setTimeout(function(){t.style.display="none"},2500)}
+function openM(txt,ref){closeM();var m=document.createElement("div");m.id="vmenu";m.style.cssText="position:fixed;inset:0;z-index:9000;background:rgba(40,28,22,.5);display:flex;align-items:flex-end;direction:rtl;font-family:inherit";
+var bs="display:block;width:100%;padding:15px;margin-top:10px;border-radius:14px;border:1.5px solid #E6D9C0;background:#fff;color:#7A2E2E;font-weight:800;font-size:16px;font-family:inherit";
+m.innerHTML='<div style="width:100%;max-width:520px;margin:0 auto;background:#fff;border-radius:22px 22px 0 0;padding:16px 18px 22px;box-shadow:0 -8px 30px rgba(0,0,0,.2);color:#3B2A20"><div style="max-height:22vh;overflow:auto;font-size:15px;line-height:1.8;margin-bottom:4px"></div><div style="font-size:13px;color:#8A7461;margin-bottom:4px"></div><button type="button" class="vmc" style="'+bs+';background:#7A2E2E;color:#fff;border:none">نسخ</button><button type="button" class="vmi" style="'+bs+'">مشاركة كصورة</button><button type="button" class="vmx" style="'+bs+';border:none;color:#8A7461">إلغاء</button></div>';
+var ds=m.querySelectorAll("div");ds[1].textContent=txt;ds[2].textContent=ref;
+m.onclick=function(e){if(e.target===m)closeM()};
+m.querySelector(".vmx").onclick=closeM;
+m.querySelector(".vmc").onclick=function(){var ok=copyTxt("﴿"+txt+"﴾\n"+ref);closeM();toastM(ok?"تم النسخ":"مقدرتش أنسخ، جرّب مشاركة كصورة")};
+m.querySelector(".vmi").onclick=function(){closeM();try{window.shareVod(txt,ref)}catch(e){toastM("حصلت مشكلة في عمل الصورة")}};
+document.body.appendChild(m)}
+function vtext(p){var c=p.cloneNode(true);c.querySelectorAll(".vn").forEach(function(x){x.remove()});return c.textContent.replace(/\s+/g," ").trim()}
+document.addEventListener("click",function(e){try{var st=e.target.closest&&e.target.closest(".step");if(!st)return;var tx=st.querySelector(".txt"),sb=st.querySelector(".sub");if(!tx||!sb||!tx.querySelector(".vn")||sb.textContent.indexOf("فان دايك")<0)return;
+var ps=[].slice.call(tx.querySelectorAll("p")).map(vtext).filter(Boolean);if(!ps.length)return;openM(ps.join(" "),sb.textContent.replace(/\s*·\s*فان دايك\s*$/,"").trim()+" · فان دايك")}catch(x){}},false);
+var tmr=null,sx=0,sy=0,fired=false;
+function vp(e){var t=e.target;return t&&t.closest?t.closest("p"):null}
+function isRd(p){if(!p||!p.querySelector(".vn"))return false;var b=document.getElementById("body");var h=b&&b.querySelector("h2");return !!(h&&p.closest("#body")&&!p.closest(".step"))}
+function startT(e){var p=vp(e);if(!isRd(p))return;var pt=(e.touches&&e.touches[0])||e;sx=pt.clientX;sy=pt.clientY;fired=false;clearTimeout(tmr);tmr=setTimeout(function(){fired=true;var h=document.querySelector("#body h2");var vn=p.querySelector(".vn");var ref=(h?h.textContent.trim():"")+": "+(vn?vn.textContent.trim():"");openM(vtext(p),ref+" · فان دايك")},550)}
+function moveT(e){var pt=(e.touches&&e.touches[0])||e;if(Math.abs(pt.clientX-sx)>10||Math.abs(pt.clientY-sy)>10)clearTimeout(tmr)}
+function endT(){clearTimeout(tmr)}
+document.addEventListener("touchstart",startT,{passive:true});document.addEventListener("touchmove",moveT,{passive:true});document.addEventListener("touchend",endT);document.addEventListener("touchcancel",endT);
+document.addEventListener("contextmenu",function(e){if(isRd(vp(e))||(e.target.closest&&e.target.closest(".step .txt")))e.preventDefault()});
+document.addEventListener("click",function(e){if(fired){fired=false;e.stopPropagation();e.preventDefault()}},true);
 }catch(e){}})();
