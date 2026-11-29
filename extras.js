@@ -45,8 +45,8 @@ const b=document.createElement("div");b.style.cssText="background:var(--bg,#fff)
 b.innerHTML='<h3 style="margin:0 0 10px">اختر شكل الصورة</h3><div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:center">'+SHS.map((q,n)=>'<button data-n="'+n+'" style="width:30%;min-width:96px;padding:6px;border:1px solid var(--line,#ccc);border-radius:12px;background:transparent;color:inherit"><div style="height:56px;border-radius:8px;background:linear-gradient('+q[0]+','+q[1]+');border:2px solid '+q[2]+';display:flex;align-items:center;justify-content:center;color:'+q[3]+';font-size:20px">✝</div><div style="margin-top:4px;font-size:14px">'+SHN[n]+'</div></button>').join("")+'</div><button id="shcx" style="margin-top:12px;width:100%;padding:10px;border:1px solid var(--line,#ccc);border-radius:12px;background:transparent;color:inherit">إلغاء</button>';
 o.appendChild(b);document.body.appendChild(o);o.onclick=e=>{if(e.target===o)o.remove()};b.querySelector("#shcx").onclick=()=>o.remove();
 b.querySelectorAll("button[data-n]").forEach(x=>x.onclick=()=>{o.remove();makeImg(t,r,+x.dataset.n)})}
-function shV(i,c,k){let t=BC(i,c)[k];const e=document.getElementById("v"+k);if(e){const d=e.textContent.replace(/^\s*[\d\u0660-\u0669]+\s*/,"").trim();if(d)t=d}const r=refTxt(i,c+1,k+1);shChoose(t,r)}
-function makeImg(t,r,sn){const S=SHS[sn||0];const W=1080,H=1350,cv=document.createElement("canvas");cv.width=W;cv.height=H;const x=cv.getContext("2d");
+function shV(i,c,k){let t=BC(i,c)[k];const e=document.getElementById("v"+k);if(e){const d=e.textContent.replace(/[★☆⭐]/g,"").replace(/^\s*[\d\u0660-\u0669]+\s*/,"").trim();if(d)t=d}const r=refTxt(i,c+1,k+1);shChoose(t,r)}
+function makeImg(t,r,sn){t=String(t).replace(/[★☆⭐]/g,"").replace(/\s+/g," ").trim();const S=SHS[sn||0];const W=1080,H=1350,cv=document.createElement("canvas");cv.width=W;cv.height=H;const x=cv.getContext("2d");
 const g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,S[0]);g.addColorStop(1,S[1]);x.fillStyle=g;x.fillRect(0,0,W,H);
 x.strokeStyle=S[2];x.lineWidth=6;x.strokeRect(40,40,W-80,H-80);x.lineWidth=2;x.strokeRect(58,58,W-116,H-116);
 const F='"Noto Naskh Arabic","Droid Arabic Naskh","Traditional Arabic",Tahoma,Arial,sans-serif';x.direction="rtl";x.textAlign="center";
@@ -55,7 +55,7 @@ let fs=64,lines;const maxW=W-260,maxH=700;
 for(;fs>=30;fs-=2){x.font=fs+"px "+F;lines=[];let cur="";for(const w of t.split(/\s+/)){const tt=cur?cur+" "+w:w;if(x.measureText(tt).width>maxW&&cur){lines.push(cur);cur=w}else cur=tt}lines.push(cur);if(lines.length*fs*1.75<=maxH)break}
 x.fillStyle=S[3];x.font=fs+"px "+F;const lh=fs*1.75,top=300+(maxH-lines.length*lh)/2+fs;lines.forEach((l,n)=>x.fillText(l,W/2,top+n*lh));
 x.fillStyle=S[2];x.font="bold 46px "+F;x.fillText(r,W/2,1090);
-x.fillStyle=S[2];x.font="bold 30px "+F;x.textAlign="center";{const l2="للأقباط الكاثوليك بجهينة",cx=W-92-x.measureText(l2).width/2;x.fillText("كنيسة مارجرجس",cx,112);x.fillText(l2,cx,154)}x.fillStyle=S[4];x.font="26px "+F;x.fillText("فان دايك، ملك عام",W/2,1240);
+x.fillStyle=S[2];x.font="bold 30px "+F;x.textAlign="center";{const l2="للأقباط الكاثوليك بجهينة",cx=W-92-x.measureText(l2).width/2;x.fillText("كنيسة مارجرجس",cx,112);x.fillText(l2,cx,154)}
 const url=cv.toDataURL("image/png");
 if(window.Native&&Native.shareImage){Native.shareImage(url.split(",")[1],r);return}
 cv.toBlob(async b=>{const f=new File([b],"verse.png",{type:"image/png"});
