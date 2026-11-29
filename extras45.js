@@ -26,8 +26,15 @@ document.addEventListener("touchend",function(e){if(!ok)return;ok=false;var c=e.
 if(Date.now()-t0>700||Math.abs(dx)<90||Math.abs(dy)>Math.abs(dx)*0.5)return;
 var sl=window.getSelection&&String(window.getSelection());if(sl&&sl.length>0)return;
 var b=document.querySelectorAll(".txt + .nav button");if(b.length<2)return;
-var btn=dx>0?b[1]:b[0];if(btn&&!btn.disabled){btn.click();window.scrollTo(0,0)}},{passive:true});
+var btn=dx>0?b[1]:b[0];if(btn&&!btn.disabled){btn.click()}},{passive:true});
 })();
 
 /* v99 lighter: no backdrop blur on the tall reading container */
 (function(){var st=document.createElement("style");st.textContent='*,*::before,*::after{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}html header,html[data-th=dark] header,main#app{background:color-mix(in srgb,var(--bg) 92%,transparent)!important}.tile,.note,.q{background-color:color-mix(in srgb,var(--bg) 88%,transparent)!important}';document.head.appendChild(st)})();
+
+/* v100 chapter change: stop just under the tab bar instead of the very top */
+(function(){function go(){var q=document.querySelector("main#app input.q"),tb=document.querySelector("main#app .topbar");if(!q||!tb)return;var y=q.getBoundingClientRect().bottom+window.scrollY-tb.offsetHeight+6;if(y<0)y=0;window.scrollTo(0,y)}
+document.addEventListener("click",function(e){var t=e.target;if(!t||!t.closest)return;var b=t.closest(".txt + .nav button");if(!b)return;go();requestAnimationFrame(go);setTimeout(go,60);setTimeout(go,200)});})();
+/* v100 chapter title right above the text */
+(function(){function mv(){try{var h=document.querySelector("#body h2"),t=document.querySelector("#body .txt");if(!h||!t)return;if(h.compareDocumentPosition(t)&4){var n=t.previousElementSibling;if(n!==h)t.parentNode.insertBefore(h,t)}}catch(e){}}
+var r0=window.rd;if(typeof r0==="function"){window.rd=function(){var v=r0.apply(this,arguments);mv();return v}}})();
