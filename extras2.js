@@ -196,3 +196,6 @@ const body=document.getElementById("body"),t=body.querySelector(".tile.vod");[..
 
 /* update banner pinned at top of home */
 setInterval(function(){try{var b=document.getElementById("body"),o=document.getElementById("apkb");if(!window.__apkNew||cur!=="home"||!b){if(o&&cur!=="home")o.remove();return}if(o&&o.parentNode===b&&b.firstChild===o)return;if(o)o.remove();var d=document.createElement("div");d.id="apkb";d.innerHTML=apkBanner();b.insertBefore(d,b.firstChild)}catch(e){}},700);
+
+/* in-app update progress */
+window.onUpd=function(k,p){var m={perm:"اسمح بتثبيت التطبيقات من هذا التطبيق ثم اضغط التحديث مرة أخرى",start:"جارٍ التحميل...",prog:"جارٍ التحميل "+p+"٪",done:"تم التحميل، اضغط تحديث في الشاشة التالية",err:"تعذر التحميل، تأكد من الإنترنت وحاول مرة أخرى"};var e=document.querySelector("#apkb .tile span");if(e)e.textContent=m[k]||""};
