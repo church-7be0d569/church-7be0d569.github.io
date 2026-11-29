@@ -53,4 +53,14 @@ var a=document.getElementById("podA");if(a)a.addEventListener("error",function()
 var _m=window.more43all;
 window.more43all=function(){_m();var b=document.getElementById("body");if(!b||document.getElementById("lm49"))return;
 b.insertAdjacentHTML("beforeend",'<div id="lm49"><button class="tile" onclick="lmMain()"><b>خريطة الحياة</b><span>أسئلة تساعدك على التفكير والصلاة في دعوتك</span></button><button class="tile" onclick="podMain()"><b>تأمل اليوم</b><span>تأمل صوتي قصير</span></button></div>')};
+
+/* meetings: tappable event entries (events.json) */
+var EV=null;
+function le(cb){if(EV)return cb(EV);fetch("events.json",{cache:"no-cache"}).then(function(r){return r.json()}).then(function(d){var n=new Date(),t=n.getFullYear()+"-"+("0"+(n.getMonth()+1)).slice(-2)+"-"+("0"+n.getDate()).slice(-2);EV=d.filter(function(x){return !x.until||x.until>=t});cb(EV)}).catch(function(){cb([])})}
+window.evOpen=function(i){le(function(d){var x=d[i];if(!x)return;
+el('<button class="back" onclick="times30()">← المواعيد</button><h2>'+E(x.t)+'</h2><p class="sub">'+E(x.w||"")+'</p><img src="'+E(x.img)+'" alt="'+E(x.t)+'" style="width:100%;height:auto;border-radius:14px;display:block;margin:10px 0">',"church");window.scrollTo(0,0)})};
+var _t30=window.times30;
+if(typeof _t30==="function")window.times30=function(){_t30.apply(this,arguments);le(function(d){if(!d.length)return;var b=document.getElementById("body");if(!b||b.querySelector(".evh"))return;var any=0;
+[].forEach.call(b.querySelectorAll("div"),function(el2){if(el2.children.length||!el2.textContent)return;var nm=el2.textContent.trim();d.forEach(function(x,i){if(nm!==x.m||el2.getAttribute("data-ev"))return;any=1;el2.setAttribute("data-ev","1");el2.style.cssText+=";text-decoration:underline;cursor:pointer";el2.setAttribute("role","button");el2.onclick=function(){evOpen(i)};el2.insertAdjacentHTML("beforeend",' <span style="display:inline-block;background:#c9a227;color:#3a1c0a;border-radius:999px;padding:1px 10px;font-size:13px;font-weight:700;text-decoration:none">حدث جديد</span>')})});
+if(any){var tl=[].filter.call(b.querySelectorAll(".tile"),function(t){return /الاجتماعات/.test(t.textContent)})[0];(tl||b).insertAdjacentHTML("beforeend",'<div class="note evh" style="margin:8px 4px">اضغط على اسم الاجتماع لمعرفة الأحداث إن وجدت</div>')}})};
 })();
