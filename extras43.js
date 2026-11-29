@@ -18,7 +18,7 @@ function fix(){var b=document.getElementById("body");if(!b||cur!=="home")return;
 [].forEach.call(b.children,function(k){var o=k.getAttribute&&k.getAttribute("onclick")||"";var cl=k.className||"";
 if(k.id==="pushc"){k.style.display=window.__sp?"":"none";return}
 if(/^\s*تجريبي/.test(k.textContent)){k.style.display="none";return}if(/\btile\b/.test(cl)){if(KEEP.indexOf(o)>=0||/\b(vod|p42|m43)\b/.test(cl))return;k.style.display="none"}});
-if(!b.querySelector(".m43")){var d=document.createElement("div");d.innerHTML='<button class="tile m43" onclick="more43all()"><b>المزيد</b><span>الكتاب والإيمان والأطفال والمسابقة وأدوات أخرى</span></button>';var n=d.firstChild,k=[].slice.call(b.children).filter(function(e){return KEEP.indexOf(e.getAttribute("onclick")||"")==9})[0];b.appendChild(n)}
+var g=b.querySelector(".v71g"),pt=b.querySelector(".v44c");if(g&&pt&&g.nextElementSibling!==pt&&(g.compareDocumentPosition(pt)&4)===0||g&&pt&&g.nextElementSibling!==pt){pt.parentNode.insertBefore(g,pt)}if(!b.querySelector(".m43")){var d=document.createElement("div");d.innerHTML='<button class="tile m43" onclick="more43all()"><b>المزيد</b><span>الكتاب والإيمان والأطفال والمسابقة وأدوات أخرى</span></button>';var n=d.firstChild,k=[].slice.call(b.children).filter(function(e){return KEEP.indexOf(e.getAttribute("onclick")||"")==9})[0];b.appendChild(n)}
 if(window.__sp){var p=document.getElementById("pushc");if(p){window.__sp=0;p.scrollIntoView()}}}
 {var _h=home;home=function(){_h();try{fix()}catch(x){}}}
 var tm=0;new MutationObserver(function(){clearTimeout(tm);tm=setTimeout(function(){try{fix()}catch(x){}},120)}).observe(document.getElementById("app")||document.body,{childList:true,subtree:true});
