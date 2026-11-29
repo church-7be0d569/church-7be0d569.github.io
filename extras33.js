@@ -1,0 +1,19 @@
+(function(){
+var IDS={18:"ps"},NT=["mat","mrk","luk","jhn","act","rom","1co","2co","gal","eph","php","col","1th","2th","1ti","2ti","tit","phm","heb","jas","1pe","2pe","1jn","2jn","3jn","jud","rev"];
+NT.forEach(function(x,k){IDS[39+k]=x});
+window.BAUD={m:{"mat_01": 2, "mat_02": 3, "mat_03": 2, "mat_04": 2, "mat_05": 4, "mat_06": 3, "mat_07": 3, "mat_08": 3, "mat_09": 3, "mat_10": 4, "mat_11": 3, "mat_12": 4, "mat_13": 5, "mat_14": 3, "mat_15": 3, "mat_16": 3, "mat_17": 3, "mat_18": 3, "mat_19": 3, "mat_20": 3, "mat_21": 4, "mat_22": 3, "mat_23": 4, "mat_24": 4, "mat_25": 4, "mat_26": 6, "mat_27": 5, "mat_28": 2, "mrk_01": 4, "mrk_02": 3, "mrk_03": 3, "mrk_04": 4, "mrk_05": 3, "mrk_06": 5, "mrk_07": 3, "mrk_08": 3, "mrk_09": 4, "mrk_10": 5, "mrk_11": 3, "mrk_12": 4, "mrk_13": 3, "mrk_14": 6, "mrk_15": 4, "mrk_16": 2, "luk_01": 5, "luk_02": 4, "luk_03": 3, "luk_04": 4, "luk_05": 4, "luk_06": 5, "luk_07": 5, "luk_08": 5, "luk_09": 5, "luk_10": 4, "luk_11": 5, "luk_12": 5, "luk_13": 4, "luk_14": 3, "luk_15": 3, "luk_16": 3, "luk_17": 3, "luk_18": 3, "luk_19": 4, "luk_20": 4, "luk_21": 3, "luk_22": 5, "luk_23": 4, "luk_24": 4, "jhn_01": 4, "jhn_02": 2, "jhn_03": 3, "jhn_04": 5, "jhn_05": 4, "jhn_06": 6, "jhn_07": 4, "jhn_08": 5, "jhn_09": 4, "jhn_10": 3, "jhn_11": 5, "jhn_12": 4, "jhn_13": 3, "jhn_14": 3, "jhn_15": 3, "jhn_16": 3, "jhn_17": 3, "jhn_18": 4, "jhn_19": 4, "jhn_20": 3, "jhn_21": 3},f:{}};/* voice -> {chapterKey: number of mp3 parts}; filled when audio is published */
+var pl=null,tok=0;
+function key(i,c){var id=IDS[i];if(!id)return null;var p=String(c+1);while(p.length<(id==="ps"?3:2))p="0"+p;return id+"_"+p}
+function vo(){var v=SG("bv33","m");return v==="f"&&Object.keys(window.BAUD.f||{}).length?"f":"m"}
+function msg(t){var m=document.getElementById("bm33");if(m)m.innerHTML=t?"<div class=\"note\">"+t+"</div>":""}
+function btn(on){var b=document.getElementById("ba33");if(b){b.dataset.on=on?"1":"0";b.textContent=on?"⏹ إيقاف":"🔊 اسمع الإصحاح"}}
+window.baStop33=function(){tok++;try{if(pl){pl.pause();pl=null}}catch(e){}btn(0)};
+window.baVo33=function(v,i,c){try{localStorage.setItem("bv33",JSON.stringify(v))}catch(e){}baStop33();bar33(i,c)};
+window.baPlay33=function(i,c){var b=document.getElementById("ba33");if(b&&b.dataset.on==="1"){baStop33();return}
+var k=key(i,c),v=vo(),n=(window.BAUD[v]||{})[k];if(!n){msg("التسجيل الصوتي لهذا الإصحاح غير متوفر بعد بهذا الصوت.");return}msg("");btn(1);var my=++tok,p=1;
+(function next(){if(my!==tok)return;if(p>n){btn(0);return}var nm=k+"_"+(p<10?"0"+p:p);pl=new Audio("audio/bible/"+v+"/"+nm+".mp3");pl.onended=function(){p++;next()};pl.onerror=function(){baStop33();msg("تعذر تشغيل الصوت. تأكد من الاتصال بالإنترنت أول مرة.")};pl.play().catch(function(){baStop33();msg("تعذر تشغيل الصوت. تأكد من الاتصال بالإنترنت أول مرة.")})})()};
+function bar33(i,c){var d=document.getElementById("bw33");if(!d)return;var k=key(i,c),v=vo(),has=!!(window.BAUD[v]||{})[k];
+var hf=!Object.keys(window.BAUD.f||{}).length;d.innerHTML=(hf?"":"<div style=\"display:flex;gap:8px\"><button class=\"a30b\" style=\"margin:4px 0;opacity:"+(v==="m"?1:.55)+"\" onclick=\"baVo33('m',"+i+","+c+")\">صوت ١ (رجل)</button><button class=\"a30b\" style=\"margin:4px 0;opacity:"+(v==="f"?1:.55)+"\" onclick=\"baVo33('f',"+i+","+c+")\">صوت ٢ (امرأة)</button></div>")+"<button id=\"ba33\" data-on=\"0\" class=\"a30b\" onclick=\"baPlay33("+i+","+c+")\">🔊 اسمع الإصحاح</button><div id=\"bm33\"></div>"+(has?"":"<div class=\"a30s\">التسجيل غير متوفر لهذا الإصحاح بعد.</div>")}
+var r0=window.rd;if(typeof r0==="function"){window.rd=function(i,c){baStop33();r0.apply(this,arguments);try{if(!IDS[i])return;var h=document.querySelector("#body h2");if(!h)return;var d=document.createElement("div");d.id="bw33";h.parentNode.insertBefore(d,h.nextSibling);bar33(i,c)}catch(e){}}}
+document.addEventListener("click",function(e){if(e.target&&e.target.closest&&e.target.closest("nav.tabs, .di"))baStop33()},true);
+})();
