@@ -121,7 +121,7 @@ const QZ=[
 ["ما أول كلمة في صلاة الأبانا؟","أبانا",["إلهنا","ربنا","ملكنا"],[39,6,9],"أبانا","hard"],
 ["ماذا قال المسيح إنه هو؟","الطريق والحق والحياة",["النور والملح والخبز","الباب والراعي والكرمة","الأول والآخر والوسط"],[42,14,6],"الطريق","hard"]
 ];
-const QP=100,QM=50;let qz=null;
+const QP=1,QM=1;let qz=null;
 const QLV=[["kids","الأطفال"],["easy","سهل"],["mid","متوسط"],["hard","صعب"]];
 function qLevel(x,i){return x[5]||(i<7||i===12||i===13?"easy":(i<23?"mid":"hard"))}
 function qBest(k){return +localStorage.getItem("qb_"+(k||"all"))||0}
@@ -129,7 +129,7 @@ function wkKey(){const d=new Date(),t=Date.UTC(d.getFullYear(),d.getMonth(),d.ge
 function wkLabel(w){const s=new Date((w*7-3)*864e5);return AR(s.getUTCDate())+" "+MN[s.getUTCMonth()]}
 function rng(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
 function quiz(){const wk=SG("qwk",{}),k=wkKey(),ks=Object.keys(wk).map(Number).sort((a,b)=>b-a).slice(0,6);
-el(`${back("home()","الرئيسية")}<h2>مسابقة الكتاب المقدس</h2><p class="sub">١٠ أسئلة. كل إجابة صحيحة +${QP} نقطة، وكل إجابة خاطئة −${QM}. نعرض الإجابة الصحيحة مع الآية من فان دايك (ملك عام).</p><div class="note">الأسئلة نموذج أولي، وتراجع مع كاهن الرعية قبل النشر.</div>
+el(`${back("home()","الرئيسية")}<h2>مسابقة الكتاب المقدس</h2><p class="sub">١٠ أسئلة. كل إجابة صحيحة +${QP} نقطة، وكل إجابة خاطئة −${QM}. والسؤال الأخير «سؤال مكافأة»: +٥ إن صحّ، −٢ إن أخطأت. نعرض الإجابة الصحيحة مع الآية من فان دايك (ملك عام).</p><div class="note">الأسئلة نموذج أولي، وتراجع مع كاهن الرعية قبل النشر.</div>
 <h3>المستويات</h3>${QLV.map(l=>`<button class="tile" onclick="qStart('${l[0]}')"><b>${l[1]}</b><span>أعلى نتيجة لك: ${AR(qBest(l[0]))}</span></button>`).join("")}
 <h3>تحدي الأسبوع</h3><button class="tile" onclick="qStart('wk')"><b>تحدي هذا الأسبوع</b><span>نفس الأسئلة لكل من يلعب هذا الأسبوع · ${wk[k]!=null?"أفضل نتيجة لك: "+AR(wk[k]):"لم تلعبه بعد"}</span></button>
 <h3>لوحة النتائج (على موبايلك فقط)</h3>${ks.length?`<table class="sch">${ks.map(w=>`<tr><td>أسبوع ${wkLabel(w)}</td><td>${AR(wk[w])}</td></tr>`).join("")}</table>`:`<p class="sub">ستظهر نتائج التحدي هنا.</p>`}<p class="sub">لوحة النتائج محفوظة على هذا الموبايل فقط ولا ترسل لأي مكان.</p>`,"quiz")}
@@ -138,11 +138,11 @@ if(m==="wk"){const r=rng(wkKey()*7919+13);for(let i=a.length-1;i>0;i--){const j=
 else{if(m!=="all")a=a.filter(i=>qLevel(QZ[i],i)===m);a.sort(()=>Math.random()-.5)}
 a=a.slice(0,10);qz={a,i:0,s:0,ok:0,m,n:a.length};qShow()}
 function qShow(){const x=QZ[qz.a[qz.i]];const o=[x[1],...x[2]].map((t,k)=>[t,k===0]).sort(()=>Math.random()-.5);qz.o=o;
-el(`<h2>السؤال ${qz.i+1} من ${qz.n}</h2><p class="sub">النقاط: ${qz.s}</p><p class="qq">${x[0]}</p><div class="qo">${o.map((t,k)=>`<button id="o${k}" onclick="qAns(${k})">${t[0]}</button>`).join("")}</div><div id="qr"></div>`,"quiz")}
-function qAns(k){const x=QZ[qz.a[qz.i]],o=qz.o,r=o[k][1];qz.s+=r?QP:-QM;if(r)qz.ok++;
+el(`<h2>${qz.i===qz.n-1?"سؤال مكافأة":"السؤال "+(qz.i+1)+" من "+qz.n}</h2>${qz.i===qz.n-1?`<p class="sub" style="display:inline-block;background:#c9a24b;color:#3a1c0a;border-radius:999px;padding:4px 14px;font-weight:bold">⭐ السؤال الأخير: صحيح +٥ · خطأ −٢</p>`:""}<p class="sub">النقاط: ${qz.s}</p><p class="qq">${x[0]}</p><div class="qo">${o.map((t,k)=>`<button id="o${k}" onclick="qAns(${k})">${t[0]}</button>`).join("")}</div><div id="qr"></div>`,"quiz")}
+function qAns(k){const x=QZ[qz.a[qz.i]],o=qz.o,r=o[k][1];const bn=qz.i===qz.n-1,pp=bn?5:QP,pm=bn?2:QM;qz.s+=r?pp:-pm;if(r)qz.ok++;try{localStorage.setItem("wq_pts",String((parseInt(localStorage.getItem("wq_pts")||"0",10)||0)+(r?pp:-pm)))}catch(e){}try{if(window.v44upd)v44upd()}catch(e){}
 document.querySelectorAll(".qo button").forEach((b,j)=>{b.disabled=true;if(o[j][1])b.classList.add("good");else if(j===k)b.classList.add("bad")});
 const v=BC(x[3][0],x[3][1]-1)[x[3][2]-1];
-$("#qr").innerHTML=`<p class="${r?"qg":"qb"}">${r?"إجابة صحيحة! +"+QP:"إجابة خاطئة، -"+QM+". الصحيحة: "+x[1]}</p><p class="sub">النقاط: ${qz.s}</p><div class="note">${NAMES[x[3][0]]} ${x[3][1]}: ${x[3][2]}<br>${v}</div><button class="tile" onclick="qNext()"><b>${qz.i+1<qz.n?"السؤال التالي":"عرض النتيجة"}</b></button>`}
+$("#qr").innerHTML=`<p class="${r?"qg":"qb"}">${r?"إجابة صحيحة! +"+pp:"إجابة خاطئة، -"+pm+". الصحيحة: "+x[1]}</p><p class="sub">النقاط: ${qz.s}</p><div class="note">${NAMES[x[3][0]]} ${x[3][1]}: ${x[3][2]}<br>${v}</div><button class="tile" onclick="qNext()"><b>${qz.i+1<qz.n?"السؤال التالي":"عرض النتيجة"}</b></button>`}
 function qNext(){qz.i++;if(qz.i<qz.n)return qShow();let b;
 if(qz.m==="wk"){const w=SG("qwk",{}),k=wkKey();w[k]=Math.max(w[k]==null?-1e9:w[k],qz.s);SW("qwk",w);b=w[k]}
 else{b=Math.max(qBest(qz.m),qz.s);try{localStorage.setItem("qb_"+qz.m,b)}catch(e){}}

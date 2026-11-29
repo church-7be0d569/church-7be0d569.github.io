@@ -45,7 +45,7 @@ var dy=e.touches[0].clientY-y0,top=d.scrollTop<=0,end=d.scrollTop+d.clientHeight
 /* phone Back button: one level up. Every new screen gets a history entry with a snapshot; drawer closes first; home exits the app */
 (function(){var SC={},n=0,curN=0,lastY=0,key="",op=0,pend=0,restoring=0,_d=window.dr,tm;
 var nz=function(x){return (x||"").replace(/[\u064B-\u0652\u0670\u0640]/g,"").replace(/\s+/g," ").trim()};
-function ident(){var h=app.querySelector("#body h2");return cur+"|"+nz(h&&h.textContent)}
+function ident(){var h=app.querySelector("#body h2"),t=nz(h&&h.textContent);if(cur==="quiz"&&/^(السؤال|سؤال مكافأة|النتيجة)/.test(t))t="run";return cur+"|"+t}
 function snap(){return {h:app.innerHTML,k:cur,y:0,id:ident()}}
 key=ident();SC[0]=snap();try{history.replaceState({n:0},"")}catch(e){}
 window.addEventListener("scroll",function(){lastY=window.scrollY},{passive:true});
