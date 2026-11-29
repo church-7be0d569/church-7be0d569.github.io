@@ -1,0 +1,53 @@
+name: push
+on:
+  schedule:
+    - cron: "0 5 * * *"
+    - cron: "0 6 * * *"
+  workflow_dispatch:
+    inputs:
+      kind:
+        description: "verse or update or general"
+        default: "update"
+      title:
+        description: "title"
+        default: ""
+      body:
+        description: "body"
+        default: ""
+jobs:
+  send:
+    runs-on: ubuntu-latest
+    steps:
+      - name: send
+        env:
+          FCM_SA: ${{ secrets.FCM_SA }}
+          EVENT: ${{ github.event_name }}
+          KIND: ${{ github.event.inputs.kind }}
+          TITLE: ${{ github.event.inputs.title }}
+          BODY: ${{ github.event.inputs.body }}
+        run: |
+          pip install -q google-auth requests
+          cat > p.py <<'PY'
+          import os, json, datetime, zoneinfo, urllib.request
+          import google.auth.transport.requests
+          from google.oauth2 import service_account
+          now = datetime.datetime.now(zoneinfo.ZoneInfo("Africa/Cairo"))
+          kind = "verse"; title = ""; body = ""
+          if os.environ["EVENT"] == "workflow_dispatch":
+              kind = os.environ.get("KIND") or "update"
+              title = os.environ.get("TITLE", ""); body = os.environ.get("BODY", "")
+          elif now.hour != 8:
+              print("not 8am in Cairo, skip"); raise SystemExit(0)
+          if kind == "verse" and not body:
+              a = json.load(urllib.request.urlopen("https://church-7be0d569.github.io/vod.json"))
+              day = (datetime.date(now.year, now.month, now.day) - datetime.date(1970, 1, 1)).days
+              o = a[day % len(a)]
+              title = "آية اليوم · " + o["r"]; body = o["t"]
+          info = json.loads(os.environ["FCM_SA"])
+          cr = service_account.Credentials.from_service_account_info(info, scopes=["https://www.googleapis.com/auth/firebase.messaging"])
+          cr.refresh(google.auth.transport.requests.Request())
+          msg = {"message": {"topic": "all", "data": {"kind": kind, "title": title, "body": body}, "android": {"priority": "HIGH"}}}
+          r = urllib.request.Request("https://fcm.googleapis.com/v1/projects/church-georgios/messages:send", data=json.dumps(msg).encode(), headers={"Authorization": "Bearer " + cr.token, "Content-Type": "application/json"})
+          print(urllib.request.urlopen(r).read().decode())
+          PY
+          python3 p.py
