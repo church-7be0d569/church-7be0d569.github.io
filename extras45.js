@@ -16,3 +16,15 @@ const ABT='<p><b>الكتاب المقدس</b></p><p>ترجمة فان دايك 
 const oDr=window.dr;window.dr=function(o){if(o){const d=document.getElementById("drw");if(d&&!d.querySelector(".abt45")){const b=document.createElement("button");b.className="di abt45";b.setAttribute("onclick","dgo('about')");b.textContent="عن التطبيق والمصادر";d.appendChild(b)}}return oDr.apply(this,arguments)};
 const st=document.createElement("style");st.textContent=".txt.jes p.v{font-size:1.22em;line-height:2.1}#body.jesr #bw33{display:none!important}";document.head.appendChild(st);
 })();
+(function(){
+const st=document.createElement("style");
+st.textContent='.pal{gap:4px!important}.pal button{order:1}.pal button[style*="background"]{font-size:0!important;line-height:0;width:30px;height:30px;min-width:30px;min-height:30px;order:0!important;padding:0!important;border-radius:50%!important;border:2px solid rgba(0,0,0,.25)}';
+document.head.appendChild(st);
+var x0=0,y0=0,t0=0,ok=false;
+document.addEventListener("touchstart",function(e){ok=false;if(e.touches.length!==1)return;var t=e.target;if(!t||!t.closest||!t.closest(".txt")||t.closest(".pal")||t.closest("button"))return;if(!document.querySelector(".txt + .nav button"))return;x0=e.touches[0].clientX;y0=e.touches[0].clientY;t0=Date.now();ok=true},{passive:true});
+document.addEventListener("touchend",function(e){if(!ok)return;ok=false;var c=e.changedTouches[0],dx=c.clientX-x0,dy=c.clientY-y0;
+if(Date.now()-t0>700||Math.abs(dx)<90||Math.abs(dy)>Math.abs(dx)*0.5)return;
+var sl=window.getSelection&&String(window.getSelection());if(sl&&sl.length>0)return;
+var b=document.querySelectorAll(".txt + .nav button");if(b.length<2)return;
+var btn=dx>0?b[1]:b[0];if(btn&&!btn.disabled){btn.click();window.scrollTo(0,0)}},{passive:true});
+})();
