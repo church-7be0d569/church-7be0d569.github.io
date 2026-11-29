@@ -180,12 +180,13 @@ if(o.length){if(r.querySelector(".sub"))r.innerHTML="";r.insertAdjacentHTML("bef
 /* update toast + APK update banner */
 function toast(t){const d=document.createElement("div");d.textContent=t;d.style.cssText="position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:999px;z-index:98;font-size:15px";document.body.appendChild(d);setTimeout(()=>d.remove(),3500)}
 try{if(localStorage.getItem("updd")){localStorage.removeItem("updd");setTimeout(()=>toast("تم تحديث التطبيق"),600)}}catch(e){}
-function apkCheck(){if(!(window.Native&&Native.version))return;fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.json()).then(j=>{if(j.apk>Native.version()){window.__apkNew=j;if(cur==="home")home()}}).catch(()=>{})}
+function apkCheck(){if(!(window.Native&&Native.version))return;fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.json()).then(j=>{if(j.apk>Native.version()){var fst=!window.__apkNew;window.__apkNew=j;if(fst&&cur==="home")home()}}).catch(()=>{})}
 apkCheck();
+document.addEventListener("visibilitychange",function(){if(!document.hidden)apkCheck()});window.addEventListener("focus",apkCheck);
 function apkBanner(){return window.__apkNew?`<button class="tile" style="border-color:#c0687b" onclick="Native.download('${window.__apkNew.url}')"><b>يتوفر تحديث، اضغط للتحميل</b><span>تحديث جديد لتطبيق الأندرويد</span></button>`:""}
 
 /* home tiles */
-{const _h=home;home=function(){_h();const n=nextEv(),s=saintFor().s,d=document.createElement("div");
+{const _h=home;home=function(){_h();apkCheck();const n=nextEv(),s=saintFor().s,d=document.createElement("div");
 d.innerHTML=apkBanner()+annHTML()+`<button class="tile" onclick="cal()"><b>الأعياد والأصوام</b><span>${n.n}: ${relTxt(n)}</span><span class="tag">بحسب الكنيسة القبطية الكاثوليكية · يراجع مع كاهن الرعية</span></button><button class="tile" onclick="saint()"><b>سير القديسين</b><span>قديس اليوم: ${s[2]} · ${AR(SAINTS.length)} قديسًا</span><span class="tag">سير مختصرة · يراجع مع كاهن الرعية</span></button><button class="tile" onclick="kids()"><b>قصص الأطفال</b><span>قصص من الكتاب المقدس بأسلوب بسيط</span><span class="tag">يراجع مع كاهن الرعية</span></button><button class="tile" onclick="guide()"><b>كيف أصلي؟</b><span>دليل المبتدئين وصلاة الأطفال</span><span class="tag">يراجع مع كاهن الرعية</span></button><button class="tile" onclick="qa()"><b>أسئلة عن الإيمان</b><span>إجابات قصيرة وبسيطة</span><span class="tag">يراجع مع كاهن الرعية</span></button><button class="tile" onclick="church()"><b>الكنيسة والمواعيد</b><span>المواعيد والعنوان</span><span class="tag">مواعيد تجريبية</span></button><button class="tile" onclick="shareApp()"><b>شارك التطبيق</b><span>رمز QR ورابط</span></button>`;
 const body=document.getElementById("body"),t=body.querySelector(".tile.vod");[...d.children].reverse().forEach(c=>t?t.after(c):body.prepend(c))}}
 /* top tab: saints, just before settings */
