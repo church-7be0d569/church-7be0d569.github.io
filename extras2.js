@@ -218,3 +218,10 @@ d.querySelector(".apkSh").onclick=function(){var u=window.__apkUrl,m="حمّل �
 return d}
 setInterval(function(){try{var b=document.getElementById("body"),o=document.getElementById("apkl");if(cur!=="home"||!b){if(o&&cur!=="home")o.remove();return}if(o&&o.parentNode===b)return;if(o)o.remove();b.appendChild(apkLinkCard("apkl"))}catch(e){}},900);
 {const _sg2=settings;settings=function(){_sg2();try{var b=document.getElementById("body");if(!b||document.getElementById("apkls"))return;b.appendChild(apkLinkCard("apkls"))}catch(e){}}}
+
+/* photo picker: if the app was rebuilt while the gallery was open, reopen the photo sheet */
+(function(){try{
+document.addEventListener("click",function(e){var t=e.target;while(t&&t!==document){if((t.id==="bdPhotoBtn"||t.id==="bdPickPhoto"||t.id==="bdPhotoInput")){try{localStorage.setItem("bd_pend",String(Date.now()))}catch(x){}break}t=t.parentNode}},true);
+document.addEventListener("change",function(e){if(e.target&&e.target.id==="bdPhotoInput"){try{localStorage.removeItem("bd_pend")}catch(x){}}},true);
+setTimeout(function(){try{var p=+localStorage.getItem("bd_pend")||0;if(!p)return;localStorage.removeItem("bd_pend");if(Date.now()-p>600000)return;var w=document.getElementById("bdPhotoWrap");if(!w)return;w.classList.add("on");var t=document.getElementById("bdToast");if(t){t.textContent="التطبيق اتفتح من جديد. اختار الصورة تاني";t.style.display="block";setTimeout(function(){t.style.display="none"},4500)}}catch(x){}},2200);
+}catch(e){}})();
