@@ -151,17 +151,31 @@
     } catch (e) {}
   }
 
+  function applySkin() {
+    try {
+      var f = state.voice === 'f';
+      var wrap = document.querySelector('#bdCelebrate .videoWrap'); if (!wrap) return;
+      var im = document.getElementById('bdPosterImg');
+      if (!im) {
+        im = document.createElement('img'); im.id = 'bdPosterImg'; im.alt = '';
+        im.style.cssText = 'width:100%;height:100%;object-fit:contain;display:block;background:#F6EBDD';
+        wrap.insertBefore(im, wrap.firstChild);
+        var vv = document.getElementById('bdVideo'); if (vv) { vv.style.display = 'none'; try { vv.pause(); vv.removeAttribute('src'); vv.removeAttribute('poster'); } catch (e) {} }
+      }
+      im.src = f ? 'birthday-poster-f.png' : 'birthday-poster.png';
+      im.style.display = state.photo ? 'none' : 'block';
+      var si = document.querySelector('#bdCelebrate .photoScene img');
+      if (si) si.src = f ? 'birthday-scene-f.png' : 'birthday-scene.png';
+    } catch (e) {}
+  }
+
   function celebrate(isReal, nameOverride) {
     var name = nameOverride || state.name || '';
-    $('bdCelebName').textContent = name || (state.voice === 'f' ? 'كل سنة وأنتِ طيبة' : 'كل سنة وأنت طيب');
+    $('bdCelebName').textContent = name || (state.voice === 'f' ? 'كل سنة وأنتِ طيبة' : 'كل سنة وأنتَ طيب');
     $('bdVideoName').textContent = name;
     $('bdVideoName').parentNode.style.display = (name && !state.photo) ? 'flex' : 'none';
     confetti(); refreshPhoto(); show('bdCelebrate'); prepCard();
-    var v = $('bdVideo');
-    try {
-      if (state.photo) { v.pause(); }
-      else { v.currentTime = 0; var pr = v.play(); if (pr && pr.catch) pr.catch(function () {}); }
-    } catch (e) {}
+    applySkin();
     playGreeting();
     if (isReal) { state.lastCelebrated = todayKey(); write(state); }
   }
@@ -203,6 +217,7 @@
     $('bdPhotoPreview').classList.toggle('has', !!state.photo);
     $('bdRemovePhoto').style.display = state.photo ? 'block' : 'none';
     $('bdRowPhotoVal').textContent = state.photo ? 'مضافة ›' : 'مش مضافة ›';
+    applySkin();
   }
 
   function pickPhoto() { if (window.NativePh && NativePh.pickPhoto) { try { NativePh.pickPhoto(); return; } catch (e) {} } $('bdPhotoInput').click(); }
@@ -277,7 +292,7 @@
     c.width = W; c.height = H;
     var ctx = c.getContext('2d');
     var AR = '"Noto Naskh Arabic","Noto Sans Arabic",Tahoma,Arial,sans-serif';
-    return Promise.all([loadImg('birthday-poster.png'), loadImg('birthday-scene.png'), loadImg(state.photo)]).then(function (imgs) {
+    return Promise.all([loadImg(state.voice === 'f' ? 'birthday-poster-f.png' : 'birthday-poster.png'), loadImg(state.voice === 'f' ? 'birthday-scene-f.png' : 'birthday-scene.png'), loadImg(state.photo)]).then(function (imgs) {
       var poster = imgs[0], scene = imgs[1], photo = imgs[2];
       ctx.fillStyle = '#F6EBDD'; ctx.fillRect(0, 0, W, H);
       rr(ctx, 60, 60, W - 120, H - 120, 54);
@@ -297,7 +312,7 @@
       ctx.font = '700 34px ' + AR;
       ctx.fillText('النهاردة عيد ميلادك', W / 2, 244);
 
-      var name = state.name || (state.voice === 'f' ? 'كل سنة وأنتِ طيبة' : 'كل سنة وأنت طيب');
+      var name = state.name || (state.voice === 'f' ? 'كل سنة وأنتِ طيبة' : 'كل سنة وأنتَ طيب');
       var size = 76;
       ctx.font = '700 ' + size + 'px ' + AR;
       while (ctx.measureText(name).width > 900 && size > 40) {
@@ -360,7 +375,7 @@
     }
     var blob = cardBlob;
     if (window.Native && Native.shareImage && cardCv) {
-      try { Native.shareImage(cardCv.toDataURL('image/png').split(',')[1], state.name ? ('كل سنة وأنت طيب يا ' + state.name) : 'كل سنة وأنت طيب'); return; } catch (e) {}
+      try { Native.shareImage(cardCv.toDataURL('image/png').split(',')[1], state.name ? (state.voice === 'f' ? 'كل سنة وأنتِ طيبة يا ' : 'كل سنة وأنتَ طيب يا ') + state.name : (state.voice === 'f' ? 'كل سنة وأنتِ طيبة' : 'كل سنة وأنتَ طيب')); return; } catch (e) {}
     }
     var file = null;
     try { file = new File([blob], 'birthday-card.jpg', { type: 'image/jpeg' }); } catch (e) {}
@@ -417,3 +432,69 @@
   };
 })();
 
+
+/* sheet close: X button, tap outside, drag down, Android back */
+(function () {
+  try {
+    var ids = ['bdPhotoWrap', 'bdSheetWrap', 'bdCelebrate'];
+    var open = null, ignore = 0;
+    function g(id) { return document.getElementById(id); }
+    function canClose(id) {
+      if (id === 'bdSheetWrap') { try { return !!(window.ChurchBirthday && ChurchBirthday.isRegistered()); } catch (e) { return false; } }
+      return true;
+    }
+    function doClose(id) {
+      var w = g(id); if (!w || !w.classList.contains('on') || !canClose(id)) return;
+      if (id === 'bdCelebrate') { var b = g('bdClose'); if (b) { b.click(); return; } }
+      w.classList.remove('on');
+    }
+    ids.forEach(function (id) {
+      var w = g(id); if (!w) return;
+      var sh = w.querySelector('.sheet');
+      if (id !== 'bdCelebrate' && sh && !sh.querySelector('.bdX')) {
+        sh.style.position = 'relative';
+        var x = document.createElement('button');
+        x.type = 'button'; x.className = 'bdX'; x.setAttribute('aria-label', 'إغلاق'); x.textContent = '✕';
+        x.style.cssText = 'position:absolute;top:8px;left:10px;width:38px;height:38px;border-radius:50%;border:none;background:#F3EBDD;color:#7A2E2E;font-size:18px;font-weight:700;line-height:38px;padding:0;cursor:pointer;z-index:2';
+        x.addEventListener('click', function (e) { e.stopPropagation(); doClose(id); });
+        sh.appendChild(x);
+      }
+      if (id !== 'bdCelebrate') w.addEventListener('click', function (e) { if (e.target === w) doClose(id); });
+      /* drag down */
+      if (sh) {
+        var y0 = null, dy = 0;
+        sh.addEventListener('touchstart', function (e) {
+          var r = sh.getBoundingClientRect(), t = e.touches[0];
+          y0 = (t.clientY - r.top < 64 && sh.scrollTop <= 0) ? t.clientY : null; dy = 0;
+        }, { passive: true });
+        sh.addEventListener('touchmove', function (e) {
+          if (y0 == null) return;
+          dy = e.touches[0].clientY - y0;
+          if (dy > 0 && canClose(id)) { sh.style.transition = 'none'; sh.style.transform = 'translateY(' + dy + 'px)'; }
+        }, { passive: true });
+        sh.addEventListener('touchend', function () {
+          if (y0 == null) return;
+          sh.style.transition = 'transform .18s'; sh.style.transform = '';
+          if (dy > 90) doClose(id);
+          y0 = null; dy = 0;
+        });
+      }
+      /* history entry for the back button */
+      new MutationObserver(function () {
+        var on = w.classList.contains('on');
+        if (id === 'bdSheetWrap') { var xb = w.querySelector('.bdX'); if (xb) xb.style.display = canClose(id) ? 'block' : 'none'; }
+        if (on && open !== id) {
+          open = id;
+          try { history.pushState({ bdS: id }, ''); } catch (e) {}
+        } else if (!on && open === id) {
+          open = null;
+          try { if (history.state && history.state.bdS === id) { ignore = 1; history.back(); setTimeout(function () { ignore = 0; }, 300); } } catch (e) {}
+        }
+      }).observe(w, { attributes: true, attributeFilter: ['class'] });
+    });
+    window.addEventListener('popstate', function () {
+      if (ignore) return;
+      if (open) { var id = open; if (canClose(id)) { open = null; var w = g(id); if (id === 'bdCelebrate') { var b = g('bdClose'); if (b) b.click(); } else if (w) w.classList.remove('on'); } else { try { history.pushState({ bdS: id }, ''); } catch (e) {} } }
+    });
+  } catch (e) {}
+})();
