@@ -6,6 +6,12 @@
   var S = {};
   S.ENDPOINT = "https://church-push.parish-7be0d569.workers.dev/acct/create";
   S.KEY = "sg_acct_v1";
+  window.__devinfo = function () {
+    var ua = navigator.userAgent || '';
+    var o = { os: /iPhone|iPad/.test(ua) ? 'iOS' : (/Android/.test(ua) ? 'Android' : (/Windows/.test(ua) ? 'Windows' : (/Mac OS/.test(ua) ? 'macOS' : (/Linux/.test(ua) ? 'Linux' : '')))), br: window.NativePh ? 'new' : (window.Native ? 'old' : 'web') };
+    try { var m = ua.match(/Android[^;)]*;\s*([^;)]+?)(?:\s+Build)?[;)]/); if (m && m[1] && !/^(wv|ar_|ar-)/i.test(m[1])) o.model = m[1].trim(); } catch (e) {}
+    return o;
+  };
 
   var CSS = ''
     + '.sg-ov{position:fixed;inset:0;background:rgba(30,20,16,.82);display:flex;align-items:center;justify-content:center;z-index:99999;font-family:inherit;padding:12px;box-sizing:border-box}'
@@ -148,7 +154,7 @@
       fetch(S.ENDPOINT, {
         method: 'POST',
         headers: { 'content-type': 'application/json' },
-        body: JSON.stringify(p)
+        body: JSON.stringify(Object.assign({}, p, window.__devinfo ? window.__devinfo() : {}))
       }).then(function (r) {
         return r.text().then(function (t) {
           var j = null;
