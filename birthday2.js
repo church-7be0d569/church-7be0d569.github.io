@@ -61,12 +61,15 @@
   }
 
   /* ---- sheet ---- */
-  function isLocked() { return !!state.birth && (state.edits || 0) >= 1; }
+  function isLocked() { return complete(); }
   function applyLock() {
     var lk = isLocked();
-    ['bdDay', 'bdMonth', 'bdYear'].forEach(function (id) { var e = $(id); if (e) e.disabled = lk; });
+    ['bdDay', 'bdMonth', 'bdYear', 'bdName'].forEach(function (id) { var e = $(id); if (e) e.disabled = lk; });
+    var gb = $('bdGender').querySelectorAll('button');
+    for (var k = 0; k < gb.length; k++) gb[k].disabled = lk;
+    var sv = $('bdSave'); if (sv) sv.style.display = lk ? 'none' : '';
     var h = $('bdLockHint');
-    if (h) h.textContent = lk ? 'تاريخ ميلادك اتثبّت ومينفعش يتغير تاني.' : (state.birth ? 'تقدر تغيّر تاريخ الميلاد مرة واحدة بس، وبعدها بيتثبّت.' : 'اختار تاريخ ميلادك بحرص: تقدر تغيّره مرة واحدة بس.');
+    if (h) h.textContent = lk ? 'بياناتك اتسجّلت ومينفعش تتغيّر.' : 'اختار الاسم وتاريخ الميلاد والنوع بحرص: بتتسجّل مرة واحدة بس ومبتتغيّرش بعد كده.';
   }
   function openSheet() {
     $('bdName').value = state.name || '';
@@ -91,7 +94,7 @@
     var y = $('bdYear').value;
     var yearOk = !!y && +y >= 1900 && +y <= new Date().getFullYear();
     var ok = nameOk($('bdName').value) && !!$('bdDay').value && !!$('bdMonth').value && yearOk && !!pendingGender;
-    $('bdSave').disabled = !ok;
+    $('bdSave').disabled = !ok || isLocked();
   }
 
   function refreshRows() {
@@ -113,7 +116,7 @@
   $('bdYear').addEventListener('change', updateSaveState);
 
   $('bdGender').addEventListener('click', function (e) {
-    var b = e.target.closest('button'); if (!b) return;
+    var b = e.target.closest('button'); if (!b || isLocked()) return;
     pendingGender = b.dataset.g;
     paintGender(); updateSaveState();
   });
@@ -143,17 +146,12 @@
   }
 
   $('bdSave').addEventListener('click', function () {
+    if (isLocked()) { closeSheet(); return; }
     var d = $('bdDay').value, m = $('bdMonth').value, y = $('bdYear').value;
     var name = ($('bdName').value || '').trim();
     var yearOk = !!y && +y >= 1900 && +y <= new Date().getFullYear();
     if (!nameOk(name) || !d || !m || !yearOk || !pendingGender) { updateSaveState(); return; }
     var nb = y + '-' + m + '-' + d;
-    var changed = !!state.birth && nb !== state.birth;
-    if (!canSetBirth(state.birth, nb)) {
-      var _e = $('bdDateErr'); if (_e) _e.classList.add('on');
-      return;
-    }
-    if (changed) state.edits = (state.edits || 0) + 1;
     state.name = name;
     state.birth = nb;
     state.voice = pendingGender;
