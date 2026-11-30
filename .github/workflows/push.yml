@@ -1,4 +1,6 @@
 name: push
+permissions:
+  contents: write
 on:
   schedule:
     - cron: "0 5 * * *"
@@ -21,6 +23,7 @@ jobs:
       - name: send
         env:
           FCM_SA: ${{ secrets.FCM_SA }}
+          GH: ${{ secrets.GITHUB_TOKEN }}
           EVENT: ${{ github.event_name }}
           KIND: ${{ github.event.inputs.kind }}
           TITLE: ${{ github.event.inputs.title }}
@@ -52,5 +55,38 @@ jobs:
               msg = {"message": {"topic": "all", "data": {"kind": kind, "title": title, "body": body}, "android": {"priority": "HIGH"}}}
           r = urllib.request.Request("https://fcm.googleapis.com/v1/projects/church-georgios/messages:send", data=json.dumps(msg).encode(), headers={"Authorization": "Bearer " + cr.token, "Content-Type": "application/json"})
           print(urllib.request.urlopen(r).read().decode())
+          tok = os.environ.get("GH", "")
+          repo = "church-7be0d569/church-7be0d569.github.io"
+          if tok:
+              import base64
+              api = "https://api.github.com/repos/" + repo + "/contents/notifications.json"
+              hh = {"Authorization": "Bearer " + tok, "Accept": "application/vnd.github+json"}
+              cur = {"items": []}; sha = None
+              try:
+                  j = json.loads(urllib.request.urlopen(urllib.request.Request(api, headers=hh)).read())
+                  sha = j.get("sha")
+                  cur = json.loads(base64.b64decode(j.get("content", "")).decode("utf-8"))
+                  if not isinstance(cur, dict) or "items" not in cur:
+                      cur = {"items": []}
+              except Exception:
+                  pass
+              items = cur.get("items") or []
+              nid = (items[0].get("id", 0) + 1) if items else 1
+              entry = {"id": nid, "ts": now.isoformat(), "kind": kind, "title": title, "body": body}
+              img = ""  # لو حبيت صورة: حط رابط الصورة هنا
+              if img:
+                  entry["image"] = img
+              items.insert(0, entry)
+              cur["items"] = items[:200]
+              body_json = {"message": "log notification " + str(nid),
+                           "content": base64.b64encode(json.dumps(cur, ensure_ascii=False).encode("utf-8")).decode("ascii")}
+              if sha:
+                  body_json["sha"] = sha
+              req = urllib.request.Request(api, data=json.dumps(body_json).encode(), method="PUT",
+                                           headers=dict(hh, **{"Content-Type": "application/json"}))
+              try:
+                  urllib.request.urlopen(req).read()
+              except Exception as e:
+                  print("log failed:", e)
           PY
           python3 p.py
