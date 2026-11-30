@@ -94,8 +94,8 @@ try{new MutationObserver(function(){clearTimeout(tm);tm=setTimeout(ap,40)}).obse
 })();
 
 /* news ticker (v21+): home + meetings screen */
-(function(){var T="اضغط على مواعيد القداسات والاجتماعات لمعرفة الاحداث الخاصة بالاجتماع الخاص بك",tm=0;
+(function(){var T="اضغط هنا لمعرفة احداث الاجتماع الخاص بك إن وجدت",tm=0;
 var st=document.createElement("style");st.textContent="#tk49{overflow:hidden;white-space:nowrap;direction:ltr;background:#6b1e2e;color:#fff;border-radius:12px;margin:6px 0 10px;padding:9px 0;position:relative}#tk49 span{display:inline-block;direction:rtl;font-size:17px;font-weight:700;padding:0 8px;animation:tk49 16s linear infinite;will-change:transform}@keyframes tk49{from{transform:translateX(-100%)}to{transform:translateX(100vw)}}";document.head.appendChild(st);
-function tk(){try{var b=document.getElementById("body");if(!b||b.querySelector("#tk49"))return;var ok=(typeof cur!=="undefined"&&cur==="home");if(!ok)[].forEach.call(b.querySelectorAll("*"),function(e){if(!ok&&!e.children.length&&String(e.textContent).replace(/[\u064B-\u0652\u0670\u0640]/g,"").indexOf("الاجتماعات والخدمات")>=0)ok=true});if(!ok)return;var d=document.createElement("div");d.id="tk49";d.setAttribute("aria-label",T);d.innerHTML="<span>"+T+"</span>";b.insertBefore(d,b.firstChild)}catch(e){}}
+function tk(){try{var b=document.getElementById("body");if(!b||b.querySelector("#tk49"))return;var ok=(typeof cur!=="undefined"&&cur==="home");if(!ok)[].forEach.call(b.querySelectorAll("*"),function(e){if(!ok&&!e.children.length&&String(e.textContent).replace(/[\u064B-\u0652\u0670\u0640]/g,"").indexOf("الاجتماعات والخدمات")>=0)ok=true});if(!ok)return;var d=document.createElement("div");d.id="tk49";d.style.cursor="pointer";d.setAttribute("role","button");d.onclick=function(){try{times30()}catch(e){}window.scrollTo(0,0)};d.setAttribute("aria-label",T);d.innerHTML="<span>"+T+"</span>";b.insertBefore(d,b.firstChild)}catch(e){}}
 try{new MutationObserver(function(){clearTimeout(tm);tm=setTimeout(tk,40)}).observe(document.getElementById("app")||document.body,{childList:true,subtree:true});setTimeout(tk,300)}catch(e){}
 })();
