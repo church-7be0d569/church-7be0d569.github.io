@@ -12,7 +12,21 @@ try{info.phone=localStorage.getItem('sg_acct_v1')||localStorage.getItem('sg_acct
 var send=function(){
 try{if(navigator.userAgentData&&navigator.userAgentData.getHighEntropyValues){navigator.userAgentData.getHighEntropyValues(['model','platform','platformVersion']).then(function(h){if(h){if(h.platform)info.os=h.platform;if(h.model)info.model=h.model;if(h.platformVersion)info.osv=h.platformVersion}go()}).catch(go);return}}catch(e){}
 go()};
-var go=function(){try{fetch('https://church-push.parish-7be0d569.workers.dev/dev/ping',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(info),keepalive:true}).catch(function(){})}catch(e){}};
+var go=function(){try{
+try{var pv=localStorage.getItem('wq_pts');if(pv!==null&&/^-?\d{1,6}$/.test(pv))info.pts=parseInt(pv,10);else delete info.pts}catch(e){}
+var dn=[];try{dn=JSON.parse(localStorage.getItem('wq_adj_done')||'[]');if(!Array.isArray(dn))dn=[]}catch(e){}
+if(dn.length)info.applied=dn.slice(-20);else delete info.applied;
+fetch('https://church-push.parish-7be0d569.workers.dev/dev/ping',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(info),keepalive:true}).then(function(r){return r.json()}).then(function(j){
+if(!j||!Array.isArray(j.adj)||!j.adj.length)return;
+var d2=[];try{d2=JSON.parse(localStorage.getItem('wq_adj_done')||'[]');if(!Array.isArray(d2))d2=[]}catch(e){}
+var n=0,ch=0;try{n=parseInt(localStorage.getItem('wq_pts')||'0',10)||0}catch(e){}
+j.adj.slice(0,10).forEach(function(x){if(!x||typeof x.id!=='string'||d2.indexOf(x.id)>=0)return;var am=parseInt(x.amount,10)||0;
+if(x.type==='reset')n=0;else if(x.type==='bonus'&&am>=1&&am<=1000)n+=am;else if(x.type==='sub'&&am>=1&&am<=1000)n-=am;else return;
+d2.push(x.id);ch=1});
+if(ch){try{localStorage.setItem('wq_pts',String(n));localStorage.setItem('wq_adj_done',JSON.stringify(d2.slice(-50)))}catch(e){}
+try{if(window.v44upd)v44upd()}catch(e){}
+if(!go.__a){go.__a=1;setTimeout(go,1500)}}
+}).catch(function(){})}catch(e){}};
 send();
 }catch(e){}})();
 function schedCards(){return SCHED.map(c=>`<div class="tile mass"><b>${c.t}</b>${c.rows?`<table class="sch">${c.rows.map(r=>`<tr>${r.map(x=>`<td>${x}</td>`).join("")}</tr>`).join("")}</table>`:""}${c.note?`<span class="tag">${c.note}</span>`:""}</div>`).join("")}
