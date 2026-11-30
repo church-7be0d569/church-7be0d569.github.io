@@ -66,7 +66,7 @@ function psb(p){const v=BC(18,p[1]-1);const a=p[2]?p[2]:1,z=p[3]?p[3]:v.length;r
 function agd(i){const x=AGH[i];
 el(`${back("agl()","الأجبية")}<h2>${x.n}</h2><div class="note">مخطط مجمّع - يراجع مع كاهن الرعية قبل النشر. نص المزامير والإنجيل: فان دايك.</div><h3>المزامير</h3>`+x.ps.map(p=>`<h3 class="ph">${psr(p)}${p[0]!==p[1]&&!p[2]?` (سبعينية ${p[0]})`:""}</h3><div class="txt">${psb(p)}</div>`).join("")+`<h3>الإنجيل: ${x.gr}</h3><div class="txt">${x.g.map(g=>vs(g[0],g[1],g[2],g[3])).join("")}</div><div class="nav"><button ${i===0?"disabled":""} onclick="agd(${i-1})">السابق</button><button ${i===AGH.length-1?"disabled":""} onclick="agd(${i+1})">التالي</button></div>`,"ag")}
 function nws(){el(`<h2>أخبار الكنيسة</h2><div class="note">الأخبار المكتوب عليها "خبر تجريبي" أمثلة فقط وليست أحداثًا حقيقية.</div>`+NEWS.map((x,i)=>`<button class="tile" onclick="nwd(${i})"><span>${x.d}</span><b>${x.t}</b>${x.s?'<span class="tag">خبر تجريبي</span>':""}</button>`).join(""),"news")}
-function nwd(i){const x=NEWS[i];el(`${back("nws()","الأخبار")}<h2>${x.t}</h2><p class="sub">${x.d}</p>${x.s?'<div class="note">خبر تجريبي - يستبدل بخبر حقيقي معتمد.</div>':""}${x.img?`<img src="${x.img}" alt="" style="width:100%;border-radius:16px;margin:10px 0;display:block">`:""}<div class="txt"><p>${x.b}</p></div><div class="nav"><button ${i===0?"disabled":""} onclick="nwd(${i-1})">الأحدث</button><button ${i===NEWS.length-1?"disabled":""} onclick="nwd(${i+1})">الأقدم</button></div>`,"news")}
+function nwd(i){const x=NEWS[i];el(`${back("nws()","الأخبار")}<h2>${x.t}</h2><p class="sub">${x.d}</p>${x.s?'<div class="note">خبر تجريبي - يستبدل بخبر حقيقي معتمد.</div>':""}${x.img?`<img src="${x.img}" alt="" style="width:100%;border-radius:16px;margin:10px 0;display:block">`:""}<div class="txt"><p>${x.b}</p></div>${window.__NEW?`<button class="shr" onclick="shn(${i})">مشاركة الخبر</button>`:""}<div class="nav"><button ${i===0?"disabled":""} onclick="nwd(${i-1})">الأحدث</button><button ${i===NEWS.length-1?"disabled":""} onclick="nwd(${i+1})">الأقدم</button></div>`,"news")}
 function lst(k){const s=SEC[k];const o=OUT[k];
 if(o){el(`<h2>${s.t}</h2><div class="note">${OUTN}</div><p class="sub">${o.n}</p>${o.groups.map(g=>`<h3 class="gh">${g.h}</h3><ul class="list">${g.items.map(x=>`<li class="lk"><div><strong>${x[0]}</strong><small>${x[1]}</small></div></li>`).join("")}</ul>${g.note?`<p class="sub">${g.note}</p>`:""}`).join("")}`,k);return}
 el(`<h2>${s.t}</h2><div class="note">عرض تجريبي: الأقسام والترتيب للتجربة فقط، والنصوص تجريبية وتستبدل بالنص المعتمد من الكنيسة.</div><ul class="list">${s.items.map((x,n)=>`<li class="lk" onclick="det('${k}',${n})"><span class="n">${n+1}</span><div><strong>${x}</strong><small>${PH}</small></div></li>`).join("")}</ul>`,k)}
@@ -123,3 +123,22 @@ document.addEventListener("contextmenu",e=>{const t=e.target&&e.target.closest?e
 
 /* core fallback: verse card on top even if extras10.js fails to load */
 {const _hc=home;home=function(){_hc();if(window.__x10)return;const b=document.getElementById("body");if(!b)return;const v=b.querySelector(".tile.vod");if(v)b.prepend(v)}}
+
+/* share a news item (v21+): system share sheet with the flyer when possible, else copy the text */
+function shn(i){var x=NEWS[i]||{};var b=String(x.b||"").replace(/<br\s*\/?>/gi,"\n").replace(/<[^>]+>/g,"");var t=(x.t||"")+"\n"+(x.d||"")+"\n\n"+b;
+function note(m){try{var d=document.createElement("div");d.textContent=m;d.style.cssText="position:fixed;left:50%;bottom:28px;transform:translateX(-50%);z-index:999;background:#3B2A20;color:#fff;padding:11px 18px;border-radius:999px;font-size:14px;font-family:inherit;direction:rtl";document.body.appendChild(d);setTimeout(function(){try{d.remove()}catch(e){}},2600)}catch(e){}}
+try{if(window.NativePh&&typeof window.NativePh.shareText==="function"){window.NativePh.shareText(t);return}}catch(e){}
+if(navigator.share){
+  var st=function(){try{navigator.share({text:t,title:x.t||""}).catch(function(){})}catch(e){}};
+  if(x.img&&navigator.canShare){
+    fetch(x.img).then(function(r){return r.blob()}).then(function(bl){
+      var f;try{f=new File([bl],"news.jpg",{type:bl.type||"image/jpeg"})}catch(e){return st()}
+      if(navigator.canShare&&navigator.canShare({files:[f]})){return navigator.share({text:t,files:[f]}).catch(function(){st()})}
+      st();
+    }).catch(st);
+    return;
+  }
+  st();return;
+}
+try{navigator.clipboard.writeText(t);note("الخبر اتنسخ، الصقه في واتساب")}catch(e){note("المشاركة مش متاحة هنا")}
+}

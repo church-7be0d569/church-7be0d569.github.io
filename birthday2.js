@@ -682,6 +682,26 @@
       } catch (err) {}
     });
   })();
+  (function bdTrialBtn() {
+    var box = document.getElementById('bdRowsBox');
+    if (!box || document.getElementById('bdrewBtn')) return;
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.id = 'bdrewBtn';
+    b.style.cssText = 'display:block;width:100%;margin:10px 0 4px;padding:11px 14px;border-radius:12px;border:1px solid #8a6a4a;background:#fff;color:#3B2A20;font:inherit;font-size:14px;cursor:pointer';
+    function lab() { try { b.textContent = localStorage.getItem('bdrew_test') === '1' ? 'تجربة المكافأة: مفعّلة (اضغط للإيقاف)' : 'تجربة المكافأة: متوقفة (اضغط للتشغيل)'; } catch (e) {} }
+    b.addEventListener('click', function (e) {
+      e.stopPropagation();
+      try {
+        if (localStorage.getItem('bdrew_test') === '1') { localStorage.removeItem('bdrew_test'); lab(); }
+        else { localStorage.setItem('bdrew_test', '1'); state.edits = 0; write(state); lab(); }
+      } catch (err) { lab(); }
+      try { toast('اتغيرت حالة التجربة، جاري إعادة التشغيل'); } catch (err) {}
+      setTimeout(function () { try { location.reload(); } catch (e) {} }, 800);
+    });
+    lab();
+    box.appendChild(b);
+  })();
   (function bdDateErr() {
     var d = $('bdDay'); if (!d) return;
     var p = document.createElement('p'); p.className = 'err'; p.id = 'bdDateErr';
