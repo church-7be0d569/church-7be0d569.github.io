@@ -100,9 +100,46 @@
     document.body.appendChild(big);
   }
 
+  var CHURCH = 'كنيسة مارجرجس';
+
+  function wrapLines(ctx, text, maxW) {
+    var out = [], paras = String(text || '').split('\n');
+    for (var p = 0; p < paras.length; p++) {
+      var words = paras[p].split(/\s+/).filter(Boolean), line = '';
+      for (var w = 0; w < words.length; w++) {
+        var t = line ? line + ' ' + words[w] : words[w];
+        if (ctx.measureText(t).width > maxW && line) { out.push(line); line = words[w]; } else line = t;
+      }
+      out.push(line);
+    }
+    return out;
+  }
+
+  function composeImage(im, it) {
+    var W = Math.min(im.naturalWidth || 1080, 1080), sc = W / (im.naturalWidth || W), H = Math.round((im.naturalHeight || W) * sc);
+    var pad = Math.round(W * 0.05), fs = Math.max(22, Math.round(W * 0.04));
+    var c = document.createElement('canvas'), x = c.getContext('2d');
+    c.width = W; c.height = H;
+    x.font = '700 ' + fs + 'px sans-serif';
+    var body = (it.title ? it.title + '\n' : '') + (it.body || '');
+    var lines = wrapLines(x, body, W - 2 * pad);
+    var lh = Math.round(fs * 1.55), band = pad + lines.length * lh + pad + Math.round(fs * 1.4) + pad;
+    c.height = H + band;
+    x.fillStyle = '#fdf8f0'; x.fillRect(0, 0, W, c.height);
+    x.drawImage(im, 0, 0, W, H);
+    x.fillStyle = '#3b2a26'; x.textAlign = 'center'; x.direction = 'rtl';
+    x.font = '700 ' + fs + 'px sans-serif';
+    var y = H + pad + fs;
+    for (var i = 0; i < lines.length; i++) { x.fillText(lines[i], W / 2, y); y += lh; }
+    x.fillStyle = '#6b1f2a'; x.fillRect(pad, y - Math.round(fs * 0.5), W - 2 * pad, 2);
+    x.font = '700 ' + Math.round(fs * 0.9) + 'px sans-serif';
+    x.fillText(CHURCH, W / 2, y + Math.round(fs * 1.2));
+    return c.toDataURL('image/png').split(',')[1];
+  }
+
   function shareItem(it, btn) {
     if (!it) return;
-    var text = (it.title ? it.title + '\n' : '') + (it.body || '');
+    var text = (it.title ? it.title + '\n' : '') + (it.body || '') + '\n\n' + CHURCH;
     function plain() {
       try {
         if (window.Native && Native.shareText) { Native.shareText(text); return; }
@@ -114,12 +151,7 @@
       try {
         var im = new Image();
         im.onload = function () {
-          try {
-            var c = document.createElement('canvas');
-            c.width = im.naturalWidth; c.height = im.naturalHeight;
-            c.getContext('2d').drawImage(im, 0, 0);
-            Native.shareImage(c.toDataURL('image/png').split(',')[1], text);
-          } catch (e) { plain(); }
+          try { Native.shareImage(composeImage(im, it), text); } catch (e) { plain(); }
         };
         im.onerror = plain;
         im.crossOrigin = 'anonymous';
