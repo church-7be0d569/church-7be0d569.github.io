@@ -67,10 +67,23 @@
     b.textContent = n > 99 ? '99+' : String(n);
   }
 
-  function open() {
+  function open(ex) {
     css();
     if (document.getElementById('nt-ov')) return;
     var items = (list || []).slice().sort(function (a, b) { return (b.id || 0) - (a.id || 0); });
+    if (ex && typeof ex === 'object' && (ex.t || ex.b)) {
+      var found = null;
+      for (var k = 0; k < items.length; k++) {
+        if ((items[k].title || '') === (ex.t || '') && (items[k].body || '') === (ex.b || '')) { found = items[k]; break; }
+      }
+      if (found) {
+        items.splice(items.indexOf(found), 1);
+        if (!found.image && ex.i) found.image = ex.i;
+        items.unshift(found);
+      } else {
+        items.unshift({ id: 0, ts: new Date().toISOString(), kind: 'update', title: ex.t || '', body: ex.b || '', image: ex.i || '' });
+      }
+    }
     var s = seen();
     var html = '<div class="nt-ov" id="nt-ov"><div class="nt-box">'
       + '<div class="nt-h"><b>الإشعارات</b><button class="nt-x" id="nt-x">إغلاق</button></div>';
@@ -94,7 +107,8 @@
     document.body.appendChild(ov);
     ov.querySelector('#nt-x').onclick = function () { ov.remove(); };
     ov.addEventListener('click', function (e) { if (e.target === ov) ov.remove(); });
-    var top = items.length ? (items[0].id || 0) : 0;
+    var top = 0;
+    for (var q = 0; q < items.length; q++) { if ((items[q].id || 0) > top) top = items[q].id || 0; }
     if (top > s) markSeen(top);
     var btn = document.getElementById('nt-bell');
     if (btn) paintBadge(btn);
@@ -130,6 +144,25 @@
   }
 
   window.Notif = { open: open, load: load, count: unreadCount };
+
+  try {
+    var _st = window.settings;
+    if (typeof _st === 'function') {
+      window.settings = function () {
+        _st.apply(this, arguments);
+        try {
+          var b = document.getElementById('body');
+          if (!b || !window.Native || !Native.token || b.querySelector('.nt-tok')) return;
+          var tk = Native.token();
+          var d = document.createElement('div');
+          d.className = 'sub nt-tok';
+          d.style.cssText = 'margin:10px 0;font-size:11px;opacity:.7;word-break:break-all;direction:ltr;user-select:all';
+          d.textContent = 'device id: ' + (tk || 'not ready, reopen the app');
+          b.appendChild(d);
+        } catch (e) {}
+      };
+    }
+  } catch (e) {}
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', load);
   else load();
