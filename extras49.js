@@ -81,3 +81,14 @@ document.getElementById("body").insertAdjacentHTML("beforeend",'<div id="qrcard"
 
 /* drawer: life map + podcast under المزيد */
 try{var _b49=bar;bar=function(){var s=_b49.apply(this,arguments);try{return s.replace(/(<h4 class="ah[^"]*" onclick="acc43\(this\)">المزيد<\/h4><div class="acc[^"]*">[\s\S]*?)(<\/div>)/,function(m,a,c){return a+'<button class="di" onclick="dr(0);lmMain();scrollTo(0,0)">خريطة الحياة</button><button class="di" onclick="dr(0);podMain();scrollTo(0,0)">تأمل اليوم</button>'+c})}catch(e){return s}}}catch(e){}
+
+/* meetings v2: robust, observer-driven (survives re-render and diacritic spans) */
+(function(){var tm=0;
+function ap(){try{le(function(d){if(!d||!d.length)return;var b=document.getElementById("body");if(!b||b.querySelector(".evh"))return;
+var hd=null;[].forEach.call(b.querySelectorAll("*"),function(e){if(!e.children.length&&nd(e.textContent).indexOf("الاجتماعات والخدمات")>=0&&!hd)hd=e});if(!hd)return;
+var c=hd,m0=nd(d[0].m);while(c.parentNode&&c.parentNode!==b&&nd(c.textContent).indexOf(m0)<0)c=c.parentNode;
+d.forEach(function(x,i){var m=nd(x.m);var all=[].slice.call(c.querySelectorAll("*")).filter(function(e){var t=nd(e.textContent);return t.indexOf(m)===0&&t.length<=m.length+12&&!e.getAttribute("data-ev")});
+all.forEach(function(e){if([].some.call(e.querySelectorAll("*"),function(k){var t=nd(k.textContent);return t.indexOf(m)===0&&t.length<=m.length+12}))return;e.setAttribute("data-ev","1");e.style.cssText+=";text-decoration:underline;cursor:pointer";e.setAttribute("role","button");e.onclick=function(){evOpen(i)};if(!e.querySelector(".evb"))e.insertAdjacentHTML("beforeend",' <span class="evb" style="display:inline-block;background:#c9a227;color:#3a1c0a;border-radius:999px;padding:1px 10px;font-size:13px;font-weight:700;text-decoration:none">حدث جديد</span>')})});
+if(!b.querySelector(".evh"))c.insertAdjacentHTML("afterend",'<div class="note evh" style="margin:8px 4px">اضغط لمعرفة الأحداث الاجتماع الخاص بك إن وجدت أحداث</div>')})}catch(e){}}
+try{new MutationObserver(function(){clearTimeout(tm);tm=setTimeout(ap,40)}).observe(document.getElementById("app")||document.body,{childList:true,subtree:true});setTimeout(ap,300)}catch(e){}
+})();
