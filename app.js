@@ -1,3 +1,8 @@
+/* عدّاد الأجهزة: معرّف عشوائي مجهول لكل جهاز، يُرسل عند فتح التطبيق */
+(function(){try{var k='dev_id_v1';var id='';try{id=localStorage.getItem(k)||''}catch(e){}
+if(!/^[0-9a-f-]{20,64}$/i.test(id)){if(window.crypto&&crypto.randomUUID){id=crypto.randomUUID()}else{var h='';for(var i=0;i<24;i++){h+='0123456789abcdef'[Math.floor(Math.random()*16)]}id=h+Date.now().toString(16)}
+try{localStorage.setItem(k,id)}catch(e){}}
+fetch('https://church-push.parish-7be0d569.workers.dev/dev/ping',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({id:id}),keepalive:true}).catch(function(){})}catch(e){}})();
 function schedCards(){return SCHED.map(c=>`<div class="tile mass"><b>${c.t}</b>${c.rows?`<table class="sch">${c.rows.map(r=>`<tr>${r.map(x=>`<td>${x}</td>`).join("")}</tr>`).join("")}</table>`:""}${c.note?`<span class="tag">${c.note}</span>`:""}</div>`).join("")}
 const app=document.getElementById("app");
 let tab="nt",cur="home";
