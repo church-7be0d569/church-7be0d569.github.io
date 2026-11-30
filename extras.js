@@ -15,6 +15,9 @@ d.dataset.th=dark?"dark":"light";d.dataset.ac=ac;d.style.setProperty("--z",z);
 const m=document.querySelector('meta[name=theme-color]');if(m)m.content=dark?"#1d1614":"#3b2a26"}
 applyLook();
 function setTh(v){SW("th",v);applyLook();settings()}
+function shareFont(){try{return localStorage.getItem("app_font_share_v1")||""}catch(e){return""}}
+function setFontApp(f){try{if(window.APPFONTS)APPFONTS.set(f)}catch(e){}settings()}
+function setFontShare(f){try{f?localStorage.setItem("app_font_share_v1",f):localStorage.removeItem("app_font_share_v1")}catch(e){}settings()}
 function setAc(v){SW("ac",v);applyLook();settings()}
 function setFz(v){v=Math.max(.85,Math.min(1.5,Math.round(v*100)/100));SW("fz",v);applyLook();settings()}
 function settings(){const th=SG("th","light"),ac=SG("ac","brown"),z=SG("fz",1);
@@ -22,7 +25,9 @@ el(`${back("home()","الرئيسية")}<h2>الإعدادات</h2>
 <h3>المظهر</h3><div class="seg">${[["light","فاتح"],["dark","داكن"],["auto","تلقائي"]].map(x=>`<button class="${th===x[0]?"on":""}" onclick="setTh('${x[0]}')">${x[1]}</button>`).join("")}</div>
 <h3>اللون</h3><div class="seg">${ACC.map(x=>`<button class="${ac===x[0]?"on":""}" onclick="setAc('${x[0]}')">${x[1]}</button>`).join("")}</div>
 <h3>حجم الخط</h3><div class="seg"><button onclick="setFz(${z}-.1)">أصغر  −</button><button onclick="setFz(1)">${AR(Math.round(z*100))}٪</button><button onclick="setFz(${z}+.1)">أكبر  +</button></div>
-<div class="note" style="background:transparent">مثال: في البدء خلق الله السماوات والأرض.</div>
+<h3>خط التطبيق</h3><div class="seg">${[["","الافتراضي"],["CairoApp","القاهرة"],["AmiriApp","أميري"],["NaskhApp","النسخ"]].map(x=>`<button class="${(window.APPFONTS?APPFONTS.current():"")===x[0]?"on":""}" style="${x[0]?"font-family:'"+x[0]+"'":""}" onclick="setFontApp('${x[0]}')">${x[1]}</button>`).join("")}</div>
+<h3>خط صورة المشاركة</h3><div class="seg">${[["","نفس خط التطبيق"],["CairoApp","القاهرة"],["AmiriApp","أميري"],["NaskhApp","النسخ"]].map(x=>`<button class="${shareFont()===x[0]?"on":""}" style="${x[0]?"font-family:'"+x[0]+"'":""}" onclick="setFontShare('${x[0]}')">${x[1]}</button>`).join("")}</div>
+<div class="note" style="background:transparent;${shareFont()?"font-family:'"+shareFont()+"'":""}">مثال المشاركة: في البدء خلق الله السماوات والأرض.</div>
 <h3>التذكيرات</h3>${remUI()}`,"settings")}
 
 /* ---------- bookmarks ---------- */
@@ -46,10 +51,11 @@ b.innerHTML='<h3 style="margin:0 0 10px">اختر شكل الصورة</h3><div s
 o.appendChild(b);document.body.appendChild(o);o.onclick=e=>{if(e.target===o)o.remove()};b.querySelector("#shcx").onclick=()=>o.remove();
 b.querySelectorAll("button[data-n]").forEach(x=>x.onclick=()=>{o.remove();makeImg(t,r,+x.dataset.n)})}
 function shV(i,c,k){let t=BC(i,c)[k];const e=document.getElementById("v"+k);if(e){const d=e.textContent.replace(/[★☆⭐]/g,"").replace(/^\s*[\d\u0660-\u0669]+\s*/,"").trim();if(d)t=d}const r=refTxt(i,c+1,k+1);shChoose(t,r)}
-function makeImg(t,r,sn){t=String(t).replace(/[★☆⭐]/g,"").replace(/\s+/g," ").trim();const S=SHS[sn||0];const W=1080,H=1350,cv=document.createElement("canvas");cv.width=W;cv.height=H;const x=cv.getContext("2d");
+function makeImg(t,r,sn){const sf=shareFont();if(sf&&window.document&&document.fonts&&document.fonts.load){try{Promise.all([document.fonts.load('40px "'+sf+'"',String(t).slice(0,60)),document.fonts.load('700 46px "'+sf+'"',String(r))]).catch(()=>0).then(()=>_makeImgD(t,r,sn,sf))}catch(e){_makeImgD(t,r,sn,sf)}return}_makeImgD(t,r,sn,sf)}
+function _makeImgD(t,r,sn,sf){t=String(t).replace(/[★☆⭐]/g,"").replace(/\s+/g," ").trim();const S=SHS[sn||0];const W=1080,H=1350,cv=document.createElement("canvas");cv.width=W;cv.height=H;const x=cv.getContext("2d");
 const g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,S[0]);g.addColorStop(1,S[1]);x.fillStyle=g;x.fillRect(0,0,W,H);
 x.strokeStyle=S[2];x.lineWidth=6;x.strokeRect(40,40,W-80,H-80);x.lineWidth=2;x.strokeRect(58,58,W-116,H-116);
-const F='"Noto Naskh Arabic","Droid Arabic Naskh","Traditional Arabic",Tahoma,Arial,sans-serif';x.direction="rtl";x.textAlign="center";
+const F=(sf?'"'+sf+'",':'')+'"Noto Naskh Arabic","Droid Arabic Naskh","Traditional Arabic",Tahoma,Arial,sans-serif';x.direction="rtl";x.textAlign="center";
 x.fillStyle=S[2];x.font="bold 120px "+F;x.fillText("✝",W/2,210);
 let fs=64,lines;const maxW=W-260,maxH=700;
 for(;fs>=30;fs-=2){x.font=fs+"px "+F;lines=[];let cur="";for(const w of t.split(/\s+/)){const tt=cur?cur+" "+w:w;if(x.measureText(tt).width>maxW&&cur){lines.push(cur);cur=w}else cur=tt}lines.push(cur);if(lines.length*fs*1.75<=maxH)break}
