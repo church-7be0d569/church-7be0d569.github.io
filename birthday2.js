@@ -11,7 +11,7 @@
 
   function read() { try { var r = localStorage.getItem(KEY); return r ? JSON.parse(r) : null; } catch (e) { return null; } }
   function write(o) { try { localStorage.setItem(KEY, JSON.stringify(o)); } catch (e) {} }
-  var state = read() || { name: '', birth: '', voice: '', lastCelebrated: '' };
+  var state = read() || { name: '', birth: '', voice: '', lastCelebrated: '', edits: 0, rewardYear: '' };
   var pendingGender = '';
 
   function todayKey() {
@@ -68,6 +68,7 @@
     setPickers(state.birth);
     pendingGender = state.voice || '';
     paintGender();
+    var _de = $('bdDateErr'); if (_de) _de.classList.remove('on');
     $('bdSheetWrap').classList.add('on');
     updateSaveState();
   }
@@ -109,16 +110,59 @@
     paintGender(); updateSaveState();
   });
 
+  /* ---- TRIAL FLAG: the reward and the date rule stay off until Peter approves.
+     Turn on for one phone by opening the site once with ?bdrew=1 (and off with ?bdrew=0).
+     When he approves, delete the rewardTestOn() checks and gate on window.__NEW instead. ---- */
+  function rewardTestOn() {
+    try {
+      var q = String((window.location && window.location.search) || '');
+      if (/(^|[?&])bdrew=0(&|$)/.test(q)) { localStorage.removeItem('bdrew_test'); return false; }
+      if (/(^|[?&])bdrew=1(&|$)/.test(q)) { localStorage.setItem('bdrew_test', '1'); return true; }
+      return localStorage.getItem('bdrew_test') === '1';
+    } catch (e) { return false; }
+  }
+
+  /* ---- the birthday date is written once and may be changed once ---- */
+  function canSetBirth(prev, next) {
+    if (!prev) return true;                       /* first time */
+    if (prev === next) return true;               /* nothing changed */
+    return (state.edits || 0) < 1;                /* exactly one change allowed */
+  }
+
+  /* ---- birthday points: 10 once per calendar year, stamped by year ---- */
+  function giveReward() {
+    try {
+      if (!complete() || !isBirthdayToday(state.birth)) return false;
+      var y = String(new Date().getFullYear());
+      if (String(state.rewardYear || '') === y) return false;
+      var p = parseInt(localStorage.getItem('wq_pts') || '0', 10);
+      if (!isFinite(p)) p = 0;
+      localStorage.setItem('wq_pts', String(p + 10));
+      state.rewardYear = y;
+      write(state);
+      try { if (window.v44upd) v44upd(); } catch (e) {}
+      toast('كل سنة وأنت طيب! اتضافت ١٠ نقاط لرصيدك');
+      return true;
+    } catch (e) { return false; }
+  }
+
   $('bdSave').addEventListener('click', function () {
     var d = $('bdDay').value, m = $('bdMonth').value, y = $('bdYear').value;
     var name = ($('bdName').value || '').trim();
     var yearOk = !!y && +y >= 1900 && +y <= new Date().getFullYear();
     if (!nameOk(name) || !d || !m || !yearOk || !pendingGender) { updateSaveState(); return; }
+    var nb = y + '-' + m + '-' + d;
+    var changed = !!state.birth && nb !== state.birth;
+    if (rewardTestOn() && !canSetBirth(state.birth, nb)) {
+      var _e = $('bdDateErr'); if (_e) _e.classList.add('on');
+      return;
+    }
+    if (changed) state.edits = (state.edits || 0) + 1;
     state.name = name;
-    state.birth = y + '-' + m + '-' + d;
+    state.birth = nb;
     state.voice = pendingGender;
     write(state); closeSheet(); refreshRows();
-    if (isBirthdayToday(state.birth)) celebrate(true);
+    if (isBirthdayToday(state.birth)) { if (rewardTestOn()) giveReward(); celebrate(true); }
   });
 
   $('bdSheetWrap').addEventListener('click', function (e) { if (e.target === $('bdSheetWrap') && complete()) closeSheet(); });
@@ -620,7 +664,15 @@
     refreshRows();
   }
   try { var _st = settings; settings = function () { _st.apply(this, arguments); try { rows(); } catch (e) {} }; } catch (e) {}
+  (function bdDateErr() {
+    var d = $('bdDay'); if (!d) return;
+    var p = document.createElement('p'); p.className = 'err'; p.id = 'bdDateErr';
+    p.textContent = 'تاريخ الميلاد بيتغير مرة واحدة بس.';
+    var row = d.closest ? d.closest('.dateRow') : null;
+    if (row && row.parentNode) row.parentNode.insertBefore(p, row.nextSibling); else if (d.parentNode) d.parentNode.appendChild(p);
+  })();
   function start() {
+    if (rewardTestOn()) giveReward();
     if (isBirthdayToday(state.birth) && complete() && state.lastCelebrated !== todayKey()) { celebrate(true); }
     else if (!complete()) { openSheet(); }
   }
