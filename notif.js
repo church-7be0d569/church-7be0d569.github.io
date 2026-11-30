@@ -105,7 +105,13 @@
   function wrapLines(ctx, text, maxW) {
     var out = [], paras = String(text || '').split('\n');
     for (var p = 0; p < paras.length; p++) {
-      var words = paras[p].split(/\s+/).filter(Boolean), line = '';
+      var raw = paras[p].split(/\s+/).filter(Boolean), words = [], gi;
+      for (gi = 0; gi < raw.length; gi++) {
+        var g = raw[gi];
+        while (g.indexOf('(') >= 0 && g.indexOf(')') < 0 && gi + 1 < raw.length) { gi++; g += ' ' + raw[gi]; }
+        words.push(g);
+      }
+      var line = '';
       for (var w = 0; w < words.length; w++) {
         var t = line ? line + ' ' + words[w] : words[w];
         if (ctx.measureText(t).width > maxW && line) { out.push(line); line = words[w]; } else line = t;
@@ -122,6 +128,7 @@
     c.width = W; c.height = H;
     x.font = '700 ' + fs + 'px sans-serif';
     var body = (it.title ? it.title + '\n' : '') + (it.body || '');
+    body = body.replace(/\s*(\([^()]*\))\s*$/, '\n$1');
     var lines = wrapLines(x, body, W - 2 * pad);
     var lh = Math.round(fs * 1.55);
     var chFs = Math.round(fs * 0.82), chLh = Math.round(chFs * 1.35);
