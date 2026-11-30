@@ -7,7 +7,7 @@
   var _c = {}; var $ = function (id) { var e = document.getElementById(id); if (e) { _c[id] = e; return e; } return _c[id] || null; };
   var audio = null;
 
-  try { localStorage.removeItem(OLD_KEY); } catch (e) {}
+  try { localStorage.removeItem(OLD_KEY); localStorage.removeItem('bdrew_test'); } catch (e) {}
 
   function read() { try { var r = localStorage.getItem(KEY); return r ? JSON.parse(r) : null; } catch (e) { return null; } }
   function write(o) { try { localStorage.setItem(KEY, JSON.stringify(o)); } catch (e) {} }
@@ -61,11 +61,19 @@
   }
 
   /* ---- sheet ---- */
+  function isLocked() { return !!state.birth && (state.edits || 0) >= 1; }
+  function applyLock() {
+    var lk = isLocked();
+    ['bdDay', 'bdMonth', 'bdYear'].forEach(function (id) { var e = $(id); if (e) e.disabled = lk; });
+    var h = $('bdLockHint');
+    if (h) h.textContent = lk ? 'تاريخ ميلادك اتثبّت ومينفعش يتغير تاني.' : (state.birth ? 'تقدر تغيّر تاريخ الميلاد مرة واحدة بس، وبعدها بيتثبّت.' : 'اختار تاريخ ميلادك بحرص: تقدر تغيّره مرة واحدة بس.');
+  }
   function openSheet() {
     $('bdName').value = state.name || '';
     $('bdName').classList.remove('bad');
     $('bdNameErr').classList.remove('on');
     setPickers(state.birth);
+    applyLock();
     pendingGender = state.voice || '';
     paintGender();
     var _de = $('bdDateErr'); if (_de) _de.classList.remove('on');
@@ -110,18 +118,6 @@
     paintGender(); updateSaveState();
   });
 
-  /* ---- TRIAL FLAG: the reward and the date rule stay off until Peter approves.
-     Turn on for one phone by opening the site once with ?bdrew=1 (and off with ?bdrew=0).
-     When he approves, delete the rewardTestOn() checks and gate on window.__NEW instead. ---- */
-  function rewardTestOn() {
-    try {
-      var q = String((window.location && window.location.search) || '');
-      if (/(^|[?&])bdrew=0(&|$)/.test(q)) { localStorage.removeItem('bdrew_test'); return false; }
-      if (/(^|[?&])bdrew=1(&|$)/.test(q)) { localStorage.setItem('bdrew_test', '1'); return true; }
-      return localStorage.getItem('bdrew_test') === '1';
-    } catch (e) { return false; }
-  }
-
   /* ---- the birthday date is written once and may be changed once ---- */
   function canSetBirth(prev, next) {
     if (!prev) return true;                       /* first time */
@@ -153,7 +149,7 @@
     if (!nameOk(name) || !d || !m || !yearOk || !pendingGender) { updateSaveState(); return; }
     var nb = y + '-' + m + '-' + d;
     var changed = !!state.birth && nb !== state.birth;
-    if (rewardTestOn() && !canSetBirth(state.birth, nb)) {
+    if (!canSetBirth(state.birth, nb)) {
       var _e = $('bdDateErr'); if (_e) _e.classList.add('on');
       return;
     }
@@ -162,7 +158,7 @@
     state.birth = nb;
     state.voice = pendingGender;
     write(state); closeSheet(); refreshRows();
-    if (isBirthdayToday(state.birth)) { if (rewardTestOn()) giveReward(); celebrate(true); }
+    if (isBirthdayToday(state.birth)) { giveReward(); celebrate(true); }
   });
 
   $('bdSheetWrap').addEventListener('click', function (e) { if (e.target === $('bdSheetWrap') && complete()) closeSheet(); });
@@ -664,53 +660,16 @@
     refreshRows();
   }
   try { var _st = settings; settings = function () { _st.apply(this, arguments); try { rows(); } catch (e) {} }; } catch (e) {}
-  (function bdTrialTap() {
-    var box = document.getElementById('bdRowsBox');
-    if (!box) return;
-    var n = 0, t = 0;
-    box.addEventListener('click', function (e) {
-      var now = Date.now();
-      if (now - t > 2500) n = 0;
-      t = now; n++;
-      if (n < 5) return;
-      n = 0;
-      try {
-        var on = localStorage.getItem('bdrew_test') === '1';
-        if (on) { localStorage.removeItem('bdrew_test'); toast('وضع التجربة اتقفل'); }
-        else { localStorage.setItem('bdrew_test', '1'); toast('وضع التجربة اتفعل'); }
-        state.edits = 0; write(state);
-      } catch (err) {}
-    });
-  })();
-  (function bdTrialBtn() {
-    var box = document.getElementById('bdRowsBox');
-    if (!box || document.getElementById('bdrewBtn')) return;
-    var b = document.createElement('button');
-    b.type = 'button';
-    b.id = 'bdrewBtn';
-    b.style.cssText = 'display:block;width:100%;margin:10px 0 4px;padding:11px 14px;border-radius:12px;border:1px solid #8a6a4a;background:#fff;color:#3B2A20;font:inherit;font-size:14px;cursor:pointer';
-    function lab() { try { b.textContent = localStorage.getItem('bdrew_test') === '1' ? 'تجربة المكافأة: مفعّلة (اضغط للإيقاف)' : 'تجربة المكافأة: متوقفة (اضغط للتشغيل)'; } catch (e) {} }
-    b.addEventListener('click', function (e) {
-      e.stopPropagation();
-      try {
-        if (localStorage.getItem('bdrew_test') === '1') { localStorage.removeItem('bdrew_test'); lab(); }
-        else { localStorage.setItem('bdrew_test', '1'); state.edits = 0; write(state); lab(); }
-      } catch (err) { lab(); }
-      try { toast('اتغيرت حالة التجربة، جاري إعادة التشغيل'); } catch (err) {}
-      setTimeout(function () { try { location.reload(); } catch (e) {} }, 800);
-    });
-    lab();
-    box.appendChild(b);
-  })();
   (function bdDateErr() {
     var d = $('bdDay'); if (!d) return;
     var p = document.createElement('p'); p.className = 'err'; p.id = 'bdDateErr';
     p.textContent = 'تاريخ الميلاد بيتغير مرة واحدة بس.';
+    var hint = document.createElement('p'); hint.id = 'bdLockHint'; hint.style.cssText = 'font-size:13px;color:#8A7461;margin:6px 0';
     var row = d.closest ? d.closest('.dateRow') : null;
-    if (row && row.parentNode) row.parentNode.insertBefore(p, row.nextSibling); else if (d.parentNode) d.parentNode.appendChild(p);
+    if (row && row.parentNode) { row.parentNode.insertBefore(p, row.nextSibling); row.parentNode.insertBefore(hint, row.nextSibling); } else if (d.parentNode) { d.parentNode.appendChild(p); d.parentNode.appendChild(hint); }
   })();
   function start() {
-    if (rewardTestOn()) giveReward();
+    giveReward();
     if (isBirthdayToday(state.birth) && complete() && state.lastCelebrated !== todayKey()) { celebrate(true); }
     else if (!complete()) { openSheet(); }
   }
