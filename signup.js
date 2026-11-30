@@ -1,15 +1,15 @@
-/* signup.js - شاشة إنشاء حساب لتطبيق كنيسة مارجرجس
+/* signup.js v2 - تسجيل إجباري لتطبيق كنيسة مارجرجس
    أربعة حقول فقط: رقم الموبايل، الاسم، تاريخ الميلاد، النوع.
-   رقم الموبايل هو مفتاح الحساب.
-   الاستخدام: <script src="signup.js"></script> ثم Signup.open(); */
+   رقم الموبايل هو مفتاح الحساب. الشاشة تفتح تلقائياً ولا تُغلق
+   إلا بعد نجاح التسجيل، وتُحفظ علامة على الجهاز حتى لا تُسأل مرة أخرى. */
 (function () {
   var S = {};
   S.ENDPOINT = "https://church-push.parish-7be0d569.workers.dev/acct/create";
-  S.onDone = null;
+  S.KEY = "sg_acct_v1";
 
   var CSS = ''
-    + '.sg-ov{position:fixed;inset:0;background:rgba(30,20,16,.55);display:flex;align-items:flex-end;justify-content:center;z-index:99999;font-family:inherit}'
-    + '.sg-box{background:#fdf8f0;color:#3b2a26;width:100%;max-width:460px;border-radius:22px 22px 0 0;padding:18px 18px 22px;box-shadow:0 -8px 30px rgba(0,0,0,.25);direction:rtl;max-height:92vh;overflow:auto}'
+    + '.sg-ov{position:fixed;inset:0;background:rgba(30,20,16,.82);display:flex;align-items:center;justify-content:center;z-index:99999;font-family:inherit;padding:12px;box-sizing:border-box}'
+    + '.sg-box{background:#fdf8f0;color:#3b2a26;width:100%;max-width:460px;border-radius:22px;padding:20px 18px 22px;box-shadow:0 10px 40px rgba(0,0,0,.35);direction:rtl;max-height:94vh;overflow:auto}'
     + '.sg-h{font-size:19px;font-weight:700;text-align:center;margin:2px 0 4px}'
     + '.sg-sub{font-size:12.5px;opacity:.7;text-align:center;margin-bottom:14px;line-height:1.6}'
     + '.sg-l{font-size:13px;font-weight:600;margin:12px 0 5px;display:block}'
@@ -20,15 +20,13 @@
     + '.sg-opt.on{background:#c9a24b;border-color:#c9a24b;color:#2b1608;font-weight:700}'
     + '.sg-btn{width:100%;margin-top:18px;background:#c9a24b;color:#2b1608;border:0;border-radius:14px;padding:15px;font-size:16.5px;font-weight:700;font-family:inherit}'
     + '.sg-btn:disabled{opacity:.55}'
-    + '.sg-x{width:100%;margin-top:8px;background:transparent;color:#3b2a26;border:0;border-radius:14px;padding:12px;font-size:14px;font-family:inherit;opacity:.75}'
-    + '.sg-e{color:#b23b2e;font-size:12.5px;margin-top:5px;min-height:16px;line-height:1.5}'
-    + '.sg-ok{background:#eef7ee;border:1px solid #bcd9bc;border-radius:12px;padding:12px;font-size:13px;line-height:1.7;margin-top:14px;white-space:pre-wrap;word-break:break-word}';
+    + '.sg-e{color:#b23b2e;font-size:13px;margin-top:8px;min-height:18px;line-height:1.6}'
+    + '.sg-ok{background:#eef7ee;border:1px solid #bcd9bc;border-radius:12px;padding:14px;font-size:14px;line-height:1.7;margin-top:14px;text-align:center}';
 
   function el(html) { var d = document.createElement('div'); d.innerHTML = html.trim(); return d.firstChild; }
-
   function pad(n) { return (n < 10 ? '0' : '') + n; }
 
-  // Egyptian mobile: 11 digits starting 010/011/012/015. Accepts +20 and spaces.
+  // موبايل مصري: 11 رقم يبدأ 010/011/012/015. يقبل +20 والمسافات.
   function normPhone(v) {
     var d = String(v || '').replace(/[^\d]/g, '');
     if (d.indexOf('0020') === 0) d = d.slice(4);
@@ -48,8 +46,16 @@
     return a;
   }
 
+  function saved() {
+    try { return localStorage.getItem(S.KEY) || ''; } catch (e) { return ''; }
+  }
+  function save(phone) {
+    try { localStorage.setItem(S.KEY, phone || '1'); } catch (e) {}
+  }
+
   S.open = function (opts) {
     opts = opts || {};
+    if (document.getElementById('sg-ov')) return;
     if (!document.getElementById('sg-css')) {
       var st = document.createElement('style'); st.id = 'sg-css'; st.textContent = CSS;
       document.head.appendChild(st);
@@ -58,9 +64,9 @@
     var maxD = today.getFullYear() + '-' + pad(today.getMonth() + 1) + '-' + pad(today.getDate());
     var gender = '';
 
-    var ov = el('<div class="sg-ov"><div class="sg-box">'
+    var ov = el('<div class="sg-ov" id="sg-ov"><div class="sg-box">'
       + '<div class="sg-h">إنشاء حساب</div>'
-      + '<div class="sg-sub">أربعة حقول فقط: رقم الموبايل، الاسم، تاريخ الميلاد، النوع.<br>رقم الموبايل هو مفتاح الحساب.</div>'
+      + '<div class="sg-sub">أربعة حقول فقط: رقم الموبايل، الاسم، تاريخ الميلاد، النوع.<br>رقم الموبايل هو مفتاح الحساب، وبه تدخل التطبيق بعد كده.</div>'
       + '<label class="sg-l" for="sg-phone">رقم الموبايل</label>'
       + '<input class="sg-i" id="sg-phone" type="tel" inputmode="numeric" autocomplete="tel" placeholder="01xxxxxxxxx" maxlength="14">'
       + '<label class="sg-l" for="sg-name">الاسم</label>'
@@ -71,11 +77,13 @@
       + '<div class="sg-row"><div class="sg-opt" id="sg-m">ذكر</div><div class="sg-opt" id="sg-f">أنثى</div></div>'
       + '<div class="sg-e" id="sg-err"></div>'
       + '<button class="sg-btn" id="sg-send">إنشاء الحساب</button>'
-      + '<button class="sg-x" id="sg-cancel">إلغاء</button>'
       + '<div id="sg-res"></div>'
       + '</div></div>');
 
     document.body.appendChild(ov);
+    document.documentElement.style.overflow = 'hidden';
+    document.body.style.overflow = 'hidden';
+
     var $ = function (id) { return ov.querySelector('#' + id); };
     var err = $('sg-err'), res = $('sg-res'), btn = $('sg-send');
 
@@ -86,7 +94,6 @@
     }
     $('sg-m').onclick = function () { setG('male'); };
     $('sg-f').onclick = function () { setG('female'); };
-    $('sg-cancel').onclick = function () { ov.remove(); };
 
     function fail(msg) { err.textContent = msg; return null; }
 
@@ -104,38 +111,63 @@
       return { phone: phone, name: name, birth: birth, gender: gender };
     }
 
+    function finish(p) {
+      save(p.phone);
+      document.documentElement.style.overflow = '';
+      document.body.style.overflow = '';
+      res.innerHTML = '';
+      res.appendChild(el('<div class="sg-ok">تم إنشاء الحساب. أهلاً بيك في تطبيق الكنيسة.</div>'));
+      setTimeout(function () {
+        ov.style.transition = 'opacity .35s';
+        ov.style.opacity = '0';
+        setTimeout(function () { if (ov.parentNode) ov.remove(); }, 400);
+      }, 900);
+      if (S.onDone) S.onDone(p, true);
+    }
+
     btn.onclick = function () {
       var p = collect();
       if (!p) return;
       btn.disabled = true;
-      if (!S.ENDPOINT) {
-        res.innerHTML = '';
-        var box = el('<div class="sg-ok"></div>');
-        box.textContent = 'وضع التجربة (لا يُرسل شيء):\n' + JSON.stringify(p, null, 1);
-        res.appendChild(box);
-        btn.disabled = false;
-        if (S.onDone) S.onDone(p, null);
-        return;
-      }
+      btn.textContent = 'جاري التسجيل...';
+      err.textContent = '';
       fetch(S.ENDPOINT, {
         method: 'POST',
         headers: { 'content-type': 'application/json' },
         body: JSON.stringify(p)
       }).then(function (r) {
-        if (!r.ok) throw new Error('HTTP ' + r.status);
-        res.innerHTML = '';
-        res.appendChild(el('<div class="sg-ok">تم إنشاء الحساب. بارك الله فيك.</div>'));
-        setTimeout(function () { ov.remove(); }, 1200);
-        if (S.onDone) S.onDone(p, true);
+        return r.text().then(function (t) {
+          var j = null;
+          try { j = JSON.parse(t); } catch (e) {}
+          if (r.ok && (!j || j.ok || !j.err)) return finish(p);
+          var code = (j && (j.err || j.error)) || '';
+          if (/exist|dup|already|مسجل/i.test(String(code))) return finish(p);
+          throw new Error(code || ('HTTP ' + r.status));
+        });
       }).catch(function (e) {
-        fail('تعذّر إنشاء الحساب الآن. جرّب تاني بعد شوية.');
         btn.disabled = false;
-        if (S.onDone) S.onDone(p, false);
+        btn.textContent = 'حاول مرة أخرى';
+        var net = (typeof navigator !== 'undefined' && navigator.onLine === false);
+        fail(net
+          ? 'لا يوجد اتصال بالإنترنت. وصّل النت واضغط «حاول مرة أخرى».'
+          : 'تعذّر التسجيل الآن. تأكد من الاتصال واضغط «حاول مرة أخرى». لو المشكلة استمرت كلّم خدمة الكنيسة.');
       });
     };
 
-    setTimeout(function () { $('sg-phone').focus(); }, 60);
+    setTimeout(function () { $('sg-phone').focus(); }, 80);
+  };
+
+  // تشغيل تلقائي: لو الجهاز مش مسجّل، الشاشة تفتح لوحدها وتمنع استخدام التطبيق.
+  S.init = function () {
+    if (saved()) return false;
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', function () { S.open(); });
+    } else {
+      S.open();
+    }
+    return true;
   };
 
   window.Signup = S;
+  S.init();
 })();
