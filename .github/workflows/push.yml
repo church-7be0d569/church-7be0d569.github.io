@@ -16,6 +16,9 @@ on:
       body:
         description: "body"
         default: ""
+      image:
+        description: "image file name in the site (e.g. n1.jpg), optional"
+        default: ""
 jobs:
   send:
     runs-on: ubuntu-latest
@@ -28,6 +31,7 @@ jobs:
           KIND: ${{ github.event.inputs.kind }}
           TITLE: ${{ github.event.inputs.title }}
           BODY: ${{ github.event.inputs.body }}
+          IMAGE: ${{ github.event.inputs.image }}
         run: |
           pip install -q google-auth requests
           cat > p.py <<'PY'
@@ -35,10 +39,13 @@ jobs:
           import google.auth.transport.requests
           from google.oauth2 import service_account
           now = datetime.datetime.now(zoneinfo.ZoneInfo("Africa/Cairo"))
-          kind = "verse"; title = ""; body = ""
+          kind = "verse"; title = ""; body = ""; image = ""
           if os.environ["EVENT"] == "workflow_dispatch":
               kind = os.environ.get("KIND") or "update"
               title = os.environ.get("TITLE", ""); body = os.environ.get("BODY", "")
+              image = (os.environ.get("IMAGE") or "").strip()
+              if image and not image.startswith("https://church-7be0d569.github.io/"):
+                  image = "https://church-7be0d569.github.io/" + image.lstrip("/")
           elif now.hour != 10:
               print("not 8am in Cairo, skip"); raise SystemExit(0)
           if kind == "verse" and not body:
@@ -53,6 +60,8 @@ jobs:
               msg = {"message": {"topic": "all", "notification": {"title": title, "body": body}, "android": {"priority": "HIGH", "notification": {"channel_id": "alm_verse"}}}}
           else:
               msg = {"message": {"topic": "all", "data": {"kind": kind, "title": title, "body": body}, "android": {"priority": "HIGH"}}}
+              if image:
+                  msg["message"]["data"]["image"] = image
           r = urllib.request.Request("https://fcm.googleapis.com/v1/projects/church-georgios/messages:send", data=json.dumps(msg).encode(), headers={"Authorization": "Bearer " + cr.token, "Content-Type": "application/json"})
           print(urllib.request.urlopen(r).read().decode())
           tok = os.environ.get("GH", "")
@@ -73,9 +82,8 @@ jobs:
               items = cur.get("items") or []
               nid = (items[0].get("id", 0) + 1) if items else 1
               entry = {"id": nid, "ts": now.isoformat(), "kind": kind, "title": title, "body": body}
-              img = ""  # لو حبيت صورة: حط رابط الصورة هنا
-              if img:
-                  entry["image"] = img
+              if image and kind != "alarm":
+                  entry["image"] = image
               items.insert(0, entry)
               cur["items"] = items[:200]
               body_json = {"message": "log notification " + str(nid),
