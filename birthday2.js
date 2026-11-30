@@ -220,7 +220,7 @@
     return true;
   }
   var LIVE = { raf: 0, t0: 0, cv: null };
-  function liveOpts() { return { g: state.voice === 'f' ? 'f' : 'm', photo: state.photo || '', name: state.name || '' }; }
+  function liveOpts() { return { g: greetGender(), photo: state.photo || '', name: state.name || '' }; }
   function startLive() {
     try {
       var wrap = document.querySelector('#bdCelebrate .videoWrap'); if (!wrap) return;
@@ -242,9 +242,28 @@
     return k;
   }
   var NIDX = null;
+  function ensureIdx() {
+    return Promise.resolve(NIDX || fetch('bdn-index.json').then(function (r) { return r.ok ? r.json() : {}; }).catch(function () { return {}; })).then(function (ix) { NIDX = ix; return ix; });
+  }
+  function greetGender() {
+    try {
+      var ix = NIDX;
+      if (ix && ix.male && ix.female) {
+        var k = normName(state.name || '');
+        if (k) { var inM = !!ix.male[k], inF = !!ix.female[k]; if (inM && !inF) return 'm'; if (inF && !inM) return 'f'; }
+      }
+    } catch (e) {}
+    return state.voice === 'f' ? 'f' : 'm';
+  }
+  function greetText(withName) {
+    var f = greetGender() === 'f';
+    var s = f ? 'كل سنة وأنتِ طيبة' : 'كل سنة وأنت طيب';
+    if (withName && state.name) s += ' يا ' + state.name;
+    return s + (f ? '. النهاردة يوم ميلادك وكلنا فرحانين بيكِ. سنة حلوة مع يسوع' : '. النهاردة يوم ميلادك وكلنا فرحانين بيك. سنة حلوة مع يسوع');
+  }
   function nameFile() {
     return Promise.resolve(NIDX || fetch('bdn-index.json').then(function (r) { return r.ok ? r.json() : {}; }).catch(function () { return {}; })).then(function (ix) {
-      NIDX = ix; var m = ix[state.voice === 'f' ? 'female' : 'male'] || ix[state.voice === 'f' ? 'f' : 'm'] || {}; var kk = normName(state.name); if (m[kk]) return m[kk]; if (/^[a-z]+$/.test(kk)) { var fz = function (x) { return x.replace(/ph/g, 'f').replace(/[ck]/g, 'k').replace(/y/g, 'i').replace(/ee|ea/g, 'i').replace(/oo|ou/g, 'u').replace(/(.)\1+/g, '$1').replace(/h/g, ''); }; var F = m.__fz; if (!F) { F = {}; Object.keys(m).forEach(function (q) { if (/^[a-z]+$/.test(q) && !F[fz(q)]) F[fz(q)] = m[q]; }); try { Object.defineProperty(m, '__fz', { value: F }); } catch (e) {} } return F[fz(kk)] || null; } return null;
+      NIDX = ix; var gg = greetGender(); var m = ix[gg === 'f' ? 'female' : 'male'] || ix[gg === 'f' ? 'f' : 'm'] || {}; var kk = normName(state.name); if (m[kk]) return m[kk]; if (/^[a-z]+$/.test(kk)) { var fz = function (x) { return x.replace(/ph/g, 'f').replace(/[ck]/g, 'k').replace(/y/g, 'i').replace(/ee|ea/g, 'i').replace(/oo|ou/g, 'u').replace(/(.)\1+/g, '$1').replace(/h/g, ''); }; var F = m.__fz; if (!F) { F = {}; Object.keys(m).forEach(function (q) { if (/^[a-z]+$/.test(q) && !F[fz(q)]) F[fz(q)] = m[q]; }); try { Object.defineProperty(m, '__fz', { value: F }); } catch (e) {} } return F[fz(kk)] || null; } return null;
     });
   }
   var nameAudio = null;
@@ -252,10 +271,11 @@
     try {
       if (audio) { audio.pause(); audio = null; }
       if (nameAudio) { nameAudio.pause(); nameAudio = null; }
-      var g = new Audio(state.voice === 'f' ? 'birthday-female.mp3' : 'birthday-male.mp3'); audio = g;
+      var g = null;
       nameFile().then(function (fn) {
-        if (audio !== g) return;
-        if (!fn) { var p = g.play(); if (p && p.catch) p.catch(function () {}); return; }
+        if (audio) return;
+        g = new Audio(greetGender() === 'f' ? 'birthday-female.mp3?v=2' : 'birthday-male.mp3?v=2'); audio = g;
+        if (!fn) { var p0 = g.play(); if (p0 && p0.catch) p0.catch(function () {}); return; }
         var n = new Audio(fn); nameAudio = n;
         n.onended = function () { setTimeout(function () { if (audio === g) { var p2 = g.play(); if (p2 && p2.catch) p2.catch(function () {}); } }, 120); };
         n.onerror = function () { if (audio === g) { var p3 = g.play(); if (p3 && p3.catch) p3.catch(function () {}); } };
@@ -279,7 +299,7 @@
       var mime = mp4Mime(); var AC = window.AudioContext || window.webkitAudioContext;
       if (!mime || !AC || !HTMLCanvasElement.prototype.captureStream) return reject(new Error('unsupported'));
       var o = liveOpts(); var ctxA = new AC();
-      var vUrl = o.g === 'f' ? 'birthday-female.mp3' : 'birthday-male.mp3';
+      var vUrl = o.g === 'f' ? 'birthday-female.mp3?v=2' : 'birthday-male.mp3?v=2';
       var pending = [fetchBuf(vUrl)];
       pending.push(nameFile().then(function (fn) { return fn ? fetchBuf(fn).catch(function () { return null; }) : null; }));
       Promise.all(pending).then(function (bufs) {
@@ -336,7 +356,7 @@
 
   function applySkin() {
     try {
-      var f = state.voice === 'f';
+      var f = greetGender() === 'f';
       var wrap = document.querySelector('#bdCelebrate .videoWrap'); if (!wrap) return;
       var im = document.getElementById('bdPosterImg');
       if (!im) {
@@ -354,7 +374,8 @@
 
   function celebrate(isReal, nameOverride) {
     var name = nameOverride || state.name || '';
-    $('bdCelebName').textContent = name || (state.voice === 'f' ? 'كل سنة وأنتِ طيبة' : 'كل سنة وأنتَ طيب');
+    $('bdCelebName').textContent = name || greetText(false);
+    ensureIdx().then(function () { if (!name) $('bdCelebName').textContent = greetText(false); });
     $('bdVideoName').textContent = name;
     $('bdVideoName').parentNode.style.display = 'none';
     confetti(); refreshPhoto(); show('bdCelebrate'); prepCard();
@@ -496,7 +517,7 @@
       ctx.font = '700 34px ' + AR;
       ctx.fillText('النهاردة عيد ميلادك', W / 2, 244);
 
-      var name = state.name || (state.voice === 'f' ? 'كل سنة وأنتِ طيبة' : 'كل سنة وأنتَ طيب');
+      var name = state.name || greetText(false);
       var size = 76;
       ctx.font = '700 ' + size + 'px ' + AR;
       while (ctx.measureText(name).width > 900 && size > 40) {
@@ -560,7 +581,7 @@
     }
     var blob = cardBlob;
     if (window.Native && Native.shareImage && cardCv) {
-      try { Native.shareImage(cardCv.toDataURL('image/png').split(',')[1], state.name ? (state.voice === 'f' ? 'كل سنة وأنتِ طيبة يا ' : 'كل سنة وأنتَ طيب يا ') + state.name : (state.voice === 'f' ? 'كل سنة وأنتِ طيبة' : 'كل سنة وأنتَ طيب')); return; } catch (e) {}
+      try { Native.shareImage(cardCv.toDataURL('image/png').split(',')[1], state.name ? greetText(true) : greetText(false)); return; } catch (e) {}
     }
     var file = null;
     try { file = new File([blob], 'birthday-card.jpg', { type: 'image/jpeg' }); } catch (e) {}
