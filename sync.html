@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>اختبار تسجيل الدخول</title>
+<style>
+body{margin:0;font-family:sans-serif;background:#fdf9f4;color:#3b2a26}
+header{display:flex;align-items:center;gap:10px;background:#3b2a26;color:#fff;padding:12px}
+header img{width:36px;height:36px}
+header h1{font-size:16px;margin:0}
+main{max-width:420px;margin:0 auto;padding:18px}
+.card{background:#fff;border:1px solid #e5d9cf;border-radius:12px;padding:16px;margin-bottom:14px}
+label{display:block;font-size:14px;margin:10px 0 4px}
+input{width:100%;box-sizing:border-box;padding:12px;font-size:18px;border:1px solid #cbb8aa;border-radius:10px;text-align:center}
+button{display:block;width:100%;padding:13px;font-size:17px;border:0;border-radius:10px;margin-top:12px;background:#7a4a2b;color:#fff;cursor:pointer}
+button.sec{background:#efe4da;color:#3b2a26}
+.msg{margin-top:12px;font-size:15px;min-height:20px;text-align:center}
+.err{color:#b3261e}.ok{color:#1e7b34}
+.muted{font-size:13px;color:#8a7364;text-align:center;margin-top:10px}
+.row{display:flex;gap:10px}.row button{margin-top:12px}
+#lock{position:fixed;inset:0;background:#3b2a26;color:#fff;display:none;flex-direction:column;align-items:center;justify-content:center;gap:14px;z-index:99;text-align:center;padding:20px}
+#lock .ic{font-size:52px}
+</style></head><body>
+<header><img alt="" src="logo-mark.png"><h1>اختبار تسجيل الدخول (صفحة خاصة)</h1></header>
+<main>
+<div class="card" id="loginCard">
+  <label>رقم الموبايل</label>
+  <input id="phone" type="tel" inputmode="tel" placeholder="01xxxxxxxxx" autocomplete="tel">
+  <label>الرقم السري (٦ أرقام)</label>
+  <input id="pin" type="password" inputmode="numeric" maxlength="6" pattern="[0-9]*" placeholder="••••••" autocomplete="off">
+  <button id="loginBtn">دخول</button>
+  <button id="signupBtn" class="sec">تسجيل جديد</button>
+  <div class="msg" id="msg1"></div>
+  <div class="muted">بياناتك (الاسم، النقاط، تاريخ الميلاد، الإعدادات) بتتحفظ على حسابك برقم موبايلك ورقمك السري.</div>
+</div>
+<div class="card" id="fpCard" style="display:none">
+  <b>تفعيل الفتح بالبصمة؟</b>
+  <p style="font-size:14px">بدل ما تكتب الرقم السري كل مرة، التطبيق يفتح ببصمة الموبايل (أو قفل الشاشة).</p>
+  <div class="row"><button id="fpYes">نعم، فعّل</button><button id="fpNo" class="sec">لا</button></div>
+</div>
+<div class="card" id="dataCard" style="display:none">
+  <b>بياناتك المحفوظة</b>
+  <label>الاسم</label><input id="fName" type="text">
+  <label>تاريخ الميلاد</label><input id="fBd" type="date">
+  <label>النقاط</label><input id="fPts" type="number" inputmode="numeric">
+  <button id="saveBtn">حفظ</button>
+  <button id="logoutBtn" class="sec">تسجيل خروج</button>
+  <div class="msg" id="msg2"></div>
+</div>
+</main>
+<div id="lock"><div class="ic">🔒</div><div>التطبيق مقفل</div><button id="lockBtn" style="width:auto;padding:12px 30px">فتح بالبصمة</button><button id="lockPin" class="sec" style="width:auto;padding:12px 30px">دخول بالرقم السري</button></div>
+<script>
+var API="https://church-push.parish-7be0d569.workers.dev";
+var $=function(i){return document.getElementById(i)};
+var curPhone=null;
+function normPhone(p){return String(p||"").replace(/\D/g,"").replace(/^00/,"")}
+function say(el,t,ok){el.textContent=t;el.className="msg "+(ok===true?"ok":ok===false?"err":"")}
+async function call(path,body){
+  var r=await fetch(API+path,{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(body)});
+  return {st:r.status,b:await r.json().catch(function(){return{}})};
+}
+function errText(st,b){
+  if(b.err==="no_account")return "الرقم ده مش مسجل. اعمل تسجيل جديد الأول.";
+  if(b.err==="wrong_pin")return "الرقم السري غلط."+(typeof b.left==="number"?" باقي "+b.left+" محاولات.":"");
+  if(b.err==="locked")return "المحاولات خلصت. الحساب مقفل، جرب بعد "+(b.retryMin||15)+" دقيقة.";
+  if(b.err==="exists")return "الرقم ده مسجل قبل كده. اعمل دخول.";
+  if(b.err==="rate_limited")return "محاولات كتير من الشبكة دي. استنى ساعة وجرب تاني.";
+  if(b.err==="bad_input")return "تأكد من رقم الموبايل وإن الرقم السري ٦ أرقام.";
+  if(!st)return "مفيش نت. تأكد من الإنترنت وجرب تاني.";
+  return "حصل خطأ ("+st+"). جرب تاني.";
+}
+function valid(){
+  var p=normPhone($("phone").value),pin=$("pin").value;
+  if(!/^\d{8,15}$/.test(p)){say($("msg1"),"اكتب رقم موبايل صحيح",false);return null}
+  if(!/^\d{6}$/.test(pin)){say($("msg1"),"الرقم السري لازم يكون ٦ أرقام",false);return null}
+  return {phone:p,pin:pin};
+}
+$("loginBtn").onclick=async function(){
+  var v=valid();if(!v)return;
+  say($("msg1"),"جاري الدخول…");
+  try{var r=await call("/sync/login",v);}catch(e){return say($("msg1"),errText(0,{}),false)}
+  if(!r.b.ok)return say($("msg1"),errText(r.st,r.b),false);
+  curPhone=v.phone;enter(r.b.data||{});
+};
+$("signupBtn").onclick=async function(){
+  var v=valid();if(!v)return;
+  say($("msg1"),"جاري التسجيل…");
+  try{var r=await call("/sync/signup",{phone:v.phone,pin:v.pin,data:{name:"",birthday:"",points:0}});}catch(e){return say($("msg1"),errText(0,{}),false)}
+  if(!r.b.ok)return say($("msg1"),errText(r.st,r.b),false);
+  curPhone=v.phone;
+  say($("msg1"),"تم التسجيل! لو أول دخول قال «مش مسجل» استنى ثواني وجرب تاني.",true);
+  enter({name:"",birthday:"",points:0});
+};
+function enter(data){
+  $("loginCard").style.display="none";
+  $("dataCard").style.display="block";
+  $("fName").value=data.name||"";$("fBd").value=data.birthday||"";$("fPts").value=data.points||0;
+  try{localStorage.setItem("syncPhone",curPhone)}catch(e){}
+  maybeAskFp();
+}
+function maybeAskFp(){
+  try{
+    if(window.Native&&typeof Native.canLock==="function"&&Native.canLock()&&!localStorage.getItem("fpon")){
+      $("fpCard").style.display="block";
+    }
+  }catch(e){}
+}
+$("fpYes").onclick=function(){try{localStorage.setItem("fpon","1")}catch(e){}$("fpCard").style.display="none"};
+$("fpNo").onclick=function(){$("fpCard").style.display="none"};
+$("saveBtn").onclick=async function(){
+  var pin=prompt("أكد الرقم السري عشان الحفظ:");
+  if(pin===null)return;
+  say($("msg2"),"جاري الحفظ…");
+  var data={name:$("fName").value,birthday:$("fBd").value,points:Number($("fPts").value)||0};
+  try{var r=await call("/sync/update",{phone:curPhone,pin:pin,data:data});}catch(e){return say($("msg2"),errText(0,{}),false)}
+  if(!r.b.ok)return say($("msg2"),errText(r.st,r.b),false);
+  say($("msg2"),"اتحفظ ✔",true);
+};
+$("logoutBtn").onclick=function(){
+  try{localStorage.removeItem("syncPhone");localStorage.removeItem("fpon")}catch(e){}
+  location.reload();
+};
+window.onUnlock=function(ok){
+  if(ok){$("lock").style.display="none"}
+};
+$("lockBtn").onclick=function(){try{Native.unlock()}catch(e){}};
+$("lockPin").onclick=function(){$("lock").style.display="none"};
+(function(){
+  try{
+    if(window.Native&&typeof Native.canLock==="function"&&Native.canLock()&&localStorage.getItem("fpon")==="1"){
+      $("lock").style.display="flex";Native.unlock();
+    }
+  }catch(e){}
+})();
+</script>
+</body></html>
