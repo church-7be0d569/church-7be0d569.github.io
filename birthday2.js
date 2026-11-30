@@ -664,6 +664,24 @@
     refreshRows();
   }
   try { var _st = settings; settings = function () { _st.apply(this, arguments); try { rows(); } catch (e) {} }; } catch (e) {}
+  (function bdTrialTap() {
+    var box = document.getElementById('bdRowsBox');
+    if (!box) return;
+    var n = 0, t = 0;
+    box.addEventListener('click', function (e) {
+      var now = Date.now();
+      if (now - t > 2500) n = 0;
+      t = now; n++;
+      if (n < 5) return;
+      n = 0;
+      try {
+        var on = localStorage.getItem('bdrew_test') === '1';
+        if (on) { localStorage.removeItem('bdrew_test'); toast('وضع التجربة اتقفل'); }
+        else { localStorage.setItem('bdrew_test', '1'); toast('وضع التجربة اتفعل'); }
+        state.edits = 0; write(state);
+      } catch (err) {}
+    });
+  })();
   (function bdDateErr() {
     var d = $('bdDay'); if (!d) return;
     var p = document.createElement('p'); p.className = 'err'; p.id = 'bdDateErr';
