@@ -1,4 +1,4 @@
-/* signup.js v6 - تسجيل إجباري لتطبيق كنيسة مارجرجس
+/* signup.js v7 - تسجيل إجباري لتطبيق كنيسة مارجرجس
    أربعة حقول فقط: رقم الموبايل، الاسم، تاريخ الميلاد، النوع.
    رقم الموبايل هو مفتاح الحساب. الشاشة تفتح تلقائياً ولا تُغلق
    إلا بعد نجاح التسجيل، وتُحفظ علامة على الجهاز حتى لا تُسأل مرة أخرى. */
@@ -53,13 +53,16 @@
     try { localStorage.setItem(S.KEY, phone || '1'); } catch (e) {}
   }
 
+  function css() {
+    if (document.getElementById('sg-css')) return;
+    var st = document.createElement('style'); st.id = 'sg-css'; st.textContent = CSS;
+    document.head.appendChild(st);
+  }
+
   S.open = function (opts) {
     opts = opts || {};
     if (document.getElementById('sg-ov')) return;
-    if (!document.getElementById('sg-css')) {
-      var st = document.createElement('style'); st.id = 'sg-css'; st.textContent = CSS;
-      document.head.appendChild(st);
-    }
+    css();
     var today = new Date();
     var maxD = today.getFullYear() + '-' + pad(today.getMonth() + 1) + '-' + pad(today.getDate());
     var gender = '';
@@ -185,6 +188,7 @@
   // التأكيد داخل التطبيق نفسه (مش نافذة المتصفح) علشان يشتغل جوه تطبيق الأندرويد.
   S.logout = function () {
     if (document.getElementById('sg-cf')) return false;
+    css();
     var ov = el('<div class="sg-ov" id="sg-cf" dir="rtl">'
       + '<div class="sg-box" style="max-width:400px">'
       + '<div class="sg-h">تسجيل الخروج؟</div>'
