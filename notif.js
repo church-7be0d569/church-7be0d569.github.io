@@ -1,0 +1,141 @@
+/* notif.js v1 — جرس الإشعارات وسجلها في تطبيق كنيسة مارجرجس
+   يقرأ notifications.json (اللي بيكتبه مُرسِل الإشعارات) ويعرض:
+   - جرس في الشريط العلوي وعليه عدد الإشعارات اللي لسه ما اتفتحتش
+   - شاشة فيها كل الإشعارات، غير المقروء عليها علامة
+   المقروء محفوظ على الجهاز في notif_seen_v1 (آخر رقم اتفتح). */
+(function () {
+  var SRC = 'notifications.json';
+  var SEEN = 'notif_seen_v1';
+  var list = null;
+
+  function seen() {
+    var v = 0;
+    try { v = parseInt(localStorage.getItem(SEEN) || '0', 10) || 0; } catch (e) { v = 0; }
+    return v;
+  }
+  function markSeen(id) {
+    try { localStorage.setItem(SEEN, String(id)); } catch (e) {}
+  }
+  function unreadCount() {
+    if (!list) return 0;
+    var s = seen(), n = 0;
+    for (var i = 0; i < list.length; i++) { if ((list[i].id || 0) > s) n++; }
+    return n;
+  }
+  function esc(t) {
+    return String(t == null ? '' : t).replace(/[&<>"]/g, function (c) {
+      return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c];
+    });
+  }
+  function when(ts) {
+    if (!ts) return '';
+    try {
+      var d = new Date(ts);
+      var p = function (n) { return (n < 10 ? '0' : '') + n; };
+      return d.getFullYear() + '/' + p(d.getMonth() + 1) + '/' + p(d.getDate()) + ' — ' + p(d.getHours()) + ':' + p(d.getMinutes());
+    } catch (e) { return ''; }
+  }
+
+  var CSS = ''
+    + '.nt-bell{position:relative}'
+    + '.nt-badge{position:absolute;top:-6px;left:-6px;min-width:18px;height:18px;border-radius:9px;background:#b23b2e;color:#fff;font-size:11px;line-height:18px;text-align:center;padding:0 4px;box-sizing:border-box;font-weight:700}'
+    + '.nt-ov{position:fixed;inset:0;background:rgba(30,20,16,.82);display:flex;align-items:flex-start;justify-content:center;z-index:99998;padding:14px;box-sizing:border-box;overflow:auto;direction:rtl}'
+    + '.nt-box{background:#fdf8f0;color:#3b2a26;width:100%;max-width:520px;border-radius:20px;padding:16px 14px 18px;box-shadow:0 10px 40px rgba(0,0,0,.35);margin-top:8px}'
+    + '.nt-h{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}'
+    + '.nt-h b{font-size:18px}'
+    + '.nt-x{border:0;background:#eee5d6;border-radius:10px;padding:8px 12px;font-family:inherit;font-size:15px}'
+    + '.nt-i{border:1px solid #e2d5c2;background:#fff;border-radius:14px;padding:12px;margin-bottom:10px}'
+    + '.nt-i.un{border-color:#c9a24b;background:#fffdf6}'
+    + '.nt-t{font-weight:700;font-size:15px;margin-bottom:4px}'
+    + '.nt-b{font-size:14px;line-height:1.7;white-space:pre-wrap}'
+    + '.nt-d{font-size:11.5px;opacity:.6;margin-top:6px}'
+    + '.nt-img{width:100%;border-radius:12px;margin-top:8px;display:block}'
+    + '.nt-e{text-align:center;font-size:14px;opacity:.7;padding:18px 0}';
+
+  function css() {
+    if (document.getElementById('nt-css')) return;
+    var st = document.createElement('style');
+    st.id = 'nt-css'; st.textContent = CSS;
+    document.head.appendChild(st);
+  }
+
+  function paintBadge(btn) {
+    var n = unreadCount();
+    var b = btn.querySelector('.nt-badge');
+    if (!n) { if (b) b.remove(); return; }
+    if (!b) { b = document.createElement('span'); b.className = 'nt-badge'; btn.appendChild(b); }
+    b.textContent = n > 99 ? '99+' : String(n);
+  }
+
+  function open() {
+    css();
+    if (document.getElementById('nt-ov')) return;
+    var items = (list || []).slice().sort(function (a, b) { return (b.id || 0) - (a.id || 0); });
+    var s = seen();
+    var html = '<div class="nt-ov" id="nt-ov"><div class="nt-box">'
+      + '<div class="nt-h"><b>الإشعارات</b><button class="nt-x" id="nt-x">إغلاق</button></div>';
+    if (!items.length) {
+      html += '<div class="nt-e">مفيش إشعارات لسه.</div>';
+    } else {
+      for (var i = 0; i < items.length; i++) {
+        var it = items[i], un = (it.id || 0) > s;
+        html += '<div class="nt-i' + (un ? ' un' : '') + '">'
+          + '<div class="nt-t">' + esc(it.title || 'إشعار') + (un ? ' •' : '') + '</div>'
+          + '<div class="nt-b">' + esc(it.body || '') + '</div>'
+          + (it.image ? '<img class="nt-img" alt="" src="' + esc(it.image) + '">' : '')
+          + '<div class="nt-d">' + esc(when(it.ts)) + '</div>'
+          + '</div>';
+      }
+    }
+    html += '</div></div>';
+    var d = document.createElement('div');
+    d.innerHTML = html.trim();
+    var ov = d.firstChild;
+    document.body.appendChild(ov);
+    ov.querySelector('#nt-x').onclick = function () { ov.remove(); };
+    ov.addEventListener('click', function (e) { if (e.target === ov) ov.remove(); });
+    var top = items.length ? (items[0].id || 0) : 0;
+    if (top > s) markSeen(top);
+    var btn = document.getElementById('nt-bell');
+    if (btn) paintBadge(btn);
+  }
+
+  function place() {
+    var bar = document.querySelector('nav.topbar');
+    if (!bar || document.getElementById('nt-bell')) return;
+    css();
+    var b = document.createElement('button');
+    b.id = 'nt-bell';
+    b.className = 'nt-bell';
+    b.setAttribute('aria-label', 'الإشعارات');
+    b.setAttribute('onclick', 'Notif.open()');
+    b.textContent = '🔔';
+    var ref = bar.querySelector('.mb');
+    if (ref && ref.nextSibling) bar.insertBefore(b, ref.nextSibling);
+    else bar.insertBefore(b, bar.firstChild);
+    paintBadge(b);
+  }
+
+  function load() {
+    var url = SRC + '?v=' + Date.now();
+    fetch(url, { cache: 'no-store' }).then(function (r) {
+      if (!r.ok) throw new Error('http ' + r.status);
+      return r.json();
+    }).then(function (j) {
+      list = (j && j.items) ? j.items : (Array.isArray(j) ? j : []);
+      place();
+      var btn = document.getElementById('nt-bell');
+      if (btn) paintBadge(btn);
+    }).catch(function () { list = []; place(); });
+  }
+
+  window.Notif = { open: open, load: load, count: unreadCount };
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', load);
+  else load();
+  var tries = 0;
+  var iv = setInterval(function () {
+    place();
+    if (document.getElementById('nt-bell') || ++tries > 20) clearInterval(iv);
+  }, 700);
+})();
