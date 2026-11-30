@@ -1,5 +1,6 @@
 /* v117 staged: per-news links + iPhone mode. */
 (function(){
+if(window.__plus)return;window.__plus=1;
 var BASE="https://church-7be0d569.github.io/";
 var UA=navigator.userAgent||"";
 var IOS=/iPad|iPhone|iPod/.test(UA)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
