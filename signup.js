@@ -1,4 +1,4 @@
-/* signup.js v2 - تسجيل إجباري لتطبيق كنيسة مارجرجس
+/* signup.js v5 - تسجيل إجباري لتطبيق كنيسة مارجرجس
    أربعة حقول فقط: رقم الموبايل، الاسم، تاريخ الميلاد، النوع.
    رقم الموبايل هو مفتاح الحساب. الشاشة تفتح تلقائياً ولا تُغلق
    إلا بعد نجاح التسجيل، وتُحفظ علامة على الجهاز حتى لا تُسأل مرة أخرى. */
@@ -178,6 +178,46 @@
     }
     return true;
   };
+
+
+  // تسجيل الخروج: يمسح علامة التسجيل وبيانات الملف الشخصي من الجهاز
+  // ويعيد شاشة التسجيل. الحساب نفسه يبقى على السيرفر بنفس رقم الموبايل.
+  S.logout = function () {
+    var ok = false;
+    try {
+      ok = window.confirm('تسجيل الخروج من التطبيق؟\nهتحتاج تسجّل تاني بنفس رقم الموبايل علشان تدخل. بيانات حسابك على السيرفر مش هتتأثر.');
+    } catch (e) { ok = false; }
+    if (!ok) return false;
+    try { localStorage.removeItem(S.KEY); } catch (e) {}
+    try { localStorage.removeItem('church_birthday_v2'); } catch (e) {}
+    try { if (typeof dr === 'function') dr(0); } catch (e) {}
+    location.reload();
+    return true;
+  };
+
+  // بند «تسجيل الخروج» في القائمة الجانبية
+  (function () {
+    function add() {
+      var d = document.getElementById('drw');
+      if (!d || d.querySelector('.lo45')) return;
+      var h = document.createElement('h4');
+      h.className = 'lo45';
+      h.textContent = 'الحساب';
+      d.appendChild(h);
+      var b = document.createElement('button');
+      b.className = 'di lo45';
+      b.setAttribute('onclick', 'Signup.logout()');
+      b.textContent = 'تسجيل الخروج';
+      d.appendChild(b);
+    }
+    if (typeof window.dr === 'function') {
+      var prev = window.dr;
+      window.dr = function (o) { if (o) add(); return prev.apply(this, arguments); };
+    }
+    function later() { setTimeout(add, 700); }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', later);
+    else later();
+  })();
 
   window.Signup = S;
   S.init();
