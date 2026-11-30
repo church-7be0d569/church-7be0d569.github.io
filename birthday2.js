@@ -236,7 +236,7 @@
 
   /* ---- spoken name clip (from the name bank) ---- */
   function normName(s) {
-    s = (s || '').replace(/[\u064B-\u0652\u0670\u0640]/g, '').replace(/[أإآٱ]/g, 'ا').replace(/ة/g, 'ه').replace(/ى/g, 'ي').replace(/ؤ/g, 'و').replace(/ئ/g, 'ي').trim();
+    s = (s || '').replace(/[\u064B-\u0652\u0670\u0640]/g, '').replace(/[أإآٱ]/g, 'ا').replace(/ة/g, 'ه').replace(/ى/g, 'ي').replace(/ؤ/g, 'و').replace(/ئ/g, 'ي').toLowerCase().replace(/['\u2019`\-\.]/g, '').trim();
     var w = s.split(/\s+/); var k = w[0] || '';
     if (k === 'عبد' && w[1]) k = k + w[1];
     return k;
@@ -244,7 +244,7 @@
   var NIDX = null;
   function nameFile() {
     return Promise.resolve(NIDX || fetch('bdn-index.json').then(function (r) { return r.ok ? r.json() : {}; }).catch(function () { return {}; })).then(function (ix) {
-      NIDX = ix; var m = ix[state.voice === 'f' ? 'female' : 'male'] || ix[state.voice === 'f' ? 'f' : 'm'] || {}; return m[normName(state.name)] || null;
+      NIDX = ix; var m = ix[state.voice === 'f' ? 'female' : 'male'] || ix[state.voice === 'f' ? 'f' : 'm'] || {}; var kk = normName(state.name); if (m[kk]) return m[kk]; if (/^[a-z]+$/.test(kk)) { var fz = function (x) { return x.replace(/ph/g, 'f').replace(/[ck]/g, 'k').replace(/y/g, 'i').replace(/ee|ea/g, 'i').replace(/oo|ou/g, 'u').replace(/(.)\1+/g, '$1').replace(/h/g, ''); }; var F = m.__fz; if (!F) { F = {}; Object.keys(m).forEach(function (q) { if (/^[a-z]+$/.test(q) && !F[fz(q)]) F[fz(q)] = m[q]; }); try { Object.defineProperty(m, '__fz', { value: F }); } catch (e) {} } return F[fz(kk)] || null; } return null;
     });
   }
   var nameAudio = null;
