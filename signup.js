@@ -113,6 +113,16 @@
 
     function finish(p) {
       save(p.phone);
+      try {
+        var BK = 'church_birthday_v2', cur = null;
+        try { cur = JSON.parse(localStorage.getItem(BK) || 'null'); } catch (e) { cur = null; }
+        if (!cur || typeof cur !== 'object') cur = {};
+        cur.name = p.name;
+        cur.birth = p.birth;
+        cur.voice = (p.gender === 'female') ? 'f' : 'm';
+        if (typeof cur.lastCelebrated !== 'string') cur.lastCelebrated = '';
+        localStorage.setItem(BK, JSON.stringify(cur));
+      } catch (e) {}
       document.documentElement.style.overflow = '';
       document.body.style.overflow = '';
       res.innerHTML = '';
