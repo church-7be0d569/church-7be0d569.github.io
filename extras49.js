@@ -95,7 +95,7 @@ try{new MutationObserver(function(){clearTimeout(tm);tm=setTimeout(ap,40)}).obse
 
 /* news ticker (v21+): home + meetings screen */
 (function(){var T="اضغط هنا لمعرفة احداث الاجتماع الخاص بك إن وجدت",tm=0;
-var st=document.createElement("style");st.textContent="#tk49{direction:rtl;text-align:center;background:#6b1e2e;color:#fff;border-radius:12px;margin:6px 0 10px;padding:11px 12px;width:100%;box-sizing:border-box;line-height:1.7}#tk49 span{display:block;font-size:17px;font-weight:700}";document.head.appendChild(st);
+var st=document.createElement("style");st.textContent="#tk49{direction:ltr;overflow:hidden;white-space:nowrap;background:#6b1e2e;color:#fff;border-radius:12px;margin:6px 0 10px;padding:0;width:100%;box-sizing:border-box;height:46px;line-height:46px;position:relative}#tk49 span{display:inline-block;direction:rtl;font-size:17px;font-weight:700;padding:0 8px;line-height:46px;animation:tk49 14s linear infinite;will-change:transform}@keyframes tk49{from{transform:translateX(-100%)}to{transform:translateX(100vw)}}";document.head.appendChild(st);
 function tk(){try{var b=document.getElementById("body");if(!b)return;var ex=b.querySelector("#tk49"),w=b.querySelector(".v41b");
 if(w&&w.parentNode){if(ex){if(ex.nextElementSibling!==w)w.parentNode.insertBefore(ex,w);return}}else if(ex){return}
 if(!w){var ok=false;[].forEach.call(b.querySelectorAll("*"),function(e){if(!ok&&!e.children.length&&String(e.textContent).replace(/[\u064B-\u0652\u0670\u0640]/g,"").indexOf("الاجتماعات والخدمات")>=0)ok=true});if(!ok)return}
