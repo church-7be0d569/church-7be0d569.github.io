@@ -18,3 +18,5 @@ window.svc=function(){_s();var h=document.querySelector("#app h2,main h2")||docu
 for(var j=TABS.length-1;j>=0;j--)if(TABS[j][0]==="svc")TABS.splice(j,1);
 var _b=bar;bar=function(){return _b.apply(this,arguments).replace(/<button class="di[^"]*" onclick="dgo\('svc'\)">تنظيم الخدمة<\/button>/,"").replace(/<button class="di" onclick="dr\(0\);mo43\(2\);scrollTo\(0,0\)">للأطفال<\/button>/,"")};
 })();
+
+;(function(){try{var s=document.createElement("script");s.src="plus.js?v=117";document.body.appendChild(s)}catch(x){}})();
