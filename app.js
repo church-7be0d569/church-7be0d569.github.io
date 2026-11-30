@@ -126,7 +126,7 @@ document.addEventListener("contextmenu",e=>{const t=e.target&&e.target.closest?e
 /* share a news item (v21+): system share sheet with the flyer when possible, else copy the text */
 function shn(i){var x=NEWS[i]||{};var b=String(x.b||"").replace(/<br\s*\/?>/gi,"\n").replace(/<[^>]+>/g,"");var t=(x.t||"")+"\n"+(x.d||"")+"\n\n"+b;
 function note(m){try{var d=document.createElement("div");d.textContent=m;d.style.cssText="position:fixed;left:50%;bottom:28px;transform:translateX(-50%);z-index:999;background:#3B2A20;color:#fff;padding:11px 18px;border-radius:999px;font-size:14px;font-family:inherit;direction:rtl";document.body.appendChild(d);setTimeout(function(){try{d.remove()}catch(e){}},2600)}catch(e){}}
-try{if(window.NativePh&&typeof window.NativePh.shareText==="function"){window.NativePh.shareText(t);return}}catch(e){}
+var N=window.NativePh;if(N&&N.shareText){try{N.shareText(t);return}catch(e){note("المشاركة: "+((e&&e.message)||e));try{navigator.clipboard.writeText(t)}catch(z){}return}}
 if(navigator.share){
   var st=function(){try{navigator.share({text:t,title:x.t||""}).catch(function(){})}catch(e){}};
   if(x.img&&navigator.canShare){
