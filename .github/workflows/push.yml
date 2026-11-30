@@ -2,7 +2,7 @@ name: push
 on:
   schedule:
     - cron: "0 5 * * *"
-    - cron: "0 6 * * *"
+    - cron: "6 8 * * *"
   workflow_dispatch:
     inputs:
       kind:
@@ -36,7 +36,7 @@ jobs:
           if os.environ["EVENT"] == "workflow_dispatch":
               kind = os.environ.get("KIND") or "update"
               title = os.environ.get("TITLE", ""); body = os.environ.get("BODY", "")
-          elif now.hour != 8:
+          elif now.hour != 10:
               print("not 8am in Cairo, skip"); raise SystemExit(0)
           if kind == "verse" and not body:
               a = json.load(urllib.request.urlopen("https://church-7be0d569.github.io/vod.json"))
