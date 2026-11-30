@@ -100,7 +100,7 @@
     document.body.appendChild(big);
   }
 
-  var CHURCH = 'كنيسة مارجرجس';
+  var CHURCH = 'كنيسة مارجرجس للأقباط الكاثوليك بجهينة';
 
   function wrapLines(ctx, text, maxW) {
     var out = [], paras = String(text || '').split('\n');
@@ -123,17 +123,23 @@
     x.font = '700 ' + fs + 'px sans-serif';
     var body = (it.title ? it.title + '\n' : '') + (it.body || '');
     var lines = wrapLines(x, body, W - 2 * pad);
-    var lh = Math.round(fs * 1.55), band = pad + lines.length * lh + pad + Math.round(fs * 1.4) + pad;
+    var lh = Math.round(fs * 1.55);
+    var chFs = Math.round(fs * 0.82), chLh = Math.round(chFs * 1.35);
+    x.font = '700 ' + chFs + 'px sans-serif';
+    var chLines = wrapLines(x, CHURCH, W - 2 * pad);
+    var band = pad + lines.length * lh + Math.round(fs * 0.9) + chLines.length * chLh + pad;
     c.height = H + band;
     x.fillStyle = '#fdf8f0'; x.fillRect(0, 0, W, c.height);
     x.drawImage(im, 0, 0, W, H);
     x.fillStyle = '#3b2a26'; x.textAlign = 'center'; x.direction = 'rtl';
     x.font = '700 ' + fs + 'px sans-serif';
+    function rtl(t) { return '\u2067' + t + '\u2069'; }
     var y = H + pad + fs;
-    for (var i = 0; i < lines.length; i++) { x.fillText(lines[i], W / 2, y); y += lh; }
-    x.fillStyle = '#6b1f2a'; x.fillRect(pad, y - Math.round(fs * 0.5), W - 2 * pad, 2);
-    x.font = '700 ' + Math.round(fs * 0.9) + 'px sans-serif';
-    x.fillText(CHURCH, W / 2, y + Math.round(fs * 1.2));
+    for (var i = 0; i < lines.length; i++) { x.fillText(rtl(lines[i]), W / 2, y); y += lh; }
+    x.fillStyle = '#6b1f2a'; x.fillRect(pad, y - Math.round(fs * 0.55), W - 2 * pad, 2);
+    x.font = '700 ' + chFs + 'px sans-serif';
+    y += Math.round(fs * 0.35);
+    for (var j = 0; j < chLines.length; j++) { y += chLh; x.fillText(rtl(chLines[j]), W / 2, y); }
     return c.toDataURL('image/png').split(',')[1];
   }
 
