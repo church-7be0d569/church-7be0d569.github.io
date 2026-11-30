@@ -37,6 +37,7 @@
  function complete() {
  return nameOk(state.name) && !!state.birth && !!state.voice;
  }
+ function sgDone() { try { return !!localStorage.getItem('sg_acct_v1'); } catch (e) { return false; } }
 
  function show(id) { if (id === 'bdCelebrate') $('bdCelebrate').classList.add('on'); }
 
@@ -416,14 +417,14 @@
  try { var _st = settings; settings = function () { _st.apply(this, arguments); try { rows(); } catch (e) {} }; } catch (e) {}
  function start() {
  if (isBirthdayToday(state.birth) && complete() && state.lastCelebrated !== todayKey()) { celebrate(true); }
- else if (!complete()) { openSheet(); }
+ else if (!complete() && !sgDone()) { openSheet(); }
  }
  var tries = 0;
  (function wait() {
  if (document.getElementById('v71o') && tries++ < 400) { setTimeout(wait, 500); return; }
  setTimeout(start, 900);
  })();
- setInterval(function () { if (!complete() && !$('bdSheetWrap').classList.contains('on') && !document.getElementById('v71o')) openSheet(); }, 4000);
+ setInterval(function () { if (!complete() && !sgDone() && !$('bdSheetWrap').classList.contains('on') && !document.getElementById('v71o')) openSheet(); }, 4000);
 
  window.ChurchBirthday = {
  celebrate: function (n) { celebrate(false, n); },
