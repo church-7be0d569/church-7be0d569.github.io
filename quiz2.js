@@ -300,6 +300,33 @@ const QZ=[
 ["كم عدد الأناجيل في العهد الجديد؟","أربعة",["ثلاثة", "اثنا عشر", "سبعة"],null,"","kids","متى ومرقس ولوقا ويوحنا."],
 ["بماذا يبدأ دستور الإيمان (قانون الإيمان)؟","نؤمن بإله واحد",["أبانا الذي في السماوات", "السلام لك يا مريم", "المجد للآب"],null,"","mid","الدستور صاغه مجمع نيقية وتممه مجمع القسطنطينية."],
 ["بأي كلمات تبدأ صلاة «السلام الملائكي»؟","السلام لك يا مريم",["أبانا الذي في السماوات", "نؤمن بإله واحد", "المجد للآب"],null,"","kids","تبدأ بتحية الملاك جبرائيل للعذراء."],
+["من الذي كان يأتي لإيليا بالخبز واللحم عند النهر؟", "الغربان", ["الحمامة", "الملائكة", "العصافير"], [10, 17, 6], "الغربان", "kids"],
+["من ربّت موسى في قصر فرعون؟", "ابنة فرعون", ["أمه يوكابد", "أخته مريم", "زوجة فرعون"], [1, 2, 10], "ابنة فرعون", "kids"],
+["من هو الرجل القوي الذي مزّق شبل أسد بيديه؟", "شمشون", ["داود", "جليات", "بنايا"], [6, 14, 6], "الجدي", "kids"],
+["كم كان عمر مَتوشلح أطول الناس عمرًا؟", "٩٦٩ سنة", ["٩٥٠ سنة", "٩٠٠ سنة", "٨٧٧ سنة"], [0, 5, 27], "متوشالح", "easy"],
+["ما اسم ابن إبراهيم من هاجر؟", "إسماعيل", ["إسحاق", "زمران", "مديان"], [0, 16, 15], "إسماعيل", "easy"],
+["في أي نهر كان يوحنا يعمّد الناس؟", "نهر الأردن", ["نهر النيل", "نهر الفرات", "نهر الخابور"], [39, 3, 6], "الأردن", "easy"],
+["ما اسم زوجة موسى؟", "صفورة", ["مريم", "راحيل", "ليئة"], [1, 2, 21], "صفورة", "easy"],
+["من هو خال يعقوب؟", "لابان", ["عيسو", "إسحاق", "ناحور"], [0, 29, 13], "لابان", "easy"],
+["من هو الكاهن الذي ربّى صموئيل الصغير في بيت الرب؟", "عالي", ["صادوق", "أخيمالك", "أبياثار"], [8, 2, 11], "عالي", "easy"],
+["أي رسول كان يعمل في صناعة الخيام؟", "بولس", ["برنابا", "مرقس", "سيلا"], [43, 18, 3], "خياميين", "easy"],
+["من هو الرئيس اليهودي الذي سأل المسيح: كيف يولد الإنسان من جديد؟", "نيقوديموس", ["غمالائيل", "قيّافا", "سيمون"], [42, 3, 4], "نيقوديموس", "easy"],
+["كم كان طول فلك نوح بالذراع؟", "ثلاثمائة ذراع", ["مائة ذراع", "مائتا ذراع", "خمسمائة ذراع"], [0, 6, 15], "ثلاث مئة", "mid"],
+["كم نفسًا نجت في فلك نوح من الطوفان؟", "ثمانية", ["سبعة", "عشرة", "اثنا عشر"], [59, 3, 20], "ثماني", "mid"],
+["كم سنة أقام بنو إسرائيل في مصر؟", "٤٣٠ سنة", ["٢١٠ سنوات", "٤٠٠ سنة", "٧٠ سنة"], [1, 12, 40], "أربع مئة", "mid"],
+["على أي جبل مات هارون؟", "جبل هور", ["جبل سيناء", "جبل نبو", "جبل حوريب"], [3, 20, 25], "هور", "mid"],
+["على أي وادي أمر يشوع القمر أن يقف؟", "وادي أيلون", ["وادي الأردن", "وادي شطيم", "وادي إشكول"], [5, 10, 12], "أيلون", "mid"],
+["من كتب سفر نشيد الأنشاد؟", "سليمان", ["داود", "آصف", "سلوما"], [21, 1, 1], "سليمان", "mid"],
+["كم نفسًا تقريبًا اعتمدت في يوم الخمسين؟", "نحو ثلاثة آلاف", ["نحو خمسمائة", "نحو ألف", "نحو خمسة آلاف"], [43, 2, 41], "ثلاثة آلاف", "mid"],
+["من أقام المسيح في مدينة نايين؟", "ابن أرملة نايين", ["ابنة ياير", "لعازر", "تابيثا"], [41, 7, 14], "الشاب", "mid"],
+["ما تفسير كلمة «منا» في الكتابة على الحائط؟", "أحصى الله ملكوتك وأنهاه", ["وزنك الله بالموازين فوجدك ناقصًا", "قسم الله مملكتك وأعطاها", "بارك الله مملكتك ورفعها"], [26, 5, 26], "أحصى", "hard"],
+["كم كان عدد أولاد أيوب؟", "سبعة بنين وثلاث بنات", ["ثلاثة بنين وسبع بنات", "خمسة بنين وخمس بنات", "عشرة بنين"], [17, 1, 2], "سبعة بنين", "hard"],
+["كم أخذ نوح من كل طائر طاهر؟", "سبعة سبعة", ["اثنان اثنان", "أربعة أربعة", "عشرة عشرة"], [0, 7, 3], "سبعة سبعة", "hard"],
+["أي نبي أمره الله أن يتزوج امرأة زانية علامة لشعبه؟", "هوشع", ["عاموس", "ميخا", "حبقوق"], [27, 1, 2], "زنى", "hard"],
+["إلى أين ذهب شاول ليسأل صاحبة الجان؟", "عين دور", ["أندور", "حبرون", "بيت إيل"], [8, 28, 7], "عين دور", "hard"],
+["ما اسم أبي يهوذا الإسخريوطي؟", "سمعان", ["زبدي", "بطليموس", "يعقوب"], [42, 6, 71], "سمعان", "hard"],
+["من النبي الذي رأى مركبة النار عند صعود إيليا وصرخ: يا أبي يا أبي؟", "أليشع", ["يوئيل", "عوبديا", "ناحوم"], [11, 2, 12], "أليشع", "hard"],
+["أي ملك بكى على حاله فأضاف الله إلى أيامه خمس عشرة سنة؟", "حزقيا", ["آسا", "يهوشافاط", "عزيا"], [11, 20, 6], "خمس عشرة", "hard"],
 ];
 const QP=1,QM=1;let qz=null;
 const QLV=[["all","مختلط (كل الأسئلة)"],["kids","الأطفال"],["easy","سهل"],["mid","متوسط"],["hard","صعب"]];
@@ -308,29 +335,33 @@ function qBest(k){return +localStorage.getItem("qb_"+(k||"all"))||0}
 function wkKey(){const d=new Date(),t=Date.UTC(d.getFullYear(),d.getMonth(),d.getDate()),w=Math.floor((t/864e5+3)/7);return w}
 function wkLabel(w){const s=new Date((w*7-3)*864e5);return AR(s.getUTCDate())+" "+MN[s.getUTCMonth()]}
 function rng(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
-function quiz(){const wk=SG("qwk",{}),k=wkKey(),ks=Object.keys(wk).map(Number).sort((a,b)=>b-a).slice(0,6);
-el(`${back("home()","الرئيسية")}<h2>مسابقة الكتاب المقدس</h2><p class="sub">١٠ أسئلة. كل إجابة صحيحة +${QP} نقطة، وكل إجابة خاطئة −${QM}. والسؤال الأخير «سؤال مكافأة»: +٥ إن صحّ، −٢ إن أخطأت. نعرض الإجابة الصحيحة مع الآية من فان دايك (ملك عام).</p><div class="note">الأسئلة نموذج أولي، وتراجع مع كاهن الرعية قبل النشر.</div>
-<h3>المستويات</h3>${QLV.map(l=>`<button class="tile" onclick="qStart('${l[0]}')"><b>${l[1]}</b><span>أعلى نتيجة لك: ${AR(qBest(l[0]))}</span></button>`).join("")}
+function quiz(){qMig();const wk=SG("qwk",{}),k=wkKey(),ks=Object.keys(wk).map(Number).sort((a,b)=>b-a).slice(0,6),st=qSt(),pl=qPool(),pre=qOld();
+el(`${back("home()","الرئيسية")}<h2>مسابقة الكتاب المقدس</h2><p class="sub">١٠ أسئلة. كل إجابة صحيحة +${QP} نقطة، وكل إجابة خاطئة −${QM}. والسؤال الأخير «سؤال مكافأة»: +٥ إن صحّ، −٢ إن أخطأت. السؤال الذي تجيب عنه، صح أو غلط، لا يظهر لك مرة تانية. نعرض الإجابة الصحيحة مع الآية من فان دايك (ملك عام).</p><div class="note">الأسئلة نموذج أولي، وتراجع مع كاهن الرعية قبل النشر.</div>
+<h3>إحصائياتك</h3><table class="sch"><tr><td>جولات لعبتها</td><td>${AR(st.p)}</td></tr><tr><td>أسئلة أجبت عنها</td><td>${AR(st.a)}</td></tr><tr><td>إجابات صحيحة</td><td>${AR(st.ok)}</td></tr><tr><td>إجابات خاطئة</td><td>${AR(st.bad)}</td></tr>${pre?`<tr><td>أسئلة أجبتها قبل التحديث (النتيجة غير مسجلة)</td><td>${AR(pre)}</td></tr>`:""}</table><p class="sub">الإحصائيات تُحسب من وقت هذا التحديث، ومحفوظة على موبايلك فقط.</p>
+<h3>المستويات</h3>${QLV.map(l=>`<button class="tile" onclick="qStart('${l[0]}')"><b>${l[1]}</b><span>المتبقي: ${AR(qPool(l[0]).length)} سؤال · أعلى نتيجة لك: ${AR(qBest(l[0]))}</span></button>`).join("")}
 <h3>تحدي الأسبوع</h3><button class="tile" onclick="qStart('wk')"><b>تحدي هذا الأسبوع</b><span>نفس الأسئلة لكل من يلعب هذا الأسبوع · ${wk[k]!=null?"أفضل نتيجة لك: "+AR(wk[k]):"لم تلعبه بعد"}</span></button>
 <h3>لوحة النتائج (على موبايلك فقط)</h3>${ks.length?`<table class="sch">${ks.map(w=>`<tr><td>أسبوع ${wkLabel(w)}</td><td>${AR(wk[w])}</td></tr>`).join("")}</table>`:`<p class="sub">ستظهر نتائج التحدي هنا.</p>`}<p class="sub">لوحة النتائج محفوظة على هذا الموبايل فقط ولا ترسل لأي مكان.</p>`,"quiz")}
 const QDROP=[40,95,70,71,75,80,54,88,96,97,82,78,57];
 function qKey(x){return x[0].replace(/\s+/g,"")}
+function qId(x){const s=qKey(x);let h=5381;for(let i=0;i<s.length;i++)h=((h<<5)+h+s.charCodeAt(i))|0;return "q"+(h>>>0).toString(36)}
 function qShuf(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
-function qSeen(m){try{const r=JSON.parse(localStorage.getItem("qseen_"+m)||"[]");return Array.isArray(r)?r:[]}catch(e){return[]}}
-function qStart(m){let a=QZ.map((x,i)=>i).filter(i=>QDROP.indexOf(i)<0),sk={};
-a=a.filter(i=>{const k=qKey(QZ[i]);if(sk[k])return false;sk[k]=1;return true});
-let mk=[];
-if(m==="wk"){const r=rng(wkKey()*7919+13);for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}a=a.slice(0,10)}
-else{if(m!=="all")a=a.filter(i=>qLevel(QZ[i],i)===m);
-const sn=qSeen(m);let un=qShuf(a.filter(i=>sn.indexOf(qKey(QZ[i]))<0));
-if(un.length>=10){a=un.slice(0,10);mk=a.map(i=>qKey(QZ[i]))}
-else{const used=un.slice(),us={};used.forEach(i=>us[i]=1);const fr=qShuf(a.filter(i=>!us[i])).slice(0,Math.max(0,10-used.length));
-try{localStorage.setItem("qseen_"+m,"[]")}catch(e){}
-a=qShuf(used.concat(fr)).slice(0,10);mk=fr.map(i=>qKey(QZ[i]))}}
-qz={a,i:0,s:0,ok:0,m,n:a.length,mk};qShow()}
+function qJ(k,d){try{const r=JSON.parse(localStorage.getItem(k)||"null");return r&&typeof r==="object"?r:d}catch(e){return d}}
+function qEff(){const sk={};return QZ.map((x,i)=>i).filter(i=>QDROP.indexOf(i)<0).filter(i=>{const k=qKey(QZ[i]);if(sk[k])return false;sk[k]=1;return true})}
+function qAnsd(){const a=qJ("qa_v1",{});return Array.isArray(a)?{}:a}
+function qSt(){const s=qJ("qst_v1",{});return{p:+s.p||0,a:+s.a||0,ok:+s.ok||0,bad:+s.bad||0}}
+function qOld(){const a=qAnsd();let n=0;for(const k in a)if(a[k]===2)n++;return n}
+function qMig(){try{if(localStorage.getItem("qmig_v1"))return;const a=qAnsd(),idx={};QZ.forEach(x=>{idx[qKey(x)]=qId(x)});["all","easy","mid","hard","kids"].forEach(m=>{let r=[];try{r=JSON.parse(localStorage.getItem("qseen_"+m)||"[]")}catch(e){}if(Array.isArray(r))r.forEach(k=>{const id=idx[k];if(id&&a[id]==null)a[id]=2})});localStorage.setItem("qa_v1",JSON.stringify(a));localStorage.setItem("qmig_v1","1")}catch(e){}}
+function qPool(m){const a=qAnsd();let l=qEff();if(m&&m!=="all"&&m!=="wk")l=l.filter(i=>qLevel(QZ[i],i)===m);return l.filter(i=>a[qId(QZ[i])]==null)}
+function qStart(m){qMig();let a;
+if(m==="wk"){a=qEff();const r=rng(wkKey()*7919+13);for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}a=a.slice(0,10)}
+else{a=qShuf(qPool(m)).slice(0,10)}
+if(!a.length){el(`${back("quiz()","المسابقة")}<h2>خلّصت الأسئلة</h2><p class="sub">أجبت عن كل أسئلة هذا المستوى. هنضيف أسئلة جديدة مع الوقت، وتقدر تجرب مستوى تاني.</p><button class="tile" onclick="quiz()"><b>مستويات المسابقة</b></button>`,"quiz");return}
+qz={a,i:0,s:0,ok:0,m,n:a.length,cnt:0,done:-1};qShow()}
 function qShow(){const x=QZ[qz.a[qz.i]];const o=[x[1],...x[2]].map((t,k)=>[t,k===0]).sort(()=>Math.random()-.5);qz.o=o;
 el(`<h2>${qz.i===qz.n-1?"سؤال مكافأة":"السؤال "+(qz.i+1)+" من "+qz.n}</h2>${qz.i===qz.n-1?`<p class="sub" style="display:inline-block;background:#c9a24b;color:#3a1c0a;border-radius:999px;padding:4px 14px;font-weight:bold">⭐ السؤال الأخير: صحيح +٥ · خطأ −٢</p>`:""}<p class="sub">النقاط: ${qz.s}</p><p class="qq">${x[0]}</p><div class="qo">${o.map((t,k)=>`<button id="o${k}" onclick="qAns(${k})">${t[0]}</button>`).join("")}</div><div id="qr"></div>`,"quiz")}
-function qAns(k){const x=QZ[qz.a[qz.i]],o=qz.o,r=o[k][1];try{if(qz.m!=="wk"){const kk=qKey(x);if(qz.mk.indexOf(kk)>=0){const sn=qSeen(qz.m);if(sn.indexOf(kk)<0){sn.push(kk);localStorage.setItem("qseen_"+qz.m,JSON.stringify(sn))}}}}catch(e){}const bn=qz.i===qz.n-1,pp=bn?5:QP,pm=bn?2:QM;qz.s+=r?pp:-pm;if(r)qz.ok++;try{localStorage.setItem("wq_pts",String((parseInt(localStorage.getItem("wq_pts")||"0",10)||0)+(r?pp:-pm)))}catch(e){}try{if(window.v44upd)v44upd()}catch(e){}
+function qAns(k){if(qz.done===qz.i)return;qz.done=qz.i;const x=QZ[qz.a[qz.i]],o=qz.o,r=o[k][1];
+try{const a=qAnsd();a[qId(x)]=r?1:0;localStorage.setItem("qa_v1",JSON.stringify(a));const s=qSt();if(!qz.cnt){s.p++;qz.cnt=1}s.a++;if(r)s.ok++;else s.bad++;localStorage.setItem("qst_v1",JSON.stringify(s))}catch(e){}
+const bn=qz.i===qz.n-1,pp=bn?5:QP,pm=bn?2:QM;qz.s+=r?pp:-pm;if(r)qz.ok++;try{localStorage.setItem("wq_pts",String((parseInt(localStorage.getItem("wq_pts")||"0",10)||0)+(r?pp:-pm)))}catch(e){}try{if(window.v44upd)v44upd()}catch(e){}
 document.querySelectorAll(".qo button").forEach((b,j)=>{b.disabled=true;if(o[j][1])b.classList.add("good");else if(j===k)b.classList.add("bad")});
 const nv=!x[3],v=nv?"":BC(x[3][0],x[3][1]-1)[x[3][2]-1];
 $("#qr").innerHTML=`<p class="${r?"qg":"qb"}" style="margin:8px 0">${r?"إجابة صحيحة! +"+pp:"إجابة خاطئة، -"+pm+". الصحيحة: "+x[1]} · <span class="sub">النقاط: ${qz.s}</span></p><div class="note" style="font-size:1.05rem;line-height:1.8;padding:10px 12px;margin:6px 0 8px;max-height:36vh;overflow:auto;color:var(--ink)">${nv?(x[6]||"")+"<br><small>يراجع مع كاهن الرعية</small>":NAMES[x[3][0]]+" "+x[3][1]+": "+x[3][2]+"<br>"+v}</div><div style="height:84px"></div><div style="position:fixed;left:0;right:0;bottom:0;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:var(--bg);border-top:1px solid var(--line);box-shadow:0 -4px 14px rgba(0,0,0,.12);z-index:50"><button class="tile" style="margin:0;width:100%;max-width:560px;display:block;margin:0 auto" onclick="qNext()"><b>${qz.i+1<qz.n?"السؤال التالي":"عرض النتيجة"}</b></button></div>`;try{$("#qr").scrollIntoView({block:"nearest"})}catch(e){}}
