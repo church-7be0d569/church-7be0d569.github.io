@@ -49,7 +49,11 @@
     + '.nt-t{font-weight:700;font-size:15px;margin-bottom:4px}'
     + '.nt-b{font-size:14px;line-height:1.7;white-space:pre-wrap}'
     + '.nt-d{font-size:11.5px;opacity:.6;margin-top:6px}'
-    + '.nt-img{width:100%;border-radius:12px;margin-top:8px;display:block}'
+    + '.nt-img{width:100%;border-radius:12px;margin-top:8px;display:block;cursor:zoom-in}'
+    + '.nt-sh{border:0;background:#eee5d6;border-radius:10px;padding:7px 14px;font-family:inherit;font-size:14px;margin-top:8px}'
+    + '.nt-fail{font-size:12px;opacity:.7;margin-top:6px}'
+    + '.nt-big{position:fixed;inset:0;background:rgba(0,0,0,.92);z-index:99999;display:flex;align-items:center;justify-content:center;padding:10px;box-sizing:border-box}'
+    + '.nt-big img{max-width:100%;max-height:100%;object-fit:contain;border-radius:6px}'
     + '.nt-e{text-align:center;font-size:14px;opacity:.7;padding:18px 0}';
 
   function css() {
@@ -65,6 +69,36 @@
     if (!n) { if (b) b.remove(); return; }
     if (!b) { b = document.createElement('span'); b.className = 'nt-badge'; btn.appendChild(b); }
     b.textContent = n > 99 ? '99+' : String(n);
+  }
+
+  function shareItem(it, btn) {
+    if (!it) return;
+    var text = (it.title ? it.title + '\n' : '') + (it.body || '');
+    function plain() {
+      try {
+        if (window.Native && Native.shareText) { Native.shareText(text); return; }
+        if (navigator.share) { navigator.share({ text: text }); return; }
+      } catch (e) {}
+      if (btn) btn.textContent = 'المشاركة غير متاحة';
+    }
+    if (it.image && window.Native && Native.shareImage) {
+      try {
+        var im = new Image();
+        im.onload = function () {
+          try {
+            var c = document.createElement('canvas');
+            c.width = im.naturalWidth; c.height = im.naturalHeight;
+            c.getContext('2d').drawImage(im, 0, 0);
+            Native.shareImage(c.toDataURL('image/png').split(',')[1], text);
+          } catch (e) { plain(); }
+        };
+        im.onerror = plain;
+        im.crossOrigin = 'anonymous';
+        im.src = it.image + (it.image.indexOf('?') < 0 ? '?' : '&') + 's=' + Date.now();
+        return;
+      } catch (e) {}
+    }
+    plain();
   }
 
   function open(ex) {
@@ -95,8 +129,9 @@
         html += '<div class="nt-i' + (un ? ' un' : '') + '">'
           + '<div class="nt-t">' + esc(it.title || 'إشعار') + (un ? ' •' : '') + '</div>'
           + '<div class="nt-b">' + esc(it.body || '') + '</div>'
-          + (it.image ? '<img class="nt-img" alt="" src="' + esc(it.image) + '">' : '')
+          + (it.image ? '<img class="nt-img" alt="" src="' + esc(it.image) + '" data-src="' + esc(it.image) + '">' : '')
           + '<div class="nt-d">' + esc(when(it.ts)) + '</div>'
+          + '<button class="nt-sh" type="button" data-i="' + i + '">مشاركة</button>'
           + '</div>';
       }
     }
@@ -106,6 +141,40 @@
     var ov = d.firstChild;
     document.body.appendChild(ov);
     ov.querySelector('#nt-x').onclick = function () { ov.remove(); };
+    ov.addEventListener('click', function (e) {
+      var t = e.target;
+      if (t && t.classList && t.classList.contains('nt-img')) {
+        var big = document.createElement('div');
+        big.className = 'nt-big';
+        var im = document.createElement('img');
+        im.src = t.currentSrc || t.src;
+        big.appendChild(im);
+        big.onclick = function () { big.remove(); };
+        document.body.appendChild(big);
+        e.stopPropagation();
+        return;
+      }
+      if (t && t.classList && t.classList.contains('nt-sh')) {
+        e.stopPropagation();
+        shareItem(items[+t.getAttribute('data-i')], t);
+      }
+    });
+    ov.addEventListener('error', function (e) {
+      var t = e.target;
+      if (!t || !t.classList || !t.classList.contains('nt-img')) return;
+      var n = +(t.getAttribute('data-n') || 0);
+      if (n < 2) {
+        t.setAttribute('data-n', String(n + 1));
+        var base = t.getAttribute('data-src');
+        setTimeout(function () { t.src = base + (base.indexOf('?') < 0 ? '?' : '&') + 'r=' + Date.now(); }, 1500 * (n + 1));
+      } else if (!t.nextSibling || !(t.nextSibling.className || '').match(/nt-fail/)) {
+        var f = document.createElement('div');
+        f.className = 'nt-fail';
+        f.textContent = 'تعذر تحميل الصورة الآن';
+        t.parentNode.insertBefore(f, t.nextSibling);
+        t.style.display = 'none';
+      }
+    }, true);
     ov.addEventListener('click', function (e) { if (e.target === ov) ov.remove(); });
     var top = 0;
     for (var q = 0; q < items.length; q++) { if ((items[q].id || 0) > top) top = items[q].id || 0; }
