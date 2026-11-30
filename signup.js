@@ -1,4 +1,4 @@
-/* signup.js v5 - تسجيل إجباري لتطبيق كنيسة مارجرجس
+/* signup.js v6 - تسجيل إجباري لتطبيق كنيسة مارجرجس
    أربعة حقول فقط: رقم الموبايل، الاسم، تاريخ الميلاد، النوع.
    رقم الموبايل هو مفتاح الحساب. الشاشة تفتح تلقائياً ولا تُغلق
    إلا بعد نجاح التسجيل، وتُحفظ علامة على الجهاز حتى لا تُسأل مرة أخرى. */
@@ -182,16 +182,32 @@
 
   // تسجيل الخروج: يمسح علامة التسجيل وبيانات الملف الشخصي من الجهاز
   // ويعيد شاشة التسجيل. الحساب نفسه يبقى على السيرفر بنفس رقم الموبايل.
+  // التأكيد داخل التطبيق نفسه (مش نافذة المتصفح) علشان يشتغل جوه تطبيق الأندرويد.
   S.logout = function () {
-    var ok = false;
-    try {
-      ok = window.confirm('تسجيل الخروج من التطبيق؟\nهتحتاج تسجّل تاني بنفس رقم الموبايل علشان تدخل. بيانات حسابك على السيرفر مش هتتأثر.');
-    } catch (e) { ok = false; }
-    if (!ok) return false;
-    try { localStorage.removeItem(S.KEY); } catch (e) {}
-    try { localStorage.removeItem('church_birthday_v2'); } catch (e) {}
-    try { if (typeof dr === 'function') dr(0); } catch (e) {}
-    location.reload();
+    if (document.getElementById('sg-cf')) return false;
+    var ov = el('<div class="sg-ov" id="sg-cf" dir="rtl">'
+      + '<div class="sg-box" style="max-width:400px">'
+      + '<div class="sg-h">تسجيل الخروج؟</div>'
+      + '<div class="sg-sub">هتحتاج تسجّل تاني بنفس رقم الموبايل علشان تدخل التطبيق.<br>بيانات حسابك على السيرفر مش هتتأثر.</div>'
+      + '<button class="sg-btn" id="sg-cf-y" style="background:#b23b2e;color:#fff">تسجيل الخروج</button>'
+      + '<button class="sg-btn" id="sg-cf-n" style="background:#eee5d6;color:#3b2a26;margin-top:10px">إلغاء</button>'
+      + '</div></div>');
+    document.body.appendChild(ov);
+    document.documentElement.style.overflow = 'hidden';
+    document.body.style.overflow = 'hidden';
+    function shut() {
+      document.documentElement.style.overflow = '';
+      document.body.style.overflow = '';
+      if (ov.parentNode) ov.remove();
+    }
+    ov.querySelector('#sg-cf-n').onclick = shut;
+    ov.querySelector('#sg-cf-y').onclick = function () {
+      shut();
+      try { localStorage.removeItem(S.KEY); } catch (e) {}
+      try { localStorage.removeItem('church_birthday_v2'); } catch (e) {}
+      try { if (typeof dr === 'function') dr(0); } catch (e) {}
+      location.reload();
+    };
     return true;
   };
 
