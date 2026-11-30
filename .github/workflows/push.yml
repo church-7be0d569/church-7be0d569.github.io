@@ -44,7 +44,7 @@ jobs:
               kind = os.environ.get("KIND") or "update"
               title = os.environ.get("TITLE", ""); body = os.environ.get("BODY", "")
               image = (os.environ.get("IMAGE") or "").strip()
-              if image and not image.startswith("https://church-7be0d569.github.io/"):
+              if image and not image.startswith(("http://", "https://")):
                   image = "https://church-7be0d569.github.io/" + image.lstrip("/")
           elif now.hour != 10:
               print("not 8am in Cairo, skip"); raise SystemExit(0)
