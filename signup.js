@@ -70,7 +70,7 @@
       + '<label class="sg-l" for="sg-phone">رقم الموبايل</label>'
       + '<input class="sg-i" id="sg-phone" type="tel" inputmode="numeric" autocomplete="tel" placeholder="01xxxxxxxxx" maxlength="14">'
       + '<label class="sg-l" for="sg-name">الاسم</label>'
-      + '<input class="sg-i" id="sg-name" type="text" autocomplete="name" placeholder="الاسم كما تحب أن يُكتب">'
+      + '<input class="sg-i" id="sg-name" type="text" autocomplete="name" placeholder="الاسم الأول واسم الأب">'
       + '<label class="sg-l" for="sg-birth">تاريخ الميلاد</label>'
       + '<input class="sg-i" id="sg-birth" type="date" min="1900-01-01" max="' + maxD + '">'
       + '<label class="sg-l">النوع</label>'
@@ -103,7 +103,8 @@
       var name = $('sg-name').value.replace(/\s+/g, ' ').trim();
       var birth = $('sg-birth').value;
       if (!phoneOK(phone)) return fail('اكتب رقم موبايل مصري صحيح (11 رقم، يبدأ بـ 010 أو 011 أو 012 أو 015).');
-      if (name.length < 3) return fail('اكتب الاسم (3 حروف على الأقل).');
+      var words = name.split(' ').filter(function (w) { return w.length > 0; });
+      if (words.length < 2 || name.length < 5) return fail('اكتب الاسم الأول واسم الأب — كلمتين على الأقل.');
       if (!birth) return fail('اختر تاريخ الميلاد.');
       var a = ageFrom(birth);
       if (a < 5 || a > 110) return fail('تاريخ الميلاد غير صحيح.');
