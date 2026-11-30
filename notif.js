@@ -71,6 +71,35 @@
     b.textContent = n > 99 ? '99+' : String(n);
   }
 
+  function showBig(src, it) {
+    if (document.querySelector('.nt-big')) return;
+    css();
+    var big = document.createElement('div');
+    big.className = 'nt-big';
+    var im = document.createElement('img');
+    var tries = 0;
+    im.onerror = function () {
+      if (tries++ < 3) setTimeout(function () { im.src = src + (src.indexOf('?') < 0 ? '?' : '&') + 'r=' + Date.now(); }, 1200 * tries);
+    };
+    im.src = src;
+    big.appendChild(im);
+    var sh = document.createElement('button');
+    sh.type = 'button';
+    sh.className = 'nt-sh';
+    sh.style.cssText = 'position:absolute;bottom:18px;left:50%;transform:translateX(-50%)';
+    sh.textContent = 'مشاركة';
+    sh.onclick = function (ev) { ev.stopPropagation(); shareItem(it, sh); };
+    var cl = document.createElement('button');
+    cl.type = 'button';
+    cl.className = 'nt-x';
+    cl.style.cssText = 'position:absolute;top:14px;right:14px';
+    cl.textContent = 'إغلاق';
+    big.appendChild(sh);
+    big.appendChild(cl);
+    big.onclick = function () { big.remove(); };
+    document.body.appendChild(big);
+  }
+
   function shareItem(it, btn) {
     if (!it) return;
     var text = (it.title ? it.title + '\n' : '') + (it.body || '');
@@ -144,13 +173,7 @@
     ov.addEventListener('click', function (e) {
       var t = e.target;
       if (t && t.classList && t.classList.contains('nt-img')) {
-        var big = document.createElement('div');
-        big.className = 'nt-big';
-        var im = document.createElement('img');
-        im.src = t.currentSrc || t.src;
-        big.appendChild(im);
-        big.onclick = function () { big.remove(); };
-        document.body.appendChild(big);
+        showBig(t.getAttribute('data-src') || t.src, items[0] && items[0].image === t.getAttribute('data-src') ? items[0] : { title: '', body: '', image: t.getAttribute('data-src') });
         e.stopPropagation();
         return;
       }
@@ -181,6 +204,7 @@
     if (top > s) markSeen(top);
     var btn = document.getElementById('nt-bell');
     if (btn) paintBadge(btn);
+    if (ex && typeof ex === 'object' && ex.i) showBig(ex.i, { title: ex.t || '', body: ex.b || '', image: ex.i });
   }
 
   function place() {
