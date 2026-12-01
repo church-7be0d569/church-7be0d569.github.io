@@ -1,0 +1,25 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#3b2a26"><meta name="robots" content="noindex,nofollow">
+<title>تنزيل تطبيق كنيسة مارجرجس</title>
+<style>
+body{margin:0;background:#fffaf3;color:#3b2a26;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;text-align:center}
+.w{max-width:420px;margin:0 auto;padding:28px 18px 40px}
+h1{font-size:20px;margin:8px 0 6px}
+p{font-size:14px;line-height:1.8;opacity:.85;margin:6px 0}
+a.b{display:block;margin:22px 0 10px;padding:15px;border-radius:14px;background:#7a1f1f;color:#fff;text-decoration:none;font-weight:700;font-size:16px}
+.s{font-size:12px;opacity:.65;margin-top:14px;line-height:1.7}
+</style></head><body><div class="w">
+<h1>تطبيق كنيسة مارجرجس للأقباط الكاثوليك بجهينة</h1>
+<p>نزّل التطبيق على الأندرويد من اللينك ده.</p>
+<a class="b" id="dl" href="church-app-v33.apk">تنزيل التطبيق</a>
+<p id="ver" class="s">آخر نسخة: 33</p>
+<p class="s">لو ظهرت رسالة "من مصدر غير معروف" اختار السماح، التطبيق مش من متجر.</p>
+</div>
+<script>
+fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){
+  if(!j||!j.url)return;
+  document.getElementById('dl').href=j.url;
+  document.getElementById('ver').textContent='آخر نسخة: '+j.apk;
+}).catch(function(){});
+</script></body></html>
