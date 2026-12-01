@@ -2,10 +2,11 @@
    يقرأ notifications.json (اللي بيكتبه مُرسِل الإشعارات) ويعرض:
    - جرس في الشريط العلوي وعليه عدد الإشعارات اللي لسه ما اتفتحتش
    - شاشة فيها كل الإشعارات، غير المقروء عليها علامة
-   المقروء محفوظ على الجهاز في notif_seen_v1 (آخر رقم اتفتح). */
+   المقروء محفوظ على الجهاز في notif_read_v1 (أرقام الإشعارات اللي اتفتحت). */
 (function () {
   var SRC = 'notifications.json';
   var SEEN = 'notif_seen_v1';
+  var READ = 'notif_read_v1';
   var list = null;
 
   function seen() {
@@ -13,13 +14,32 @@
     try { v = parseInt(localStorage.getItem(SEEN) || '0', 10) || 0; } catch (e) { v = 0; }
     return v;
   }
-  function markSeen(id) {
-    try { localStorage.setItem(SEEN, String(id)); } catch (e) {}
+  function readIds() {
+    var a = null;
+    try { a = JSON.parse(localStorage.getItem(READ) || '[]'); } catch (e) { a = null; }
+    if (!a || !a.length) {
+      a = [];
+      var s0 = seen();
+      if (s0 > 0 && list) { for (var i0 = 0; i0 < list.length; i0++) { var id0 = list[i0].id || 0; if (id0 > 0 && id0 <= s0) a.push(id0); } }
+    }
+    return a;
+  }
+  function readMap() {
+    var a = readIds(), m = {};
+    for (var i = 0; i < a.length; i++) m[a[i]] = 1;
+    return m;
+  }
+  function markRead(ids) {
+    var m = readMap();
+    for (var i = 0; i < ids.length; i++) m[ids[i]] = 1;
+    var out = [];
+    for (var k in m) { if (Object.prototype.hasOwnProperty.call(m, k)) out.push(+k); }
+    try { localStorage.setItem(READ, JSON.stringify(out)); } catch (e) {}
   }
   function unreadCount() {
     if (!list) return 0;
-    var s = seen(), n = 0;
-    for (var i = 0; i < list.length; i++) { if ((list[i].id || 0) > s) n++; }
+    var m = readMap(), n = 0;
+    for (var i = 0; i < list.length; i++) { var id = list[i].id || 0; if (id && !m[id]) n++; }
     return n;
   }
   function esc(t) {
@@ -37,7 +57,8 @@
   }
 
   var CSS = ''
-    + '.nt-bell{display:none!important}'
+    + '.nt-bell{position:absolute;top:14px;left:14px;width:46px;height:46px;display:flex;align-items:center;justify-content:center;padding:0;border:1px solid #d9c9b6;border-radius:14px;background:#fff;color:#3b2a26;font-size:22px;line-height:1;z-index:6}'
+    + 'header{position:relative;padding-left:70px}'
     + '.nt-badge{position:absolute;top:-6px;left:-6px;min-width:18px;height:18px;border-radius:9px;background:#b23b2e;color:#fff;font-size:11px;line-height:18px;text-align:center;padding:0 4px;box-sizing:border-box;font-weight:700}'
     + '.nt-ov{position:fixed;inset:0;background:rgba(30,20,16,.82);display:flex;align-items:flex-start;justify-content:center;z-index:99998;padding:14px;box-sizing:border-box;overflow:auto;direction:rtl}'
     + '.nt-box{background:#fdf8f0;color:#3b2a26;width:100%;max-width:520px;border-radius:20px;padding:16px 14px 18px;box-shadow:0 10px 40px rgba(0,0,0,.35);margin-top:8px}'
@@ -193,14 +214,14 @@
         items.unshift({ id: 0, ts: new Date().toISOString(), kind: 'update', title: ex.t || '', body: ex.b || '', image: ex.i || '' });
       }
     }
-    var s = seen();
+    var rm = readMap();
     var html = '<div class="nt-ov" id="nt-ov"><div class="nt-box">'
       + '<div class="nt-h"><b>الإشعارات</b><button class="nt-x" id="nt-x">إغلاق</button></div>';
     if (!items.length) {
       html += '<div class="nt-e">مفيش إشعارات لسه.</div>';
     } else {
       for (var i = 0; i < items.length; i++) {
-        var it = items[i], un = (it.id || 0) > s;
+        var it = items[i], un = !!(it.id || 0) && !rm[it.id || 0];
         html += '<div class="nt-i' + (un ? ' un' : '') + '">'
           + '<div class="nt-t">' + esc(it.title || 'إشعار') + (un ? ' •' : '') + '</div>'
           + '<div class="nt-b">' + esc(it.body || '') + '</div>'
@@ -245,16 +266,16 @@
       }
     }, true);
     ov.addEventListener('click', function (e) { if (e.target === ov) ov.remove(); });
-    var top = 0;
-    for (var q = 0; q < items.length; q++) { if ((items[q].id || 0) > top) top = items[q].id || 0; }
-    if (top > s) markSeen(top);
+    var ids = [];
+    for (var q = 0; q < items.length; q++) { if (items[q].id) ids.push(items[q].id); }
+    if (ids.length) markRead(ids);
     var btn = document.getElementById('nt-bell');
     if (btn) paintBadge(btn);
     if (ex && typeof ex === 'object' && ex.i) showBig(ex.i, { title: ex.t || '', body: ex.b || '', image: ex.i });
   }
 
   function place() {
-    var bar = document.querySelector('nav.topbar');
+    var bar = document.querySelector('header') || document.querySelector('nav.topbar');
     if (!bar || document.getElementById('nt-bell')) return;
     css();
     var b = document.createElement('button');
