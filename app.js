@@ -19,7 +19,7 @@ var dn=[];try{dn=JSON.parse(localStorage.getItem('wq_adj_done')||'[]');if(!Array
 if(dn.length)info.applied=dn.slice(-20);else delete info.applied;
 try{var qs=JSON.parse(localStorage.getItem('qst_v1')||'null');if(qs&&typeof qs==='object'&&/^\d{1,6}$/.test(String(+qs.a||0))){info.qs={p:+qs.p||0,a:+qs.a||0,ok:+qs.ok||0,bad:+qs.bad||0}}else delete info.qs}catch(e){}
 fetch('https://church-push.parish-7be0d569.workers.dev/dev/ping',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(info),keepalive:true}).then(function(r){return r.json()}).then(function(j){
-if(j&&j.gone===1&&localStorage.getItem('sg_acct_v1')){try{localStorage.removeItem('sg_acct_v1');localStorage.removeItem('sg_prof_v1');localStorage.removeItem('church_birthday_v2');localStorage.removeItem('wq_pts');localStorage.removeItem('wq_adj_done');try{delete info.phone}catch(e){}}catch(e){}try{if(window.Signup&&Signup.open){Signup.open()}else{location.reload()}}catch(e){}return}if(!j||!Array.isArray(j.adj)||!j.adj.length)return;
+if(j&&j.ph){try{if(localStorage.getItem('sg_ph_v1')!==j.ph)localStorage.setItem('sg_ph_v1',j.ph);}catch(e){}}if(j&&j.gone===1&&localStorage.getItem('sg_acct_v1')){try{localStorage.removeItem('sg_acct_v1');localStorage.removeItem('sg_prof_v1');localStorage.removeItem('church_birthday_v2');localStorage.removeItem('wq_pts');localStorage.removeItem('wq_adj_done');try{delete info.phone}catch(e){}}catch(e){}try{if(window.Signup&&Signup.open){Signup.open()}else{location.reload()}}catch(e){}return}if(!j||!Array.isArray(j.adj)||!j.adj.length)return;
 var d2=[];try{d2=JSON.parse(localStorage.getItem('wq_adj_done')||'[]');if(!Array.isArray(d2))d2=[]}catch(e){}
 var n=0,ch=0;try{n=parseInt(localStorage.getItem('wq_pts')||'0',10)||0}catch(e){}
 j.adj.slice(0,10).forEach(function(x){if(!x||typeof x.id!=='string'||d2.indexOf(x.id)>=0)return;var am=parseInt(x.amount,10)||0;
@@ -180,3 +180,108 @@ var N=window.Native;if(!N||typeof N.shareImage==="undefined"){note("مشاركة
 var cp=false;try{var bb=String(x.b||"").replace(/<br\s*\/?>/gi,"\n").replace(/<[^>]+>/g,"");var tt=(x.t||"")+"\n"+(x.d||"")+"\n\n"+bb;var ta=document.createElement("textarea");ta.value=tt;ta.style.cssText="position:fixed;top:0;left:0;opacity:0";document.body.appendChild(ta);ta.focus();ta.select();cp=document.execCommand("copy");ta.remove();if(!cp&&navigator.clipboard){navigator.clipboard.writeText(tt);cp=true}}catch(e){}
 if(cp)note("الكابشن اتنسخ، الصقه مع الصورة");
 var im=new Image();im.onload=function(){try{var c=document.createElement("canvas");c.width=im.naturalWidth;c.height=im.naturalHeight;c.getContext("2d").drawImage(im,0,0);var u=c.toDataURL("image/png").split(",")[1];N.shareImage(u,"news.png")}catch(e){note("المشاركة: "+((e&&e.message)||e))}};im.onerror=function(){note("تعذر تحميل الصورة")};im.src=x.img}
+
+/* صورة شخصية اختيارية: صورة الشخص لو ضافها، وإلا صورة افتراضية على حسب النوع */
+(function(){
+  var P="https://church-push.parish-7be0d569.workers.dev";
+  function ls(k){try{return localStorage.getItem(k)||""}catch(e){return ""}}
+  function prof(){try{return JSON.parse(ls("sg_prof_v1")||"null")||{}}catch(e){return {}}}
+  function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+  function av(g){
+    var bg=g==="female"?"#fbe1ea":(g==="male"?"#dce9f7":"#e9e5dd");
+    var shirt=g==="female"?"#d98cae":(g==="male"?"#7ba7d7":"#b7b1a5");
+    var hair=g==="female"?"#5b3a2b":"#4a3427";
+    var s="<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 96 96'>"
+      +"<circle cx='48' cy='48' r='48' fill='"+bg+"'/>"
+      +"<path d='M18 96c0-14 13-24 30-24s30 10 30 24z' fill='"+shirt+"'/>"
+      +"<circle cx='48' cy='44' r='20' fill='#f0c8a0'/>"
+      +(g==="female"
+        ?"<path d='M26 44c0-16 9-27 22-27s22 11 22 27v18c0 5-6 6-7 1-1-5-1-10-1-15-5 4-9 5-14 5s-9-1-14-5c0 5 0 10-1 15-1 5-7 4-7-1z' fill='"+hair+"'/>"
+        :"<path d='M28 44a20 20 0 0 1 40 0c0-5-2-9-6-11-5 3-10 4-14 4s-9-1-14-4c-4 2-6 6-6 11z' fill='"+hair+"'/>")
+      +"<circle cx='41' cy='45' r='2.6' fill='#3b2a26'/><circle cx='55' cy='45' r='2.6' fill='#3b2a26'/>"
+      +"<path d='M42 52c2.5 2.5 9.5 2.5 12 0' stroke='#b5563f' stroke-width='2.2' fill='none' stroke-linecap='round'/>"
+      +(g==="female"?"<circle cx='68' cy='30' r='5' fill='#e06a9a'/>":"")
+      +"</svg>";
+    try{return "data:image/svg+xml;base64,"+btoa(s);}catch(e){return "data:image/svg+xml;charset=utf-8,"+encodeURIComponent(s);}
+  }
+  function css(){
+    if(document.getElementById("sgp-css"))return;
+    var st=document.createElement("style");st.id="sgp-css";
+    st.textContent=".sgp{display:flex;flex-direction:column;gap:8px;padding:12px 12px 6px;border-bottom:1px solid #e6dccb;margin-bottom:6px}"
+      +".sgp-h{display:flex;align-items:center;gap:10px}"
+      +".sgp-h img{width:52px;height:52px;border-radius:50%;object-fit:cover;background:#eee5d6;border:2px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.12)}"
+      +".sgp-h b{font-size:15px;color:#3b2a26;line-height:1.3}"
+      +".sgp-b{font:inherit;border:0;border-radius:12px;padding:9px 12px;background:#f1e7d6;color:#3b2a26}"
+      +".sgp-x{background:#f7e3e0;color:#a33a2c}"
+      +".sgp-w{font-size:12px;color:#7a6a5c}";
+    document.head.appendChild(st);
+  }
+  function cur(){
+    var pr=prof(),g=String(pr.gender||"").toLowerCase(),id=ls("sg_ph_v1");
+    return {pr:pr,g:g,id:id,src:id?(P+"/ph/"+id+".jpg"):av(g),sig:id+"|"+g+"|"+(pr.name||"")};
+  }
+  function paint(){
+    var d=document.getElementById("drw"); if(!d)return;
+    var c=cur();
+    var el=document.getElementById("sgp");
+    if(el&&d.contains(el)&&el.getAttribute("data-sig")===c.sig)return;
+    css();
+    if(!el||!d.contains(el)){el=document.createElement("div");el.id="sgp";d.insertBefore(el,d.firstChild);}
+    el.className="sgp";el.setAttribute("data-sig",c.sig);
+    el.innerHTML="<div class='sgp-h'><img id='sgp-img' alt=''><div><b>"+(c.pr.name?esc(c.pr.name):"حسابي")+"</b></div></div>"
+      +"<button class='sgp-b' id='sgp-add'>"+(c.id?"تغيير الصورة الشخصية":"إضافة صورة شخصية")+"</button>"
+      +(c.id?"<button class='sgp-b sgp-x' id='sgp-del'>مسح الصورة الشخصية</button>":"")
+      +"<div class='sgp-w'>اختيارية. لو ما ضفتش صورة، بنعرض صورة افتراضية.</div>"
+      +"<input id='sgp-f' type='file' accept='image/*' style='display:none'>";
+    var img=el.querySelector("#sgp-img");
+    img.onerror=function(){this.onerror=null;this.src=av(c.g);};
+    img.src=c.src;
+    var f=el.querySelector("#sgp-f");
+    el.querySelector("#sgp-add").onclick=function(){f.value="";f.click();};
+    f.onchange=function(){var fl=f.files&&f.files[0];if(!fl)return;shrink(fl,upload);};
+    var dl=el.querySelector("#sgp-del");
+    if(dl)dl.onclick=function(){del_();};
+  }
+  function shrink(file,cb){
+    var r=new FileReader();
+    r.onload=function(){
+      var im=new Image();
+      im.onload=function(){
+        try{
+          var mx=512,w=im.width,h=im.height;
+          if(w>h&&w>mx){h=Math.round(h*mx/w);w=mx;}else if(h>=w&&h>mx){w=Math.round(w*mx/h);h=mx;}
+          var cv=document.createElement("canvas");cv.width=w;cv.height=h;
+          var cx=cv.getContext("2d");cx.fillStyle="#fff";cx.fillRect(0,0,w,h);cx.drawImage(im,0,0,w,h);
+          cb(cv.toDataURL("image/jpeg",0.82));
+        }catch(e){cb(null);}
+      };
+      im.onerror=function(){cb(null);};
+      im.src=String(r.result||"");
+    };
+    r.onerror=function(){cb(null);};
+    r.readAsDataURL(file);
+  }
+  function note(t){var el=document.getElementById("sgp");if(!el)return;var w=el.querySelector(".sgp-w");if(w)w.textContent=t;}
+  function upload(data){
+    if(!data){note("الصورة دي مش مقروءة. جرّب صورة تانية.");return;}
+    var ph=prof().phone||ls("sg_acct_v1")||"";
+    if(!/^01[0125]\d{8}$/.test(ph)){note("سجّل رقمك الأول، وبعدين ضيف الصورة.");return;}
+    note("بنرفع الصورة...");
+    fetch(P+"/ph/save",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({phone:ph,data:data})})
+      .then(function(r){return r.json();})
+      .then(function(j){
+        if(j&&j.ok&&j.id){try{localStorage.setItem("sg_ph_v1",j.id);}catch(e){}paint();}
+        else note(j&&j.error==="storage"?"التخزين مش قادر يستقبل دلوقتي. جرّب بعد شوية.":(j&&j.error==="too big"?"الصورة كبيرة. جرّب صورة أصغر.":"الصورة ما اترفعتش. جرّب تاني."));
+      })
+      .catch(function(){note("مفيش اتصال. جرّب تاني.");});
+  }
+  function del_(){
+    var ph=prof().phone||ls("sg_acct_v1")||"";
+    try{localStorage.removeItem("sg_ph_v1");}catch(e){}
+    paint();
+    if(/^01[0125]\d{8}$/.test(ph))fetch(P+"/ph/del",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({phone:ph})}).catch(function(){});
+  }
+  window.sgpaint=paint;
+  setInterval(paint,900);
+  setTimeout(paint,700);
+})();
