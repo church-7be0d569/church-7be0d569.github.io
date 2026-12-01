@@ -405,16 +405,6 @@
         try {
           var b = document.getElementById('body');
           if (!b) return;
-          if (!b.querySelector('.nt-open')) {
-            var t = document.createElement('button');
-            t.type = 'button';
-            t.className = 'tile nt-open';
-            t.setAttribute('onclick', 'Notif.open()');
-            t.innerHTML = '<b>الإشعارات</b><span>سجل التنبيهات والآيات التي وصلتك، مع فتح الصورة ومشاركتها</span>';
-            var h2 = b.querySelector('h2');
-            if (h2 && h2.nextSibling) b.insertBefore(t, h2.nextSibling);
-            else b.insertBefore(t, b.firstChild);
-          }
           if (!window.Native || !Native.token || b.querySelector('.nt-tok')) return;
           var tk = Native.token();
           var d = document.createElement('div');
