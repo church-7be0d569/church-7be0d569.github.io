@@ -407,6 +407,21 @@
 
   window.Notif = { open: open, load: load, count: unreadCount };
 
+  function pullNative() {
+    try {
+      if (!window.Native || !Native.pendingTap) return;
+      var raw = Native.pendingTap();
+      if (!raw || raw === 'null' || raw === 'undefined') return;
+      var o = (typeof raw === 'string') ? JSON.parse(raw) : raw;
+      if (!o || (!o.t && !o.b)) return;
+      try { open({ t: o.t || '', b: o.b || '', i: o.i || '' }); } catch (e) {}
+      try { Native.clearTap(); } catch (e) {}
+    } catch (e) {}
+  }
+  pullNative();
+  setTimeout(pullNative, 1500);
+  setTimeout(pullNative, 4000);
+
   try {
     var _st = window.settings;
     if (typeof _st === 'function') {
