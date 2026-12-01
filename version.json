@@ -1,1 +1,14 @@
-{"apk": 29, "url": "church-app-v29.apk", "notes_ar": ["الضغط على إشعار فيه صورة بيفتحها كاملة مع زرار مشاركة", "تحسينات وإصلاحات صغيرة"], "notes_en": ["Tapping a notification with an image opens it full-screen with a share button", "Small improvements and fixes"]}
+{
+ "apk": 30,
+ "url": "church-app-v30.apk",
+ "notes_ar": [
+  "إصلاح رسالة التحديث اللي كانت بتفضل تظهر بعد ما تثبّت النسخة الجديدة",
+  "الضغط على إشعار فيه صورة بيفتحها كاملة مع زرار مشاركة",
+  "تحسينات وإصلاحات صغيرة"
+ ],
+ "notes_en": [
+  "Fixes the update prompt that kept showing after installing the new version",
+  "Tapping a notification with an image opens it full-screen with a share button",
+  "Small improvements and fixes"
+ ]
+}
