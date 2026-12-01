@@ -27,4 +27,20 @@
 
 
 <script src="extras55.js?v=1"></script>
+
+<div id="pvbar" style="position:fixed;left:0;right:0;bottom:0;z-index:99999;background:#0b6b3a;color:#fff;font:16px/1.4 system-ui,sans-serif;padding:10px 12px;direction:rtl;display:flex;gap:10px;align-items:center;justify-content:space-between;box-shadow:0 -2px 8px #0003">
+  <span id="pvtxt">نسخة تجريبية</span>
+  <button id="pvreset" style="background:#fff;color:#0b6b3a;border:0;border-radius:10px;padding:9px 14px;font-size:15px;font-weight:700">صفّر التجربة</button>
+</div>
+<script>
+(function(){
+  var k="w63_day";
+  function today(){var d=new Date();return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate();}
+  function played(){try{return localStorage.getItem(k)===today()}catch(e){return false}}
+  function st(){var e=document.getElementById("pvtxt");if(!e)return;
+    e.textContent="نسخة تجريبية — صوت الترحيب: "+(played()?"اتشغل النهاردة، مش هيشتغل تاني":"هيشتغل أول فتح");}
+  st();setInterval(st,1500);
+  document.getElementById("pvreset").onclick=function(){try{localStorage.removeItem(k)}catch(e){};location.reload()};
+})();
+</script>
 </body></html>
