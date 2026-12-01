@@ -1,4 +1,4 @@
-/* v117: per-news links. */
+/* v119: share image carries the church name, the news caption and the link. */
 (function(){
 if(window.__plus)return;window.__plus=1;
 var BASE="https://church-7be0d569.github.io/";
@@ -26,7 +26,30 @@ copy(t);note("اللينك اتنسخ، الصقه في واتساب")};
 window.shni=function(i){var x=NEWS[i]||{},u=link(x),cap=(x.t||"")+"\n"+u,N=window.Native;
 if(!x.img){window.shn(i);return}
 if(N&&typeof N.shareImage!=="undefined"){
-var im=new Image();im.onload=function(){try{var w=im.naturalWidth,h=im.naturalHeight,s=Math.round(w/9),c=document.createElement("canvas");c.width=w;c.height=h+s;var g=c.getContext("2d");g.drawImage(im,0,0);g.fillStyle="#3B2A20";g.fillRect(0,h,w,s);g.fillStyle="#fff";g.textAlign="center";g.textBaseline="middle";var fs=Math.round(s*.42),tx=u.replace(/^https?:\/\//,"");do{g.font=fs+"px sans-serif";fs-=2}while(g.measureText(tx).width>w*.92&&fs>10);g.fillText(tx,w/2,h+s/2);N.shareImage(c.toDataURL("image/png").split(",")[1],"news.png")}catch(e){note("المشاركة: "+((e&&e.message)||e))}};im.onerror=function(){note("تعذر تحميل الصورة")};im.crossOrigin="anonymous";im.src=x.img+(String(x.img).indexOf("?")<0?"?cors=1":"");return}
+var im=new Image();im.onload=function(){try{
+var w=im.naturalWidth,h=im.naturalHeight;
+var CH="";try{var h1=document.querySelector("h1");CH=String((h1&&h1.textContent)||document.title||"").replace(/\s+/g," ").trim()}catch(e){}
+var pad=Math.round(w*.055),nf=Math.round(w*.032),cf=Math.round(w*.037),lf=Math.round(w*.027);
+var nlh=Math.round(nf*1.55),clh=Math.round(cf*1.62),llh=Math.round(lf*1.6);
+var txt=String(x.b||"").replace(/\s+/g," ").trim();
+var c=document.createElement("canvas"),g=c.getContext("2d");
+g.font=cf+"px sans-serif";
+var maxw=w-pad*2,words=txt?txt.split(" "):[],lines=[],cur="";
+for(var q=0;q<words.length;q++){var tt=cur?cur+" "+words[q]:words[q];if(g.measureText(tt).width>maxw&&cur){lines.push(cur);cur=words[q]}else cur=tt}
+if(cur)lines.push(cur);
+if(lines.length>6){lines=lines.slice(0,6);lines[5]=lines[5].replace(/\s+\S*$/,"")+" …"}
+var band=pad+Math.round(pad*.4)+(CH?nlh:0)+(lines.length?clh*lines.length:0)+llh+pad;
+c.width=w;c.height=h+band;
+g=c.getContext("2d");
+g.drawImage(im,0,0);
+g.fillStyle="#3B2A20";g.fillRect(0,h,w,band);
+g.textAlign="center";g.textBaseline="middle";g.direction="rtl";
+var y=h+pad+Math.round(pad*.4);
+if(CH){g.fillStyle="#d9c48a";g.font="bold "+nf+"px sans-serif";g.fillText(CH,w/2,y+nlh/2);y+=nlh}
+if(lines.length){g.fillStyle="#fff";g.font=cf+"px sans-serif";for(var k2=0;k2<lines.length;k2++){g.fillText(lines[k2],w/2,y+clh/2);y+=clh}}
+g.fillStyle="#cbbfae";g.font=lf+"px sans-serif";g.fillText(u.replace(/^https?:\/\//,""),w/2,y+llh/2);
+N.shareImage(c.toDataURL("image/png").split(",")[1],"news.png")
+}catch(e){note("المشاركة: "+((e&&e.message)||e))}};im.onerror=function(){note("تعذر تحميل الصورة")};im.crossOrigin="anonymous";im.src=x.img+(String(x.img).indexOf("?")<0?"?cors=1":"");return}
 if(navigator.share){var go=function(b){var f=null;try{if(b)f=new File([b],"news.jpg",{type:b.type||"image/jpeg"})}catch(e){}
 try{if(f&&navigator.canShare&&navigator.canShare({files:[f]})){navigator.share({files:[f],title:x.t||"",text:cap}).catch(function(){});return}}catch(e){}
 try{navigator.share({title:x.t||"",text:x.t||"",url:u}).catch(function(){})}catch(e){copy(cap);note("اللينك اتنسخ")}};
