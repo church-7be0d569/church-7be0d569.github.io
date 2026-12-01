@@ -19,7 +19,7 @@ var dn=[];try{dn=JSON.parse(localStorage.getItem('wq_adj_done')||'[]');if(!Array
 if(dn.length)info.applied=dn.slice(-20);else delete info.applied;
 try{var qs=JSON.parse(localStorage.getItem('qst_v1')||'null');if(qs&&typeof qs==='object'&&/^\d{1,6}$/.test(String(+qs.a||0))){info.qs={p:+qs.p||0,a:+qs.a||0,ok:+qs.ok||0,bad:+qs.bad||0}}else delete info.qs}catch(e){}
 fetch('https://church-push.parish-7be0d569.workers.dev/dev/ping',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(info),keepalive:true}).then(function(r){return r.json()}).then(function(j){
-if(!j||!Array.isArray(j.adj)||!j.adj.length)return;
+if(j&&j.gone===1&&localStorage.getItem('sg_acct_v1')){try{localStorage.removeItem('sg_acct_v1');localStorage.removeItem('sg_prof_v1');localStorage.removeItem('church_birthday_v2');localStorage.removeItem('wq_pts');localStorage.removeItem('wq_adj_done');try{delete info.phone}catch(e){}}catch(e){}try{if(window.Signup&&Signup.open){Signup.open()}else{location.reload()}}catch(e){}return}if(!j||!Array.isArray(j.adj)||!j.adj.length)return;
 var d2=[];try{d2=JSON.parse(localStorage.getItem('wq_adj_done')||'[]');if(!Array.isArray(d2))d2=[]}catch(e){}
 var n=0,ch=0;try{n=parseInt(localStorage.getItem('wq_pts')||'0',10)||0}catch(e){}
 j.adj.slice(0,10).forEach(function(x){if(!x||typeof x.id!=='string'||d2.indexOf(x.id)>=0)return;var am=parseInt(x.amount,10)||0;
