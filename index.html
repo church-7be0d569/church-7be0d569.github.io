@@ -2,6 +2,27 @@
 <html lang="ar" dir="rtl"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#3b2a26"><meta name="robots" content="noindex,nofollow"><script>window.Notif={_q:[],open:function(x){try{var a=JSON.parse(localStorage.getItem("nt_pend_v1")||"[]");a.push(x||{});localStorage.setItem("nt_pend_v1",JSON.stringify(a.slice(-5)))}catch(e){}return true},_drain:function(){var a=[];try{a=JSON.parse(localStorage.getItem("nt_pend_v1")||"[]")||[];localStorage.removeItem("nt_pend_v1")}catch(e){}return a}};</script>
+<script>/* مراقب أخطاء التطبيق: يرسل نوع الخطأ والصفحة والإصدار فقط، من غير أي محتوى خاص بالمستخدم */
+(function(){try{
+var W='https://church-push.parish-7be0d569.workers.dev/err';
+var BASE='church-push.parish-7be0d569.workers.dev';
+var rawFetch=window.fetch?window.fetch.bind(window):null;
+var IG=[/^Script error/i,/ResizeObserver/i,/AbortError/i,/aborted/i,/Failed to fetch/i,/NetworkError/i,/Load failed/i,/net::ERR_/i,/cancelled/i];
+var seen={},q=[],t0=0,timer=null;
+function did(){try{return localStorage.getItem('dev_id_v1')||''}catch(e){return ''}}
+function norm(m){var s=String(m||'').replace(/\s+/g,' ').trim().slice(0,200);s=s.replace(/[0-9a-f]{8,}/gi,'#').replace(/\d+/g,'#').replace(/https?:\/\/[^\s]+/g,'url');return s.slice(0,140)}
+function flush(){try{if(!q.length)return;var now=Date.now();if(now-t0<30000){if(!timer)timer=setTimeout(function(){timer=null;flush()},30000-(now-t0));return}
+var items=q.splice(0,10);t0=now;if(!rawFetch)return;
+var body=JSON.stringify({d:did(),p:(navigator.userAgent||'').slice(0,60),items:items});
+try{rawFetch(W,{method:'POST',headers:{'content-type':'application/json'},body:body,keepalive:true}).catch(function(){})}catch(e){}}catch(e){}}
+function add(k,u,m){try{var mm=String(m||'');if(!mm)return;for(var i=0;i<IG.length;i++){if(IG[i].test(mm))return}
+var key=k+'|'+u+'|'+norm(mm);if(seen[key])return;seen[key]=1;q.push({k:k,u:String(u||'').slice(0,60),m:mm.slice(0,200)});flush()}catch(e){}}
+window.addEventListener('error',function(e){try{var f=String(e.filename||'');var u=(f?f.split('/').pop():'')+' '+(e.lineno||'');add('js',u,(e.message||(e.error&&e.error.message)||'error'))}catch(x){}},true);
+window.addEventListener('unhandledrejection',function(e){try{var r=e.reason;add('promise','',(r&&(r.message||r.name))||String(r||'rejection'))}catch(x){}});
+if(rawFetch){window.fetch=function(u,o){var url=(typeof u==='string')?u:((u&&u.url)||'');
+return rawFetch(u,o).then(function(r){try{if(url.indexOf(BASE)>0&&url.indexOf('/err')<0&&!r.ok){var p=url.split(BASE)[1]||'';add('http',String(p.split('?')[0]).slice(0,40),'status '+r.status)}}catch(e){}return r},function(err){try{if(url.indexOf(BASE)>0&&url.indexOf('/err')<0){var p=url.split(BASE)[1]||'';var mm=(err&&err.message)||'network';add('net',String(p.split('?')[0]).slice(0,40),mm)}}catch(e){}throw err})}}
+}catch(e){}})();
+</script>
 <link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-192.png">
 <title>كنيسة مارجرجس للأقباط الكاثوليك بجهينة</title>
 <link rel="stylesheet" href="style.css?v=116"><style>nav.tabs:not(.topbar){flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}nav.tabs:not(.topbar) button{flex:0 0 auto;white-space:nowrap}</style><script>document.documentElement.className+=" ld";setTimeout(function(){document.documentElement.classList.remove("ld")},4000)</script><style>html.ld #app{visibility:hidden}</style></head><body>
