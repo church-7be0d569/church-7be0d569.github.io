@@ -65,18 +65,21 @@ function buildCard(name,w,e,same,main,md,od){
 }
 function shareCanvas(c,name){
   return new Promise(function(res){
+    var url;
+    try{url=c.toDataURL('image/png');}catch(e){res('no');return;}
+    if(window.Native&&Native.shareImage){
+      try{Native.shareImage(url.split(',')[1],name||'بطاقة معايدة');res('shared');return;}catch(e){}
+    }
     if(!c.toBlob){res('no');return;}
     c.toBlob(function(b){
       if(!b){res('no');return;}
       var f=null;
       try{f=new File([b],'feast.png',{type:'image/png'});}catch(e){}
-      if(f&&navigator.canShare&&navigator.canShare({files:[f]})){
-        navigator.share({files:[f],title:name,text:'كل عام وأنتم بخير'}).then(function(){res('shared')}).catch(function(){res('cancel')});
+      if(f&&navigator.share&&navigator.canShare&&navigator.canShare({files:[f]})){
+        navigator.share({files:[f],title:name,text:'كل عام وأنتم بخير'}).then(function(){res('shared')}).catch(function(e){res(e&&e.name==='AbortError'?'cancel':'no')});
         return;
       }
-      var u=URL.createObjectURL(b),a=document.createElement('a');
-      a.href=u;a.download='feast-'+Date.now()+'.png';document.body.appendChild(a);a.click();a.remove();
-      setTimeout(function(){URL.revokeObjectURL(u)},4000);res('saved');
+      res('no');
     },'image/png');
   });
 }
@@ -126,7 +129,7 @@ function openCard(i){
     var sh=document.createElement('button');sh.className='fc-sh';sh.textContent='مشاركة كصورة';
     var bk=document.createElement('button');bk.className='fc-back';bk.textContent='عيد تاني';bk.onclick=function(){ov.remove();openList();};
     prev.appendChild(sh);prev.appendChild(bk);
-    sh.onclick=function(){sh.disabled=true;sh.textContent='جاري المشاركة…';shareCanvas(c,f[0]).then(function(r){sh.disabled=false;sh.textContent=(r==='shared'?'تمت المشاركة ✓':(r==='saved'?'تم حفظ الصورة ✓':'مشاركة كصورة'));});};
+    sh.onclick=function(){sh.disabled=true;sh.textContent='جاري المشاركة…';shareCanvas(c,f[0]).then(function(r){sh.disabled=false;sh.textContent=(r==='shared'?'تمت المشاركة ✓':(r==='cancel'?'مشاركة كصورة':'المشاركة مش متاحة على الجهاز ده'));});};
   });
 }
 window.feastCards=openList;
