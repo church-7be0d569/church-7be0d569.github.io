@@ -1,6 +1,22 @@
-/* v119: share image carries the church name, the news caption and the link. */
+/* v120: share image carries church name, caption and link; if the account is gone from the server, force re-registration. */
 (function(){
 if(window.__plus)return;window.__plus=1;
+/* v120: لو حساب الجهاز مش موجود على السيرفر، امسح التسجيل المحلي واطلب تسجيل من جديد */
+(function(){try{
+var KEY='sg_acct_v1',PROF='sg_prof_v1';
+var ph='';try{ph=localStorage.getItem(KEY)||''}catch(e){return}
+if(!/^01[0125]\d{8}$/.test(ph))return;
+var done=false;
+var timer=setTimeout(function(){done=true},8000);
+fetch('https://church-push.parish-7be0d569.workers.dev/acct/check',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({phone:ph})})
+.then(function(r){if(done||!r.ok)return null;return r.json()})
+.then(function(j){if(done||!j||j.ok!==true||j.exists!==false)return;done=true;clearTimeout(timer);
+try{localStorage.removeItem(KEY);localStorage.removeItem(PROF);localStorage.removeItem('sg_pend_v1')}catch(e){}
+var go=function(){try{if(window.Signup&&typeof window.Signup.open==='function')window.Signup.open()}catch(e){}};
+if(window.Signup)go();else{if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else setTimeout(go,400)}
+}).catch(function(){done=true;clearTimeout(timer)});
+}catch(e){}})();
+
 var BASE="https://church-7be0d569.github.io/";
 var UA=navigator.userAgent||"";
 var IOS=/iPad|iPhone|iPod/.test(UA)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
