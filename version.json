@@ -1,12 +1,1 @@
-{
- "apk": 31,
- "url": "church-app-v31.apk",
- "notes_ar": [
-  "الضغط على إشعار فيه صورة بيفتحها كاملة حتى لو التطبيق كان مقفول",
-  "إصلاحات صغيرة"
- ],
- "notes_en": [
-  "Tapping a notification with an image opens it full-screen even when the app was closed",
-  "Small fixes"
- ]
-}
+{"apk":32,"url":"church-app-v32.apk"}
