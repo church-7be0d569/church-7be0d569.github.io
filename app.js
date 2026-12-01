@@ -179,7 +179,7 @@ function shni(i){var x=NEWS[i]||{};function note(m){try{var d=document.createEle
 var N=window.Native;if(!N||typeof N.shareImage==="undefined"){note("مشاركة الصورة غير متاحة هنا");return}
 var cp=false;try{var bb=String(x.b||"").replace(/<br\s*\/?>/gi,"\n").replace(/<[^>]+>/g,"");var tt=(x.t||"")+"\n"+(x.d||"")+"\n\n"+bb;var ta=document.createElement("textarea");ta.value=tt;ta.style.cssText="position:fixed;top:0;left:0;opacity:0";document.body.appendChild(ta);ta.focus();ta.select();cp=document.execCommand("copy");ta.remove();if(!cp&&navigator.clipboard){navigator.clipboard.writeText(tt);cp=true}}catch(e){}
 if(cp)note("الكابشن اتنسخ، الصقه مع الصورة");
-var im=new Image();im.onload=function(){try{var c=document.createElement("canvas");c.width=im.naturalWidth;c.height=im.naturalHeight;c.getContext("2d").drawImage(im,0,0);var u=c.toDataURL("image/png").split(",")[1];N.shareImage(u,"news.png")}catch(e){note("المشاركة: "+((e&&e.message)||e))}};im.onerror=function(){note("تعذر تحميل الصورة")};im.src=x.img}
+var im=new Image();im.onload=function(){try{var c=document.createElement("canvas");c.width=im.naturalWidth;c.height=im.naturalHeight;c.getContext("2d").drawImage(im,0,0);var u=c.toDataURL("image/png").split(",")[1];N.shareImage(u,"news.png")}catch(e){note("المشاركة: "+((e&&e.message)||e))}};im.onerror=function(){note("تعذر تحميل الصورة")};im.crossOrigin="anonymous";im.src=x.img+(String(x.img).indexOf("?")<0?"?cors=1":"")}
 
 /* صورة شخصية اختيارية: صورة الشخص لو ضافها، وإلا صورة افتراضية على حسب النوع */
 (function(){
