@@ -146,38 +146,38 @@
       if (S.onDone) S.onDone(p, true);
     }
 
+    function sync(p, onDone) {
+      try {
+        fetch(S.ENDPOINT, {
+          method: 'POST',
+          headers: { 'content-type': 'application/json' },
+          body: JSON.stringify(Object.assign({}, p, window.__devinfo ? window.__devinfo() : {}))
+        }).then(function (r) {
+          return r.text().then(function (t) {
+            var j = null; try { j = JSON.parse(t); } catch (e) {}
+            var good = r.ok && (!j || j.ok || !j.err);
+            try { if (good) localStorage.removeItem('sg_pend_v1'); else localStorage.setItem('sg_pend_v1', '1'); } catch (e) {}
+            if (onDone) onDone(good);
+          });
+        }).catch(function () {
+          try { localStorage.setItem('sg_pend_v1', '1'); } catch (e) {}
+          if (onDone) onDone(false);
+        });
+      } catch (e) { try { localStorage.setItem('sg_pend_v1', '1'); } catch (e2) {} }
+    }
+
     btn.onclick = function () {
       var p = collect();
       if (!p) return;
       btn.disabled = true;
-      btn.textContent = 'جاري التسجيل...';
-      err.textContent = '';
-      fetch(S.ENDPOINT, {
-        method: 'POST',
-        headers: { 'content-type': 'application/json' },
-        body: JSON.stringify(Object.assign({}, p, window.__devinfo ? window.__devinfo() : {}))
-      }).then(function (r) {
-        return r.text().then(function (t) {
-          var j = null;
-          try { j = JSON.parse(t); } catch (e) {}
-          if (r.ok && (!j || j.ok || !j.err)) return finish(p);
-          var code = (j && (j.err || j.error)) || '';
-          if (/exist|dup|already|مسجل/i.test(String(code))) return finish(p);
-          throw new Error(code || ('HTTP ' + r.status));
-        });
-      }).catch(function (e) {
-        btn.disabled = false;
-        btn.textContent = 'حاول مرة أخرى';
-        var net = (typeof navigator !== 'undefined' && navigator.onLine === false);
-        fail(net
-          ? 'لا يوجد اتصال بالإنترنت. وصّل النت واضغط «حاول مرة أخرى».'
-          : 'تعذّر التسجيل الآن. تأكد من الاتصال واضغط «حاول مرة أخرى». لو المشكلة استمرت كلّم خدمة الكنيسة.');
-      });
+      finish(p);
+      sync(p);
     };
 
     try {
       var pr = JSON.parse(localStorage.getItem('sg_prof_v1') || 'null');
       if (pr && pr.phone) {
+        try { if (localStorage.getItem('sg_pend_v1')) sync(pr); } catch (e) {}
         $('sg-phone').value = pr.phone;
         if (pr.name) $('sg-name').value = pr.name;
         if (pr.birth) $('sg-birth').value = pr.birth;
