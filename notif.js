@@ -80,6 +80,10 @@
     + '.nt-e{text-align:center;font-size:14px;opacity:.7;padding:18px 0}';
 
   function css() {
+    if (document.getElementById('nt-css2')) return;
+    var st2 = document.createElement('style'); st2.id = 'nt-css2';
+    st2.textContent = '.nt-i.nt-hi{border:2px solid #c9a227;background:#fffdf3;box-shadow:0 0 0 3px #c9a22722}';
+    document.head.appendChild(st2);
     if (document.getElementById('nt-css')) return;
     var st = document.createElement('style');
     st.id = 'nt-css'; st.textContent = CSS;
@@ -198,6 +202,8 @@
     plain();
   }
 
+  var _hiKey = null;
+  function keyOf(t, b) { return String(t || '') + '\u0001' + String(b || ''); }
   function open(ex) {
   if (typeof ex === "string") { try { ex = JSON.parse(ex); } catch (e) { ex = null; } }
     css();
@@ -212,9 +218,34 @@
         items.splice(items.indexOf(found), 1);
         if (!found.image && ex.i) found.image = ex.i;
         items.unshift(found);
+        _hiKey = keyOf(found.title, found.body);
       } else {
         items.unshift({ id: 0, ts: new Date().toISOString(), kind: 'update', title: ex.t || '', body: ex.b || '', image: ex.i || '' });
+        _hiKey = keyOf(ex.t, ex.b);
       }
+    }
+    var rm = readMap();
+    var focus = (ex && typeof ex === 'object' && (ex.t || ex.b)) ? { title: ex.t || 'إشعار', body: ex.b || '', image: (items[0] && keyOf(items[0].title, items[0].body) === keyOf(ex.t, ex.b) ? (items[0].image || ex.i || '') : (ex.i || '')), ts: (items[0] && keyOf(items[0].title, items[0].body) === keyOf(ex.t, ex.b) ? items[0].ts : new Date().toISOString()) } : null;
+    if (focus) {
+      var fh = '<div class="nt-ov" id="nt-ov"><div class="nt-box nt-one">'
+        + '<div class="nt-h"><b>الإشعار</b><button class="nt-x" id="nt-x">إغلاق</button></div>'
+        + '<div class="nt-t">' + esc(focus.title) + '</div>'
+        + '<div class="nt-b">' + esc(focus.body) + '</div>'
+        + (focus.image ? '<img class="nt-img" alt="" src="' + esc(focus.image) + '" data-src="' + esc(focus.image) + '">' : '')
+        + '<div class="nt-d">' + esc(when(focus.ts)) + '</div>'
+        + '<div style="display:flex;gap:8px;margin-top:10px">'
+        + '<button class="nt-sh" type="button" data-i="0">مشاركة</button>'
+        + '<button class="nt-all" type="button" id="nt-all">كل الإشعارات</button></div>'
+        + '</div></div>';
+      var fd = document.createElement('div'); fd.innerHTML = fh.trim();
+      var fov = fd.firstChild; document.body.appendChild(fov);
+      fov.querySelector('#nt-x').onclick = function () { fov.remove(); _hiKey = null; };
+      fov.querySelector('#nt-all').onclick = function () { fov.remove(); _hiKey = null; open(); };
+      var shb = fov.querySelector('.nt-sh');
+      if (shb) shb.onclick = function () { shareItem(focus, shb); };
+      var fimg = fov.querySelector('.nt-img');
+      if (fimg) fimg.onclick = function () { showBig(fimg.getAttribute('data-src') || fimg.src, focus); };
+      return true;
     }
     var rm = readMap();
     var html = '<div class="nt-ov" id="nt-ov"><div class="nt-box">'
@@ -224,7 +255,8 @@
     } else {
       for (var i = 0; i < items.length; i++) {
         var it = items[i], un = !!(it.id || 0) && !rm[it.id || 0];
-        html += '<div class="nt-i' + (un ? ' un' : '') + '">'
+        var hi = !!(_hiKey && keyOf(it.title, it.body) === _hiKey);
+        html += '<div class="nt-i' + (un ? ' un' : '') + (hi ? ' nt-hi' : '') + '" data-hi="' + (hi ? 1 : 0) + '">'
           + '<div class="nt-t">' + esc(it.title || 'إشعار') + (un ? ' •' : '') + '</div>'
           + '<div class="nt-b">' + esc(it.body || '') + '</div>'
           + (it.image ? '<img class="nt-img" alt="" src="' + esc(it.image) + '" data-src="' + esc(it.image) + '">' : '')
@@ -238,7 +270,8 @@
     d.innerHTML = html.trim();
     var ov = d.firstChild;
     document.body.appendChild(ov);
-    ov.querySelector('#nt-x').onclick = function () { ov.remove(); };
+    ov.querySelector('#nt-x').onclick = function () { ov.remove(); _hiKey = null; };
+    try { var hiel = ov.querySelector('.nt-hi'); if (hiel && hiel.scrollIntoView) hiel.scrollIntoView({ block: 'center' }); } catch (e) {}
     ov.addEventListener('click', function (e) {
       var t = e.target;
       if (t && t.classList && t.classList.contains('nt-img')) {
@@ -337,13 +370,30 @@
     } catch (e) {}
     return q;
   }
+  var _lastPend = null;
   function drain() {
-    if (_drained) return;
     _drained = true;
-    for (var i = 0; i < _pend.length; i++) { try { open(_pend[i]); } catch (e) {} }
-    _pend = [];
+    var q = _pend; _pend = [];
+    for (var i = 0; i < q.length; i++) { _lastPend = q[i]; try { open(q[i]); } catch (e) {} }
+    retryOpen();
+  }
+  function retryOpen() {
+    var tries = [700, 1800, 3500];
+    for (var i = 0; i < tries.length; i++) {
+      setTimeout(function () {
+        if (!_lastPend) return;
+        if (document.getElementById('nt-ov')) return;
+        try { open(_lastPend); } catch (e) {}
+      }, tries[i]);
+    }
+    document.addEventListener('visibilitychange', function () {
+      if (!_lastPend || document.hidden) return;
+      if (document.getElementById('nt-ov')) return;
+      try { open(_lastPend); } catch (e) {}
+    });
   }
   _pend = takePending();
+  if (_pend.length) { try { drain(); } catch (e) {} }
 
   window.Notif = { open: open, load: load, count: unreadCount };
 
