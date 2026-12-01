@@ -176,6 +176,7 @@
   }
 
   function open(ex) {
+  if (typeof ex === "string") { try { ex = JSON.parse(ex); } catch (e) { ex = null; } }
     css();
     if (document.getElementById('nt-ov')) return;
     var items = (list || []).slice().sort(function (a, b) { return (b.id || 0) - (a.id || 0); });
