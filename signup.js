@@ -123,6 +123,7 @@
 
     function finish(p) {
       save(p.phone);
+      try { localStorage.setItem('sg_prof_v1', JSON.stringify({ phone: p.phone, name: p.name, birth: p.birth, gender: p.gender })); } catch (e) {}
       try {
         var BK = 'church_birthday_v2', cur = null;
         try { cur = JSON.parse(localStorage.getItem(BK) || 'null'); } catch (e) { cur = null; }
@@ -173,6 +174,19 @@
           : 'تعذّر التسجيل الآن. تأكد من الاتصال واضغط «حاول مرة أخرى». لو المشكلة استمرت كلّم خدمة الكنيسة.');
       });
     };
+
+    try {
+      var pr = JSON.parse(localStorage.getItem('sg_prof_v1') || 'null');
+      if (pr && pr.phone) {
+        $('sg-phone').value = pr.phone;
+        if (pr.name) $('sg-name').value = pr.name;
+        if (pr.birth) $('sg-birth').value = pr.birth;
+        if (pr.gender) setG(pr.gender);
+        btn.textContent = 'دخول';
+        var h = ov.querySelector('.sg-h'); if (h) h.textContent = 'أهلاً بيك تاني';
+        var sub = ov.querySelector('.sg-sub'); if (sub) sub.textContent = 'بياناتك محفوظة على الجهاز. اضغط دخول وكمّل من غير ما تكتبها تاني.';
+      }
+    } catch (e) {}
 
     setTimeout(function () { $('sg-phone').focus(); }, 80);
   };
