@@ -1,1 +1,12 @@
-{"apk": 36, "url": "church-app-v36.apk", "notes_ar": ["الإشعارات بقى ينفع تتبعت معاها رسالة صوتية، والتطبيق بيشغلها وقت وصول الإشعار", "النسخ الأقدم بتواصل توصيلها رسالة عادية بالنغمة المختارة"], "notes_en": ["Notifications can now carry a voice clip, played when the notification arrives", "Older app versions still get a normal notification with the chosen sound"]}
+{
+ "apk": 37,
+ "url": "church-app-v37.apk",
+ "notes_ar": [
+  "خمسة أصوات جديدة للإشعارات: خبر جديد، تحديث جديد، آية اليوم، تذكير، تنبيه — وبتتسمع حتى لو الموبايل على الصامت",
+  "إشعار آية اليوم بقى بنغمة عادية وبيشتغل مرة واحدة بدل مرتين"
+ ],
+ "notes_en": [
+  "Five new notification sounds: new item, new update, verse of the day, reminder, alert - they play even when the phone is on silent",
+  "The verse-of-the-day notification now uses the normal sound and plays once instead of twice"
+ ]
+}
