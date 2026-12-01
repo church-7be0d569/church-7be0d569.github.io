@@ -22,6 +22,6 @@
 <script>if("serviceWorker"in navigator){let r=!!navigator.serviceWorker.controller,w=0;const go=()=>{if(document.querySelector(".qo")||document.getElementById("nt-ov")||(function(){try{return !!localStorage.getItem("nt_pend_v1")}catch(e){return false}})()||/^(INPUT|TEXTAREA)$/.test((document.activeElement||{}).tagName)){setTimeout(go,30000);return}try{localStorage.setItem("updd","1")}catch(e){}location.reload()};navigator.serviceWorker.addEventListener("controllerchange",()=>{if(r&&!w){w=1;go()}r=true});navigator.serviceWorker.register("sw.js").then(g=>{g.update();const u=()=>g.update().catch(()=>{});document.addEventListener("visibilitychange",()=>{if(!document.hidden)u()});window.addEventListener("focus",u);window.addEventListener("online",u);setInterval(u,6e5)}).catch(()=>{})}</script>
 <script src="signup.js?v=124" onerror="void 0"></script>
 <script src="welcome.js?v=1" onerror="void 0"></script>
-<script src="notif.js?v=127" onerror="void 0"></script>
+<script src="notif.js?v=128" onerror="void 0"></script>
 
 </body></html>
