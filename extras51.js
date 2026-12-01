@@ -65,24 +65,31 @@ function buildCard(name,w,e,same,main,md,od){
 }
 function shareCanvas(c,name){
   return new Promise(function(res){
-    var url;
-    try{url=c.toDataURL('image/png');}catch(e){res('no');return;}
-    if(window.Native&&Native.shareImage){
-      try{Native.shareImage(url.split(',')[1],name||'بطاقة معايدة');res('shared');return;}catch(e){}
-    }
-    if(!c.toBlob){res('no');return;}
-    c.toBlob(function(b){
-      if(!b){res('no');return;}
-      var f=null;
-      try{f=new File([b],'feast.png',{type:'image/png'});}catch(e){}
-      if(f&&navigator.share&&navigator.canShare&&navigator.canShare({files:[f]})){
-        navigator.share({files:[f],title:name,text:'كل عام وأنتم بخير'}).then(function(){res('shared')}).catch(function(e){res(e&&e.name==='AbortError'?'cancel':'no')});
-        return;
+    var done=false;
+    function fin(v){if(done)return;done=true;res(v);}
+    setTimeout(function(){fin('timeout')},2500);
+    try{
+      var url=c.toDataURL('image/png');
+      var br=null;
+      try{br=(window.Native&&Native.shareImage)?Native:null;}catch(e){br=null;}
+      if(br){
+        try{br.shareImage(url.split(',')[1],name||'بطاقة معايدة');fin('shared');return;}catch(e){}
       }
-      res('no');
-    },'image/png');
+    }catch(e){fin('no');return;}
+    try{
+      c.toBlob(function(bl){
+        if(!bl){fin('no');return;}
+        var f=null;try{f=new File([bl],'feast.png',{type:'image/png'});}catch(e){}
+        if(f&&navigator.share&&navigator.canShare&&navigator.canShare({files:[f]})){
+          navigator.share({files:[f],title:name,text:'كل عام وأنتم بخير'}).then(function(){fin('shared')}).catch(function(e){fin(e&&e.name==='AbortError'?'cancel':'no')});
+          return;
+        }
+        fin('no');
+      },'image/png');
+    }catch(e){fin('no');}
   });
 }
+window.__fcShareVer='v3';
 function css(){if(document.getElementById('fc-css'))return;var s=document.createElement('style');s.id='fc-css';
 s.textContent='.fc-ov{position:fixed;inset:0;background:rgba(30,20,16,.82);z-index:99990;display:flex;align-items:flex-start;justify-content:center;padding:14px;overflow:auto;direction:rtl}'
 +'.fc-box{background:#fdf8f0;color:#3b2a26;width:100%;max-width:520px;border-radius:20px;padding:16px 14px 18px;margin-top:8px}'
@@ -129,7 +136,7 @@ function openCard(i){
     var sh=document.createElement('button');sh.className='fc-sh';sh.textContent='مشاركة كصورة';
     var bk=document.createElement('button');bk.className='fc-back';bk.textContent='عيد تاني';bk.onclick=function(){ov.remove();openList();};
     prev.appendChild(sh);prev.appendChild(bk);
-    sh.onclick=function(){sh.disabled=true;sh.textContent='جاري المشاركة…';shareCanvas(c,f[0]).then(function(r){sh.disabled=false;sh.textContent=(r==='shared'?'تمت المشاركة ✓':(r==='cancel'?'مشاركة كصورة':'المشاركة مش متاحة على الجهاز ده'));});};
+    sh.onclick=function(){sh.disabled=true;sh.textContent='جاري المشاركة…';var fin=function(r){sh.disabled=false;sh.textContent=(r==='shared'?'تمت المشاركة ✓':(r==='cancel'?'مشاركة كصورة':(r==='timeout'?'المشاركة اتأخرت، جرّب تاني':'المشاركة مش متاحة على الجهاز ده')))};shareCanvas(c,f[0]).then(fin).catch(function(){fin('no')});};
   });
 }
 window.feastCards=openList;
