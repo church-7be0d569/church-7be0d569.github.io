@@ -124,6 +124,7 @@
     function finish(p) {
       save(p.phone);
       try { localStorage.setItem('sg_prof_v1', JSON.stringify({ phone: p.phone, name: p.name, birth: p.birth, gender: p.gender })); } catch (e) {}
+      try { var _b = document.getElementById('bdSheetWrap'); if (_b) _b.classList.remove('on'); } catch (e) {}
       try {
         var BK = 'church_birthday_v2', cur = null;
         try { cur = JSON.parse(localStorage.getItem(BK) || 'null'); } catch (e) { cur = null; }
@@ -183,7 +184,7 @@
         if (pr.birth) $('sg-birth').value = pr.birth;
         if (pr.gender) setG(pr.gender);
         btn.textContent = 'دخول';
-        var h = ov.querySelector('.sg-h'); if (h) h.textContent = 'أهلاً بيك ';
+        var h = ov.querySelector('.sg-h'); if (h) h.textContent = 'أهلاً بيك تاني';
         var sub = ov.querySelector('.sg-sub'); if (sub) sub.textContent = 'بياناتك محفوظة على الجهاز. اضغط دخول وكمّل من غير ما تكتبها تاني.';
       }
     } catch (e) {}
