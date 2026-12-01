@@ -35,7 +35,9 @@
  return (v || '').trim().split(/\s+/).filter(function (w) { return w.length > 0; }).length >= 2;
  }
  function complete() {
- return nameOk(state.name) && !!state.birth && !!state.voice;
+ var s = read();
+ if (!s) return false;
+ return nameOk(s.name) && !!s.birth && !!s.voice;
  }
  function sgDone() { try { return !!localStorage.getItem('sg_acct_v1'); } catch (e) { return false; } }
 
@@ -424,7 +426,7 @@
  if (document.getElementById('v71o') && tries++ < 400) { setTimeout(wait, 500); return; }
  setTimeout(start, 900);
  })();
- setInterval(function () { if (!complete() && !sgDone() && !$('bdSheetWrap').classList.contains('on') && !document.getElementById('v71o')) openSheet(); }, 4000);
+ setInterval(function () { try { var fr = read(); if (fr) state = fr; } catch (e) {} if (!complete() && !sgDone() && !$('bdSheetWrap').classList.contains('on') && !document.getElementById('v71o')) openSheet(); }, 4000);
 
  window.ChurchBirthday = {
  celebrate: function (n) { celebrate(false, n); },
