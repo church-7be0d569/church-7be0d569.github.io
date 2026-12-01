@@ -183,7 +183,7 @@
         if (pr.birth) $('sg-birth').value = pr.birth;
         if (pr.gender) setG(pr.gender);
         btn.textContent = 'دخول';
-        var h = ov.querySelector('.sg-h'); if (h) h.textContent = 'أهلاً بيك تاني';
+        var h = ov.querySelector('.sg-h'); if (h) h.textContent = 'أهلاً بيك ';
         var sub = ov.querySelector('.sg-sub'); if (sub) sub.textContent = 'بياناتك محفوظة على الجهاز. اضغط دخول وكمّل من غير ما تكتبها تاني.';
       }
     } catch (e) {}
