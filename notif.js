@@ -7,6 +7,7 @@
   var SRC = 'notifications.json';
   var SENT_API = 'https://church-push.parish-7be0d569.workers.dev/notiflist';
   var PEND = 'nt_pend_v1';
+  var TAP = 'nt_tap_v1';
   var SEEN = 'notif_seen_v1';
   var READ = 'notif_read_v1';
   var list = null;
@@ -206,6 +207,7 @@
   function keyOf(t, b) { return String(t || '') + '\u0001' + String(b || ''); }
   function open(ex) {
   if (typeof ex === "string") { try { ex = JSON.parse(ex); } catch (e) { ex = null; } }
+    if (ex && typeof ex === 'object' && (ex.t || ex.b)) { try { localStorage.setItem(TAP, JSON.stringify({ t: ex.t || '', b: ex.b || '', i: ex.i || '', ts: Date.now() })); } catch (e) {} }
     css();
     if (document.getElementById('nt-ov')) return true;
     var items = (list || []).slice().sort(function (a, b) { return (b.id || 0) - (a.id || 0); });
@@ -239,8 +241,8 @@
         + '</div></div>';
       var fd = document.createElement('div'); fd.innerHTML = fh.trim();
       var fov = fd.firstChild; document.body.appendChild(fov);
-      fov.querySelector('#nt-x').onclick = function () { fov.remove(); _hiKey = null; };
-      fov.querySelector('#nt-all').onclick = function () { fov.remove(); _hiKey = null; open(); };
+      fov.querySelector('#nt-x').onclick = function () { fov.remove(); _hiKey = null; try { localStorage.removeItem(TAP); } catch (e) {} };
+      fov.querySelector('#nt-all').onclick = function () { fov.remove(); _hiKey = null; try { localStorage.removeItem(TAP); } catch (e) {} open(); };
       var shb = fov.querySelector('.nt-sh');
       if (shb) shb.onclick = function () { shareItem(focus, shb); };
       var fimg = fov.querySelector('.nt-img');
@@ -360,6 +362,14 @@
   function takePending() {
     var q = [];
     try { if (window.Notif && window.Notif._drain) q = window.Notif._drain() || []; } catch (e) {}
+    try {
+      var rawT = localStorage.getItem(TAP);
+      if (rawT) {
+        var oT = JSON.parse(rawT);
+        if (oT && (oT.t || oT.b) && (Date.now() - (oT.ts || 0) < 600000)) { q.push({ t: oT.t, b: oT.b, i: oT.i }); }
+        else { localStorage.removeItem(TAP); }
+      }
+    } catch (e) {}
     try {
       var raw = localStorage.getItem(PEND);
       if (raw) {
