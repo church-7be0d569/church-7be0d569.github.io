@@ -5,6 +5,8 @@
    المقروء محفوظ على الجهاز في notif_read_v1 (أرقام الإشعارات اللي اتفتحت). */
 (function () {
   var SRC = 'notifications.json';
+  var SENT_API = 'https://church-push.parish-7be0d569.workers.dev/notiflist';
+  var PEND = 'nt_pend_v1';
   var SEEN = 'notif_seen_v1';
   var READ = 'notif_read_v1';
   var list = null;
@@ -199,7 +201,7 @@
   function open(ex) {
   if (typeof ex === "string") { try { ex = JSON.parse(ex); } catch (e) { ex = null; } }
     css();
-    if (document.getElementById('nt-ov')) return;
+    if (document.getElementById('nt-ov')) return true;
     var items = (list || []).slice().sort(function (a, b) { return (b.id || 0) - (a.id || 0); });
     if (ex && typeof ex === 'object' && (ex.t || ex.b)) {
       var found = null;
@@ -272,6 +274,7 @@
     var btn = document.getElementById('nt-bell');
     if (btn) paintBadge(btn);
     if (ex && typeof ex === 'object' && ex.i) showBig(ex.i, { title: ex.t || '', body: ex.b || '', image: ex.i });
+    return true;
   }
 
   function place() {
@@ -292,16 +295,55 @@
 
   function load() {
     var url = SRC + '?v=' + Date.now();
-    fetch(url, { cache: 'no-store' }).then(function (r) {
+    var p1 = fetch(url, { cache: 'no-store' }).then(function (r) {
       if (!r.ok) throw new Error('http ' + r.status);
       return r.json();
     }).then(function (j) {
-      list = (j && j.items) ? j.items : (Array.isArray(j) ? j : []);
+      return (j && j.items) ? j.items : (Array.isArray(j) ? j : []);
+    }).catch(function () { return []; });
+    var p2 = fetch(SENT_API, { cache: 'no-store' }).then(function (r) {
+      if (!r.ok) throw new Error('http ' + r.status);
+      return r.json();
+    }).then(function (j) {
+      return (j && j.items) ? j.items : [];
+    }).catch(function () { return []; });
+    Promise.all([p1, p2]).then(function (res) {
+      var a = res[0] || [], b = res[1] || [], key = {}, i;
+      for (i = 0; i < a.length; i++) key[(a[i].title || '') + '|' + (a[i].body || '') + '|' + (a[i].ts || '')] = 1;
+      for (i = 0; i < b.length; i++) {
+        var k = (b[i].title || '') + '|' + (b[i].body || '') + '|' + (b[i].ts || '');
+        if (!key[k]) { a.push(b[i]); key[k] = 1; }
+      }
+      a.sort(function (x, y) { return (new Date(y.ts || 0).getTime() || 0) - (new Date(x.ts || 0).getTime() || 0); });
+      list = a;
       place();
       var btn = document.getElementById('nt-bell');
       if (btn) paintBadge(btn);
-    }).catch(function () { list = []; place(); });
+      drain();
+    });
   }
+
+  var _pend = [], _drained = false;
+  function takePending() {
+    var q = [];
+    try { if (window.Notif && window.Notif._drain) q = window.Notif._drain() || []; } catch (e) {}
+    try {
+      var raw = localStorage.getItem(PEND);
+      if (raw) {
+        var a = JSON.parse(raw);
+        if (a && a.length) q = q.concat(a);
+        localStorage.removeItem(PEND);
+      }
+    } catch (e) {}
+    return q;
+  }
+  function drain() {
+    if (_drained) return;
+    _drained = true;
+    for (var i = 0; i < _pend.length; i++) { try { open(_pend[i]); } catch (e) {} }
+    _pend = [];
+  }
+  _pend = takePending();
 
   window.Notif = { open: open, load: load, count: unreadCount };
 
@@ -337,6 +379,7 @@
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', load);
   else load();
+  setTimeout(drain, 3000);
   var tries = 0;
   var iv = setInterval(function () {
     place();
