@@ -1,14 +1,14 @@
 {
- "apk": 41,
- "url": "church-app-v41.apk",
+ "apk": 42,
+ "url": "church-app-v42.apk",
  "notes_ar": [
-  "النسخة دي بترجّع التطبيق لطريقته اللي كانت شغالة قبل 4.0، لأن 4.0 كانت بتقفل أول ما تفتح",
-  "بياناتك وحسابك وكل حاجة زي ما هي، مش هتتمسح",
-  "لو لسه عندك 4.0 متشيلهاش، نزّل النسخة دي فوقيها على طول"
+  "صلّحنا المشكلة اللي كانت بتخلي نسخة 4.0 تقفل أول ما تفتح",
+  "آية اليوم بترجع تشتغل زي ما اتفقنا: في ميعادها، بصوت مسموع، مرة واحدة في اليوم، ومش بتتحفظ في الجرس",
+  "بياناتك وحسابك زي ما هي"
  ],
  "notes_en": [
-  "This build restores the version that was working before 4.0, because 4.0 closed on launch",
-  "Your data and account are untouched",
-  "If you still have 4.0 installed, just install this over it, no need to uninstall"
+  "Fixed the bug that made 4.0 close on launch",
+  "The verse of the day works as agreed again: on time, audible, once a day, not saved in the bell",
+  "Your data and account are untouched"
  ]
 }
