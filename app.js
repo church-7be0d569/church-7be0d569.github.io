@@ -16,6 +16,7 @@ var go=function(){try{
 try{var pv=localStorage.getItem('wq_pts');if(pv!==null&&/^-?\d{1,6}$/.test(pv))info.pts=parseInt(pv,10);else delete info.pts}catch(e){}
 var dn=[];try{dn=JSON.parse(localStorage.getItem('wq_adj_done')||'[]');if(!Array.isArray(dn))dn=[]}catch(e){}
 if(dn.length)info.applied=dn.slice(-20);else delete info.applied;
+try{var qs=JSON.parse(localStorage.getItem('qst_v1')||'null');if(qs&&typeof qs==='object'&&/^\d{1,6}$/.test(String(+qs.a||0))){info.qs={p:+qs.p||0,a:+qs.a||0,ok:+qs.ok||0,bad:+qs.bad||0}}else delete info.qs}catch(e){}
 fetch('https://church-push.parish-7be0d569.workers.dev/dev/ping',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(info),keepalive:true}).then(function(r){return r.json()}).then(function(j){
 if(!j||!Array.isArray(j.adj)||!j.adj.length)return;
 var d2=[];try{d2=JSON.parse(localStorage.getItem('wq_adj_done')||'[]');if(!Array.isArray(d2))d2=[]}catch(e){}
