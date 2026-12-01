@@ -1,14 +1,14 @@
 {
- "apk": 40,
- "url": "church-app-v40.apk",
+ "apk": 41,
+ "url": "church-app-v41.apk",
  "notes_ar": [
-  "إشعار آية اليوم بقى بييجي في ميعاده حتى من غير نت، وبصوت مسموع حتى لو الموبايل على الصامت",
-  "بيتشغّل مرة واحدة في اليوم، ومش بيتحفظ في الجرس",
-  "صوت الترحيب بقى بيشتغل بعد ما تكتب بياناتك وتحفظ، وبعد كده أول مرة بس في كل يوم"
+  "النسخة دي بترجّع التطبيق لطريقته اللي كانت شغالة قبل 4.0، لأن 4.0 كانت بتقفل أول ما تفتح",
+  "بياناتك وحسابك وكل حاجة زي ما هي، مش هتتمسح",
+  "لو لسه عندك 4.0 متشيلهاش، نزّل النسخة دي فوقيها على طول"
  ],
  "notes_en": [
-  "The verse of the day now arrives on time even with no internet, and is audible even when the phone is on silent",
-  "It plays once a day and is not saved in the bell",
-  "The welcome sound now plays after the details are saved, and then only on the first open of each day"
+  "This build restores the version that was working before 4.0, because 4.0 closed on launch",
+  "Your data and account are untouched",
+  "If you still have 4.0 installed, just install this over it, no need to uninstall"
  ]
 }
