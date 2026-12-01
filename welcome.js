@@ -1,36 +1,45 @@
-/* welcome.js v2 - welcome sound only on first install, first registration, or after logout+login. The audio itself is unchanged. */
-(function(){
-  var SRC="audio/welcome.ogg";
-  var EV=["touchstart","touchend","pointerdown","pointerup","mousedown","mouseup","click","keydown"];
-  var A=null,armed=false,done=false,played=false;
-  var KI="w52_install",KA="w52_acct",KO="w52_out";
-  function g(k){try{return localStorage.getItem(k)}catch(e){return null}}
-  function s(k,v){try{localStorage.setItem(k,v)}catch(e){}}
-  function d(k){try{localStorage.removeItem(k)}catch(e){}}
-  function acct(){try{return localStorage.getItem("sg_acct_v1")||""}catch(e){return ""}}
-  try{A=new Audio(SRC);A.preload="auto";A.addEventListener("playing",mark);try{A.load()}catch(e){};window.__wl=A}catch(e){return}
-  function mark(){if(done)return;done=true;disarm()}
-  function disarm(){armed=false;EV.forEach(function(e){window.removeEventListener(e,first,true)})}
-  function first(){if(done)return;try{var p=A.play();if(p&&p.then)p.then(null,function(){})}catch(e){}}
-  function arm(){if(armed||done)return;armed=true;EV.forEach(function(e){window.addEventListener(e,first,true)})}
-  function play(){if(played)return;played=true;arm();try{var p0=A.play();if(p0&&p0.then)p0.then(null,function(){})}catch(e){}}
-  var justInstalled=false;
-  var a0=acct(), installed=g(KI);
-  if(!installed){
-    s(KI,"1"); s(KA,a0); justInstalled=true; play();
-  }else{
-    var last=g(KA)||"";
-    if(!a0 && last){ s(KO,"1"); s(KA,""); }
-    else if(a0 && !last){ play(); s(KA,a0); d(KO); }
+/* welcome.js v3 - welcome sound plays only after the details are saved,
+   and only on the first open of each calendar day (phone local time).
+   Nothing plays on a fresh install before the details screen. */
+(function () {
+  var SRC = "audio/welcome.ogg";
+  var EV = ["touchstart", "touchend", "pointerdown", "pointerup", "mousedown", "mouseup", "click", "keydown"];
+  var KA = "sg_acct_v1";
+  var KD = "w63_day";
+  var A = null, armed = false, done = false, seen = "";
+
+  function g(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+  function s(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+  function acct() { return g(KA) || ""; }
+  function today() { var d = new Date(); return d.getFullYear() + "-" + (d.getMonth() + 1) + "-" + d.getDate(); }
+
+  try {
+    A = new Audio(SRC);
+    A.preload = "auto";
+    A.addEventListener("playing", mark);
+    try { A.load(); } catch (e) {}
+    window.__wl = A;
+  } catch (e) { return; }
+
+  function mark() { done = true; disarm(); }
+  function disarm() { armed = false; for (var i = 0; i < EV.length; i++) window.removeEventListener(EV[i], first, true); }
+  function first() { if (done) return; try { var p = A.play(); if (p && p.then) p.then(null, function () {}); } catch (e) {} }
+  function arm() { if (armed || done) return; armed = true; for (var i = 0; i < EV.length; i++) window.addEventListener(EV[i], first, true); }
+
+  function playToday() {
+    if (done) return;
+    if (g(KD) === today()) return;
+    s(KD, today());
+    arm();
+    try { var p = A.play(); if (p && p.then) p.then(null, function () {}); } catch (e) {}
   }
-  setInterval(function(){
-    try{
-      var a=acct(), last=g(KA)||"";
-      if(!a && last){ s(KO,"1"); s(KA,""); return; }
-      if(a && !last){
-        if(justInstalled && !g(KO)){ s(KA,a); return; }
-        play(); s(KA,a); d(KO);
-      }
-    }catch(e){}
-  },1500);
+
+  seen = acct();
+  if (seen) playToday();
+
+  setInterval(function () {
+    var a = acct();
+    if (!a) { seen = ""; return; }
+    if (a !== seen) { seen = a; playToday(); }
+  }, 1000);
 })();
