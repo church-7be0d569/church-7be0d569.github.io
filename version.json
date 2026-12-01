@@ -1,12 +1,14 @@
 {
- "apk": 37,
- "url": "church-app-v37.apk",
+ "apk": 40,
+ "url": "church-app-v40.apk",
  "notes_ar": [
-  "خمسة أصوات جديدة للإشعارات: خبر جديد، تحديث جديد، آية اليوم، تذكير، تنبيه — وبتتسمع حتى لو الموبايل على الصامت",
-  "إشعار آية اليوم بقى بنغمة عادية وبيشتغل مرة واحدة بدل مرتين"
+  "إشعار آية اليوم بقى بييجي في ميعاده حتى من غير نت، وبصوت مسموع حتى لو الموبايل على الصامت",
+  "بيتشغّل مرة واحدة في اليوم، ومش بيتحفظ في الجرس",
+  "صوت الترحيب بقى بيشتغل بعد ما تكتب بياناتك وتحفظ، وبعد كده أول مرة بس في كل يوم"
  ],
  "notes_en": [
-  "Five new notification sounds: new item, new update, verse of the day, reminder, alert - they play even when the phone is on silent",
-  "The verse-of-the-day notification now uses the normal sound and plays once instead of twice"
+  "The verse of the day now arrives on time even with no internet, and is audible even when the phone is on silent",
+  "It plays once a day and is not saved in the bell",
+  "The welcome sound now plays after the details are saved, and then only on the first open of each day"
  ]
 }
