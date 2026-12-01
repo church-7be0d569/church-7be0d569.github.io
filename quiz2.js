@@ -352,9 +352,10 @@ function qSt(){const s=qJ("qst_v1",{});return{p:+s.p||0,a:+s.a||0,ok:+s.ok||0,ba
 function qOld(){const a=qAnsd();let n=0;for(const k in a)if(a[k]===2)n++;return n}
 function qMig(){try{if(localStorage.getItem("qmig_v1"))return;const a=qAnsd(),idx={};QZ.forEach(x=>{idx[qKey(x)]=qId(x)});["all","easy","mid","hard","kids"].forEach(m=>{let r=[];try{r=JSON.parse(localStorage.getItem("qseen_"+m)||"[]")}catch(e){}if(Array.isArray(r))r.forEach(k=>{const id=idx[k];if(id&&a[id]==null)a[id]=2})});localStorage.setItem("qa_v1",JSON.stringify(a));localStorage.setItem("qmig_v1","1")}catch(e){}}
 function qPool(m){const a=qAnsd();let l=qEff();if(m&&m!=="all"&&m!=="wk")l=l.filter(i=>qLevel(QZ[i],i)===m);return l.filter(i=>a[qId(QZ[i])]==null)}
+function qMix(m,n){const ans=qAnsd();if(m!=="easy"&&m!=="mid")return qShuf(qPool(m)).slice(0,n);const hw=(m==="mid")?5:2;const base=qShuf(qPool("easy"));const hard=qShuf(qEff().filter(i=>qLevel(QZ[i],i)==="hard"&&ans[qId(QZ[i])]==null&&base.indexOf(i)<0));const want=Math.min(hw,hard.length);return base.slice(0,Math.max(0,n-want)).concat(hard.slice(0,want))}
 function qStart(m){qMig();let a;
-if(m==="wk"){a=qEff();const r=rng(wkKey()*7919+13);for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}a=a.slice(0,10)}
-else{a=qShuf(qPool(m)).slice(0,10)}
+if(m==="wk"){a=qPool("all");const r=rng(wkKey()*7919+13);for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}a=a.slice(0,10);const ans=qAnsd();const hard=qEff().filter(i=>qLevel(QZ[i],i)==="hard"&&ans[qId(QZ[i])]==null&&a.indexOf(i)<0);const want=Math.min(2,hard.length);if(want>0)a=a.slice(0,Math.max(0,10-want)).concat(hard.slice(0,want))}
+else{a=qMix(m,10)}
 if(!a.length){el(`${back("quiz()","المسابقة")}<h2>خلّصت الأسئلة</h2><p class="sub">أجبت عن كل أسئلة هذا المستوى. هنضيف أسئلة جديدة مع الوقت، وتقدر تجرب مستوى تاني.</p><button class="tile" onclick="quiz()"><b>مستويات المسابقة</b></button>`,"quiz");return}
 qz={a,i:0,s:0,ok:0,m,n:a.length,cnt:0,done:-1};qShow()}
 function qShow(){const x=QZ[qz.a[qz.i]];const o=[x[1],...x[2]].map((t,k)=>[t,k===0]).sort(()=>Math.random()-.5);qz.o=o;
