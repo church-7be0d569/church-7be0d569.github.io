@@ -195,7 +195,12 @@ var li=function(a){return a.map(function(x){return"<li>"+x+"</li>"}).join("")};
 d.innerHTML='<div class="bx" role="dialog" aria-modal="true"><div class="hd"><h2>يوجد تحديث جديد</h2><p class="vr">تحديث جديد للتطبيق · New update available</p></div><div class="bd"><ul>'+li(ar)+'</ul><div class="en"><ul>'+li(en)+'</ul></div></div><div class="ft"><button class="go" id="updGo">تحديث</button><button class="no" id="updNo">إلغاء</button></div></div>';
 document.body.appendChild(d);
 document.getElementById("updNo").onclick=function(){try{sessionStorage.setItem("updPopX",String(j.apk))}catch(e){}d.remove()};
-document.getElementById("updGo").onclick=function(){d.remove();Native.download(j.url)}}
+(function(){var go=document.getElementById("updGo"),no=document.getElementById("updNo"),ft=go.parentNode,st=document.createElement("div");st.id="updSt";st.style.cssText="display:none;margin:0 20px 10px;padding:12px 14px;border-radius:12px;background:#f6efe9;color:#3b2a26;font-size:17px;line-height:1.6;text-align:center;direction:rtl;font-weight:700";ft.parentNode.insertBefore(st,ft);
+var M={perm:["اسمح للتطبيق بتثبيت التحديث: اضغط «افتح الإعدادات» وفعّل الإذن، وارجع للتطبيق واضغط «حاول تاني»","افتح الإعدادات"],start:["جارٍ التحميل...",null],prog:["جارٍ التحميل ",null],done:["تم التحميل. اضغط «تثبيت» في الشاشة اللي ظهرت لك","حاول تاني"],err:["تعذر التحميل. تأكد من الإنترنت واضغط «حاول تاني»","حاول تاني"]};
+function show(k,p){var m=M[k];if(!m)return;st.style.display="block";st.textContent=m[0]+(k==="prog"?(p+"٪"):"");if(m[1]){go.style.display="";go.disabled=false;go.textContent=m[1]}else{go.disabled=true;go.style.opacity=".55"}if(m[1])go.style.opacity=""}
+var o=window.onUpd;window.onUpd=function(k,p){try{o&&o(k,p)}catch(e){}show(k,p)};
+go.onclick=function(){show("start");try{Native.download(j.url)}catch(e){show("err")}};
+no.onclick=function(){try{sessionStorage.setItem("updPopX",String(j.apk))}catch(e){}d.remove()}})()}
 
 /* home tiles */
 {const _h=home;home=function(){_h();apkCheck();const n=nextEv(),s=saintFor().s,d=document.createElement("div");
