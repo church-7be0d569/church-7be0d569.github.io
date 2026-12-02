@@ -3,7 +3,7 @@ window.TKM={"· التاريخ يراجع مع الكنيسة": "· التَّا
 function fix(s){if(!A.test(s)||D.test(s))return s;var k=s.trim();if(!k)return s;if(M[k])return s.replace(k,M[k]);
 var out=s.replace(/[^\n]+?(?:[.؟!؛:،]\s+|$)/g,function(p){var q=p.trim();return M[q]?p.replace(q,M[q]):p});return out}
 function walk(n){if(n.nodeType==3){var p=n.parentNode;if(!p||/^(SCRIPT|STYLE|TEXTAREA|INPUT)$/.test(p.nodeName))return;var f=fix(n.nodeValue);if(f!==n.nodeValue)n.nodeValue=f;return}
-if(n.nodeType!=1||/^(SCRIPT|STYLE|TEXTAREA)$/.test(n.nodeName))return;
+if(n.nodeType!=1||/^(SCRIPT|STYLE|TEXTAREA)$/.test(n.nodeName))return;if(n.classList&&n.classList.contains("ntk"))return;/*نص اليسوعية يُعرض كما هو بلا تشكيل*/
 if(n.placeholder){var g=fix(n.placeholder);if(g!==n.placeholder)n.placeholder=g}
 for(var c=n.firstChild;c;c=c.nextSibling)walk(c)}
 function run(){if(busy)return;busy=1;try{walk(document.body)}catch(e){}busy=0}
