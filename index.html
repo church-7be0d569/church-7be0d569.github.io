@@ -23,7 +23,7 @@ if(rawFetch){window.fetch=function(u,o){var url=(typeof u==='string')?u:((u&&u.u
 return rawFetch(u,o).then(function(r){try{if(url.indexOf(BASE)>0&&url.indexOf('/err')<0&&!r.ok){var p=url.split(BASE)[1]||'';add('http',String(p.split('?')[0]).slice(0,40),'status '+r.status)}}catch(e){}return r},function(err){try{if(url.indexOf(BASE)>0&&url.indexOf('/err')<0){var p=url.split(BASE)[1]||'';var mm=(err&&err.message)||'network';add('net',String(p.split('?')[0]).slice(0,40),mm)}}catch(e){}throw err})}}
 }catch(e){}})();
 </script>
-<link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-192.png">
+<link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="apple-touch-icon.png?v=2"><link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=2">
 <title>كنيسة مارجرجس للأقباط الكاثوليك بجهينة</title>
 <link rel="stylesheet" href="style.css?v=116"><style>nav.tabs:not(.topbar){flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}nav.tabs:not(.topbar) button{flex:0 0 auto;white-space:nowrap}</style><script>document.documentElement.className+=" ld";setTimeout(function(){document.documentElement.classList.remove("ld")},4000)</script><style>html.ld #app{visibility:hidden}</style></head><body>
 <header><img class="lg" alt="" src="logo-mark.png"><div><h1>كنيسة مارجرجس للأقباط الكاثوليك بجهينة</h1><p>نسخة تجريبية</p></div></header>
