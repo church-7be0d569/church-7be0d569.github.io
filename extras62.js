@@ -16,6 +16,8 @@
   "#h61 .vban .tag{display:inline-block;background:rgba(255,255,255,.2);border-radius:10px;padding:3px 10px;font-size:12px;margin-bottom:10px}"+
   "#h61 .vban .tx{font-size:18px;line-height:1.9;font-weight:700;position:relative;z-index:1}"+
   "#h61 .vban .rf{font-size:12px;opacity:.9;margin-top:8px}"+
+  "#h61 .dt{text-align:center;font-size:13px;line-height:1.75;color:#5a463d;height:46px;margin:0 0 8px}#h61 .dt b{color:#7a1f2b}"+
+  "#h61 .vban .sh61{position:absolute;left:12px;bottom:10px;z-index:2;border:0;border-radius:14px;background:rgba(255,255,255,.22);color:#fff;font:inherit;font-size:13px;font-weight:700;padding:6px 14px 6px 12px;display:flex;align-items:center;gap:6px}#h61 .vban .sh61 svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}"+
   "#h61 .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:16px}"+
   "#h61 .gt{border:0;background:#fff;border-radius:18px;box-shadow:0 2px 9px rgba(0,0,0,.09);padding:14px 4px 10px;font:inherit;color:#3b2a26;text-align:center;font-size:13px;font-weight:700;line-height:1.35}"+
   "#h61 .gt svg{display:block;margin:0 auto 8px;width:34px;height:34px;fill:none;stroke:"+M+";stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}"+
@@ -123,7 +125,7 @@
     if(m<1)x="منذ ٠ دقيقة";else if(m===1)x="منذ دقيقة";else if(m===2)x="منذ دقيقتين";else if(m<11)x="منذ "+ar(m)+" دقائق";else if(m<60)x="منذ "+ar(m)+" دقيقة";else{var h=Math.floor(m/60);x=h===1?"منذ ساعة":h===2?"منذ ساعتين":h<11?"منذ "+ar(h)+" ساعات":"منذ "+ar(h)+" ساعة"}
     return (off?"آخر دخول بالنت ":"آخر تحديث ")+x}
   function hdr(){var H=document.querySelector("header");if(H&&!document.getElementById("hm61")){var b=document.createElement("button");b.id="hm61";b.setAttribute("aria-label","القائمة");b.innerHTML=I.menu;b.onclick=open;H.appendChild(b)}var c=document.getElementById("c61"),n=document.getElementById("hnm10");if(c&&n&&c.textContent!==n.textContent)c.textContent=n.textContent}
-  function paintRel(){hdr();var e=document.getElementById("rel61");if(e){var t=relTxt();if(e.textContent!==t)e.textContent=t}}
+  function paintRel(){hdr();paintDt();var e=document.getElementById("rel61");if(e){var t=relTxt();if(e.textContent!==t)e.textContent=t}}
   function ping61(){try{fetch("version.json?t="+now(),{cache:"no-store"}).then(function(r){if(r&&r.ok){fail61=false;lss(K61,String(now()))}else fail61=true;paintRel()},function(){fail61=true;paintRel()})}catch(e){fail61=true}}
   addEventListener("online",ping61);addEventListener("offline",paintRel);
   function close(){var d=document.getElementById("dr61");if(d)d.classList.remove("open")}
@@ -131,12 +133,22 @@
   function then(f){return function(){close();f()}}
   function verse(){var v=document.querySelector("#body .tile.vod");var t=v?pl(v.innerText).replace(/\s+/g," ").trim():"";
     var m=t.match(/^آية اليوم\s*(.*?)\s*([^\s«»"]+\s*\d+\s*[:：]\s*\d+)\s*$/);return m?{t:m[1],r:m[2],a:v.innerText.replace(/\n+/g,"\n")}:{t:t.replace(/^آية اليوم\s*/,""),r:"",a:""}}
+  var WD=["الأحد","الاثنين","الثلاثاء","الأربعاء","الخميس","الجمعة","السبت"],GM=["يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"];
+  function dTxt(n,y){var d=new Date(n*864e5),c="";try{c=copTxt(n)}catch(e){}return WD[d.getUTCDay()]+" "+ar(d.getUTCDate())+" "+GM[d.getUTCMonth()]+(y?" "+ar(d.getUTCFullYear()):"")+(c?" · "+c:"")}
+  function paintDt(){var e=document.getElementById("dt61");if(!e)return;var t;try{t=TODAY()}catch(x){return}var h="<b>اليوم:</b> "+dTxt(t,1)+"<br><b>غدًا:</b> "+dTxt(t+1,0);if(e.getAttribute("data-k")!==h){e.setAttribute("data-k",h);e.innerHTML=h}}
+  function toast61(m){try{var d=document.createElement("div");d.textContent=m;d.style.cssText="position:fixed;left:50%;bottom:92px;transform:translateX(-50%);z-index:9999;background:#3B2A20;color:#fff;padding:11px 18px;border-radius:999px;font-size:14px;direction:rtl;max-width:88%;text-align:center";document.body.appendChild(d);setTimeout(function(){d.remove()},2200)}catch(e){}}
+  function shareV(){var h=document.getElementById("h61");if(!h)return;var tx=h.querySelector(".tx").textContent.trim(),rf=h.querySelector(".rf").textContent.trim();if(!tx)return;var t=tx+(rf?"\n"+rf:"");if(typeof shChoose==="function"){try{shChoose(tx,rf);return}catch(e){}}var N=window.Native;
+    if(N&&typeof N.shareText!=="undefined"){try{N.shareText(t);return}catch(e){}}
+    if(navigator.share){try{navigator.share({text:t}).catch(function(){});return}catch(e){}}
+    var ok=false;try{var ta=document.createElement("textarea");ta.value=t;ta.style.cssText="position:fixed;top:0;left:0;opacity:0";document.body.appendChild(ta);ta.focus();ta.select();ok=document.execCommand("copy");ta.remove()}catch(e){}
+    if(!ok&&navigator.clipboard){try{navigator.clipboard.writeText(t);ok=true}catch(e){}}
+    toast61(ok?"الآية اتنسخت، الصقها في واتساب":"مقدرتش أشارك الآية")}
   function grid(){return [["الكتاب المقدس","book",bib],["الصلوات","pray",A("prayers")],["القداس","chal",A("lit")],["اسأل كاهنا","ask",A("ask")],["أخبار الكنيسة","news",A("news")],["مواعيد الاجتماعات","cal",T("المواعيد")]]}
   function build(body){
     var h=document.createElement("div");h.id="h61";
     var v=verse();
-    h.innerHTML='<div class="rel" id="rel61"></div><div class="chip"><span id="c61"></span></div>'+
-     '<div class="vban"><span class="tag">آية اليوم</span><div class="tx"></div><div class="rf"></div></div><div class="grid"></div>'+
+    h.innerHTML='<div class="rel" id="rel61"></div><div class="chip"><span id="c61"></span></div><div class="dt" id="dt61"></div>'+
+     '<div class="vban"><span class="tag">آية اليوم</span><div class="tx"></div><div class="rf"></div><button type="button" class="sh61" id="sh61"><svg viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 10.6l6.8-4M8.6 13.4l6.8 4"/></svg>مشاركة</button></div><div class="grid"></div>'+
      '<h3>أبرز المحتوى</h3><div class="rows"></div>';
     var vt=document.querySelector("#body .tile.vod");
     if(vt){var vp=vt.querySelector(".vt"),sp=vt.querySelectorAll("span");h.querySelector(".tx").textContent=vp?vp.textContent:"";h.querySelector(".rf").textContent=sp.length?sp[sp.length-1].textContent.replace(/[\u2066\u2069]/g,""):""}
@@ -144,7 +156,7 @@
     [["الخولاجي","القداس الباسيلي - رفع بخور عشية وباكر","cross","#7a1f2b",khol],["آياتي المفضلة","احفظ آياتك المفضلة","star","#b8892f",T("آياتي المفضلة")],["القطمارس","قراءات القداس واليوم","book","#2f6b73",T("القطمارس")]].forEach(function(r){
       var b=document.createElement("button");b.className="row";b.innerHTML='<div class="ic" style="background:'+r[3]+'">'+I[r[2]]+'</div><div><b>'+r[0]+'</b><small>'+r[1]+'</small></div><span class="ch">‹</span>';b.onclick=r[4];h.querySelector(".rows").appendChild(b)});
     
-    body.insertBefore(h,body.firstChild);paintRel()}
+    var sb=h.querySelector("#sh61");if(sb)sb.onclick=function(ev){ev.stopPropagation();shareV()};body.insertBefore(h,body.firstChild);paintRel()}
   function drawer(){if(document.getElementById("dr61"))return;var d=document.createElement("div");d.id="dr61";
     function wheel(){if(typeof v41open==="function")v41open();else T("عجلة الآية")()}
     var G=[["",[["الرئيسية","home",A("home"),"on"],["القطمارس","book",T("القطمارس")]]],
@@ -153,7 +165,7 @@
      ["الكتاب والقراءة",[["الكتاب المقدس","book",bib],["القراءة اليومية","list",A("plan")],["الترانيم","hy",A("hym")]]],
      ["التعلم",[["اكتشف إيمانك","compass",A("faith")],["افهم القداس","cap",A("mass")],["أكاديمية الإيمان","cap",A("acad")],["اسأل كاهنا","ask",A("ask")]]],
      ["الكنيسة",[["سير القديسين","ppl",A("saint")],["أخبار الكنيسة","news",A("news")],["مواعيد الاجتماعات","cal",T("المواعيد")],["مدارس الأحد","ppl",A("sund")]]],
-     ["المزيد",[["الخولاجي","cross",khol],["عجلة الآية","star",wheel],["بحث في الآيات","srch",srch],["بطاقات الأعياد","news",T("بطاقات الأعياد")],["قصص الأطفال","book",T("قصص الأطفال")],["آياتي المفضلة","star",T("آياتي المفضلة")],["مسابقة الكتاب المقدس","trophy",A("quiz")],["خدمة الكنيسة","ppl",null,"soon"],["كل الأقسام","more",A("more")]]],
+     ["",[["الخولاجي","cross",khol],["عجلة الآية","star",wheel],["بحث في الآيات","srch",srch],["بطاقات الأعياد","news",T("بطاقات الأعياد")],["قصص الأطفال","book",T("قصص الأطفال")],["آياتي المفضلة","star",T("آياتي المفضلة")],["مسابقة الكتاب المقدس","trophy",A("quiz")],["خدمة الكنيسة","ppl",null,"soon"],["المزيد","more",A("more")]]],
      ["الحساب",[["الإعدادات","gear",A("settings")],["عن التطبيق والمصادر","list",null,"soon"],["تسجيل الخروج","out",function(){if(window.Signup&&Signup.logout)Signup.logout()},"lo"]]]];
     var h='<div class="sh"></div><div class="pn"><div class="pf"><button class="x" style="border:0;background:none;font-size:26px;color:#3b2a26;line-height:1">×</button><div class="av">'+I.cross+'</div><div class="tx"><div class="nm"></div><div class="gr">مرحباً بك</div><button type="button" class="ed">تعديل الملف الشخصي</button></div></div>';
     G.forEach(function(g){if(g[0])h+='<div class="gp">'+g[0]+'</div>';g[1].forEach(function(i,n){h+='<button class="it'+(i[3]==="on"?" on":"")+(i[3]==="lo"?" lo":"")+'" data-g="'+G.indexOf(g)+'" data-i="'+n+'">'+I[i[1]]+'<span>'+i[0]+'</span>'+(i[3]==="soon"?'<em>قريباً</em>':'')+'</button>'})});

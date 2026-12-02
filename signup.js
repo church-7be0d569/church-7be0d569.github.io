@@ -158,7 +158,8 @@
             var j = null; try { j = JSON.parse(t); } catch (e) {}
             var good = r.ok && (!j || j.ok || !j.err);
             try { if (good) localStorage.removeItem('sg_pend_v1'); else localStorage.setItem('sg_pend_v1', '1'); } catch (e) {}
-            if (onDone) onDone(good);
+            if (j && j.error === 'blocked') { try { localStorage.removeItem('sg_pend_v1'); } catch (e) {} }
+            if (onDone) onDone(good, j);
           });
         }).catch(function () {
           try { localStorage.setItem('sg_pend_v1', '1'); } catch (e) {}
@@ -173,10 +174,11 @@
       btn.disabled = true;
       err.textContent = '';
       btn.textContent = 'جاري إنشاء الحساب…';
-      sync(p, function (good) {
+      sync(p, function (good, j) {
         if (good) { finish(p); return; }
         btn.disabled = false;
         btn.textContent = 'حاول تاني';
+        if (j && j.error === 'blocked') { err.textContent = 'الرقم ده موقوف ومينفعش يدخل التطبيق. لو شايف إن ده غلط كلّم كاهن الرعية.'; return; }
         err.textContent = 'مش قادرين نوصل للسيرفر دلوقتي. اتأكد من الإنترنت واضغط حاول تاني.';
       });
     };

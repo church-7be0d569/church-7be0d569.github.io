@@ -10,9 +10,9 @@ var done=false;
 var timer=setTimeout(function(){done=true},8000);
 fetch('https://church-push.parish-7be0d569.workers.dev/acct/check',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({phone:ph})})
 .then(function(r){if(done||!r.ok)return null;return r.json()})
-.then(function(j){if(done||!j||j.ok!==true||j.exists!==false)return;done=true;clearTimeout(timer);
+.then(function(j){if(done||!j||j.ok!==true||j.exists!==false)return;done=true;clearTimeout(timer);var bl=j.blocked===true;
 try{localStorage.removeItem(KEY);localStorage.removeItem(PROF);localStorage.removeItem('sg_pend_v1')}catch(e){}
-var go=function(){try{if(window.Signup&&typeof window.Signup.open==='function')window.Signup.open()}catch(e){}};
+var go=function(){try{if(window.Signup&&typeof window.Signup.open==='function')window.Signup.open();if(bl)setTimeout(function(){var e=document.getElementById('sg-err');if(e)e.textContent='الرقم ده موقوف ومينفعش يدخل التطبيق. لو شايف إن ده غلط كلّم كاهن الرعية.'},150)}catch(e){}};
 if(window.Signup)go();else{if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else setTimeout(go,400)}
 }).catch(function(){done=true;clearTimeout(timer)});
 }catch(e){}})();
