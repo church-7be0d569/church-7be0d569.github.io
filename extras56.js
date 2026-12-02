@@ -58,7 +58,6 @@
     if(anchor&&anchor.parentNode){anchor.parentNode.insertBefore(wrap,anchor.nextSibling)}
     else{body.insertBefore(wrap,body.firstChild)}
     var t55=document.getElementById("k55tile"); if(t55)t55.style.display="none";
-    var car=body.querySelector(".v41b"); if(car)car.style.display="none";
     if(!document.getElementById("sec56more")){
       var nx=wrap.nextElementSibling;
       if(nx){
