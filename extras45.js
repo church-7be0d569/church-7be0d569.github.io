@@ -40,3 +40,5 @@ document.addEventListener("click",function(e){var t=e.target;if(!t||!t.closest)r
 var r0=window.rd;if(typeof r0==="function"){window.rd=function(){var v=r0.apply(this,arguments);mv();return v}}})();
 
 /* v120: no Van Dyke audio under Jesuit text */(function(){var st=document.createElement("style");st.textContent="html.jvon #bw33{display:none!important}";document.head.appendChild(st)})();
+
+/* v123: under Jesuit show only the coming-soon line */(function(){var st=document.createElement("style");st.textContent="html.jvon p.sub.tkn{display:none!important}";document.head.appendChild(st);function clean(){if(!document.documentElement.classList.contains("jvon"))return;document.querySelectorAll("#body p.sub").forEach(function(e){if(e.textContent.replace(/[\u064B-\u065F]/g,"").indexOf("اضغط على اية")===0||e.textContent.replace(/[\u064B-\u065F]/g,"").indexOf("اضغط على آية")===0)e.remove()})}var r=window.rd;if(typeof r==="function"){window.rd=function(){var v=r.apply(this,arguments);clean();return v}}})();
