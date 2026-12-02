@@ -12,7 +12,7 @@ function bar(n){try{
 var host=document.getElementById("qpt");if(!host||!host.parentNode)return null;
 var d=document.createElement("div");d.id="qt76";
 d.style.cssText="display:flex;align-items:center;justify-content:space-between;gap:8px;margin:6px 0 0;font-size:13px;font-weight:700;color:#8a6d1f;background:#fff8e6;border:1px solid #e3c777;border-radius:10px;padding:6px 10px";
-d.innerHTML='<span>آخر سؤالين: باقي <b id="qt76n">'+n+'</b> ثانية</span><button id="qt76m" type="button" aria-label="الصوت" style="border:0;background:transparent;font-size:17px;line-height:1;cursor:pointer;padding:2px 4px"></button>';
+d.innerHTML='<span>باقي <b id="qt76n">'+n+'</b> ثانية</span><button id="qt76m" type="button" aria-label="الصوت" style="border:0;background:transparent;font-size:17px;line-height:1;cursor:pointer;padding:2px 4px"></button>';
 host.parentNode.insertBefore(d,host.nextSibling);
 var mb=document.getElementById("qt76m");
 function pm(){try{mb.textContent=muted()?"\uD83D\uDD07":"\uD83D\uDD14"}catch(e){}}
@@ -25,10 +25,10 @@ if(typeof _qShow==="function")window.qShow=function(){
  stop();
  try{_qShow.apply(this,arguments)}catch(e){}
  try{
-  var i=qz.i,n=qz.n;
-  if(i>=n-2){
-   var d=bar(10);if(!d)return;
-   var nn=document.getElementById("qt76n"),left=10;
+  var i=qz.i,n=qz.n,lim=(i>=n-3)?10:15;
+  if(true){
+   var d=bar(lim);if(!d)return;
+   var nn=document.getElementById("qt76n"),left=lim;
    beep(820,0.05,0.03);
    tmr=setInterval(function(){
     try{
