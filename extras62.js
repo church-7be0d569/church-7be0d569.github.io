@@ -33,7 +33,7 @@
   "#dr61 .sh{position:absolute;inset:0;background:rgba(0,0,0,.45)}"+
   "#dr61 .pn{position:absolute;top:0;bottom:0;right:0;width:82%;max-width:320px;background:#fff;overflow-y:auto;padding:14px 0 30px;box-shadow:-4px 0 18px rgba(0,0,0,.25)}"+
   "#dr61 .pf{display:flex;align-items:center;gap:12px;padding:6px 16px 14px;border-bottom:1px solid #eee;position:relative}"+
-  "#dr61 .pf .av{flex:0 0 64px;height:64px;border-radius:50%;border:3px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,.2);background:#7a1f2b center/cover no-repeat;display:flex;align-items:center;justify-content:center;overflow:hidden}"+
+  "#dr61 .pf .av:after{content:'\\1F4F7';position:absolute;left:0;right:0;bottom:0;height:20px;line-height:20px;text-align:center;font-size:12px;background:rgba(0,0,0,.5)}#dr61 .pf .av{position:relative;flex:0 0 64px;height:64px;border-radius:50%;border:3px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,.2);background:#7a1f2b center/cover no-repeat;display:flex;align-items:center;justify-content:center;overflow:hidden}"+
   "#dr61 .pf .av svg{width:34px;height:34px;fill:none;stroke:#d9b45a;stroke-width:2.2;stroke-linecap:round}"+
   "#dr61 .pf .tx{flex:1}#dr61 .pf .nm{font-size:17px;font-weight:800;color:#3b2a26;line-height:1.3}#dr61 .pf .gr{font-size:13px;color:#8b7a72;margin:2px 0 6px}"+
   "#dr61 .pf .ed{border:0;border-radius:12px;background:#f8e4e6;color:#7a1f2b;font:inherit;font-size:12.5px;font-weight:700;padding:6px 12px}"+
@@ -82,7 +82,9 @@
   function A(k){return function(){if(typeof go==="function")go(k)}}
   function T(t){return function(){tileGo(t)}}
   function bib(){if(typeof books==="function")books();else A("bible")()}
-  function khol(){location.href="./kholagy.html"}
+  function khol(){try{el('<button class="back" onclick="home()">← الرئيسية</button><h2>الخولاجي</h2><iframe id="kf62" src="kholagy.html" title="الخولاجي" style="display:block;width:100%;border:0;height:1500px;background:#fff;border-radius:12px"></iframe>',"khol");var f=document.getElementById("kf62");f.onload=function(){try{var d=f.contentDocument;var h=Math.max(d.documentElement.scrollHeight,d.body.scrollHeight);f.style.height=(h+8)+"px";f.contentWindow.scrollTo(0,0)}catch(e){}};window.scrollTo(0,0)}catch(e){location.href="./kholagy.html"}}
+  window.kholOpen62=khol;
+  document.addEventListener("click",function(e){var t=e.target&&e.target.closest?e.target.closest("#k55tile,[onclick*='kholagy.html'],#sec56 button,#sec56more button,#sec56 a,#sec56more a"):null;if(!t)return;var isK=t.id==="k55tile"||/kholagy\.html/.test(t.getAttribute("onclick")||"")||(/الخولاجي/.test(t.textContent||"")&&/sec56/.test((t.closest("#sec56,#sec56more")||{}).id||""));if(!isK)return;e.preventDefault();e.stopImmediatePropagation();khol()},true);
   function srch(){if(tile("بحث في الآيات"))return;var b=document.getElementById("vs50tile");if(b)b.click()}
   function lsg(k){try{return localStorage.getItem(k)}catch(e){return null}}
   function lss(k,v){try{localStorage.setItem(k,v)}catch(e){}}
@@ -97,13 +99,13 @@
      '<label>النوع</label><div class="gg"><button type="button" data-g="male">ذكر</button><button type="button" data-g="female">أنثى</button></div>'+
      '<label>تاريخ الميلاد</label><input id="pf-b" type="date" min="1900-01-01" max="'+new Date().toISOString().slice(0,10)+'"'+(locked?' disabled':'')+'>'+
      (locked?'<div class="nt lk">تاريخ الميلاد اتسجّل ومش بيتغير تاني.</div>':'<div class="nt">تاريخ الميلاد بيتسجّل مرة واحدة بس ومش بيتغير بعد الحفظ. اتأكد منه قبل ما تحفظ. وفي يوم ميلادك كل سنة بتاخد ١٠ نقاط. تغيير التاريخ مش بيدّي نقاط زيادة.</div>')+
-     '<div class="nt" id="pf-e" style="color:#a33a2c"></div><button type="button" class="ph" id="pf-ph">تغيير الصورة الشخصية</button>'+
+     '<div class="nt" id="pf-e" style="color:#a33a2c"></div><button type="button" class="ph" id="pf-ph">'+(photo()?'تغيير الصورة الشخصية':'إضافة صورة شخصية')+'</button>'+(photo()?'<button type="button" class="ph" id="pf-dl" style="margin-right:12px">مسح الصورة</button>':'')+''+
      '<div class="bt"><button type="button" class="cn">إلغاء</button><button type="button" class="sv">حفظ</button></div></div>';
     document.body.appendChild(o);o.querySelector("#pf-n").value=nm();if(p.birth)o.querySelector("#pf-b").value=p.birth;
     var G=g;function sg(){[].forEach.call(o.querySelectorAll(".gg button"),function(b){b.className=b.dataset.g===G?"on":""})}sg();
     [].forEach.call(o.querySelectorAll(".gg button"),function(b){b.onclick=function(){G=b.dataset.g;sg()}});
     function cl(){o.remove()}o.querySelector(".cn").onclick=cl;o.onclick=function(e){if(e.target===o)cl()};
-    o.querySelector("#pf-ph").onclick=function(){var b=document.getElementById("sgp-add");cl();if(b)b.click()};
+    o.querySelector("#pf-ph").onclick=function(){var b=document.getElementById("sgp-add");cl();if(b)b.click()};var dl=o.querySelector("#pf-dl");if(dl)dl.onclick=function(){var b=document.getElementById("sgp-del");cl();if(b)b.click()};
     o.querySelector(".sv").onclick=function(){var n=o.querySelector("#pf-n").value.trim(),b=o.querySelector("#pf-b").value,e=o.querySelector("#pf-e");
       if(!n){e.textContent="اكتب الاسم.";return}
       var pr=prof();pr.name=n;pr.gender=G;var gotPts=false;
@@ -150,12 +152,12 @@
      ["الكتاب والقراءة",[["الكتاب المقدس","book",bib],["القراءة اليومية","list",A("plan")],["الترانيم","hy",A("hym")]]],
      ["التعلم",[["اكتشف إيمانك","compass",A("faith")],["افهم القداس","cap",A("mass")],["أكاديمية الإيمان","cap",A("acad")],["اسأل كاهنا","ask",A("ask")]]],
      ["الكنيسة",[["سير القديسين","ppl",A("saint")],["أخبار الكنيسة","news",A("news")],["مواعيد الاجتماعات","cal",T("المواعيد")],["مدارس الأحد","ppl",A("sund")]]],
-     ["المزيد",[["الخولاجي","cross",khol],["عجلة الآية","star",wheel],["بحث في الآيات","srch",srch],["بطاقات الأعياد","news",T("بطاقات الأعياد")],["قصص الأطفال","book",T("قصص الأطفال")],["آياتي المفضلة","star",T("آياتي المفضلة")],["مسابقة الكتاب المقدس","trophy",A("quiz")],["خدمة الكنيسة","ppl",null,"soon"],["المزيد","more",A("more")]]],
+     ["المزيد",[["الخولاجي","cross",khol],["عجلة الآية","star",wheel],["بحث في الآيات","srch",srch],["بطاقات الأعياد","news",T("بطاقات الأعياد")],["قصص الأطفال","book",T("قصص الأطفال")],["آياتي المفضلة","star",T("آياتي المفضلة")],["مسابقة الكتاب المقدس","trophy",A("quiz")],["خدمة الكنيسة","ppl",null,"soon"],["كل الأقسام","more",A("more")]]],
      ["الحساب",[["الإعدادات","gear",A("settings")],["عن التطبيق والمصادر","list",null,"soon"]]]];
     var h='<div class="sh"></div><div class="pn"><div class="pf"><button class="x" style="border:0;background:none;font-size:26px;color:#3b2a26;line-height:1">×</button><div class="av">'+I.cross+'</div><div class="tx"><div class="nm"></div><div class="gr">مرحباً بك</div><button type="button" class="ed">تعديل الملف الشخصي</button></div></div>';
     G.forEach(function(g){if(g[0])h+='<div class="gp">'+g[0]+'</div>';g[1].forEach(function(i,n){h+='<button class="it'+(i[3]==="on"?" on":"")+'" data-g="'+G.indexOf(g)+'" data-i="'+n+'">'+I[i[1]]+'<span>'+i[0]+'</span>'+(i[3]==="soon"?'<em>قريباً</em>':'')+'</button>'})});
     d.innerHTML=h+'</div>';document.body.appendChild(d);
-    d.querySelector(".sh").onclick=close;d.querySelector(".x").onclick=close;d.querySelector(".ed").onclick=editPf;paintPf();
+    d.querySelector(".sh").onclick=close;d.querySelector(".x").onclick=close;d.querySelector(".ed").onclick=editPf;d.querySelector(".av").onclick=function(){var b=document.getElementById("sgp-add");if(b){b.click();close()}};paintPf();
     [].forEach.call(d.querySelectorAll(".it"),function(b){b.onclick=function(){var f=G[+b.dataset.g][1][+b.dataset.i][2];close();if(f)f()}})}
   function nav(){if(document.getElementById("nav61"))return;var n=document.createElement("div");n.id="nav61";
     [["الرئيسية","home",A("home")],["الكتاب المقدس","book",bib],["المواعيد","cal",T("المواعيد")],["اكتشف","compass",A("faith")]].forEach(function(x,i){var b=document.createElement("button");b.innerHTML=I[x[1]]+"<span>"+x[0]+"</span>";b.onclick=x[2];n.appendChild(b)});document.body.appendChild(n)}
@@ -165,9 +167,11 @@
     else if(o){[].slice.call(o.children).forEach(function(x){body.insertBefore(x,o)});o.remove()}
     ["q","sec56","sec56more"].forEach(function(i){var e=document.getElementById(i);if(!e)return;var h=e.getAttribute("data-h61")==="1";if(on){if(!h)e.setAttribute("data-h61","1");if(e.style.getPropertyValue("display")!=="none"||e.style.getPropertyPriority("display")!=="important")e.style.setProperty("display","none","important")}else if(h){e.removeAttribute("data-h61");e.style.removeProperty("display")}})}
   var want61=true;try{var _h0=window.home;if(typeof _h0==="function")window.home=function(){want61=true;return _h0.apply(this,arguments)}}catch(e){}
+  function tabIdx(c){c=String(c||"");if(c==="home")return 0;if(c==="bible"||c==="nt"||c==="ot"||c==="books"||c==="chs"||c==="rd")return 1;if(c==="church"||c==="meet")return 2;if(c==="faith")return 3;return -1}
   function ensure(){try{var body=document.getElementById("body");if(!body)return;var c=(typeof cur!=="undefined"?cur:"home");
     var hh=document.getElementById("h61");var on=c==="home"&&(!!hh||(want61&&!body.querySelector(".back")));if(!on&&hh===null)want61=false;body.classList.toggle("h61",on);document.body.classList.toggle("h61on",on);hdr();hideAll(body,on);
     var h=document.getElementById("h61");if(on&&!h){build(body);want61=false}if(!on&&h)h.remove();
-    var n=document.getElementById("nav61");if(n)n.children[0].className=on?"on":"";}catch(e){window.__e61=String(e&&e.stack||e)}}
+    var n=document.getElementById("nav61");if(n){var ti=tabIdx(c);for(var q=0;q<n.children.length;q++){var cn=q===ti?"on":"";if(n.children[q].className!==cn)n.children[q].className=cn}}}catch(e){window.__e61=String(e&&e.stack||e)}}
+  try{var qp=new URLSearchParams(location.search).get("tab");if(qp){setTimeout(function(){try{if(qp==="bible")bib();else if(qp==="meet")tileGo("المواعيد");else if(qp==="faith")go("faith");history.replaceState(null,"",location.pathname)}catch(e){}},900)}}catch(e){}
   nav();drawer();ensure();ping61();setInterval(ensure,400);setInterval(paintRel,20000);
 })();
