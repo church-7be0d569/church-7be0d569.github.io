@@ -62,8 +62,9 @@ const tkOn=()=>TK&&typeof BTK!=="undefined";
 function tkt(cb){const want=!tkOn();const done=()=>{TK=want;try{localStorage.setItem("tk",TK?"1":"0")}catch(e){}eval(cb)};
 if(!want||typeof BTK!=="undefined"){done();return}
 lds("bible_tk",5,cb,"جارٍ تحميل النص المشكول (حوالي ٧ ميجابايت، مرة واحدة)...",()=>{window.BTK=[].concat(...window.BTKP);done()})}
+const BJV=9;/*نسخة ملف نص اليسوعية: تُزاد مع كل إصحاح جديد*/
 function ldJs(cb,quiet){if(typeof BJS!=="undefined"){cb();return}
-if(quiet){const sc=document.createElement("script");sc.src="bible_js0.js?v=8";sc.onload=()=>{window.BJS=window.BJS||{};cb()};sc.onerror=()=>{};document.head.appendChild(sc);return}
+if(quiet){const sc=document.createElement("script");sc.src="bible_js0.js?v="+BJV;sc.onload=()=>{window.BJS=window.BJS||{};cb()};sc.onerror=()=>{};document.head.appendChild(sc);return}
 lds("bible_js",1,cb,"جارٍ تحميل النص اليسوعي...",()=>{window.BJS=window.BJS||{};cb()})}
 function vsw(v,cb){const done=()=>{VER=v;try{localStorage.setItem("ver",v)}catch(e){}eval(cb)};
 if(v==="js"){ldJs(done);return}
