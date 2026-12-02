@@ -171,8 +171,14 @@
       var p = collect();
       if (!p) return;
       btn.disabled = true;
-      finish(p);
-      sync(p);
+      err.textContent = '';
+      btn.textContent = 'جاري إنشاء الحساب…';
+      sync(p, function (good) {
+        if (good) { finish(p); return; }
+        btn.disabled = false;
+        btn.textContent = 'حاول تاني';
+        err.textContent = 'مش قادرين نوصل للسيرفر دلوقتي. اتأكد من الإنترنت واضغط حاول تاني.';
+      });
     };
 
     try {

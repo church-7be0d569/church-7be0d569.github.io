@@ -6,6 +6,7 @@
 (function () {
   var SRC = 'notifications.json';
   var SENT_API = 'https://church-push.parish-7be0d569.workers.dev/notiflist';
+  var SENT_PH = (function () { try { return localStorage.getItem('sg_acct_v1') || ''; } catch (e) { return ''; } })();
   var PEND = 'nt_pend_v1';
   var TAP = 'nt_tap_v1';
   var SEEN = 'notif_seen_v1';
@@ -336,7 +337,7 @@
     }).then(function (j) {
       return (j && j.items) ? j.items : (Array.isArray(j) ? j : []);
     }).catch(function () { return []; });
-    var p2 = fetch(SENT_API, { cache: 'no-store' }).then(function (r) {
+    var p2 = fetch(SENT_API + (SENT_PH ? '?ph=' + encodeURIComponent(SENT_PH) : ''), { cache: 'no-store' }).then(function (r) {
       if (!r.ok) throw new Error('http ' + r.status);
       return r.json();
     }).then(function (j) {
