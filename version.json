@@ -1,14 +1,12 @@
 {
- "apk": 44,
- "url": "church-app-v44.apk",
+ "apk": 45,
+ "url": "church-app-v45.apk",
  "notes_ar": [
-  "شاشة افتتاح جديدة باسم الكنيسة وشعار الراعي",
-  "أيقونة التطبيق الجديدة",
+  "إصلاح الشاشة البيضاء عند فتح التطبيق",
   "بياناتك وحسابك زي ما هي"
  ],
  "notes_en": [
-  "New opening screen with the church name and logo",
-  "New app icon",
+  "Fix for the blank screen on opening the app",
   "Your data and account are untouched"
  ]
 }
