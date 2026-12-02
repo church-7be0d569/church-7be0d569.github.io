@@ -33,7 +33,7 @@
   "#dr61 .sh{position:absolute;inset:0;background:rgba(0,0,0,.45)}"+
   "#dr61 .pn{position:absolute;top:0;bottom:0;right:0;width:82%;max-width:320px;background:#fff;overflow-y:auto;padding:14px 0 30px;box-shadow:-4px 0 18px rgba(0,0,0,.25)}"+
   "#dr61 .pf{display:flex;align-items:center;gap:12px;padding:6px 16px 14px;border-bottom:1px solid #eee;position:relative}"+
-  "#dr61 .pf .av:after{content:'\\1F4F7';position:absolute;left:0;right:0;bottom:0;height:20px;line-height:20px;text-align:center;font-size:12px;background:rgba(0,0,0,.5)}#dr61 .pf .av{position:relative;flex:0 0 64px;height:64px;border-radius:50%;border:3px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,.2);background:#7a1f2b center/cover no-repeat;display:flex;align-items:center;justify-content:center;overflow:hidden}"+
+  "#dr61 .it.lo,#dr61 .it.lo svg{color:#a33a2c}"+"#dr61 .pf .av:after{content:'\\1F4F7';position:absolute;left:0;right:0;bottom:0;height:20px;line-height:20px;text-align:center;font-size:12px;background:rgba(0,0,0,.5)}#dr61 .pf .av{position:relative;flex:0 0 64px;height:64px;border-radius:50%;border:3px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,.2);background:#7a1f2b center/cover no-repeat;display:flex;align-items:center;justify-content:center;overflow:hidden}"+
   "#dr61 .pf .av svg{width:34px;height:34px;fill:none;stroke:#d9b45a;stroke-width:2.2;stroke-linecap:round}"+
   "#dr61 .pf .tx{flex:1}#dr61 .pf .nm{font-size:17px;font-weight:800;color:#3b2a26;line-height:1.3}#dr61 .pf .gr{font-size:13px;color:#8b7a72;margin:2px 0 6px}"+
   "#dr61 .pf .ed{border:0;border-radius:12px;background:#f8e4e6;color:#7a1f2b;font:inherit;font-size:12.5px;font-weight:700;padding:6px 12px}"+
@@ -70,6 +70,7 @@
    gear:S('<circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/>'),
    compass:S('<circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/>'),
    user:S('<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.5 3.6-7 8-7s8 2.5 8 7"/>'),
+   out:S('<path d="M9 4H5v16h4"/><path d="M16 8l4 4-4 4"/><path d="M20 12H9"/>'),
    srch:S('<circle cx="11" cy="11" r="6.5"/><path d="M16 16l5 5"/>'),
    menu:S('<path d="M4 7h16M4 12h16M4 17h16"/>'),
    trophy:S('<path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 6H4v2a3 3 0 0 0 4 3M16 6h4v2a3 3 0 0 1-4 3M12 13v4M8 20h8"/>'),
@@ -153,9 +154,9 @@
      ["التعلم",[["اكتشف إيمانك","compass",A("faith")],["افهم القداس","cap",A("mass")],["أكاديمية الإيمان","cap",A("acad")],["اسأل كاهنا","ask",A("ask")]]],
      ["الكنيسة",[["سير القديسين","ppl",A("saint")],["أخبار الكنيسة","news",A("news")],["مواعيد الاجتماعات","cal",T("المواعيد")],["مدارس الأحد","ppl",A("sund")]]],
      ["المزيد",[["الخولاجي","cross",khol],["عجلة الآية","star",wheel],["بحث في الآيات","srch",srch],["بطاقات الأعياد","news",T("بطاقات الأعياد")],["قصص الأطفال","book",T("قصص الأطفال")],["آياتي المفضلة","star",T("آياتي المفضلة")],["مسابقة الكتاب المقدس","trophy",A("quiz")],["خدمة الكنيسة","ppl",null,"soon"],["كل الأقسام","more",A("more")]]],
-     ["الحساب",[["الإعدادات","gear",A("settings")],["عن التطبيق والمصادر","list",null,"soon"]]]];
+     ["الحساب",[["الإعدادات","gear",A("settings")],["عن التطبيق والمصادر","list",null,"soon"],["تسجيل الخروج","out",function(){if(window.Signup&&Signup.logout)Signup.logout()},"lo"]]]];
     var h='<div class="sh"></div><div class="pn"><div class="pf"><button class="x" style="border:0;background:none;font-size:26px;color:#3b2a26;line-height:1">×</button><div class="av">'+I.cross+'</div><div class="tx"><div class="nm"></div><div class="gr">مرحباً بك</div><button type="button" class="ed">تعديل الملف الشخصي</button></div></div>';
-    G.forEach(function(g){if(g[0])h+='<div class="gp">'+g[0]+'</div>';g[1].forEach(function(i,n){h+='<button class="it'+(i[3]==="on"?" on":"")+'" data-g="'+G.indexOf(g)+'" data-i="'+n+'">'+I[i[1]]+'<span>'+i[0]+'</span>'+(i[3]==="soon"?'<em>قريباً</em>':'')+'</button>'})});
+    G.forEach(function(g){if(g[0])h+='<div class="gp">'+g[0]+'</div>';g[1].forEach(function(i,n){h+='<button class="it'+(i[3]==="on"?" on":"")+(i[3]==="lo"?" lo":"")+'" data-g="'+G.indexOf(g)+'" data-i="'+n+'">'+I[i[1]]+'<span>'+i[0]+'</span>'+(i[3]==="soon"?'<em>قريباً</em>':'')+'</button>'})});
     d.innerHTML=h+'</div>';document.body.appendChild(d);
     d.querySelector(".sh").onclick=close;d.querySelector(".x").onclick=close;d.querySelector(".ed").onclick=editPf;d.querySelector(".av").onclick=function(){var b=document.getElementById("sgp-add");if(b){b.click();close()}};paintPf();
     [].forEach.call(d.querySelectorAll(".it"),function(b){b.onclick=function(){var f=G[+b.dataset.g][1][+b.dataset.i][2];close();if(f)f()}})}
