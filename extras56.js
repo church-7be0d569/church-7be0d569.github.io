@@ -2,12 +2,16 @@
 (function(){
   var SECTIONS=[
     {t:"الْكِتَاب الْمُقَدَّس",items:[
-      {t:"الْكِتَاب الْمُقَدَّس",s:"الْعَهْد الْقَدِيم وَالْجَدِيد",go:"bible"}
+      {t:"الْعَهْد الْقَدِيم",s:"أسفار العهد القديم",go:"bible",fn2:"ot"},
+      {t:"الْعَهْد الْجَدِيد",s:"أسفار العهد الجديد",go:"bible",fn2:"nt"}
     ]},
     {t:"الْكُتُب الطَّقْسِيَّة",items:[
       {t:"الْخُولَاجِي",s:"الْقُدَّاس الْبَاسِيلِي — رَفْع بَخُور عَشِيَّة وَبَاكِر",href:"./kholagy.html"}
     ]},
-    {t:"مَعْرِفَة الْكَنِيسَة",items:[]}
+    {t:"خُطَط الْقِرَاءَة",items:[
+      {t:"خُطَط الْقِرَاءَة",s:"اقرأ بهدوء — خطة لكل أسبوع",fn:"plansView"}
+    ]},
+    {t:"كُنُوز كَنِيسَتِنَا",items:[]}
   ];
   function css(){
     if(document.getElementById("sec56css"))return;
@@ -23,10 +27,15 @@
   }
   function build(){
     var body=document.getElementById("body"); if(!body)return;
+    var c=(typeof cur!=="undefined"?cur:"home");
+    if(c!=="home"){ var gone=document.getElementById("sec56"); if(gone)gone.remove(); return; }
     var old=document.getElementById("sec56"); if(old)old.remove();
     var live=SECTIONS.filter(function(s){return s.items&&s.items.length});
     if(!live.length)return;
     var wrap=document.createElement("div");wrap.id="sec56";
+    wrap.style.marginBottom="22px";
+    var top=document.createElement("div");top.className="sec56 top";top.style.margin="18px 0 2px";
+    var th=document.createElement("h4");th.textContent="الأقسام";top.appendChild(th);wrap.appendChild(top);
     live.forEach(function(s){
       var sec=document.createElement("div");sec.className="sec56";
       var solo=(s.items.length===1&&s.items[0].t===s.t);
@@ -38,8 +47,9 @@
         if(it.s){var sp=document.createElement("span");sp.textContent=it.s;txt.appendChild(sp)}
         var ar=document.createElement("i");ar.textContent="‹";
         b.appendChild(txt);b.appendChild(ar);
-        if(it.go){b.onclick=function(){try{go(it.go);scrollTo(0,0)}catch(e){}}}
+        if(it.go){b.onclick=function(){try{go(it.go);if(it.fn2&&typeof books==="function")books(it.fn2);scrollTo(0,0)}catch(e){}}}
         else if(it.href){b.onclick=function(){location.href=it.href}}
+        else if(it.fn){b.onclick=function(){try{window[it.fn]()}catch(e){}}}
         sec.appendChild(b);
       });
       wrap.appendChild(sec);
