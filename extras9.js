@@ -2,7 +2,7 @@
 // Diacritized Van Dyck text: eBible.org, public domain.
 TK=true;try{localStorage.setItem("tk","1")}catch(e){}
 if(typeof BTK==="undefined"){let k=0;const ld=()=>{if(k===5){window.BTK=[].concat(...window.BTKP);if(typeof cur!=="undefined"&&(cur==="bible"||cur==="rd"))return}const sc=document.createElement("script");sc.src="bible_tk"+k+".js?v=8";k++;sc.onload=ld;sc.onerror=()=>{};document.head.appendChild(sc)};setTimeout(ld,300)}
-vb=function(cb){const q=cb.replace(/'/g,"\\'");return `<div class="seg"><button class="${VER==="vd"?"on":""}" onclick="vsw('vd','${q}')">فان دايك</button><button class="${VER==="on"?"on":""}" onclick="vsw('on','${q}')">الترجمة المفتوحة الجديدة</button></div>`+(VER==="vd"?`<p class="sub tkn">نص فان دايك المشكول (eBible.org، ملك عام)</p>`:`<p class="sub tkn">${CRED}</p>`)};
+vb=function(cb){const q=cb.replace(/'/g,"\\'");return `<div class="seg"><button class="${VER==="vd"?"on":""}" onclick="vsw('vd','${q}')">فان دايك</button><button class="${VER==="on"?"on":""}" onclick="vsw('on','${q}')">الترجمة المفتوحة الجديدة</button><button class="${VER==="js"?"on":""}" onclick="vsw('js','${q}')">اليسوعية</button></div>`+(VER==="vd"?`<p class="sub tkn">نص فان دايك المشكول (eBible.org، ملك عام)</p>`:VER==="js"?`<p class="sub tkn">الترجمة اليسوعية: تُضاف الإصحاحات واحدة واحدة. الإصحاح غير المضاف بعد يظهر عليه تنبيه، ولا يُستبدل بنص آخر.</p>`:`<p class="sub tkn">${CRED}</p>`)};
 const GDAY=["الأحد","الاثنين","الثلاثاء","الأربعاء","الخميس","الجمعة","السبت"];
 function dateBox(){const t=TODAY(),d=new Date(t*864e5),ev=evts().filter(x=>x.s<=t&&t<=(x.e||x.s)),sn=SAINTS.filter(s=>s[0]===d.getUTCMonth()+1&&s[1]===d.getUTCDate());
 const fe=ev.map(x=>x.n+(x.k==="fast"?" (صوم)":"")+(x.u?" · يراجع مع كاهن الرعية":""));
