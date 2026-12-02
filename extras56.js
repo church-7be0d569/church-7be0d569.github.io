@@ -58,6 +58,16 @@
     if(anchor&&anchor.parentNode){anchor.parentNode.insertBefore(wrap,anchor.nextSibling)}
     else{body.insertBefore(wrap,body.firstChild)}
     var t55=document.getElementById("k55tile"); if(t55)t55.style.display="none";
+    var car=body.querySelector(".v41b"); if(car)car.style.display="none";
+    if(!document.getElementById("sec56more")){
+      var nx=wrap.nextElementSibling;
+      if(nx){
+        var dv=document.createElement("div");dv.id="sec56more";
+        dv.style.cssText="margin:26px 2px 10px;font-size:12.5px;font-weight:700;color:#8b7a72";
+        dv.textContent="المَزِيد";
+        wrap.parentNode.insertBefore(dv,wrap.nextSibling);
+      }
+    }
   }
   css();
   build();
