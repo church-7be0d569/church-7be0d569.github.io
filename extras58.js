@@ -1,23 +1,33 @@
-/* v58: weekly announcements / meetings added from the private panel. One collapsed line each; tap opens the poster and the line; tap again closes. */
+/* v58b: the schedule page draws the days saved in the private panel (/p2/sched.json). Old hard-coded list stays only if the fetch fails. */
 (function(){
-var URL_="https://church-push.parish-7be0d569.workers.dev/meetings.json";
+var URL_="https://church-push.parish-7be0d569.workers.dev/p2/sched.json";
 function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
 var CACHE=null,CT=0;
-function load(cb){if(CACHE&&Date.now()-CT<60000)return cb(CACHE);
-fetch(URL_,{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){CACHE=(j&&j.ok&&Array.isArray(j.items))?j.items:[];CT=Date.now();cb(CACHE)}).catch(function(){cb(CACHE||[])})}
+function load(cb){if(CACHE&&Date.now()-CT<30000)return cb(CACHE);
+fetch(URL_+"?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){if(j&&j.ok&&Array.isArray(j.days)&&j.days.length){CACHE=j.days;CT=Date.now();cb(CACHE)}else cb(null)}).catch(function(){cb(CACHE)})}
 window.annTog=function(i){var d=document.getElementById("annd"+i),c=document.getElementById("annc"+i);if(!d)return;var open=d.style.display!=="none";d.style.display=open?"none":"block";if(c)c.textContent=open?"\u25BE":"\u25B4"};
-function render(items){
-var b=document.getElementById("body");if(!b||!items.length)return;if(b.textContent.indexOf("\u0627\u0644\u0627\u062C\u062A\u0645\u0627\u0639\u0627\u062A \u0648\u0627\u0644\u062E\u062F\u0645\u0627\u062A")<0)return;
-var old=document.getElementById("ann58");if(old)old.remove();
-var h='<div id="ann58" class="tile" style="padding:6px 14px"><h3 style="margin:12px 0 4px;color:#6b1f2a">\uD83D\uDCE2 \u0625\u0639\u0644\u0627\u0646\u0627\u062A \u0627\u0644\u0623\u0633\u0628\u0648\u0639</h3>';
-items.forEach(function(x,i){
-var more=!!(x.img||x.note);
-h+='<div style="border-bottom:1px solid #eadfc8"><div'+(more?' role="button" onclick="annTog('+i+')" style="cursor:pointer;':' style="')+'display:flex;align-items:center;justify-content:space-between;gap:8px;padding:13px 4px"><div style="flex:1;min-width:0;font-weight:700;font-size:17px;line-height:1.3">'+esc(x.t)+(more?' <span id="annc'+i+'" style="color:#7a5a2a">\u25BE</span>':'')+'</div><div style="flex:0 0 auto;background:#f6e7c4;color:#4a1620;border-radius:999px;padding:7px 12px;font-weight:700;font-size:15px">'+esc(x.w)+'</div></div>';
-if(more){h+='<div id="annd'+i+'" style="display:none;padding:0 4px 14px">'+(x.img?'<img src="'+esc(x.img)+'" alt="'+esc(x.t)+'" style="width:100%;height:auto;border-radius:14px;display:block;margin:4px 0 8px">':'')+(x.note?'<div style="font-size:15px;color:#4a1620;font-weight:700">'+esc(x.note)+'</div>':'')+'</div>'}
+function render(days){
+var b=document.getElementById("body");if(!b)return;
+if(b.textContent.indexOf("\u0627\u0644\u0645\u0648\u0627\u0639\u064A\u062F \u0643\u0645\u0627 \u0623\u0641\u0627\u062F")<0)return;
+var n=b.querySelector(".note");if(!n)return;
+var old=document.getElementById("sch58");if(old)old.remove();
+[].slice.call(b.querySelectorAll(":scope > .tile")).forEach(function(t){if(t.id!=="tk49"&&t.id!=="sch58")t.remove()});
+var a=document.getElementById("ann58");if(a)a.remove();
+var h='<div id="sch58">';
+days.forEach(function(d,i){
+var rows=(d.rows||[]).filter(function(r){return r&&r[0]});
+if(!rows.length&&!d.note&&!d.img)return;
+var isNote=(d.t==="\u0645\u0644\u0627\u062D\u0638\u0629");
+if(isNote){h+='<div class="note" style="margin-top:10px">'+esc(d.note)+'</div>';return}
+h+='<div class="tile" style="padding:6px 14px"><h3 style="margin:12px 0 4px;color:#6b1f2a">'+esc(d.t)+'</h3>';
+rows.forEach(function(r){h+='<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding:11px 4px;border-bottom:1px solid #eadfc8"><div style="flex:1;min-width:0;font-weight:700;font-size:17px;line-height:1.3">'+esc(r[0])+'</div><div style="flex:0 0 auto;background:#f6e7c4;color:#4a1620;border-radius:999px;padding:7px 12px;font-weight:700;font-size:15px">'+esc(r[1])+'</div></div>'});
+if(d.note||d.img){
+if(!rows.length){h+='<div style="padding:11px 4px;font-size:16px;color:#4a1620;font-weight:700">'+esc(d.note)+'</div>'+(d.img?'<img src="'+esc(d.img)+'" alt="'+esc(d.t)+'" style="width:100%;height:auto;border-radius:14px;display:block;margin:4px 0 12px">':'')}
+else{h+='<div role="button" onclick="annTog('+i+')" style="cursor:pointer;display:flex;align-items:center;justify-content:space-between;padding:12px 4px;color:#7a5a2a;font-weight:700;font-size:15px"><span>'+(d.img?'\u0625\u0639\u0644\u0627\u0646 \u0648\u0635\u0648\u0631\u0629':'\u0645\u0644\u0627\u062D\u0638\u0629')+'</span><span id="annc'+i+'">\u25BE</span></div><div id="annd'+i+'" style="display:none;padding:0 4px 14px">'+(d.img?'<img src="'+esc(d.img)+'" alt="'+esc(d.t)+'" style="width:100%;height:auto;border-radius:14px;display:block;margin:4px 0 8px">':'')+(d.note?'<div style="font-size:15px;color:#4a1620;font-weight:700">'+esc(d.note)+'</div>':'')+'</div>'}}
 h+='</div>'});
 h+='</div>';
-var n=b.querySelector(".note");if(n)n.insertAdjacentHTML("afterend",h);else b.insertAdjacentHTML("afterbegin",h)}
-function run(){load(function(it){try{render(it)}catch(e){}})}
+n.insertAdjacentHTML("afterend",h)}
+function run(){load(function(d){if(!d)return;try{render(d)}catch(e){}})}
 var t0=window.times30;
-if(typeof t0==="function"){window.times30=function(){var r=t0.apply(this,arguments);run();setTimeout(run,800);return r}}
+if(typeof t0==="function"){window.times30=function(){var r=t0.apply(this,arguments);run();setTimeout(run,800);setTimeout(run,2200);return r}}
 })();
