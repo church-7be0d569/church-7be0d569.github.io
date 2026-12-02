@@ -12,7 +12,6 @@ if(b.textContent.indexOf("\u0627\u0644\u0645\u0648\u0627\u0639\u064A\u062F \u064
 var n=b.querySelector(".note");if(!n)return;
 var old=document.getElementById("sch58");if(old)old.remove();
 [].slice.call(b.querySelectorAll(":scope > .tile")).forEach(function(t){if(t.id!=="tk49"&&t.id!=="sch58")t.remove()});
-var a=document.getElementById("ann58");if(a)a.remove();
 var h='<div id="sch58">';
 days.forEach(function(d,i){
 var rows=(d.rows||[]).filter(function(r){return r&&r[0]});
@@ -27,7 +26,20 @@ else{h+='<div role="button" onclick="annTog('+i+')" style="cursor:pointer;displa
 h+='</div>'});
 h+='</div>';
 n.insertAdjacentHTML("afterend",h)}
-function run(){load(function(d){if(!d)return;try{render(d)}catch(e){}})}
+
+var MURL="https://church-push.parish-7be0d569.workers.dev/meetings.json";
+window.mTog=function(i){var d=document.getElementById("md"+i),c=document.getElementById("mc"+i);if(!d)return;var o=d.style.display!=="none";d.style.display=o?"none":"block";if(c)c.textContent=o?"\u25BE":"\u25B4"};
+function annRun(){
+var b=document.getElementById("body");if(!b||b.textContent.indexOf("\u0627\u0644\u0645\u0648\u0627\u0639\u064A\u062F \u0643\u0645\u0627 \u0623\u0641\u0627\u062F")<0)return;
+fetch(MURL+"?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){
+var b=document.getElementById("body");if(!b)return;var old=document.getElementById("ann58");if(old)old.remove();
+var it=(j&&j.ok&&j.items)||[];if(!it.length)return;var n=b.querySelector(".note");if(!n)return;
+var h='<div id="ann58" class="tile" style="padding:6px 14px"><h3 style="margin:12px 0 4px;color:#6b1f2a">\u0625\u0639\u0644\u0627\u0646\u0627\u062A</h3>';
+it.forEach(function(x,i){var more=!!(x.img||x.note);
+h+='<div style="border-bottom:1px solid #eadfc8"><div'+(more?' role="button" onclick="mTog('+i+')" style="cursor:pointer;':' style="')+'display:flex;align-items:center;justify-content:space-between;gap:8px;padding:13px 4px"><div style="flex:1;min-width:0;font-weight:700;font-size:17px;line-height:1.3">'+esc(x.t)+(more?' <span id="mc'+i+'" style="color:#7a5a2a">\u25BE</span>':'')+'</div>'+(x.w?'<div style="flex:0 0 auto;background:#f6e7c4;color:#4a1620;border-radius:999px;padding:7px 12px;font-weight:700;font-size:15px">'+esc(x.w)+'</div>':'')+'</div>';
+if(more)h+='<div id="md'+i+'" style="display:none;padding:0 4px 14px">'+(x.img?'<img src="'+esc(x.img)+'" alt="'+esc(x.t)+'" style="width:100%;height:auto;border-radius:14px;display:block;margin:4px 0 8px">':'')+(x.note?'<div style="font-size:15px;color:#4a1620;font-weight:700">'+esc(x.note)+'</div>':'')+'</div>';
+h+='</div>'});h+='</div>';n.insertAdjacentHTML("afterend",h)}).catch(function(){})}
+function run(){load(function(d){if(d){try{render(d)}catch(e){}}annRun()})}
 var t0=window.times30;
 if(typeof t0==="function"){window.times30=function(){var r=t0.apply(this,arguments);run();setTimeout(run,800);setTimeout(run,2200);return r}}
 })();
