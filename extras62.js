@@ -3,7 +3,7 @@
   if(window.__x62)return;window.__x62=1;window.__x61=1;
   var M="#7a1f2b",G="#b8892f";
   var css=document.createElement("style");css.textContent=
-  "#body.h61>*:not(#h61){display:none!important}nav.tabs{display:none!important}body{padding-bottom:76px}"+
+  "#body.h61>*:not(#h61):not(#old61){display:none!important}#old61{display:none!important}nav.tabs{display:none!important}body{padding-bottom:76px}"+
   "#h61{direction:rtl;padding:2px 0 8px}"+"body.h61on #hnm10{display:none!important}html body header{padding-right:62px!important}#hm61{position:absolute;right:8px;top:14px;width:42px;height:42px;border:0;background:none;color:"+M+";display:flex;align-items:center;justify-content:center;z-index:7}#hm61 svg{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round}#h61 .chip{text-align:center;margin:0 0 12px}#h61 .chip span{display:inline-block;font-weight:700;font-size:14px;color:#8b6d1f;background:#fff8e6;border:1px solid #e3c777;border-radius:999px;padding:4px 14px}"+
   "#h61 .rel{text-align:center;font-size:12px;color:#8b7a72;height:18px;line-height:18px;margin:0 0 8px}"+
   "#h61 .top{display:flex;gap:10px;align-items:center;margin-bottom:10px}"+
@@ -77,12 +77,13 @@
    list:S('<path d="M5 4h14v16H5z"/><path d="M9 9h6M9 13h6M9 17h3"/>'),
    hy:S('<path d="M9 18V6l10-2v12"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="16" r="2"/>')};
   function pl(x){return String(x).replace(/[\u064B-\u0652\u0670]/g,"")}
-  function tile(t){var b=[].filter.call(document.querySelectorAll("#body button.tile"),function(x){return pl(x.innerText).indexOf(t)>=0})[0];if(b)b.click()}
+  function tile(t){var b=[].filter.call(document.querySelectorAll("#body button.tile"),function(x){return pl(x.innerText).indexOf(t)>=0})[0];if(b){b.click();return true}return false}
+  function tileGo(t){if(tile(t))return;try{if(typeof go==="function")go("home")}catch(e){}var n=0,iv=setInterval(function(){n++;if(tile(t)||n>40)clearInterval(iv)},100)}
   function A(k){return function(){if(typeof go==="function")go(k)}}
-  function T(t){return function(){tile(t)}}
+  function T(t){return function(){tileGo(t)}}
   function bib(){if(typeof books==="function")books();else A("bible")()}
   function khol(){location.href="./kholagy.html"}
-  function srch(){tile("بحث في الآيات")||0;var b=document.getElementById("vs50tile");if(b)b.click()}
+  function srch(){if(tile("بحث في الآيات"))return;var b=document.getElementById("vs50tile");if(b)b.click()}
   function lsg(k){try{return localStorage.getItem(k)}catch(e){return null}}
   function lss(k,v){try{localStorage.setItem(k,v)}catch(e){}}
   function prof(){try{return JSON.parse(lsg("sg_prof_v1")||"null")||{}}catch(e){return {}}}
@@ -157,12 +158,16 @@
     d.querySelector(".sh").onclick=close;d.querySelector(".x").onclick=close;d.querySelector(".ed").onclick=editPf;paintPf();
     [].forEach.call(d.querySelectorAll(".it"),function(b){b.onclick=function(){var f=G[+b.dataset.g][1][+b.dataset.i][2];close();if(f)f()}})}
   function nav(){if(document.getElementById("nav61"))return;var n=document.createElement("div");n.id="nav61";
-    [["الرئيسية","home",A("home")],["الكتاب المقدس","book",bib],["المواعيد","cal",T("المواعيد")],["اكتشف","compass",A("faith")],["أنت","user",editPf]].forEach(function(x,i){var b=document.createElement("button");b.innerHTML=I[x[1]]+"<span>"+x[0]+"</span>";b.onclick=x[2];n.appendChild(b)});document.body.appendChild(n)}
-  function hideAll(body,on){var list=[].slice.call(body.children).filter(function(x){return x.id!=="h61"});["q","sec56","sec56more"].forEach(function(i){var e=document.getElementById(i);if(e)list.push(e)});
-    list.forEach(function(e){var h=e.getAttribute("data-h61")==="1";if(on){if(!h)e.setAttribute("data-h61","1");if(e.style.getPropertyValue("display")!=="none"||e.style.getPropertyPriority("display")!=="important")e.style.setProperty("display","none","important")}else if(h){e.removeAttribute("data-h61");e.style.removeProperty("display")}})}
+    [["الرئيسية","home",A("home")],["الكتاب المقدس","book",bib],["المواعيد","cal",T("المواعيد")],["اكتشف","compass",A("faith")]].forEach(function(x,i){var b=document.createElement("button");b.innerHTML=I[x[1]]+"<span>"+x[0]+"</span>";b.onclick=x[2];n.appendChild(b)});document.body.appendChild(n)}
+  function hideAll(body,on){var o=document.getElementById("old61");
+    if(on){if(!o){o=document.createElement("div");o.id="old61";o.style.display="none";body.appendChild(o)}
+      [].slice.call(body.children).forEach(function(x){if(x.id!=="h61"&&x.id!=="old61")o.appendChild(x)})}
+    else if(o){[].slice.call(o.children).forEach(function(x){body.insertBefore(x,o)});o.remove()}
+    ["q","sec56","sec56more"].forEach(function(i){var e=document.getElementById(i);if(!e)return;var h=e.getAttribute("data-h61")==="1";if(on){if(!h)e.setAttribute("data-h61","1");if(e.style.getPropertyValue("display")!=="none"||e.style.getPropertyPriority("display")!=="important")e.style.setProperty("display","none","important")}else if(h){e.removeAttribute("data-h61");e.style.removeProperty("display")}})}
+  var want61=true;try{var _h0=window.home;if(typeof _h0==="function")window.home=function(){want61=true;return _h0.apply(this,arguments)}}catch(e){}
   function ensure(){try{var body=document.getElementById("body");if(!body)return;var c=(typeof cur!=="undefined"?cur:"home");
-    var on=c==="home";body.classList.toggle("h61",on);document.body.classList.toggle("h61on",on);hdr();hideAll(body,on);
-    var h=document.getElementById("h61");if(on&&!h)build(body);if(!on&&h)h.remove();
-    var n=document.getElementById("nav61");if(n)n.children[0].className=on?"on":"";}catch(e){}}
+    var hh=document.getElementById("h61");var on=c==="home"&&(!!hh||(want61&&!body.querySelector(".back")));if(!on&&hh===null)want61=false;body.classList.toggle("h61",on);document.body.classList.toggle("h61on",on);hdr();hideAll(body,on);
+    var h=document.getElementById("h61");if(on&&!h){build(body);want61=false}if(!on&&h)h.remove();
+    var n=document.getElementById("nav61");if(n)n.children[0].className=on?"on":"";}catch(e){window.__e61=String(e&&e.stack||e)}}
   nav();drawer();ensure();ping61();setInterval(ensure,400);setInterval(paintRel,20000);
 })();
