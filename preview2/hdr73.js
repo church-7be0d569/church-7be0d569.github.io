@@ -23,8 +23,8 @@ st.textContent="header.h73{display:block!important;position:relative;padding:14p
 +"#hl73{display:flex;align-items:center;justify-content:center;gap:8px;margin:10px 0 0;direction:rtl}#hl73 .lg{width:26px;height:26px;border-radius:7px}#hl73 h1{margin:0;font-size:12.5px;font-weight:700;line-height:1.4;color:#5a4a44;display:inline}#hl73 h1 br{display:none}#hl73 h1 span{display:inline}#hl73 h1 span{margin-inline-end:.28em}#hl73 p{margin:0;font-size:11px;color:#9a8a84}";
 document.head.appendChild(st);
 var CAL='<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>';
-function dateTxt(){var e=document.getElementById("dt61"),t=e?e.textContent.replace(/\s+/g," "):"";var m=t.match(/اليوم\s*:\s*(.*?)\s*·\s*(.*?)\s*(?:غد|$)/);if(m)return[m[1].trim(),m[2].trim()];
- try{return[new Intl.DateTimeFormat("ar-EG",{weekday:"long",day:"numeric",month:"long",year:"numeric"}).format(new Date()).replace("،",""),""]}catch(x){return["",""]}}
+function dateTxt(){var cp="";try{cp=(typeof copTxt==="function")?copTxt(Math.floor(Date.now()/864e5)):""}catch(_){cp=""}var e=document.getElementById("dt61"),t=e?e.textContent.replace(/\s+/g," "):"";var m=t.match(/اليوم\s*:\s*(.*?)\s*·\s*(.*?)\s*(?:غد|$)/);if(m)return[m[1].trim(),(m[2]||"").trim()||cp];
+ try{return[new Intl.DateTimeFormat("ar-EG",{weekday:"long",day:"numeric",month:"long",year:"numeric"}).format(new Date()).replace("،",""),cp]}catch(x){return["",""]}}
 function build(){var h=document.querySelector("header");if(!h||h.__h73)return true;var w=document.getElementById("hnm10w"),p=document.getElementById("hnm10p"),n=document.getElementById("hnm10");if(!w||!p||!document.getElementById("hm61")||!document.getElementById("nt-bell"))return false;
 h.__h73=1;h.classList.add("h73");
 var lg=w.querySelector(".lg"),ti=null;for(var i=0;i<h.children.length;i++){var c=h.children[i];if(c.querySelector&&c.querySelector("h1")&&c!==w)ti=c}
