@@ -179,7 +179,7 @@ if(o.length){if(r.querySelector(".sub"))r.innerHTML="";r.insertAdjacentHTML("bef
 
 /* update toast + APK update banner */
 function toast(t){const d=document.createElement("div");d.textContent=t;d.style.cssText="position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:999px;z-index:98;font-size:15px";document.body.appendChild(d);setTimeout(()=>d.remove(),3500)}
-try{if(localStorage.getItem("updd")){localStorage.removeItem("updd");setTimeout(()=>toast("تم تحديث التطبيق"),600)}}catch(e){}
+try{localStorage.removeItem("updd")}catch(e){}
 window.__dg={a:"-",l:"-",r:"لم يبدأ",t:""};function apkCheck(){if(!(window.Native&&Native.version)){window.__dg.r="لا يوجد جسر التطبيق (نسخة قديمة أو متصفح)";return}try{window.__dg.a=Native.version()}catch(e){window.__dg.r="خطأ في قراءة النسخة"}fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.json()).then(j=>{window.__dg.l=j.apk;window.__dg.r=j.apk>Native.version()?"يوجد تحديث":"لا يوجد تحديث";window.__dg.t=new Date().toLocaleTimeString("ar-EG");if(j.apk>Native.version()){var fst=!window.__apkNew;window.__apkNew=j;if(fst&&cur==="home")home();if(fst)try{apkPopup()}catch(e){}}}).catch(e=>{window.__dg.r="فشل الفحص: "+(e&&e.message||e)})}
 apkCheck();
 document.addEventListener("visibilitychange",function(){if(!document.hidden)apkCheck()});window.addEventListener("focus",apkCheck);

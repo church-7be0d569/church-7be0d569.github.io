@@ -29,7 +29,7 @@
     var body=document.getElementById("body"); if(!body)return;
     var c=(typeof cur!=="undefined"?cur:"home");
     if(c!=="home"){ var gone=document.getElementById("sec56"); if(gone)gone.remove(); return; }
-    var old=document.getElementById("sec56"); if(old)old.remove();
+    var old=document.getElementById("sec56"); if(old&&old.parentNode===body.querySelector("#q")&&false){} if(old&&document.getElementById("sec56more")&&old.isConnected)return; if(old)old.remove();
     var live=SECTIONS.filter(function(s){return s.items&&s.items.length});
     if(!live.length)return;
     var wrap=document.createElement("div");wrap.id="sec56";

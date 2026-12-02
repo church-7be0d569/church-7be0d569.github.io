@@ -10,7 +10,7 @@
         b.innerHTML="<b>الخولاجي</b><span>القداس الباسيلي — رفع بخور عشية وباكر</span>";
         b.onclick=function(){location.href=HREF};}
       try{b.style.setProperty("display","flex","important")}catch(e){b.style.display="flex"}
-      if(anchor.parentNode&&b!==anchor)anchor.parentNode.insertBefore(b,anchor.nextSibling);
+      if(anchor.parentNode&&b!==anchor&&anchor.nextSibling!==b)anchor.parentNode.insertBefore(b,anchor.nextSibling);
     }catch(e){}
   }
   window.k55add=add;

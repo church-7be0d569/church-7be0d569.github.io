@@ -24,7 +24,7 @@
         if(!el)el=mk(d[0],d[1],d[2],d[3]);
         if(!/\bm43\b/.test(el.className||""))el.className=((el.className||"")+" m43").trim();
         try{el.style.setProperty("display","flex","important")}catch(e){el.style.display="flex"}
-        if(pos&&pos.parentNode&&el!==pos)pos.parentNode.insertBefore(el,pos);
+        if(pos&&pos.parentNode&&el!==pos&&el.nextSibling!==pos)pos.parentNode.insertBefore(el,pos);
         pos=el;
       }
     }catch(e){}
