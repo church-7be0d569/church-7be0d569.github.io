@@ -67,8 +67,8 @@ if(window.Native&&Native.shareImage){Native.shareImage(url.split(",")[1],r);retu
 cv.toBlob(async b=>{const f=new File([b],"verse.png",{type:"image/png"});
 try{if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f]});return}}catch(e){if(e&&e.name==="AbortError")return}
 showImg(url)},"image/png")}
-function showImg(u){const o=document.createElement("div");o.id="imgov";o.style.cssText="position:fixed;inset:0;background:rgba(0,0,0,.85);z-index:99;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:16px";
-o.innerHTML=`<img src="${u}" style="max-width:100%;max-height:72vh;border-radius:10px"><a download="verse.png" href="${u}" class="tkb" style="text-decoration:none">حفظ الصورة</a><button class="tkb" onclick="document.getElementById('imgov').remove()">إغلاق</button>`;document.body.appendChild(o)}
+function showImg(u,sh){const o=document.createElement("div");o.id="imgov";o.style.cssText="position:fixed;inset:0;background:rgba(0,0,0,.85);z-index:99;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:16px";
+o.innerHTML=`<img src="${u}" style="max-width:100%;max-height:72vh;border-radius:10px">${sh?'<button class="tkb" id="imsh">مشاركة</button>':''}<a download="verse.png" href="${u}" class="tkb" style="text-decoration:none">حفظ الصورة</a><button class="tkb" onclick="document.getElementById('imgov').remove()">إغلاق</button>`;document.body.appendChild(o);if(sh){const sb=o.querySelector("#imsh");if(sb)sb.onclick=function(){try{sh()}catch(e){}}}return o}
 
 /* ---------- prayer journal (private) ---------- */
 const jrL=()=>SG("jr1",[]);
@@ -107,7 +107,8 @@ const _AC={};
 function _img(src){var c=_AC[src];if(!c){c=new Image();c.crossOrigin="anonymous";_AC[src]=c;c.src=src}return c}
 function _ready(im){try{return !!(im&&im.complete&&im.naturalWidth>0)}catch(e){return false}}
 try{SHARTS.forEach(function(s){_img(s)})}catch(e){}
-function _natOrPrev(u,r){try{if(window.Native&&Native.shareImage){Native.shareImage(u.split(",")[1],r);return}}catch(e){}if(u)showImg(u)}
+function _toast(m){try{var d=document.createElement("div");d.textContent=m;d.style.cssText="position:fixed;left:50%;bottom:96px;transform:translateX(-50%);z-index:120;background:#3b2a26;color:#fff;padding:10px 16px;border-radius:999px;font-size:14px;direction:rtl;max-width:86%;text-align:center";document.body.appendChild(d);setTimeout(function(){try{d.remove()}catch(e){}},2200)}catch(e){}}
+function _natOrPrev(u,r){if(u){showImg(u,function(){try{if(window.Native&&Native.shareImage){Native.shareImage(u.split(",")[1],r);return true}}catch(e){_toast("تعذر فتح المشاركة، احفظ الصورة")}return false})}else _toast("تعذر تحضير الصورة")}
 function _shareCv(cv,t,r){var u="";try{u=cv.toDataURL("image/png")}catch(e){u=""}
  var f=null;
  if(u){try{var bs=atob(u.split(",")[1]),n=bs.length,a=new Uint8Array(n);for(var i=0;i<n;i++)a[i]=bs.charCodeAt(i);f=new File([a],"ayah.png",{type:"image/png"})}catch(e){f=null}}
@@ -162,6 +163,7 @@ function _shareBg(g,t,r){const q=(t.charAt(0)==="«"&&t.slice(-1)==="»")?t:"«"
  var im=_img(g.src);
  function ok(){try{_shareCv(_drawArt(im,q,r),t,r);return true}catch(e){return false}}
  if(_ready(im)){if(ok())return}
+ _toast("جارٍ تحضير الصورة...")
  var fb=_img("share-art-1.jpg");
  function fall(){if(_ready(fb)){try{_shareCv(_drawArt(fb,q,r),t,r);return}catch(e){}}_natOrPrev("",r)}
  im.onload=function(){if(!ok())fall()};im.onerror=fall;if(!im.src)im.src=g.src}

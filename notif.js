@@ -179,6 +179,72 @@
     return c.toDataURL('image/png').split(',')[1];
   }
 
+  function _rr(x,a,b,w,h,r){x.beginPath();x.moveTo(a+r,b);x.lineTo(a+w-r,b);x.quadraticCurveTo(a+w,b,a+w,b+r);x.lineTo(a+w,b+h-r);x.quadraticCurveTo(a+w,b+h,a+w-r,b+h);x.lineTo(a+r,b+h);x.quadraticCurveTo(a,b+h,a,b+h-r);x.lineTo(a,b+r);x.quadraticCurveTo(a,b,a+r,b);x.closePath()}
+  function drawNotifCard(it, cb) {
+    var W = 1080, S = W / 520, pad = Math.round(12 * S), rad = Math.round(14 * S);
+    var ff = ''; try { ff = getComputedStyle(document.body).fontFamily || ''; } catch (e) {}
+    ff += ',"Noto Naskh Arabic","Droid Arabic Naskh",Tahoma,Arial,sans-serif';
+    var inner = W - pad * 2;
+    var tfs = Math.round(15 * S), bfs = Math.round(14 * S), dfs = Math.round(11.5 * S);
+    var blh = Math.round(bfs * 1.7), tlh = Math.round(tfs * 1.35);
+    var cvs = document.createElement('canvas'), x = cvs.getContext('2d');
+    function wrap(txt, fs, maxw) {
+      x.font = '400 ' + fs + 'px ' + ff;
+      var out = [], paras = String(txt || '').split('\n');
+      for (var i = 0; i < paras.length; i++) {
+        var ws = paras[i].split(/\s+/).filter(Boolean);
+        if (!ws.length) { out.push(''); continue; }
+        var line = '';
+        for (var j = 0; j < ws.length; j++) {
+          var tt = line ? line + ' ' + ws[j] : ws[j];
+          if (x.measureText(tt).width > maxw && line) { out.push(line); line = ws[j]; } else line = tt;
+        }
+        out.push(line);
+      }
+      return out;
+    }
+    var title = String(it.title || ''), body = String(it.body || '');
+    var dateTxt = ''; try { dateTxt = it.tsTxt || when(it.ts) || ''; } catch (e) { dateTxt = it.tsTxt || ''; }
+    var tlines = wrap(title, tfs, inner), blines = wrap(body, bfs, inner);
+    function build(im) {
+      var tH = tlines.length * tlh + Math.round(4 * S);
+      var bH = blines.length * blh;
+      var imgH = 0, imgW = inner;
+      if (im && im.naturalWidth) imgH = Math.round(imgW * im.naturalHeight / im.naturalWidth);
+      var dH = dateTxt ? Math.round(6 * S) + Math.round(dfs * 1.4) : 0;
+      var H = pad + tH + bH + (imgH ? Math.round(8 * S) + imgH : 0) + dH + pad;
+      cvs.width = W; cvs.height = H;
+      x.fillStyle = '#ffffff'; _rr(x, 0, 0, W, H, rad); x.fill();
+      x.lineWidth = Math.max(1, Math.round(S)); x.strokeStyle = '#e2d5c2'; _rr(x, x.lineWidth / 2, x.lineWidth / 2, W - x.lineWidth, H - x.lineWidth, rad); x.stroke();
+      x.textAlign = 'right'; x.textBaseline = 'top'; x.direction = 'rtl';
+      var y = pad;
+      x.fillStyle = '#3b2a26'; x.font = '700 ' + tfs + 'px ' + ff;
+      for (var i = 0; i < tlines.length; i++) { x.fillText(tlines[i], W - pad, y); y += tlh; }
+      y += Math.round(4 * S);
+      x.fillStyle = '#3b2a26'; x.font = '400 ' + bfs + 'px ' + ff;
+      for (var k = 0; k < blines.length; k++) { x.fillText(blines[k], W - pad, y); y += blh; }
+      if (imgH) {
+        y += Math.round(8 * S);
+        x.save(); _rr(x, pad, y, imgW, imgH, Math.round(12 * S)); x.clip();
+        x.drawImage(im, pad, y, imgW, imgH); x.restore();
+        y += imgH;
+      }
+      if (dateTxt) {
+        y += Math.round(6 * S);
+        x.fillStyle = 'rgba(59,42,38,0.6)'; x.font = '400 ' + dfs + 'px ' + ff;
+        x.fillText(dateTxt, W - pad, y);
+      }
+      cb(cvs);
+    }
+    if (it.image) {
+      var im = new Image(), done = false;
+      im.crossOrigin = 'anonymous';
+      im.onload = function () { if (!done) { done = true; build(im); } };
+      im.onerror = function () { if (!done) { done = true; build(null); } };
+      im.src = it.image;
+      if (im.complete && im.naturalWidth) { done = true; build(im); }
+    } else build(null);
+  }
   function shareItem(it, btn) {
     if (!it) return;
     var text = (it.title ? it.title + '\n' : '') + (it.body || '') + '\n\n' + CHURCH;
@@ -189,19 +255,19 @@
       } catch (e) {}
       if (btn) btn.textContent = 'المشاركة غير متاحة';
     }
-    function baked() {
-      try {
-        if (typeof shareArt === 'function') {
-          var body = String(it.body || '').trim();
-          var m = body.match(/\(([^()]{2,40})\)\s*$/);
-          var ref = m ? m[1].trim() : '';
-          var verse = (m ? body.slice(0, m.index) : body).replace(/^«/, '').replace(/»$/, '').trim();
-          if (verse) { shareArt(verse, ref, it.image || ''); return true; }
-        }
-      } catch (e) {}
-      plain(); return false;
-    }
-    baked();
+    try {
+      var body = String(it.body || '').trim();
+      var m = body.match(/\(([^()]{2,40})\)\s*$/);
+      var ref = m ? m[1].trim() : '';
+      var verse = (m ? body.slice(0, m.index) : body).replace(/^\u00ab/, '').replace(/\u00bb$/, '').trim();
+      if (verse) {
+        if (typeof _toast === 'function') _toast('\u062c\u0627\u0631\u064d \u062a\u062d\u0636\u064a\u0631 \u0627\u0644\u0635\u0648\u0631\u0629...');
+        var bg = { src: it.image || 'share-art-1.jpg' };
+        if (typeof _shareBg === 'function') { _shareBg(bg, verse, ref); return; }
+        if (typeof shareArt === 'function') { shareArt(verse, ref, it.image || ''); return; }
+      }
+    } catch (e) {}
+    plain();
   }
 
   var _hiKey = null;
