@@ -1,7 +1,7 @@
 // Extras: settings (dark mode, font size, color themes), bookmarks, prayer journal, examination of conscience, verse image share.
 // All user data stays in this phone's localStorage. No text of prayers is written here.
 window.__EXTRA_V="132";
-(function(){try{setTimeout(function(){try{fetch("xver.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(v){var lv=v&&String(v.extras||"");if(lv&&lv!==window.__EXTRA_V){var k="uv"+lv;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){}location.reload()}}).catch(function(){})}catch(e){}},6000)}catch(e){}})();
+(function(){try{setTimeout(function(){try{fetch("xver.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(v){var lv=v&&String(v.extras||"");if(lv&&lv!==window.__EXTRA_V){var k="uv"+lv;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){}if(typeof cur!=="undefined"&&cur!=="home")return;if(document.querySelector(".qo,#nt-ov,#qr")||/^(INPUT|TEXTAREA)$/.test((document.activeElement||{}).tagName))return;location.reload()}}).catch(function(){})}catch(e){}},6000)}catch(e){}})();
 const _mem={};
 function SG(k,d){try{const v=localStorage.getItem(k);return v==null?(k in _mem?_mem[k]:d):JSON.parse(v)}catch(e){return k in _mem?_mem[k]:d}}
 function SW(k,v){_mem[k]=v;try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
