@@ -165,17 +165,23 @@ function _text(m,x,r){const GOLD="#e6c883",WHITE="#fdf9f0",W=m.W,ARTH=m.ARTH;
  x.fillStyle=WHITE;x.font="700 42px "+m.F;x.fillText("كنيسة مارجرجس للأقباط الكاثوليك بجهينة",W/2,ARTH+m.churchTop);
  x.strokeStyle="rgba(230,200,131,.55)";x.lineWidth=3;x.strokeRect(26,26,W-52,m.H-52)}
 function _drawArt(im,q,r){const m=_metrics(q,r);const cv=document.createElement("canvas"),x=cv.getContext("2d");
- cv.width=m.W;cv.height=m.H;
- const W=m.W,H=m.H,ARTH=m.ARTH,C=artTone(im);
- const s=Math.max(W/im.naturalWidth,ARTH/im.naturalHeight),dh=im.naturalHeight*s;
- const sF=Math.max(W/im.naturalWidth,H/im.naturalHeight),dFw=im.naturalWidth*sF,dFh=im.naturalHeight*sF;
- x.drawImage(im,(W-dFw)/2,(ARTH-dh)*0.35,dFw,dFh);
- const fg=x.createLinearGradient(0,ARTH-260,0,ARTH);
+ const W=m.W,panel=m.H-m.ARTH,iw=im.naturalWidth||1,ih=im.naturalHeight||1;
+ var AH=Math.round(W*ih/iw);if(!isFinite(AH)||AH<520)AH=520;if(AH>1500)AH=1500;
+ const H=AH+panel;
+ cv.width=W;cv.height=H;
+ const C=artTone(im);
+ try{const s=Math.max(W/iw,AH/ih),dw=iw*s,dh=ih*s;
+  x.save();x.filter="blur(26px) brightness(.5)";x.drawImage(im,(W-dw)/2,(AH-dh)/2,dw,dh);x.restore();
+ }catch(e){x.fillStyle="rgb("+C[2]+")";x.fillRect(0,0,W,AH)}
+ const s2=Math.min(W/iw,AH/ih),fw=iw*s2,fh=ih*s2;
+ x.drawImage(im,Math.round((W-fw)/2),Math.round((AH-fh)/2),Math.round(fw),Math.round(fh));
+ const fg=x.createLinearGradient(0,AH-260,0,AH);
  fg.addColorStop(0,"rgba("+C[2]+",0)");fg.addColorStop(1,"rgba("+C[2]+",0.93)");
- x.fillStyle=fg;x.fillRect(0,ARTH-260,W,260);
- const pg=x.createLinearGradient(0,ARTH,0,H);pg.addColorStop(0,"rgba("+C[2]+",0.93)");pg.addColorStop(1,"rgba("+C[3]+",0.96)");
- x.fillStyle=pg;x.fillRect(0,ARTH,W,H-ARTH);
- _text(m,x,r);return cv}
+ x.fillStyle=fg;x.fillRect(0,AH-260,W,260);
+ const pg=x.createLinearGradient(0,AH,0,H);pg.addColorStop(0,"rgba("+C[2]+",0.93)");pg.addColorStop(1,"rgba("+C[3]+",0.96)");
+ x.fillStyle=pg;x.fillRect(0,AH,W,H-AH);
+ const m2={W:W,H:H,ARTH:AH,fs:m.fs,lines:m.lines,lh:m.lh,titleTop:m.titleTop,verseTop:m.verseTop,citeTop:m.citeTop,ruleY:m.ruleY,churchTop:m.churchTop,F:m.F};
+ _text(m2,x,r);return cv}
 function _drawColor(c,q,r){const b=_metrics(q,r);const cv=document.createElement("canvas"),x=cv.getContext("2d");
  const top=110,H=b.churchTop+42+top+110,W=b.W;
  const m={W:W,H:H,ARTH:top,fs:b.fs,lines:b.lines,lh:b.lh,titleTop:b.titleTop,verseTop:b.verseTop,citeTop:b.citeTop,ruleY:b.ruleY,churchTop:b.churchTop,F:b.F};
