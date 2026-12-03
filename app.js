@@ -66,7 +66,7 @@ const BJV=14;
 /* اليسوعية: السماع بصوت الجهاز (بلا ملفات ولا خطط مدفوعة) — يقرأ نص اليسوعية نفسه كما هو مع تشكيله */
 function jsTxt(i,c){const x=(typeof BJS!=="undefined")?BJS[i+":"+(c+1)]:null;if(!x)return [];return x.v.map(t=>t.replace(/\n/g," ").trim())}
 const JSAUD={1:1,2:1,3:1,4:1,5:1,6:1,7:1};
-function jsRateGet(){try{const r=parseFloat(localStorage.getItem("jsrate"));return r>0?r:0.85}catch(e){return 0.85}}
+function jsRateGet(){try{const r=parseFloat(localStorage.getItem("jsrate"));return r>0?r:1}catch(e){return 1}}
 function jsRate(r){try{localStorage.setItem("jsrate",r)}catch(e){}
 const a=document.getElementById("jsa");if(a)a.playbackRate=r;
 document.querySelectorAll("[data-jr]").forEach(b=>{b.classList.toggle("on",parseFloat(b.dataset.jr)===r)})}
