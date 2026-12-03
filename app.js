@@ -65,6 +65,7 @@ lds("bible_tk",5,cb,"جارٍ تحميل النص المشكول (حوالي ٧ 
 const BJV=16;
 /* اليسوعية: السماع بصوت الجهاز (بلا ملفات ولا خطط مدفوعة) — يقرأ نص اليسوعية نفسه كما هو مع تشكيله */
 function jsTxt(i,c){const x=(typeof BJS!=="undefined")?BJS[i+":"+(c+1)]:null;if(!x)return [];return x.v.map(t=>t.replace(/\n/g," ").trim())}
+var AUDON=false;/* مفتاح صوت الكتاب المقدس: false = مفيش صوت خالص في قسم الكتاب. خليها true يرجّع الشريطين */try{window.AUDON=AUDON}catch(e){}
 const JSAUD={1:1,2:1,3:1,4:1,5:1,6:1,7:1};
 function jsRateGet(){try{const r=parseFloat(localStorage.getItem("jsrate2"));return r>0?r:1}catch(e){return 1}}
 function jsRate(r){try{localStorage.setItem("jsrate2",r)}catch(e){}
@@ -97,7 +98,7 @@ let sel=null;
 function rd(i,c){const v=BR(i,c),h=HL();sel=null;
 if(!v){el(`${back(`chs(${i})`,NAMES[i])}<h2>${NAMES[i]} ${c+1}</h2>${vb(`rd(${i},${c})`)}<div class="note">هذا الإصحاح لم يُضف بعد في الترجمة اليسوعية. الإصحاحات تُضاف واحدة واحدة، والنص لا يُستبدل بترجمة أخرى.</div><div class="nav"><button onclick="vsw('vd','rd(${i},${c})')">اقرأه بفان دايك</button></div>`,"bible");return}
 const jx=(VER==="js"&&typeof BJS!=="undefined")?BJS[i+":"+(c+1)]:null;const jh=JHD(i,c);const jcls=VER==="js"?"txt ntk":"txt";const jt=t=>VER==="js"?t.replace(/\n/g,"<br>"):t;
-el(`${back(`chs(${i})`,NAMES[i])}<h2>${NAMES[i]} ${c+1}</h2><p class="sub">اضغط على آية لتلوينها</p>${vb(`rd(${i},${c})`)}${VER==="js"?`<div class="nav" id="jsaw">${jsAudBar(i,c)}</div>`:""}<div class="${jcls}">${v.map((t,k)=>{const key=hk(i,c,k),col=h[key];return ((jh&&jh[k])?(Array.isArray(jh[k])?jh[k]:[jh[k]]).map(x=>`<h3 class="gh">${x}</h3>`).join(""):"")+`<p class="v" id="v${k}" style="${col?"background:"+COL[col][0]:""}" onclick="pick(${i},${c},${k})"><span class="vn">${k+1}</span>${jt(t)}</p><div class="pal" id="p${k}" hidden></div>`}).join("")}${(jx&&jx.p)?`<p class="sub">الآيات ${jx.p} لم تُضف بعد في هذه الترجمة.</p>`:""}</div>${VER==="js"?`<div class="nav" id="jsab">${jsAudBar(i,c,1)}</div>`:""}
+el(`${back(`chs(${i})`,NAMES[i])}<h2>${NAMES[i]} ${c+1}</h2><p class="sub">اضغط على آية لتلوينها</p>${vb(`rd(${i},${c})`)}${(VER==="js"&&AUDON)?`<div class="nav" id="jsaw">${jsAudBar(i,c)}</div>`:""}<div class="${jcls}">${v.map((t,k)=>{const key=hk(i,c,k),col=h[key];return ((jh&&jh[k])?(Array.isArray(jh[k])?jh[k]:[jh[k]]).map(x=>`<h3 class="gh">${x}</h3>`).join(""):"")+`<p class="v" id="v${k}" style="${col?"background:"+COL[col][0]:""}" onclick="pick(${i},${c},${k})"><span class="vn">${k+1}</span>${jt(t)}</p><div class="pal" id="p${k}" hidden></div>`}).join("")}${(jx&&jx.p)?`<p class="sub">الآيات ${jx.p} لم تُضف بعد في هذه الترجمة.</p>`:""}</div>${(VER==="js"&&AUDON)?`<div class="nav" id="jsab">${jsAudBar(i,c,1)}</div>`:""}
 <div class="nav"><button ${c===0?"disabled":""} onclick="rd(${i},${c-1})">الإصحاح السابق</button><button ${c===BIBLE[i].ch.length-1?"disabled":""} onclick="rd(${i},${c+1})">الإصحاح التالي</button></div>`,"bible")}
 function pick(i,c,k){document.querySelectorAll(".pal").forEach(p=>{p.hidden=true;p.innerHTML=""});if(sel===k){sel=null;return}sel=k;const p=$("#p"+k);
 p.innerHTML=Object.keys(COL).map(x=>`<button style="background:${COL[x][0]}" onclick="paint(${i},${c},${k},'${x}')">${COL[x][1]}</button>`).join("")+`<button onclick="paint(${i},${c},${k},'')">إزالة التلوين</button>`;p.hidden=false}
