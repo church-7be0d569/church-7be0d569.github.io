@@ -104,7 +104,7 @@ function shRef2(i,c,k){var x=(typeof BJS!=="undefined")?BJS[i+":"+(c+1)]:null;va
 function shareArt(t,r){t=String(t).replace(/[★☆⭐]/g,"").replace(/\s+/g," ").trim();
  const q=(t.charAt(0)==="«"&&t.slice(-1)==="»")?t:"«"+t+"»";
  const sf=shareFont(),F=(sf?'"'+sf+'",':'')+'"Noto Naskh Arabic","Droid Arabic Naskh","Traditional Arabic",Tahoma,Arial,sans-serif';
- const GOLD="#e6c883",WHITE="#fdf9f0",DARK1="#4a3418",DARK2="#241309";
+ const GOLD="#e6c883",WHITE="#fdf9f0";
  const im=new Image();im.crossOrigin="anonymous";
  im.onload=function(){
   const W=1080,ARTH=900,PAD=64,inner=W-PAD*2;
@@ -117,24 +117,46 @@ function shareArt(t,r){t=String(t).replace(/[★☆⭐]/g,"").replace(/\s+/g," "
   const titleTop=40,verseTop=104,citeTop=verseTop+n*lh+8,ruleY=citeTop+55,churchTop=ruleY+36;
   const H=ARTH+churchTop+42+90;
   cv.width=W;cv.height=H;
+  const C=artTone(im),DARK1=C[0],DARK2=C[1];
   const s=Math.max(W/im.naturalWidth,ARTH/im.naturalHeight),dw=im.naturalWidth*s,dh=im.naturalHeight*s;
-  x.drawImage(im,(W-dw)/2,(ARTH-dh)*0.35,dw,dh);
-  const fg=x.createLinearGradient(0,ARTH-240,0,ARTH);
-  fg.addColorStop(0,"rgba(74,52,24,0)");fg.addColorStop(1,"rgba(74,52,24,1)");
-  x.fillStyle=fg;x.fillRect(0,ARTH-240,W,240);
-  const pg=x.createLinearGradient(0,ARTH,0,H);pg.addColorStop(0,DARK1);pg.addColorStop(1,DARK2);
+  const sF=Math.max(W/im.naturalWidth,H/im.naturalHeight),dFw=im.naturalWidth*sF,dFh=im.naturalHeight*sF;
+  x.drawImage(im,(W-dFw)/2,(ARTH-dh)*0.35,dFw,dFh);
+  const fg=x.createLinearGradient(0,ARTH-260,0,ARTH);
+  fg.addColorStop(0,"rgba("+C[2]+",0)");fg.addColorStop(1,"rgba("+C[2]+",0.93)");
+  x.fillStyle=fg;x.fillRect(0,ARTH-260,W,260);
+  const pg=x.createLinearGradient(0,ARTH,0,H);pg.addColorStop(0,"rgba("+C[2]+",0.93)");pg.addColorStop(1,"rgba("+C[3]+",0.96)");
   x.fillStyle=pg;x.fillRect(0,ARTH,W,H-ARTH);
   x.direction="rtl";x.textAlign="center";x.textBaseline="top";
-  x.fillStyle=GOLD;x.font="600 42px "+F;x.fillText("تذكير اليوم",W/2,ARTH+titleTop);
+  x.fillStyle=GOLD;x.font="700 44px "+F;x.fillText("تذكير اليوم",W/2,ARTH+titleTop);
   x.fillStyle=WHITE;x.font="700 "+fs+"px "+F;
   lines.forEach(function(l,k){x.fillText(l,W/2,ARTH+verseTop+k*lh)});
-  x.fillStyle=GOLD;x.font="600 44px "+F;x.fillText(r,W/2,ARTH+citeTop);
+  x.fillStyle=GOLD;x.font="700 46px "+F;x.fillText(r,W/2,ARTH+citeTop);
   x.fillStyle=GOLD;x.fillRect(W/2-115,ARTH+ruleY,230,3);
-  x.fillStyle=WHITE;x.font="600 40px "+F;x.fillText("كنيسة مارجرجس للأقباط الكاثوليك بجهينة",W/2,ARTH+churchTop);
+  x.fillStyle=WHITE;x.font="700 42px "+F;x.fillText("كنيسة مارجرجس للأقباط الكاثوليك بجهينة",W/2,ARTH+churchTop);
+  x.strokeStyle="rgba(230,200,131,.55)";x.lineWidth=3;x.strokeRect(26,26,W-52,H-52);
   const url=cv.toDataURL("image/png");
   if(window.Native&&Native.shareImage){Native.shareImage(url.split(",")[1],r);return}
   cv.toBlob(async function(b){const f=new File([b],"ayah.png",{type:"image/png"});
    try{if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],text:r});return}}catch(e){if(e&&e.name==="AbortError")return}
    showImg(url)},"image/png")};
  im.onerror=function(){_makeImgD(t,r,0,sf)};
- im.src="share-art.jpg"}
+ im.src=window.SHARE_ART_SRC||"share-art.jpg"}
+function artTone(im){const S=72,c=document.createElement("canvas");c.width=S;c.height=S;const g=c.getContext("2d");
+ g.drawImage(im,0,0,im.naturalWidth,im.naturalHeight,0,0,S,S);
+ let d;try{d=g.getImageData(0,0,S,S).data}catch(e){return ["#3a2a1e","#1d140c","58,42,30"]}
+ let r=0,gg=0,b=0,n=0;
+ for(let i=0;i<d.length;i+=4){const R=d[i],G=d[i+1],B=d[i+2],l=0.2126*R+0.7152*G+0.0722*B;if(l>238)continue;r+=R;gg+=G;b+=B;n++}
+ if(!n)return ["#3a2a1e","#1d140c","58,42,30"];
+ r/=n;gg/=n;b/=n;
+ const mx=Math.max(r,gg,b)/255,mn=Math.min(r,gg,b)/255,dd=mx-mn;
+ let h=0;if(dd){const R=r/255,G=gg/255,B=b/255;
+  if(mx===R)h=((G-B)/dd)%6;else if(mx===G)h=(B-R)/dd+2;else h=(R-G)/dd+4;h*=60;if(h<0)h+=360}
+ let s2=mx?(dd/mx):0;s2=Math.min(0.5,Math.max(0.18,s2));
+ const hsl=(H,S2,L)=>{const C=(1-Math.abs(2*L-1))*S2,X=C*(1-Math.abs((H/60)%2-1)),m=L-C/2;let R1=0,G1=0,B1=0;
+  if(H<60){R1=C;G1=X}else if(H<120){R1=X;G1=C}else if(H<180){G1=C;B1=X}else if(H<240){G1=X;B1=C}else if(H<300){R1=X;B1=C}else{R1=C;B1=X}
+  const f=q=>Math.round((q+m)*255);return [f(R1),f(G1),f(B1)]};
+ let L1=0.26;const cf=(a)=>{const f=q=>{q/=255;return q<=0.03928?q/12.92:Math.pow((q+0.055)/1.055,2.4)};return 1.05/(0.2126*f(a[0])+0.7152*f(a[1])+0.0722*f(a[2])+0.05)};
+ let top=hsl(h,s2,L1);while(cf(top)<7&&L1>0.09){L1-=0.02;top=hsl(h,s2,L1)}
+ const bot=hsl(h,s2,Math.max(0.06,L1-0.13));
+ const hex=a=>"#"+a.map(q=>("0"+q.toString(16)).slice(-2)).join("");
+ return [hex(top),hex(bot),top.join(","),bot.join(",")]}
