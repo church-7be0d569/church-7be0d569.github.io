@@ -126,7 +126,7 @@ function psb(p){const v=BC(18,p[1]-1);const a=p[2]?p[2]:1,z=p[3]?p[3]:v.length;r
 function agd(i){const x=AGH[i];
 el(`${back("agl()","الأجبية")}<h2>${x.n}</h2><div class="note">مخطط مجمّع - يراجع مع كاهن الرعية قبل النشر. نص المزامير والإنجيل: فان دايك.</div><h3>المزامير</h3>`+x.ps.map(p=>`<h3 class="ph">${psr(p)}${p[0]!==p[1]&&!p[2]?` (سبعينية ${p[0]})`:""}</h3><div class="txt">${psb(p)}</div>`).join("")+`<h3>الإنجيل: ${x.gr}</h3><div class="txt">${x.g.map(g=>vs(g[0],g[1],g[2],g[3])).join("")}</div><div class="nav"><button ${i===0?"disabled":""} onclick="agd(${i-1})">السابق</button><button ${i===AGH.length-1?"disabled":""} onclick="agd(${i+1})">التالي</button></div>`,"ag")}
 function nws(){var L=(typeof NEWS!=="undefined"&&NEWS)?NEWS:[];el(`<h2>أخبار الكنيسة</h2>`+(L.length?L.map(function(x,i){var raw=String(x.b||"");var t=raw.replace(/<br\s*\/?>/gi,"\n").replace(/<[^>]+>/g,"");var im=x.img?`<img class="nimg" src="${x.img}" alt="" loading="lazy">`:"";return `<button class="ncard${x.img?"":" noimg"}" onclick="nwd(${i})">${im}<span class="nd">${x.d||""}</span><b class="nt">${x.t}</b>${t?`<span class="nb">${raw.replace(/<br\s*\/?>/gi,"\n")}</span>`:""}${t.length>140?`<span class="nm">اقرأ المزيد</span>`:""}</button>`}).join(""):`<div class="note">لا توجد أخبار منشورة بعد.</div>`),"news")}
-function nwd(i){const x=NEWS[i];el(`${back("nws()","الأخبار")}<h2>${x.t}</h2><p class="sub">${x.d}</p>${x.s?'<div class="note">خبر تجريبي - يستبدل بخبر حقيقي معتمد.</div>':""}${x.img?`<img src="${x.img}" alt="" style="width:100%;border-radius:16px;margin:10px 0;display:block">`:""}<div class="txt"><p style="white-space:pre-line">${x.b}</p></div><button class="shr" onclick="shn(${i})">مشاركة الخبر</button>${x.img?`<button class="shr" onclick="shni(${i})">مشاركة صورة الخبر</button>`:""}<div class="nav"><button ${i===0?"disabled":""} onclick="nwd(${i-1})">الأحدث</button><button ${i===NEWS.length-1?"disabled":""} onclick="nwd(${i+1})">الأقدم</button></div>`,"news")}
+function nwd(i){const x=NEWS[i];el(`${back("nws()","الأخبار")}<h2>${x.t}</h2><p class="sub">${x.d}</p>${x.s?'<div class="note">خبر تجريبي - يستبدل بخبر حقيقي معتمد.</div>':""}${x.img?`<img src="${x.img}" alt="" style="width:100%;border-radius:16px;margin:10px 0;display:block">`:""}<div class="txt"><p style="white-space:pre-line">${x.b}</p></div><button class="shr" onclick="shn(${i})"><svg viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><path d="M8.6 10.6l6.8-4M8.6 13.4l6.8 4"></path></svg>مشاركة الخبر</button><div class="nav"><button ${i===0?"disabled":""} onclick="nwd(${i-1})">الأحدث</button><button ${i===NEWS.length-1?"disabled":""} onclick="nwd(${i+1})">الأقدم</button></div>`,"news")}
 function lst(k){const s=SEC[k];const o=OUT[k];if(o){el(`<h2>${s.t}</h2><div class="note">${OUTN}</div><p class="sub">${o.n}</p>${o.groups.map(g=>`<h3 class="gh">${g.h}</h3><ul class="list">${g.items.map(x=>`<li class="lk"><div><strong>${x[0]}</strong><small>${x[1]}</small></div></li>`).join("")}</ul>${g.note?`<p class="sub">${g.note}</p>`:""}`).join("")}`,k);return}
 el(`<h2>${s.t}</h2><div class="note">عرض تجريبي: الأقسام والترتيب للتجربة فقط، والنصوص تجريبية وتستبدل بالنص المعتمد من الكنيسة.</div><ul class="list">${s.items.map((x,n)=>`<li class="lk" onclick="det('${k}',${n})"><span class="n">${n+1}</span><div><strong>${x}</strong><small>${PH}</small></div></li>`).join("")}</ul>`,k)}
 function det(k,n){if((k==="khu"||k==="lit")&&n===0&&BAS.length)return basil(k);const s=SEC[k],m=s.items.length;
@@ -184,27 +184,58 @@ document.addEventListener("contextmenu",e=>{const t=e.target&&e.target.closest?e
 /* core fallback: verse card on top even if extras10.js fails to load */
 {const _hc=home;home=function(){_hc();if(window.__x10)return;const b=document.getElementById("body");if(!b)return;const v=b.querySelector(".tile.vod");if(v)b.prepend(v)}}
 /* share a news item (v21+): system share sheet with the flyer when possible, else copy the text */
-function shn(i){var x=NEWS[i]||{};var b=String(x.b||"").replace(/<br\s*\/?>/gi,"\n").replace(/<[^>]+>/g,"");var t=(x.t||"")+"\n"+(x.d||"")+"\n\n"+b;
-function note(m){try{var d=document.createElement("div");d.textContent=m;d.style.cssText="position:fixed;left:50%;bottom:28px;transform:translateX(-50%);z-index:999;background:#3B2A20;color:#fff;padding:11px 18px;border-radius:999px;font-size:14px;font-family:inherit;direction:rtl";document.body.appendChild(d);setTimeout(function(){try{d.remove()}catch(e){}},2600)}catch(e){}}
-var N=window.Native;if(N&&typeof N.shareText!=="undefined"){try{N.shareText(t);return}catch(e){note("المشاركة: "+((e&&e.message)||e));try{navigator.clipboard.writeText(t)}catch(z){}return}}
-if(navigator.share){
-  var st=function(){try{navigator.share({text:t,title:x.t||""}).catch(function(){})}catch(e){}};
-  if(x.img&&navigator.canShare){
-    fetch(x.img).then(function(r){return r.blob()}).then(function(bl){
-      var f;try{f=new File([bl],"news.jpg",{type:bl.type||"image/jpeg"})}catch(e){return st()}
-      if(navigator.canShare&&navigator.canShare({files:[f]})){return navigator.share({text:t,files:[f]}).catch(function(){st()})}
-      st();
-    }).catch(st);
-    return;
-  }
-  st();return;
+function nwsShare(i){var x=NEWS[i]||{};var b=String(x.b||"").replace(/<br\s*\/?>/gi,"\n").replace(/<[^>]+>/g,"").replace(/&amp;/g,"&").replace(/&lt;/g,"<").replace(/&gt;/g,">").replace(/&quot;/g,'"').replace(/&#39;/g,"'").replace(/\n{3,}/g,"\n\n").replace(/^\s+|\s+$/g,"");var link=x.nid?("https://church-push.parish-7be0d569.workers.dev/n/"+x.nid):"https://church-7be0d569.github.io/";return "كنيسة مارجرجس للأقباط الكاثوليك بجهينة\n"+(x.t||"")+(x.d?"\n"+x.d:"")+(b?"\n\n"+b:"")+"\n\n"+link}
+function nwsCard(i,cb){
+  var x=NEWS[i]||{};
+  var W=1080,PAD=56,IW=W-PAD*2,IH=560;
+  var FAM='system-ui,"Segoe UI",Tahoma,Arial,sans-serif';
+  var body=String(x.b||"").replace(/<br\s*\/?>/gi,"\n").replace(/<[^>]+>/g,"").replace(/&amp;/g,"&").replace(/&lt;/g,"<").replace(/&gt;/g,">").replace(/&quot;/g,'"').replace(/&#39;/g,"'").replace(/[ \t]+/g," ");
+  function mk(img){
+    var c=document.createElement("canvas"),g=c.getContext("2d");
+    g.direction="rtl";g.textAlign="right";g.textBaseline="top";
+    function wrap(txt,font,maxW,maxLines){g.font=font;var out=[],paras=String(txt||"").split("\n"),p,w,words,line,test;
+      for(p=0;p<paras.length;p++){words=paras[p].split(/\s+/);line="";
+        for(w=0;w<words.length;w++){test=line?line+" "+words[w]:words[w];
+          if(line&&g.measureText(test).width>maxW){out.push(line);line=words[w]}else line=test}
+        out.push(line||" ");
+        if(out.length>=maxLines)break}
+      if(out.length>maxLines)out=out.slice(0,maxLines);
+      return out}
+    var fT="700 46px "+FAM,fB="400 34px "+FAM,fD="400 27px "+FAM,fN="700 31px "+FAM,fF="400 25px "+FAM;
+    var tl=wrap(x.t||"",fT,IW,3),bl=wrap(body,fB,IW,11);
+    var H=PAD+46+(img?22+IH+30:18)+(x.d?42:0)+tl.length*64+18+bl.length*56+50+PAD;
+    c.width=W;c.height=H;
+    g.direction="rtl";g.textAlign="right";g.textBaseline="top";
+    g.fillStyle="#fdfbf9";g.fillRect(0,0,W,H);
+    var y=PAD,a;
+    g.font=fN;g.fillStyle="#8c1f24";g.fillText("كنيسة مارجرجس للأقباط الكاثوليك بجهينة",W-PAD,y);y+=46;
+    if(img){g.save();var r=28,ix=PAD,iy=y,iw=IW,ih=IH;
+      g.beginPath();g.moveTo(ix+r,iy);g.lineTo(ix+iw-r,iy);g.quadraticCurveTo(ix+iw,iy,ix+iw,iy+r);g.lineTo(ix+iw,iy+ih-r);g.quadraticCurveTo(ix+iw,iy+ih,ix+iw-r,iy+ih);g.lineTo(ix+r,iy+ih);g.quadraticCurveTo(ix,iy+ih,ix,iy+ih-r);g.lineTo(ix,iy+r);g.quadraticCurveTo(ix,iy,ix+r,iy);g.closePath();g.clip();
+      var tr=iw/ih,ir=img.width/img.height,sw,sh,sx,sy;
+      if(ir>tr){sh=img.height;sw=sh*tr;sx=(img.width-sw)/2;sy=0}else{sw=img.width;sh=sw/tr;sx=0;sy=(img.height-sh)/2}
+      g.drawImage(img,sx,sy,sw,sh,ix,iy,iw,ih);g.restore();y+=IH+30}
+    if(x.d){g.font=fD;g.fillStyle="#7a6a64";g.fillText(x.d,W-PAD,y);y+=42}
+    g.fillStyle="#3b2a26";g.font=fT;
+    for(a=0;a<tl.length;a++){g.fillText(tl[a],W-PAD,y);y+=64}
+    y+=18;g.font=fB;g.fillStyle="#5b4a44";
+    for(a=0;a<bl.length;a++){g.fillText(bl[a],W-PAD,y);y+=56}
+    y+=10;g.font=fF;g.fillStyle="#8c1f24";g.fillText("أخبار الكنيسة",W-PAD,y);
+    return c}
+  function fin(){var c;try{c=mk(im)}catch(e){cb(null,null);return}
+    try{c.toBlob(function(bl){cb(bl,c)},"image/jpeg",0.92)}catch(e){cb(null,null)}}
+  var im=null;
+  if(x.img){var o=new Image();o.crossOrigin="anonymous";o.onload=function(){im=o;fin()};o.onerror=function(){im=null;fin()};o.src=x.img+(String(x.img).indexOf("?")<0?"?cors=1":"")}
+  else fin();
 }
-try{navigator.clipboard.writeText(t);note("الخبر اتنسخ، الصقه في واتساب")}catch(e){note("المشاركة مش متاحة هنا")}
-}
-
+function shn(i){var x=NEWS[i]||{},cap=nwsShare(i);
+function note(m){try{var d=document.createElement("div");d.textContent=m;d.style.cssText="position:fixed;left:50%;bottom:28px;transform:translateX(-50%);z-index:999;background:#3B2A20;color:#fff;padding:11px 18px;border-radius:999px;font-size:14px;font-family:inherit;direction:rtl";document.body.appendChild(d);setTimeout(function(){try{d.remove()}catch(e){}},3000)}catch(e){}}
+var N=window.Native;
+if(N&&typeof N.shareText!=="undefined"){try{N.shareText(cap);return}catch(e){}}
+if(navigator.share){try{navigator.share({text:cap,title:x.t||""}).catch(function(){});return}catch(e){}}
+try{navigator.clipboard.writeText(cap);note("الخبر اتنسخ، الصقه في واتساب")}catch(e){note("المشاركة مش متاحة هنا")}}
 function shni(i){var x=NEWS[i]||{};function note(m){try{var d=document.createElement("div");d.textContent=m;d.style.cssText="position:fixed;left:50%;bottom:28px;transform:translateX(-50%);z-index:999;background:#3B2A20;color:#fff;padding:11px 18px;border-radius:999px;font-size:14px;font-family:inherit;direction:rtl";document.body.appendChild(d);setTimeout(function(){try{d.remove()}catch(e){}},3000)}catch(e){}}
 var N=window.Native;if(!N||typeof N.shareImage==="undefined"){note("مشاركة الصورة غير متاحة هنا");return}
-var cp=false;try{var bb=String(x.b||"").replace(/<br\s*\/?>/gi,"\n").replace(/<[^>]+>/g,"");var tt=(x.t||"")+"\n"+(x.d||"")+"\n\n"+bb;var ta=document.createElement("textarea");ta.value=tt;ta.style.cssText="position:fixed;top:0;left:0;opacity:0";document.body.appendChild(ta);ta.focus();ta.select();cp=document.execCommand("copy");ta.remove();if(!cp&&navigator.clipboard){navigator.clipboard.writeText(tt);cp=true}}catch(e){}
+var cp=false;try{var bb=String(x.b||"").replace(/<br\s*\/?>/gi,"\n").replace(/<[^>]+>/g,"");var tt=nwsShare(i);var ta=document.createElement("textarea");ta.value=tt;ta.style.cssText="position:fixed;top:0;left:0;opacity:0";document.body.appendChild(ta);ta.focus();ta.select();cp=document.execCommand("copy");ta.remove();if(!cp&&navigator.clipboard){navigator.clipboard.writeText(tt);cp=true}}catch(e){}
 if(cp)note("الكابشن اتنسخ، الصقه مع الصورة");
 var im=new Image();im.onload=function(){try{var c=document.createElement("canvas");c.width=im.naturalWidth;c.height=im.naturalHeight;c.getContext("2d").drawImage(im,0,0);var u=c.toDataURL("image/png").split(",")[1];N.shareImage(u,"news.png")}catch(e){note("المشاركة: "+((e&&e.message)||e))}};im.onerror=function(){note("تعذر تحميل الصورة")};im.crossOrigin="anonymous";im.src=x.img+(String(x.img).indexOf("?")<0?"?cors=1":"")}
 

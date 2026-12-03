@@ -90,3 +90,8 @@ html[dir=ltr] .sch td:last-child{text-align:right}
 html[data-th=dark] .ncard .nm{color:#e0bd6d}
 #nav61 button{position:relative}
 #nav61 .ndot{position:absolute;top:4px;left:50%;margin-left:8px;width:9px;height:9px;border-radius:50%;background:#d93025;box-shadow:0 0 0 2px #fff;pointer-events:none}
+
+/* news detail share button */
+.shr{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:14px;margin:12px 0 0;border:1px solid var(--line);border-radius:14px;background:transparent;font-weight:700;color:#8c1f24;min-height:48px}
+.shr svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+html[data-th=dark] .shr{color:#e0bd6d}
