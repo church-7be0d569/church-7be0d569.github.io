@@ -66,9 +66,14 @@ const BJV=14;
 /* اليسوعية: السماع بصوت الجهاز (بلا ملفات ولا خطط مدفوعة) — يقرأ نص اليسوعية نفسه كما هو مع تشكيله */
 function jsTxt(i,c){const x=(typeof BJS!=="undefined")?BJS[i+":"+(c+1)]:null;if(!x)return [];return x.v.map(t=>t.replace(/\n/g," ").trim())}
 const JSAUD={1:1,2:1,3:1,4:1,5:1,6:1,7:1};
-function jsAudBar(i,c,noAud){try{const n=(window.JSAUD||JSAUD)[c+1];if(n){return '<button onclick="jsPlay(1,'+c+')">صوت ١ (رجل)</button><button onclick="jsPlay(2,'+c+')">صوت ٢ (امرأة)</button>'+(noAud?'':'<audio id="jsa" controls preload="none" style="width:100%;margin:4px 0"></audio>')}}catch(e){}
+function jsRateGet(){try{const r=parseFloat(localStorage.getItem("jsrate"));return r>0?r:0.85}catch(e){return 0.85}}
+function jsRate(r){try{localStorage.setItem("jsrate",r)}catch(e){}
+const a=document.getElementById("jsa");if(a)a.playbackRate=r;
+document.querySelectorAll("[data-jr]").forEach(b=>{b.classList.toggle("on",parseFloat(b.dataset.jr)===r)})}
+function jsRateBtns(){const r=jsRateGet();return '<div style="display:flex;gap:6px;margin:4px 0;flex-wrap:wrap">'+[[1,"عادي"],[0.85,"أبطأ"],[0.75,"أبطأ شوية"]].map(x=>'<button data-jr="'+x[0]+'" class="'+(r===x[0]?"on":"")+'" style="padding:3px 12px;font-size:14px" onclick="jsRate('+x[0]+')">'+x[1]+'</button>').join("")+'</div>'}
+function jsAudBar(i,c,noAud){try{const n=(window.JSAUD||JSAUD)[c+1];if(n){return '<button onclick="jsPlay(1,'+c+')">صوت ١ (رجل)</button><button onclick="jsPlay(2,'+c+')">صوت ٢ (امرأة)</button>'+(noAud?'':'<audio id="jsa" controls preload="none" style="width:100%;margin:4px 0"></audio>'+jsRateBtns())}}catch(e){}
 return '<button onclick="jsSpeak('+i+','+c+')">🔊 اسمع الإصحاح</button><button onclick="speechSynthesis.cancel()">إيقاف</button>'}
-function jsPlay(v,c){const a=document.getElementById('jsa');if(!a)return;const f='audio/bible/js/'+(v===1?'m':'f')+'/mat_'+String(c+1).padStart(2,'0')+'.mp3';if(a.dataset.src===f){a.paused?a.play():a.pause();return}a.dataset.src=f;a.src=f;try{a.play().catch(()=>{})}catch(e){}}
+function jsPlay(v,c){const a=document.getElementById('jsa');if(!a)return;const f='audio/bible/js/'+(v===1?'m':'f')+'/mat_'+String(c+1).padStart(2,'0')+'.mp3';if(a.dataset.src===f){a.paused?a.play():a.pause();return}a.dataset.src=f;a.src=f;a.playbackRate=jsRateGet();a.onloadedmetadata=function(){this.playbackRate=jsRateGet()};try{a.play().catch(()=>{})}catch(e){}}
 function jsSpeak(i,c){try{const parts=jsTxt(i,c);if(!parts.length)return;
 if(!("speechSynthesis"in window)){note("الصوت غير متاح على هذا المتصفح.");return}
 const vs=speechSynthesis.getVoices();if(vs.length&&!vs.some(v=>/^ar/i.test(v.lang||""))){note("الصوت العربي غير مثبت على هذا الجهاز. ثبّته من إعدادات الهاتف ثم جرّب.");return}
