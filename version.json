@@ -1,18 +1,14 @@
 {
- "apk": 50,
- "url": "church-app-v50.apk",
+ "apk": 53,
+ "url": "church-app-v53.apk",
  "notes_ar": [
-  "شاشة الافتتاح بلون الكنيسة من أول لحظة وتختفي في ثانيتين",
-  "رأس الصفحة ما يغطيش القوائم والنوافذ",
-  "التاريخ القبطي رجع في الرئيسية",
-  "الخولاجي يفتح بدون إنترنت",
-  "رسالة واضحة للصوت وزر تحميل لما يكون مش متحمل"
+  "مشاركة صورة الآية من التطبيق بقت تشتغل من غير ما تتعلّق",
+  "لو المشاركة مش متاحة، الصورة تتحفظ في التنزيلات برسالة توضح لك",
+  "لو الصورة مش متاحة، يتشارك كارت الآية الملون بدل ما يقف ساكت"
  ],
  "notes_en": [
-  "Church-coloured opening screen from the first frame, gone in two seconds",
-  "The header no longer covers menus and dialogs",
-  "Coptic date back on the home page",
-  "Khulagi opens offline",
-  "Clear audio message with a download button when a recording is not downloaded yet"
+  "Sharing a verse image from the app works now and no longer hangs",
+  "If sharing is unavailable, the image is saved to Downloads with a clear message",
+  "If the image cannot be loaded, the coloured verse card is shared instead of nothing"
  ]
 }
