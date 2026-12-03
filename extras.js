@@ -104,7 +104,7 @@ function shRef2(i,c,k){var x=(typeof BJS!=="undefined")?BJS[i+":"+(c+1)]:null;va
 const SHARTS=["share-art-1.jpg","share-art-2.jpg","share-art-3.jpg","share-art-4.jpg","share-art-5.jpg"];
 const SHCOLS=[["#1f3a2a","#0d1f16"],["#14223f","#0a1226"],["#4a1420","#260a10"],["#3b2a26","#1d140c"],["#2b2b2b","#141414"]];
 const _AC={};
-function _img(src){var c=_AC[src];if(!c){c=new Image();c.crossOrigin="anonymous";_AC[src]=c;c.src=src}return c}
+function _img(src){var c=_AC[src];if(!c){c=new Image();try{var a=document.createElement("a");a.href=src;var same=(a.origin===location.origin)||String(src).indexOf("data:")===0||String(src).indexOf("blob:")===0;if(!same)c.crossOrigin="anonymous"}catch(e){try{c.crossOrigin="anonymous"}catch(e2){}}_AC[src]=c;c.src=src}return c}
 function _ready(im){try{return !!(im&&im.complete&&im.naturalWidth>0)}catch(e){return false}}
 try{SHARTS.forEach(function(s){_img(s)})}catch(e){}
 function _toast(m){try{var d=document.createElement("div");d.textContent=m;d.style.cssText="position:fixed;left:50%;bottom:96px;transform:translateX(-50%);z-index:120;background:#3b2a26;color:#fff;padding:10px 16px;border-radius:999px;font-size:14px;direction:rtl;max-width:86%;text-align:center";document.body.appendChild(d);setTimeout(function(){try{d.remove()}catch(e){}},2200)}catch(e){}}
@@ -176,11 +176,10 @@ function _bgList(defSrc){var L=[];
 function _shareBg(g,t,r){const q=(t.charAt(0)==="«"&&t.slice(-1)==="»")?t:"«"+t+"»";
  if(g.col){try{_shareCv(_drawColor(g.col,q,r),t,r);return}catch(e){}}
  var im=_img(g.src);
- function ok(){try{_shareCv(_drawArt(im,q,r),t,r);return true}catch(e){return false}}
+ function ok(){try{var cv=_drawArt(im,q,r);var u=cv.toDataURL("image/png");if(!u||u.length<2000)return false;_shareCv(cv,t,r);return true}catch(e){return false}}
  if(_ready(im)){if(ok())return}
- _toast("جارٍ تحضير الصورة...")
- var fb=_img("share-art-1.jpg");
- function fall(){try{if(_ready(fb)){_shareCv(_drawArt(fb,q,r),t,r);return}}catch(e){}_toast("تعذر تحضير الصورة")}
+ _toast("جارٍ تحضير الصورة...");
+ function fall(){_toast("صورة الإشعار مش متاحة — اختار خلفية");try{shareArt(t,r,"")}catch(e){_toast("تعذر تحضير الصورة")}}
  im.onload=function(){if(!ok())fall()};im.onerror=fall;if(!im.src)im.src=g.src}
 function shBg(t,r,defSrc){var o0=document.getElementById("shbgo");if(o0)o0.remove();
  var L=_bgList(defSrc);
@@ -190,7 +189,7 @@ function shBg(t,r,defSrc){var o0=document.getElementById("shbgo");if(o0)o0.remov
  b.style.cssText="background:var(--bg,#fff);color:var(--ink,#222);width:100%;max-width:560px;border-radius:18px 18px 0 0;padding:14px 14px 16px;max-height:82vh;overflow:auto";
  var arts=[],cols=[];
  L.forEach(function(g,i){
-  var inner=g.src?'<img src="'+g.src+'" alt="" onerror="this.onerror=null;this.src=\'share-art-1.jpg\'" style="width:100%;height:100%;object-fit:cover;border-radius:10px;display:block">'
+  var inner=g.src?'<img src="'+g.src+'" alt="" onerror="this.onerror=null;this.style.visibility=\'hidden\';this.parentNode.style.background=\'#b3261e\'" style="width:100%;height:100%;object-fit:cover;border-radius:10px;display:block">'
                  :'<div style="width:100%;height:100%;border-radius:10px;background:'+g.col[0]+'"></div>';
   var btn='<button type="button" data-i="'+i+'" style="width:30%;min-width:90px;height:96px;padding:0;overflow:hidden;border-radius:12px;border:1px solid var(--line,#ccc);background:transparent">'+inner+'</button>';
   (g.src?arts:cols).push(btn)});
@@ -206,7 +205,7 @@ function shBg(t,r,defSrc){var o0=document.getElementById("shbgo");if(o0)o0.remov
  b.querySelectorAll("button[data-i]").forEach(function(el){el.onclick=function(){var g=L[+el.getAttribute("data-i")];o.remove();_shareBg(g,t,r)}})}
 function shareArt(t,r,defSrc){t=String(t).replace(/[★☆⭐]/g,"").replace(/\s+/g," ").trim();
  try{shBg(t,r,defSrc||"");return}catch(e){}
- _shareBg({src:"share-art-1.jpg"},t,r)}
+ _toast("تعذر فتح اختيار الخلفية");_shareBg({src:"share-art-1.jpg"},t,r)}
 function artTone(im){const S=72,c=document.createElement("canvas");c.width=S;c.height=S;const g=c.getContext("2d");
  g.drawImage(im,0,0,im.naturalWidth,im.naturalHeight,0,0,S,S);
  let d;try{d=g.getImageData(0,0,S,S).data}catch(e){return ["#3a2a1e","#1d140c","58,42,30"]}

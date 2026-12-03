@@ -245,6 +245,14 @@
       if (im.complete && im.naturalWidth) { done = true; build(im); }
     } else build(null);
   }
+  function normImg(u) {
+    u = String(u || '').trim();
+    if (!u) return '';
+    var o = location.origin + '/';
+    while (u.length > o.length && u.indexOf(o) === 0 && /^https?:\/\//i.test(u.slice(o.length))) u = u.slice(o.length);
+    if (u.indexOf('//') === 0) u = 'https:' + u;
+    return u;
+  }
   function shareItem(it, btn) {
     if (!it) return;
     var text = (it.title ? it.title + '\n' : '') + (it.body || '') + '\n\n' + CHURCH;
@@ -262,9 +270,9 @@
       var verse = (m ? body.slice(0, m.index) : body).replace(/^\u00ab/, '').replace(/\u00bb$/, '').trim();
       if (verse) {
         if (typeof _toast === 'function') _toast('\u062c\u0627\u0631\u064d \u062a\u062d\u0636\u064a\u0631 \u0627\u0644\u0635\u0648\u0631\u0629...');
-        var bg = { src: it.image || 'share-art-1.jpg' };
-        if (typeof _shareBg === 'function') { _shareBg(bg, verse, ref); return; }
-        if (typeof shareArt === 'function') { shareArt(verse, ref, it.image || ''); return; }
+        var src = normImg(it.image);
+        if (src && typeof _shareBg === 'function') { _shareBg({ src: src }, verse, ref); return; }
+        if (typeof shareArt === 'function') { shareArt(verse, ref, ''); return; }
       }
     } catch (e) {}
     plain();
@@ -300,7 +308,7 @@
         + '<div class="nt-h"><b>الإشعار</b><button class="nt-x" id="nt-x">إغلاق</button></div>'
         + '<div class="nt-t">' + esc(focus.title) + '</div>'
         + '<div class="nt-b">' + esc(focus.body) + '</div>'
-        + (focus.image ? '<img class="nt-img" alt="" src="' + esc(focus.image) + '" data-src="' + esc(focus.image) + '">' : '')
+        + (focus.image ? '<img class="nt-img" alt="" src="' + esc(normImg(focus.image)) + '" data-src="' + esc(normImg(focus.image)) + '">' : '')
         + '<div class="nt-d">' + esc(when(focus.ts)) + '</div>'
         + '<div style="display:flex;gap:8px;margin-top:10px">'
         + '<button class="nt-sh" type="button" data-i="0">مشاركة</button>'
@@ -328,7 +336,7 @@
         html += '<div class="nt-i' + (un ? ' un' : '') + (hi ? ' nt-hi' : '') + '" data-hi="' + (hi ? 1 : 0) + '">'
           + '<div class="nt-t">' + esc(it.title || 'إشعار') + (un ? ' •' : '') + '</div>'
           + '<div class="nt-b">' + esc(it.body || '') + '</div>'
-          + (it.image ? '<img class="nt-img" alt="" src="' + esc(it.image) + '" data-src="' + esc(it.image) + '">' : '')
+          + (it.image ? '<img class="nt-img" alt="" src="' + esc(normImg(it.image)) + '" data-src="' + esc(normImg(it.image)) + '">' : '')
           + '<div class="nt-d">' + esc(when(it.ts)) + '</div>'
           + '<button class="nt-sh" type="button" data-i="' + i + '">مشاركة</button>'
           + '</div>';
