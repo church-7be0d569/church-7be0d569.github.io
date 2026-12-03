@@ -108,12 +108,26 @@ function _img(src){var c=_AC[src];if(!c){c=new Image();c.crossOrigin="anonymous"
 function _ready(im){try{return !!(im&&im.complete&&im.naturalWidth>0)}catch(e){return false}}
 try{SHARTS.forEach(function(s){_img(s)})}catch(e){}
 function _toast(m){try{var d=document.createElement("div");d.textContent=m;d.style.cssText="position:fixed;left:50%;bottom:96px;transform:translateX(-50%);z-index:120;background:#3b2a26;color:#fff;padding:10px 16px;border-radius:999px;font-size:14px;direction:rtl;max-width:86%;text-align:center";document.body.appendChild(d);setTimeout(function(){try{d.remove()}catch(e){}},2200)}catch(e){}}
-function _natOrPrev(u,r){try{if(u&&window.Native&&Native.shareImage){Native.shareImage(u.split(",")[1],r);return}}catch(e){}if(u)showImg(u,function(){try{if(window.Native&&Native.shareImage){Native.shareImage(u.split(",")[1],r);return true}}catch(e){_toast("تعذر فتح المشاركة، احفظ الصورة")}return false});else _toast("تعذر تحضير الصورة")}
+function _smallB64(cv){try{var w=720,h=Math.round(cv.height*w/cv.width);var c=document.createElement("canvas");c.width=w;c.height=h;var x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,w,h);x.drawImage(cv,0,0,w,h);return c.toDataURL("image/jpeg",0.92).split(",")[1]}catch(e){return ""}}
+function _natOrPrev(sm,u,r){
+ function prev(){try{showImg(u,function(){try{if(window.Native&&Native.shareImage){Native.shareImage(sm,r);return true}}catch(e){_toast("تعذر فتح المشاركة، احفظ الصورة")}return false})}catch(e){_toast("تعذر تحضير الصورة")}}
+ try{
+  if(sm&&window.Native&&Native.shareImage){
+   var ok=true;
+   try{Native.shareImage(sm,r)}catch(e){ok=false}
+   if(ok){
+    setTimeout(function(){try{if(document.visibilityState!=="hidden"&&!document.getElementById("imgov"))prev()}catch(e){}},2400);
+    return
+   }
+  }
+ }catch(e){}
+ prev()}
 function _shareCv(cv,t,r){var u="";try{u=cv.toDataURL("image/png")}catch(e){u=""}
+ var sm=_smallB64(cv);
  var f=null;
  if(u){try{var bs=atob(u.split(",")[1]),n=bs.length,a=new Uint8Array(n);for(var i=0;i<n;i++)a[i]=bs.charCodeAt(i);f=new File([a],"ayah.png",{type:"image/png"})}catch(e){f=null}}
- if(f&&navigator.share&&navigator.canShare){try{if(navigator.canShare({files:[f]})){navigator.share({files:[f],text:r}).then(function(){},function(e){if(e&&e.name==="AbortError")return;_natOrPrev(u,r)});return}}catch(e){}}
- _natOrPrev(u,r)}
+ if(f&&navigator.share&&navigator.canShare){try{if(navigator.canShare({files:[f]})){navigator.share({files:[f],text:r}).then(function(){},function(e){if(e&&e.name==="AbortError")return;_natOrPrev(sm,u,r)});return}}catch(e){}}
+ _natOrPrev(sm,u,r)}
 function _metrics(q,r){const sf=shareFont(),F=(sf?'"'+sf+'",':'')+'"Noto Naskh Arabic","Droid Arabic Naskh","Traditional Arabic",Tahoma,Arial,sans-serif';
  const W=1080,ARTH=900,PAD=64,inner=W-PAD*2;
  const tc=document.createElement("canvas"),tx=tc.getContext("2d");
@@ -165,7 +179,7 @@ function _shareBg(g,t,r){const q=(t.charAt(0)==="«"&&t.slice(-1)==="»")?t:"«"
  if(_ready(im)){if(ok())return}
  _toast("جارٍ تحضير الصورة...")
  var fb=_img("share-art-1.jpg");
- function fall(){if(_ready(fb)){try{_shareCv(_drawArt(fb,q,r),t,r);return}catch(e){}}_natOrPrev("",r)}
+ function fall(){try{if(_ready(fb)){_shareCv(_drawArt(fb,q,r),t,r);return}}catch(e){}_toast("تعذر تحضير الصورة")}
  im.onload=function(){if(!ok())fall()};im.onerror=fall;if(!im.src)im.src=g.src}
 function shBg(t,r,defSrc){var o0=document.getElementById("shbgo");if(o0)o0.remove();
  var L=_bgList(defSrc);
