@@ -62,9 +62,13 @@ const tkOn=()=>TK&&typeof BTK!=="undefined";
 function tkt(cb){const want=!tkOn();const done=()=>{TK=want;try{localStorage.setItem("tk",TK?"1":"0")}catch(e){}eval(cb)};
 if(!want||typeof BTK!=="undefined"){done();return}
 lds("bible_tk",5,cb,"جارٍ تحميل النص المشكول (حوالي ٧ ميجابايت، مرة واحدة)...",()=>{window.BTK=[].concat(...window.BTKP);done()})}
-const BJV=13;
+const BJV=14;
 /* اليسوعية: السماع بصوت الجهاز (بلا ملفات ولا خطط مدفوعة) — يقرأ نص اليسوعية نفسه كما هو مع تشكيله */
 function jsTxt(i,c){const x=(typeof BJS!=="undefined")?BJS[i+":"+(c+1)]:null;if(!x)return [];return x.v.map(t=>t.replace(/\n/g," ").trim())}
+const JSAUD={1:1,2:1};
+function jsAudBar(i,c){try{const n=(window.JSAUD||JSAUD)[c+1];if(n){return '<button onclick="jsPlay(1,'+c+')">صوت ١ (رجل)</button><button onclick="jsPlay(2,'+c+')">صوت ٢ (امرأة)</button><audio id="jsa" controls preload="none" style="width:100%;margin:4px 0"></audio>'}}catch(e){}
+return '<button onclick="jsSpeak('+i+','+c+')">🔊 اسمع الإصحاح</button><button onclick="speechSynthesis.cancel()">إيقاف</button>'}
+function jsPlay(v,c){const a=document.getElementById('jsa');if(!a)return;const f='audio/bible/js/'+(v===1?'m':'f')+'/mat_'+String(c+1).padStart(2,'0')+'.mp3';if(a.dataset.src===f){a.paused?a.play():a.pause();return}a.dataset.src=f;a.src=f;try{a.play().catch(()=>{})}catch(e){}}
 function jsSpeak(i,c){try{const parts=jsTxt(i,c);if(!parts.length)return;
 if(!("speechSynthesis"in window)){note("الصوت غير متاح على هذا المتصفح.");return}
 const vs=speechSynthesis.getVoices();if(vs.length&&!vs.some(v=>/^ar/i.test(v.lang||""))){note("الصوت العربي غير مثبت على هذا الجهاز. ثبّته من إعدادات الهاتف ثم جرّب.");return}
@@ -88,7 +92,7 @@ let sel=null;
 function rd(i,c){const v=BR(i,c),h=HL();sel=null;
 if(!v){el(`${back(`chs(${i})`,NAMES[i])}<h2>${NAMES[i]} ${c+1}</h2>${vb(`rd(${i},${c})`)}<div class="note">هذا الإصحاح لم يُضف بعد في الترجمة اليسوعية. الإصحاحات تُضاف واحدة واحدة، والنص لا يُستبدل بترجمة أخرى.</div><div class="nav"><button onclick="vsw('vd','rd(${i},${c})')">اقرأه بفان دايك</button></div>`,"bible");return}
 const jx=(VER==="js"&&typeof BJS!=="undefined")?BJS[i+":"+(c+1)]:null;const jh=JHD(i,c);const jcls=VER==="js"?"txt ntk":"txt";const jt=t=>VER==="js"?t.replace(/\n/g,"<br>"):t;
-el(`${back(`chs(${i})`,NAMES[i])}<h2>${NAMES[i]} ${c+1}</h2><p class="sub">اضغط على آية لتلوينها</p>${vb(`rd(${i},${c})`)}<div class="${jcls}">${v.map((t,k)=>{const key=hk(i,c,k),col=h[key];return ((jh&&jh[k])?(Array.isArray(jh[k])?jh[k]:[jh[k]]).map(x=>`<h3 class="gh">${x}</h3>`).join(""):"")+`<p class="v" id="v${k}" style="${col?"background:"+COL[col][0]:""}" onclick="pick(${i},${c},${k})"><span class="vn">${k+1}</span>${jt(t)}</p><div class="pal" id="p${k}" hidden></div>`}).join("")}${(jx&&jx.p)?`<p class="sub">الآيات ${jx.p} لم تُضف بعد في هذه الترجمة.</p>`:""}</div>${VER==="js"?`<div class="nav"><button onclick="jsSpeak(${i},${c})">🔊 اسمع الإصحاح</button><button onclick="speechSynthesis.cancel()">إيقاف</button></div>`:""}
+el(`${back(`chs(${i})`,NAMES[i])}<h2>${NAMES[i]} ${c+1}</h2><p class="sub">اضغط على آية لتلوينها</p>${vb(`rd(${i},${c})`)}<div class="${jcls}">${v.map((t,k)=>{const key=hk(i,c,k),col=h[key];return ((jh&&jh[k])?(Array.isArray(jh[k])?jh[k]:[jh[k]]).map(x=>`<h3 class="gh">${x}</h3>`).join(""):"")+`<p class="v" id="v${k}" style="${col?"background:"+COL[col][0]:""}" onclick="pick(${i},${c},${k})"><span class="vn">${k+1}</span>${jt(t)}</p><div class="pal" id="p${k}" hidden></div>`}).join("")}${(jx&&jx.p)?`<p class="sub">الآيات ${jx.p} لم تُضف بعد في هذه الترجمة.</p>`:""}</div>${VER==="js"?`<div class="nav">${jsAudBar(i,c)}</div>`:""}
 <div class="nav"><button ${c===0?"disabled":""} onclick="rd(${i},${c-1})">الإصحاح السابق</button><button ${c===BIBLE[i].ch.length-1?"disabled":""} onclick="rd(${i},${c+1})">الإصحاح التالي</button></div>`,"bible")}
 function pick(i,c,k){document.querySelectorAll(".pal").forEach(p=>{p.hidden=true;p.innerHTML=""});if(sel===k){sel=null;return}sel=k;const p=$("#p"+k);
 p.innerHTML=Object.keys(COL).map(x=>`<button style="background:${COL[x][0]}" onclick="paint(${i},${c},${k},'${x}')">${COL[x][1]}</button>`).join("")+`<button onclick="paint(${i},${c},${k},'')">إزالة التلوين</button>`;p.hidden=false}
