@@ -101,12 +101,16 @@ TABS.push(["settings","الإعدادات"]);
 
 function ar2(n){return String(n).replace(/[0-9]/g,function(d){return "٠١٢٣٤٥٦٧٨٩"[+d]})}
 function shRef2(i,c,k){var x=(typeof BJS!=="undefined")?BJS[i+":"+(c+1)]:null;var vn=(x&&x.n)?x.n[k]:ar2(k+1);return NAMES[i]+" "+ar2(c+1)+": "+vn}
-function shareArt(t,r){t=String(t).replace(/[★☆⭐]/g,"").replace(/\s+/g," ").trim();
- const q=(t.charAt(0)==="«"&&t.slice(-1)==="»")?t:"«"+t+"»";
- const sf=shareFont(),F=(sf?'"'+sf+'",':'')+'"Noto Naskh Arabic","Droid Arabic Naskh","Traditional Arabic",Tahoma,Arial,sans-serif';
+const _SART=(function(){var im=new Image();im.crossOrigin="anonymous";try{im.src=window.SHARE_ART_SRC||"share-art.jpg"}catch(e){}return im})();
+function _artOk(){try{return !!(_SART&&_SART.complete&&_SART.naturalWidth>0)}catch(e){return false}}
+function _natOrPrev(u,r){try{if(window.Native&&Native.shareImage){Native.shareImage(u.split(",")[1],r);return}}catch(e){}if(u)showImg(u)}
+function _shareCv(cv,t,r){var u="";try{u=cv.toDataURL("image/png")}catch(e){u=""}
+ var f=null;
+ if(u){try{var bs=atob(u.split(",")[1]),n=bs.length,a=new Uint8Array(n);for(var i=0;i<n;i++)a[i]=bs.charCodeAt(i);f=new File([a],"ayah.png",{type:"image/png"})}catch(e){f=null}}
+ if(f&&navigator.share&&navigator.canShare){try{if(navigator.canShare({files:[f]})){navigator.share({files:[f],text:r}).then(function(){},function(e){if(e&&e.name==="AbortError")return;_natOrPrev(u,r)});return}}catch(e){}}
+ _natOrPrev(u,r)}
+function _drawArt(im,q,r){const sf=shareFont(),F=(sf?'"'+sf+'",':'')+'"Noto Naskh Arabic","Droid Arabic Naskh","Traditional Arabic",Tahoma,Arial,sans-serif';
  const GOLD="#e6c883",WHITE="#fdf9f0";
- const im=new Image();im.crossOrigin="anonymous";
- im.onload=function(){
   const W=1080,ARTH=900,PAD=64,inner=W-PAD*2;
   const cv=document.createElement("canvas"),x=cv.getContext("2d");
   let fs=59,lines=[];
@@ -134,12 +138,13 @@ function shareArt(t,r){t=String(t).replace(/[★☆⭐]/g,"").replace(/\s+/g," "
   x.fillStyle=GOLD;x.fillRect(W/2-115,ARTH+ruleY,230,3);
   x.fillStyle=WHITE;x.font="700 42px "+F;x.fillText("كنيسة مارجرجس للأقباط الكاثوليك بجهينة",W/2,ARTH+churchTop);
   x.strokeStyle="rgba(230,200,131,.55)";x.lineWidth=3;x.strokeRect(26,26,W-52,H-52);
-  const url=cv.toDataURL("image/png");
-  if(window.Native&&Native.shareImage){Native.shareImage(url.split(",")[1],r);return}
-  cv.toBlob(async function(b){const f=new File([b],"ayah.png",{type:"image/png"});
-   try{if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],text:r});return}}catch(e){if(e&&e.name==="AbortError")return}
-   showImg(url)},"image/png")};
- im.onerror=function(){_makeImgD(t,r,0,sf)};
+ return cv}
+function shareArt(t,r){t=String(t).replace(/[★☆⭐]/g,"").replace(/\s+/g," ").trim();
+ const q=(t.charAt(0)==="«"&&t.slice(-1)==="»")?t:"«"+t+"»";
+ if(_artOk()){try{_shareCv(_drawArt(_SART,q,r),t,r);return}catch(e){}}
+ const im=new Image();im.crossOrigin="anonymous";
+ im.onload=function(){try{_shareCv(_drawArt(im,q,r),t,r)}catch(e){_makeImgD(t,r,0,shareFont())}};
+ im.onerror=function(){_makeImgD(t,r,0,shareFont())};
  im.src=window.SHARE_ART_SRC||"share-art.jpg"}
 function artTone(im){const S=72,c=document.createElement("canvas");c.width=S;c.height=S;const g=c.getContext("2d");
  g.drawImage(im,0,0,im.naturalWidth,im.naturalHeight,0,0,S,S);
