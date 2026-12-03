@@ -10,7 +10,7 @@ button{font:inherit;cursor:pointer;color:var(--ink)}
 .tile{display:flex;flex-direction:column;gap:4px;width:100%;text-align:right;padding:18px;margin:0 0 12px;border:1px solid var(--line);border-radius:16px;background:transparent;min-height:44px}
 .tile b{font-size:22px}.tile span{color:var(--ink2);font-size:15px}
 .tag{font-size:13px;border-top:1px solid var(--line);padding-top:6px;margin-top:6px}
-.back{background:none;border:0;padding:10px 0;color:var(--ink2);min-height:44px}
+.back{display:inline-flex;align-items:center;gap:8px;background:transparent;border:1px solid var(--line);border-radius:12px;padding:11px 18px;margin:0 0 12px;color:var(--ink);font:inherit;font-size:17px;font-weight:700;min-height:48px;cursor:pointer}
 .seg{display:flex;gap:8px;margin:4px 0 14px}
 .seg button{flex:1;padding:10px;border:1px solid var(--line);border-radius:12px;background:transparent;min-height:44px}
 .seg button.on{background:var(--ink);color:var(--bg)}
