@@ -67,8 +67,8 @@ if(window.Native&&Native.shareImage){Native.shareImage(url.split(",")[1],r);retu
 cv.toBlob(async b=>{const f=new File([b],"verse.png",{type:"image/png"});
 try{if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f]});return}}catch(e){if(e&&e.name==="AbortError")return}
 showImg(url)},"image/png")}
-function showImg(u,sh){const o=document.createElement("div");o.id="imgov";o.style.cssText="position:fixed;inset:0;background:rgba(0,0,0,.85);z-index:999999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:16px";
-o.innerHTML=`<img src="${u}" style="max-width:100%;max-height:72vh;border-radius:10px">${sh?'<button class="tkb" id="imsh">مشاركة</button>':''}<a download="verse.png" href="${u}" class="tkb" style="text-decoration:none">حفظ الصورة</a><button class="tkb" onclick="document.getElementById('imgov').remove()">إغلاق</button>`;document.body.appendChild(o);if(sh){const sb=o.querySelector("#imsh");if(sb)sb.onclick=function(){try{sh()}catch(e){}}}return o}
+function showImg(u,sh,note){const o=document.createElement("div");o.id="imgov";o.style.cssText="position:fixed;inset:0;background:rgba(0,0,0,.85);z-index:999999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:16px";
+o.innerHTML=`<img src="${u}" style="max-width:100%;max-height:72vh;border-radius:10px">${note?'<div id="imgst" style="font-size:12px;line-height:1.5;color:#b9b0a8;max-width:92%;text-align:center;direction:ltr;word-break:break-all;opacity:.9">'+String(note).replace(/</g,"&lt;")+'</div>':''}${sh?'<button class="tkb" id="imsh">مشاركة</button>':''}<a download="verse.png" href="${u}" class="tkb" style="text-decoration:none">حفظ الصورة</a><button class="tkb" onclick="document.getElementById('imgov').remove()">إغلاق</button>`;document.body.appendChild(o);if(sh){const sb=o.querySelector("#imsh");if(sb)sb.onclick=function(){try{sh()}catch(e){}}}return o}
 
 /* ---------- prayer journal (private) ---------- */
 const jrL=()=>SG("jr1",[]);
@@ -110,19 +110,26 @@ try{SHARTS.forEach(function(s){_img(s)})}catch(e){}
 function _toast(m){try{var d=document.createElement("div");d.textContent=m;d.style.cssText="position:fixed;left:50%;bottom:96px;transform:translateX(-50%);z-index:999999;background:#3b2a26;color:#fff;padding:10px 16px;border-radius:999px;font-size:14px;direction:rtl;max-width:86%;text-align:center";document.body.appendChild(d);setTimeout(function(){try{d.remove()}catch(e){}},2200)}catch(e){}}
 function _smallB64(cv){try{var w=720,h=Math.round(cv.height*w/cv.width);var c=document.createElement("canvas");c.width=w;c.height=h;var x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,w,h);x.drawImage(cv,0,0,w,h);return c.toDataURL("image/jpeg",0.92).split(",")[1]}catch(e){return ""}}
 function _natOrPrev(sm,u,r){
- function prev(){try{showImg(u,function(){try{if(window.Native&&Native.shareImage){Native.shareImage(sm,r);return true}}catch(e){_toast("تعذر فتح المشاركة، احفظ الصورة")}return false})}catch(e){_toast("تعذر تحضير الصورة")}}
+ function note(st){var t="";try{
+  if(!window.Native)t="bridge: missing";
+  else if(!Native.shareImage)t="shareImage: missing";
+  else if(st==="err")t="shareImage threw";
+  else t="status: "+String(st).slice(0,160);
+  t+=" | img: "+(sm?String(sm.length)+"b":"empty")+" | png: "+(u?String(u.length)+"b":"empty");
+ }catch(e){t="note error"}return t}
+ function prev(st){try{showImg(u,function(){try{if(window.Native&&Native.shareImage){Native.shareImage(sm,r);return true}}catch(e){_toast("تعذر فتح المشاركة، احفظ الصورة")}return false},note(st))}catch(e){_toast("تعذر تحضير الصورة")}}
  try{
   if(sm&&window.Native&&Native.shareImage){
    var st=null;
-   try{st=Native.shareImage(sm,r)}catch(e){st="err"}
+   try{st=Native.shareImage(sm,r)}catch(e){st="err:"+((e&&e.message)?e.message:e)}
    if(st===null||st===undefined||st==="ok"){
-    setTimeout(function(){try{if(document.visibilityState!=="hidden"&&!document.getElementById("imgov"))prev()}catch(e){}},2400);
+    setTimeout(function(){try{if(document.visibilityState!=="hidden"&&!document.getElementById("imgov"))prev(st)}catch(e){}},2400);
     return
    }
-   prev();return
+   prev(st);return
   }
  }catch(e){}
- prev()}
+ prev(null)}
 function _shareCv(cv,t,r){var u="";try{u=cv.toDataURL("image/png")}catch(e){u=""}
  var sm=_smallB64(cv);
  var f=null;
