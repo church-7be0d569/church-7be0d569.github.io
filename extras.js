@@ -1,5 +1,7 @@
 // Extras: settings (dark mode, font size, color themes), bookmarks, prayer journal, examination of conscience, verse image share.
 // All user data stays in this phone's localStorage. No text of prayers is written here.
+window.__EXTRA_V="131";
+(function(){try{setTimeout(function(){try{fetch("xver.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(v){var lv=v&&String(v.extras||"");if(lv&&lv!==window.__EXTRA_V){var k="uv"+lv;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){}location.reload()}}).catch(function(){})}catch(e){}},6000)}catch(e){}})();
 const _mem={};
 function SG(k,d){try{const v=localStorage.getItem(k);return v==null?(k in _mem?_mem[k]:d):JSON.parse(v)}catch(e){return k in _mem?_mem[k]:d}}
 function SW(k,v){_mem[k]=v;try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
@@ -152,12 +154,11 @@ function _metrics(q,r){const sf=shareFont(),F=(sf?'"'+sf+'",':'')+'"Noto Naskh A
   q.split(/\s+/).forEach(function(w){const tt=cur?cur+" "+w:w;if(tx.measureText(tt).width>inner&&cur){lines.push(cur);cur=w}else cur=tt});
   if(cur)lines.push(cur);if(lines.length<=4)break}
  const lh=Math.round(fs*1.3),n=lines.length;
- const titleTop=40,verseTop=104,citeTop=verseTop+n*lh+8,ruleY=citeTop+55,churchTop=ruleY+36;
+ const titleTop=40,verseTop=40,citeTop=verseTop+n*lh+8,ruleY=citeTop+55,churchTop=ruleY+36;
  const H=ARTH+churchTop+42+90;
  return {W:W,H:H,ARTH:ARTH,fs:fs,lines:lines,lh:lh,titleTop:titleTop,verseTop:verseTop,citeTop:citeTop,ruleY:ruleY,churchTop:churchTop,F:F}}
 function _text(m,x,r){const GOLD="#e6c883",WHITE="#fdf9f0",W=m.W,ARTH=m.ARTH;
  x.direction="rtl";x.textAlign="center";x.textBaseline="top";
- x.fillStyle=GOLD;x.font="700 44px "+m.F;x.fillText("تذكير اليوم",W/2,ARTH+m.titleTop);
  x.fillStyle=WHITE;x.font="700 "+m.fs+"px "+m.F;
  m.lines.forEach(function(l,k){x.fillText(l,W/2,ARTH+m.verseTop+k*m.lh)});
  x.fillStyle=GOLD;x.font="700 46px "+m.F;if(r)x.fillText(r,W/2,ARTH+m.citeTop);
