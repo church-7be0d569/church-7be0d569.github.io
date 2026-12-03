@@ -189,19 +189,31 @@
       } catch (e) {}
       if (btn) btn.textContent = 'المشاركة غير متاحة';
     }
+    function baked() {
+      try {
+        if (typeof shareArt === 'function') {
+          var body = String(it.body || '').trim();
+          var m = body.match(/\(([^()]{2,40})\)\s*$/);
+          var ref = m ? m[1].trim() : '';
+          var verse = (m ? body.slice(0, m.index) : body).replace(/^«/, '').replace(/»$/, '').trim();
+          if (verse) { shareArt(verse, ref); return true; }
+        }
+      } catch (e) {}
+      plain(); return false;
+    }
     if (it.image && window.Native && Native.shareImage) {
       try {
         var im = new Image();
         im.onload = function () {
           try { Native.shareImage(composeImage(im, it), text); } catch (e) { plain(); }
         };
-        im.onerror = plain;
+        im.onerror = baked;
         im.crossOrigin = 'anonymous';
         im.src = it.image + (it.image.indexOf('?') < 0 ? '?' : '&') + 's=' + Date.now();
         return;
       } catch (e) {}
     }
-    plain();
+    baked();
   }
 
   var _hiKey = null;
