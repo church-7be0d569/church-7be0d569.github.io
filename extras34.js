@@ -12,7 +12,7 @@ document.querySelectorAll("#body h3").forEach(h=>{const s=KSV.indexOf(h.textCont
 // Extras 34b: liturgical closing formulas (approved by Peter 2026-12-04). Psalm/Gospel/Paul/Catholicon/Praxis endings per the Catholic Basilian liturgy. Idempotent; works on the stacked page (kr blocks) and the single-reading page.
 (function(){
 var CEND={"0":"هللويا.","1":"والمجد لله دائماً","2":"نعمة الله الآب تكون مع جميعكم.","3":"لا تحبوا العالم ولا الأشياء التي في العالم.","4":"لم تزل كلمة الرب تنمو وتزداد في كنيسته المقدسة آمين"};
-function note(en){return '<div class="note cend" style="margin-top:10px">الختام: «'+en+'» — بحسب القداس الباسيلي الكاثوليكي على موقع الكنيسة</div>'}
+function note(en){return '<p class="cend">'+en+'</p>'}
 function applyEnds(){try{
 var blocks=document.querySelectorAll("#body [id^='kr']");
 if(blocks.length){blocks.forEach(function(dv){var m=/^kr(\d+)_/.exec(dv.id);var en=m&&CEND[m[1]];if(!en)return;var tx=dv.querySelector(".txt");if(tx&&!tx.querySelector(".cend"))tx.insertAdjacentHTML("beforeend",note(en))});return}

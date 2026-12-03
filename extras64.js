@@ -44,7 +44,7 @@ else if(k==="sheart"&&eo===61)return o}
 return null}
 var ORD=["الأول","الثاني","الثالث","الرابع","الخامس"];
 var CEND2={"0":"هللويا.","1":"والمجد لله دائماً","2":"نعمة الله الآب تكون مع جميعكم.","3":"لا تحبوا العالم ولا الأشياء التي في العالم.","4":"لم تزل كلمة الرب تنمو وتزداد في كنيسته المقدسة آمين"};
-function cendNote(li){var en=CEND2[String(li)];return en?'<div class="note cend" style="margin-top:10px">الختام: «'+en+'» — بحسب القداس الباسيلي الكاثوليكي على موقع الكنيسة</div>':""}
+function cendNote(li){var en=CEND2[String(li)];return en?'<p class="cend">'+en+'</p>':""}
 function curSun(){var t=TODAY();while(dowOf(t)!==0)t--;return t}
 function gdate(n){var g=new Date(n*864e5);return AR(g.getUTCDate())+"/"+AR(g.getUTCMonth()+1)+"/"+AR(g.getUTCFullYear())}
 function sunName(n,idx,m){var o=match(n);return o?o.n:("الأحد "+ORD[idx-1]+" من "+CM[m])}
