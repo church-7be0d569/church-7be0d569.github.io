@@ -45,7 +45,7 @@ if(typeof _qShow==="function")window.qShow=function(){
 if(typeof _qAns==="function")window.qAns=function(){
  try{_qAns.apply(this,arguments)}catch(e){}
  stop();
- try{var b=document.getElementById("qnl");if(b){var base=(qz.i+1<qz.n)?"السؤال التالي":"عرض النتيجة";if(b.textContent!==base+" (5)")b.textContent=base+" (5)"}}catch(e){}
+ try{var b=document.getElementById("qnl");if(b){var base=(qz.i+1<qz.n)?"السؤال التالي":"عرض النتيجة";b.textContent=base;var _qs=document.getElementById("qns");if(_qs)_qs.textContent="بعد 5 ثوانٍ"}}catch(e){}
 };
 window.qAuto=function(){
  clearInterval(window.__qt);
@@ -55,7 +55,7 @@ window.qAuto=function(){
   if(!b||!qz||qz.i!==i0||!document.getElementById("qr")){clearInterval(window.__qt);return}
   n--;
   if(n<=0){clearInterval(window.__qt);try{qNext()}catch(e){}return}
-  b.textContent=base+" ("+n+")";
+  b.textContent=base;var _qs=document.getElementById("qns");if(_qs)_qs.textContent=(n>=3?"بعد "+n+" ثوانٍ":(n===2?"بعد ثانيتين":"بعد ثانية"));
  },1000);
 };
 function timeout(i){try{
