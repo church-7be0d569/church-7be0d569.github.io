@@ -1,7 +1,7 @@
 (function(){
 window.__x10=1;
 function nm(k){var r=(k=="quiz")?"مسابقة الكتاب المقدس":(function(){var t=TABS.filter(function(x){return x[0]==k})[0];return t?t[1]:k})();return String(r).replace(/[\u064B-\u0652\u0670]/g,"")}
-var GR=[["",["home"]],["العبادة والصلوات",["lit","prayers"]],["الطقوس والمواسم",["year"]],["الكتاب والقراءة",["bible","plan"]],["التعلّم",["faith","mass","acad","ask"]],["الكنيسة",["saint","news"]],["أنا",["quiz","settings"]]];
+var GR=[["",["home"]],["العبادة والصلوات",["lit","prayers"]],["الطقوس والمواسم",["year"]],["الكتاب والقراءة",["bible","plan"]],["التعلّم",["faith","mass","acad"]],["الكنيسة",["saint","news"]],["أنا",["quiz","settings"]]];
 window.dr=function(o){var d=document.getElementById("drw");if(!d)return;d.className=o?"open":"";document.getElementById("drs").className=o?"open":""};
 window.dgo=function(k){dr(0);go(k);window.scrollTo(0,0)};
 function drawer(){return '<div id="drs" onclick="dr(0)"></div><aside id="drw"><div class="dh"><b>القائمة</b><button onclick="dr(0)" aria-label="إغلاق">✕</button></div>'+GR.map(function(g){return (g[0]?'<h4>'+g[0]+'</h4>':'')+g[1].map(function(k){return '<button class="di'+(cur==k?" on":"")+'" onclick="dgo(\''+k+'\')">'+(k=="home"?"الرئيسية":nm(k))+'</button>'}).join("")}).join("")+'</aside>'}

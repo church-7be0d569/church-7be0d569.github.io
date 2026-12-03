@@ -143,7 +143,7 @@
     var ok=false;try{var ta=document.createElement("textarea");ta.value=t;ta.style.cssText="position:fixed;top:0;left:0;opacity:0";document.body.appendChild(ta);ta.focus();ta.select();ok=document.execCommand("copy");ta.remove()}catch(e){}
     if(!ok&&navigator.clipboard){try{navigator.clipboard.writeText(t);ok=true}catch(e){}}
     toast61(ok?"الآية اتنسخت، الصقها في واتساب":"مقدرتش أشارك الآية")}
-  function grid(){return [["الكتاب المقدس","book",bib],["الصلوات","pray",A("prayers")],["القداس","chal",A("lit")],["اسأل كاهنا","ask",A("ask")],["اكتشف","compass",A("faith")],["مواعيد الاجتماعات","cal",T("المواعيد")]]}
+  function grid(){return [["الكتاب المقدس","book",bib],["الصلوات","pray",A("prayers")],["القداس","chal",A("lit")],["اكتشف","compass",A("faith")],["مواعيد الاجتماعات","cal",T("المواعيد")]]}
   function build(body){
     var h=document.createElement("div");h.id="h61";
     var v=verse();
@@ -163,7 +163,7 @@
      ["العبادة والصلوات",[["القداس","chal",A("lit")],["الصلوات","pray",A("prayers")],["الأجبية","book",A("ag")],["المسبحة","star",A("ros")],["درب الصليب","cross",A("way")]]],
      ["الطقوس والمواسم",[["الطقوس","cross",A("rites")],["البصخة","cross",A("pascha")],["شهر كيهك","hy",A("kiahk")],["السنة والأعياد","cal",A("year")]]],
      ["الكتاب والقراءة",[["الكتاب المقدس","book",bib],["القراءة اليومية","list",A("plan")],["الترانيم","hy",A("hym")]]],
-     ["التعلم",[["اكتشف إيمانك","compass",A("faith")],["افهم القداس","cap",A("mass")],["أكاديمية الإيمان","cap",A("acad")],["اسأل كاهنا","ask",A("ask")]]],
+     ["التعلم",[["اكتشف إيمانك","compass",A("faith")],["افهم القداس","cap",A("mass")],["أكاديمية الإيمان","cap",A("acad")]]],
      ["الكنيسة",[["سير القديسين","ppl",A("saint")],["أخبار الكنيسة","news",A("news")],["مواعيد الاجتماعات","cal",T("المواعيد")],["مدارس الأحد","ppl",A("sund")]]],
      ["",[["الخولاجي","cross",khol],["عجلة الآية","star",wheel],["بحث في الآيات","srch",srch],["بطاقات الأعياد","news",T("بطاقات الأعياد")],["قصص الأطفال","book",T("قصص الأطفال")],["آياتي المفضلة","star",T("آياتي المفضلة")],["مسابقة الكتاب المقدس","trophy",A("quiz")],["خدمة الكنيسة","ppl",null,"soon"],["المزيد","more",A("more")]]],
      ["الحساب",[["الإعدادات","gear",A("settings")],["عن التطبيق والمصادر","list",null,"soon"],["تسجيل الخروج","out",function(){if(window.Signup&&Signup.logout)Signup.logout()},"lo"]]]];
