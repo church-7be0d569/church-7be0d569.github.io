@@ -196,22 +196,10 @@
           var m = body.match(/\(([^()]{2,40})\)\s*$/);
           var ref = m ? m[1].trim() : '';
           var verse = (m ? body.slice(0, m.index) : body).replace(/^«/, '').replace(/»$/, '').trim();
-          if (verse) { shareArt(verse, ref); return true; }
+          if (verse) { shareArt(verse, ref, it.image || ''); return true; }
         }
       } catch (e) {}
       plain(); return false;
-    }
-    if (it.image && window.Native && Native.shareImage) {
-      try {
-        var im = new Image();
-        im.onload = function () {
-          try { Native.shareImage(composeImage(im, it), text); } catch (e) { plain(); }
-        };
-        im.onerror = baked;
-        im.crossOrigin = 'anonymous';
-        im.src = it.image + (it.image.indexOf('?') < 0 ? '?' : '&') + 's=' + Date.now();
-        return;
-      } catch (e) {}
     }
     baked();
   }
