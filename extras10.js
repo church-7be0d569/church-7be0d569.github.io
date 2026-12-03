@@ -60,11 +60,13 @@ function ident(){var h=app.querySelector("#body h2"),t=nz(h&&h.textContent);if(c
 function snap(){return {h:app.innerHTML,k:cur,y:0,id:ident()}}
 key=ident();SC[0]=snap();try{history.replaceState({n:0},"")}catch(e){}
 window.addEventListener("scroll",function(){lastY=window.scrollY},{passive:true});
-new MutationObserver(function(){if(restoring)return;var py=lastY;clearTimeout(tm);tm=setTimeout(function(){var k=ident();if(k===key){if(pend){pend=0;try{history.replaceState({n:curN},"")}catch(e){}}return}if(SC[curN])SC[curN].y=py;key=k;var s=snap();
+new MutationObserver(function(){if(restoring)return;var py=lastY;clearTimeout(tm);tm=setTimeout(function(){var k=ident();if(k===key){window.__bibRep=0;if(pend){pend=0;try{history.replaceState({n:curN},"")}catch(e){}}return}if(SC[curN])SC[curN].y=py;key=k;var s=snap();
 if(pend){pend=0;SC[curN]=s;try{history.replaceState({n:curN},"")}catch(e){}return}
+if(window.__bibRep){window.__bibRep=0;SC[curN]=s;try{history.replaceState({n:curN},"")}catch(e){}return}
 n++;curN=n;SC[n]=s;try{history.pushState({n:n},"")}catch(e){}},60)}).observe(app,{childList:true,subtree:true});
 window.dr=function(o){if(o&&!op){op=1;try{history.pushState({d:1},"")}catch(e){}}_d(o);if(!o&&op){op=0;try{restoring=1;history.back()}catch(e){}setTimeout(function(){restoring=0},120)}};
 var _dgo=window.dgo;window.dgo=function(k){if(op){op=0;_d(0);pend=1;go(k);window.scrollTo(0,0)}else{go(k);window.scrollTo(0,0)}};
 window.addEventListener("popstate",function(e){var s=e.state||{};if(op){op=0;_d(0)}
-if(s.n==null||!SC[s.n]||s.n===curN)return;var c=SC[s.n];restoring=1;curN=s.n;app.innerHTML=c.h;cur=c.k;key=c.id;window.scrollTo(0,c.y||0);setTimeout(function(){restoring=0},150)});
+if(typeof cur!=="undefined"&&cur==="bible"&&window.__bibBT&&window.__bibBT.lvl>0){var bt=window.__bibBT;restoring=1;try{if(bt.lvl===2){chs(bt.i);window.__bibBT={lvl:1,i:bt.i}}else{books();window.__bibBT={lvl:0}}window.__bibRep=0;window.scrollTo(0,0);key=ident();var s2=snap();n++;curN=n;SC[n]=s2;history.pushState({n:n},"")}catch(e){}setTimeout(function(){restoring=0},120);return}
+if(s.n==null||!SC[s.n]||s.n===curN)return;var c=SC[s.n];if(c.k==="bible"){restoring=1;try{history.back()}catch(e){restoring=0}return}restoring=1;curN=s.n;app.innerHTML=c.h;cur=c.k;key=c.id;window.scrollTo(0,c.y||0);window.__bibBT=null;setTimeout(function(){restoring=0},150)});
 })();
