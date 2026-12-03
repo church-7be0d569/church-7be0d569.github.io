@@ -189,13 +189,32 @@ function _bgList(defSrc){var L=[];
  SHCOLS.forEach(function(c){L.push({col:c})});
  return L}
 function _shareBg(g,t,r){const q=(t.charAt(0)==="«"&&t.slice(-1)==="»")?t:"«"+t+"»";
- if(g.col){try{_shareCv(_drawColor(g.col,q,r),t,r);return}catch(e){}}
- var im=_img(g.src);
- function ok(){try{var cv=_drawArt(im,q,r);var u=cv.toDataURL("image/png");if(!u||u.length<2000)return false;_shareCv(cv,t,r);return true}catch(e){return false}}
- function no(){_toast("صورة الإشعار مش متاحة للمشاركة")}
- if(_ready(im)){if(ok())return}
- if(im.complete&&!im.naturalWidth){no();return}
- im.onload=function(){if(!ok())no()};im.onerror=no;if(!im.src)im.src=g.src}
+ var done=false,tm=null;
+ function end(msg){try{if(tm){clearTimeout(tm);tm=null}}catch(e){} if(msg){try{_toast(msg)}catch(e){}}}
+ function finish(cv,msg){if(done)return;var okc=false;try{var u=cv.toDataURL("image/png");okc=!!u&&u.length>2000}catch(e){okc=false}
+  if(!okc){colour(msg);return}
+  done=true;end(msg);try{_shareCv(cv,t,r)}catch(e){try{_toast("تعذر فتح المشاركة")}catch(x){}}}
+ function colour(msg){if(done)return;var cv=null;try{cv=_drawColor(g.col||["#3b2a26","#1d140c"],q,r)}catch(e){cv=null}
+  var okc=false;try{var u=cv.toDataURL("image/png");okc=!!u&&u.length>2000}catch(e){okc=false}
+  if(okc){done=true;end(msg||"صورة الإشعار مش متاحة، اتبعت الكارت");try{_shareCv(cv,t,r)}catch(e){}return}
+  if(!done){done=true;end(msg||"تعذر تحضير الصورة")}}
+ if(!g.src){colour("");return}
+ function imgTry(){var im=_img(g.src);
+  function ok(){try{var cv=_drawArt(im,q,r);finish(cv,"");return true}catch(e){return false}}
+  if(_ready(im)){if(ok())return}
+  if(im.complete&&!im.naturalWidth){colour("صورة الإشعار مش متاحة، اتبعت الكارت");return}
+  im.onload=function(){if(!ok())colour("صورة الإشعار مش متاحة، اتبعت الكارت")};
+  im.onerror=function(){colour("صورة الإشعار مش متاحة، اتبعت الكارت")};
+  if(!im.src)im.src=g.src}
+ function fetchTry(){try{
+  if(!window.fetch||!window.FileReader){return imgTry()}
+  fetch(g.src,{mode:"cors"}).then(function(res){if(!res.ok)throw 0;return res.blob()}).then(function(b){var fr=new FileReader();
+   fr.onload=function(){var i2=new Image();i2.onload=function(){try{finish(_drawArt(i2,q,r),"")}catch(e){imgTry()}};i2.onerror=function(){imgTry()};i2.src=fr.result};
+   fr.onerror=function(){imgTry()};fr.readAsDataURL(b)}).catch(function(){imgTry()});
+ }catch(e){imgTry()}}
+ tm=setTimeout(function(){if(!done)colour("صورة الإشعار مش متاحة، اتبعت الكارت")},4000);
+ fetchTry();
+}
 function shBg(t,r,defSrc){var o0=document.getElementById("shbgo");if(o0)o0.remove();
  var L=_bgList(defSrc);
  var o=document.createElement("div");o.id="shbgo";
