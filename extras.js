@@ -108,7 +108,7 @@ function _img(src){var c=_AC[src];if(!c){c=new Image();c.crossOrigin="anonymous"
 function _ready(im){try{return !!(im&&im.complete&&im.naturalWidth>0)}catch(e){return false}}
 try{SHARTS.forEach(function(s){_img(s)})}catch(e){}
 function _toast(m){try{var d=document.createElement("div");d.textContent=m;d.style.cssText="position:fixed;left:50%;bottom:96px;transform:translateX(-50%);z-index:120;background:#3b2a26;color:#fff;padding:10px 16px;border-radius:999px;font-size:14px;direction:rtl;max-width:86%;text-align:center";document.body.appendChild(d);setTimeout(function(){try{d.remove()}catch(e){}},2200)}catch(e){}}
-function _natOrPrev(u,r){if(u){showImg(u,function(){try{if(window.Native&&Native.shareImage){Native.shareImage(u.split(",")[1],r);return true}}catch(e){_toast("تعذر فتح المشاركة، احفظ الصورة")}return false})}else _toast("تعذر تحضير الصورة")}
+function _natOrPrev(u,r){try{if(u&&window.Native&&Native.shareImage){Native.shareImage(u.split(",")[1],r);return}}catch(e){}if(u)showImg(u,function(){try{if(window.Native&&Native.shareImage){Native.shareImage(u.split(",")[1],r);return true}}catch(e){_toast("تعذر فتح المشاركة، احفظ الصورة")}return false});else _toast("تعذر تحضير الصورة")}
 function _shareCv(cv,t,r){var u="";try{u=cv.toDataURL("image/png")}catch(e){u=""}
  var f=null;
  if(u){try{var bs=atob(u.split(",")[1]),n=bs.length,a=new Uint8Array(n);for(var i=0;i<n;i++)a[i]=bs.charCodeAt(i);f=new File([a],"ayah.png",{type:"image/png"})}catch(e){f=null}}
