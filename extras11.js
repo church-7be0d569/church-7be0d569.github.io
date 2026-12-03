@@ -87,7 +87,7 @@ function tl(t,s,a){return '<button class="tile" onclick="'+a+'"><b>'+t+'</b><spa
 function hdr(t,s){return '<h2>'+t+'</h2>'+(s?'<p class="sub">'+s+'</p>':'')}
 function note(){return '<div class="note">'+RV+'</div>'}
 function bk(a,l){return back(a,l)}
-window.faith=function(){var h=hdr("اكتشف إيمانك","موسوعة مبسطة للإيمان الكاثوليكي")+FAITH.map(function(c,i){return tl(c[0],c[1],"faithc("+i+")")}).join("")+note();el(h,"faith")};
+window.faith=function(){var h=bk("go('home')","الرئيسية")+hdr("اكتشف إيمانك","موسوعة مبسطة للإيمان الكاثوليكي")+FAITH.map(function(c,i){return tl(c[0],c[1],"faithc("+i+")")}).join("")+note();el(h,"faith")};
 window.faithc=function(i){var c=FAITH[i];el(bk("faith()","اكتشف إيمانك")+hdr(c[0],c[1])+c[2].map(function(x,j){return tl(x[0],x[2],"faithi("+i+","+j+")")}).join("")+note(),"faith")};
 window.faithi=function(i,j){var x=FAITH[i][2][j];el(bk("faithc("+i+")",FAITH[i][0])+hdr(x[0],x[2])+'<div class="tile"><p style="margin:0;line-height:2">'+x[1]+'</p></div>'+note(),"faith")};
 window.mass=function(){var h=hdr("افهم القداس","اضغط على جزء لتعرف ماذا يحدث ولماذا")+'<div class="note">شرح بكلماتنا فقط، بدون نصوص صلوات. المراجع: التعليم المسيحي للكنيسة الكاثوليكية ١٣٢٢ إلى ١٤١٩، وتقليد الكنيسة القبطية.</div>'+MASS.map(function(m,i){return tl(m[0],"ماذا يحدث؟","massp("+i+")")}).join("")+note();el(h,"mass")};

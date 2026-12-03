@@ -143,7 +143,7 @@
     var ok=false;try{var ta=document.createElement("textarea");ta.value=t;ta.style.cssText="position:fixed;top:0;left:0;opacity:0";document.body.appendChild(ta);ta.focus();ta.select();ok=document.execCommand("copy");ta.remove()}catch(e){}
     if(!ok&&navigator.clipboard){try{navigator.clipboard.writeText(t);ok=true}catch(e){}}
     toast61(ok?"الآية اتنسخت، الصقها في واتساب":"مقدرتش أشارك الآية")}
-  function grid(){return [["الكتاب المقدس","book",bib],["الصلوات","pray",A("prayers")],["القداس","chal",A("lit")],["اسأل كاهنا","ask",A("ask")],["أخبار الكنيسة","news",A("news")],["مواعيد الاجتماعات","cal",T("المواعيد")]]}
+  function grid(){return [["الكتاب المقدس","book",bib],["الصلوات","pray",A("prayers")],["القداس","chal",A("lit")],["اسأل كاهنا","ask",A("ask")],["اكتشف","compass",A("faith")],["مواعيد الاجتماعات","cal",T("المواعيد")]]}
   function build(body){
     var h=document.createElement("div");h.id="h61";
     var v=verse();
@@ -173,14 +173,14 @@
     d.querySelector(".sh").onclick=close;d.querySelector(".x").onclick=close;d.querySelector(".ed").onclick=editPf;d.querySelector(".av").onclick=function(){var b=document.getElementById("sgp-add");if(b){b.click();close()}};paintPf();
     [].forEach.call(d.querySelectorAll(".it"),function(b){b.onclick=function(){var f=G[+b.dataset.g][1][+b.dataset.i][2];close();if(f)f()}})}
   function nav(){if(document.getElementById("nav61"))return;var n=document.createElement("div");n.id="nav61";
-    [["الرئيسية","home",A("home")],["الكتاب المقدس","book",bib],["المواعيد","cal",T("المواعيد")],["اكتشف","compass",A("faith")]].forEach(function(x,i){var b=document.createElement("button");b.innerHTML=I[x[1]]+"<span>"+x[0]+"</span>";b.onclick=x[2];n.appendChild(b)});document.body.appendChild(n)}
+    [["الرئيسية","home",A("home")],["الكتاب المقدس","book",bib],["المواعيد","cal",T("المواعيد")],["أخبار الكنيسة","news",A("news")]].forEach(function(x,i){var b=document.createElement("button");b.innerHTML=I[x[1]]+"<span>"+x[0]+"</span>";b.onclick=x[2];if(i===3)b.id="nb61";n.appendChild(b)});document.body.appendChild(n)}
   function hideAll(body,on){var o=document.getElementById("old61");
     if(on){if(!o){o=document.createElement("div");o.id="old61";o.style.display="none";body.appendChild(o)}
       [].slice.call(body.children).forEach(function(x){if(x.id!=="h61"&&x.id!=="old61")o.appendChild(x)})}
     else if(o){[].slice.call(o.children).forEach(function(x){body.insertBefore(x,o)});o.remove()}
     ["q","sec56","sec56more"].forEach(function(i){var e=document.getElementById(i);if(!e)return;var h=e.getAttribute("data-h61")==="1";if(on){if(!h)e.setAttribute("data-h61","1");if(e.style.getPropertyValue("display")!=="none"||e.style.getPropertyPriority("display")!=="important")e.style.setProperty("display","none","important")}else if(h){e.removeAttribute("data-h61");e.style.removeProperty("display")}})}
   var want61=true;try{var _h0=window.home;if(typeof _h0==="function")window.home=function(){want61=true;return _h0.apply(this,arguments)}}catch(e){}
-  function tabIdx(c){c=String(c||"");if(c==="home")return 0;if(c==="bible"||c==="nt"||c==="ot"||c==="books"||c==="chs"||c==="rd")return 1;if(c==="church"||c==="meet")return 2;if(c==="faith")return 3;return -1}
+  function tabIdx(c){c=String(c||"");if(c==="home")return 0;if(c==="bible"||c==="nt"||c==="ot"||c==="books"||c==="chs"||c==="rd")return 1;if(c==="church"||c==="meet")return 2;if(c==="news")return 3;return -1}
   function ensure(){try{var body=document.getElementById("body");if(!body)return;var c=(typeof cur!=="undefined"?cur:"home");
     var hh=document.getElementById("h61");var on=c==="home"&&(!!hh||(want61&&!body.querySelector(".back")));if(!on&&hh===null)want61=false;body.classList.toggle("h61",on);document.body.classList.toggle("h61on",on);hdr();hideAll(body,on);
     var h=document.getElementById("h61");if(on&&!h){build(body);want61=false}if(!on&&h)h.remove();

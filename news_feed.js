@@ -1,8 +1,10 @@
-/* news_feed.js v1 — بيجيب الأخبار اللي بتتنشر من لوحة النشر ويعرضها في شاشة أخبار الكنيسة.
-   لو مفيش نت أو القايمة فاضية، الشاشة بتفضل زي ما هي بأخبار التطبيق. */
+/* news_feed.js v2 — بيجيب الأخبار اللي بتتنشر من لوحة النشر ويعرضها في شاشة أخبار الكنيسة،
+   وبيحط نقطة حمرا على زرار «أخبار الكنيسة» في الشريط السفلي لما يبقى في خبر جديد.
+   من غير نت: مفيش نقطة جديدة ومفيش ضياع للحالة القديمة. */
 (function () {
   var API = 'https://church-push.parish-7be0d569.workers.dev/news.json';
   var MAX = 20, TTL = 5 * 60 * 1000;
+  var K_LATEST = 'nf_latest', K_SEEN = 'nf_seen';
   var lastOk = 0, busy = false;
 
   function esc(s) {
@@ -18,6 +20,29 @@
     return p;
   }
 
+  /* ---- حالة النقطة الحمرا: آخر خبر معروف + آخر مرة الشخص فتح الشاشة ---- */
+  function num(k) { try { var v = parseInt(localStorage.getItem(k) || '', 10); return isFinite(v) ? v : 0; } catch (e) { return 0; } }
+  function setNum(k, v) { try { localStorage.setItem(k, String(v)); } catch (e) {} }
+
+  function onNews() {
+    var h = document.querySelector('#body h2');
+    if (!h) return false;
+    var t = (h.textContent || '').replace(/[\u064B-\u0652\u0670\u0640]/g, '').replace(/\s+/g, ' ').trim();
+    return t === 'أخبار الكنيسة';
+  }
+
+  function paint() {
+    var latest = num(K_LATEST);
+    var here = onNews();
+    if (here && latest) setNum(K_SEEN, latest);
+    var b = document.getElementById('nb61');
+    if (!b) return;
+    var d = b.querySelector('.ndot');
+    var want = !here && latest > 0 && latest > num(K_SEEN);
+    if (want && !d) { d = document.createElement('i'); d.className = 'ndot'; b.appendChild(d); }
+    else if (!want && d) { d.parentNode.removeChild(d); }
+  }
+
   function apply(list) {
     if (typeof NEWS === 'undefined' || !NEWS || !NEWS.unshift) return false;
     var items = [], i, x, t;
@@ -31,13 +56,6 @@
     if (!items.length) return false;
     for (i = items.length - 1; i >= 0; i--) NEWS.unshift(items[i]);
     return true;
-  }
-
-  function onNews() {
-    var h = document.querySelector('#body h2');
-    if (!h) return false;
-    var t = (h.textContent || '').replace(/[\u064B-\u0652\u0670\u0640]/g, '').replace(/\s+/g, ' ').trim();
-    return t === 'أخبار الكنيسة';
   }
 
   function draw() {
@@ -57,9 +75,17 @@
         .then(function (j) {
           if (fin()) return;
           lastOk = Date.now();
-          if (apply((j && j.news) || [])) draw();
+          var list = (j && j.news) || [];
+          var top = 0, i, x;
+          for (i = 0; i < list.length; i++) { x = list[i] || {}; if (String(x.t || '').trim() && Number(x.id) > top) top = Number(x.id); }
+          if (top > 0) {
+            var had = num(K_LATEST);
+            if (top > had) setNum(K_LATEST, top);
+          }
+          if (apply(list)) draw();
+          paint();
         })
-        .catch(function () { fin(); });
+        .catch(function () { fin(); paint(); });
     } catch (e) { fin(); }
   }
 
@@ -68,9 +94,11 @@
     window.nws = function () {
       var r = _nws.apply(this, arguments);
       load(false);
+      paint();
       return r;
     };
   }
 
-  setTimeout(function () { load(false); }, 600);
+  setTimeout(function () { load(false); paint(); }, 600);
+  setInterval(paint, 1200);
 })();
