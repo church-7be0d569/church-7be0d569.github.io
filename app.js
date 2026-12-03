@@ -51,7 +51,7 @@ b.style.display="none";r.innerHTML=o.length?o.slice(0,30).join(""):'<p class="su
 function home(){el(`${vodCard()}${schedCards()}<button class="tile" onclick="books()"><b>الكتاب المقدس</b><span>٦٦ سفرًا، ترجمة فان دايك</span><span class="tag">نص حقيقي كامل</span></button>
 <button class="tile" onclick="pr()"><b>صلوات عامة</b><span>تسابيح، مزامير، تطويبات، ونصوص من الرسائل</span><span class="tag">من نص فان دايك · يراجع مع كاهن الرعية قبل النشر</span></button>`+`<button class="tile" onclick="nws()"><b>أخبار الكنيسة</b><span>إعلانات ومواعيد الكنيسة</span><span class="tag">أخبار تجريبية</span></button>`+`<button class="tile" onclick="agl()"><b>الأجبية</b><span>مزامير وإنجيل كل ساعة، من فان دايك</span><span class="tag">مخطط مجمّع · يراجع مع كاهن الرعية</span></button>`+Object.keys(SEC).map(k=>`<button class="tile" onclick="lst('${k}')"><b>${SEC[k].t}</b><span>${SEC[k].d}</span><span class="tag">نص تجريبي</span></button>`).join(""),"home")}
 let TK=false,VER="vd";try{TK=localStorage.getItem("tk")==="1";VER=localStorage.getItem("ver")==="js"?"js":localStorage.getItem("ver")==="on"?"on":"vd"}catch(e){}
-function BC(i,c){return(TK&&typeof BTK!=="undefined")?BTK[i][c]:BIBLE[i].ch[c]}
+function BC(i,c){try{if(TK&&typeof BTK!=="undefined"&&BTK[i]&&BTK[i][c])return BTK[i][c]}catch(e){}try{return(BIBLE[i]&&BIBLE[i].ch[c])||[]}catch(e){return[]}}
 function BR(i,c){if(VER==="js"){const x=(typeof BJS!=="undefined")?BJS[i+":"+(c+1)]:null;return x?x.v:null}return(VER==="on"&&typeof BON!=="undefined")?BON[i][c]:BC(i,c)}
 function JHD(i,c){if(VER!=="js"||typeof BJS==="undefined")return null;const x=BJS[i+":"+(c+1)];return(x&&x.h)?x.h:null}
 function hk(i,c,k){return(VER==="on"?"o":VER==="js"?"j":"")+i+":"+c+":"+k}
