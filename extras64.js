@@ -69,7 +69,7 @@ if(!cy)cy=copDate(TODAY()).y;
 var cur=curSun();
 var h=back('kmGrid()','القطمارس')+'<h2>قراءات الآحاد</h2>'+'<div class="note">آحاد السنة القبطية '+AR(cy)+' — قراءات القداس على القطمارس الكاثوليكي حيثما نشرها المصدر الكاثوليكي، وما لم ينشر فيه فمعروض على الجدول الأرثوذكسي. أحد هذا الأسبوع موسوم بإطار ذهبي.</div>';
 if(KAT[KD(cur)]&&copDate(cur).y===cy){var cm0=copDate(cur).m,cidx=Math.round((cur-firstSun(cy,cm0))/7)+1;
-h+='<button class="tile sunt2 suntcur" onclick="window.__sunBack=\'sunList(\'+cy+\')\';sunRd('+cur+')"><b>أحد هذا الأسبوع: '+sunName(cur,cidx,cm0)+'</b><span>'+gdate(cur)+' — اضغط للدخول مباشرة</span></button>'}
+h+='<button class="tile sunt2 suntcur" onclick="window.__sunBack=this.dataset.b;sunRd('+cur+')" data-b="sunList('+cy+')"><b>أحد هذا الأسبوع: '+sunName(cur,cidx,cm0)+'</b><span>'+gdate(cur)+' — اضغط للدخول مباشرة</span></button>'}
 for(var m=0;m<13;m++){
 var cnt=0;for(var n0=firstSun(cy,m);copDate(n0).m===m;n0+=7){if(KAT[KD(n0)])cnt++}
 if(!cnt)continue;
@@ -94,7 +94,7 @@ if(!KAT[KD(n)])continue;
 var o=match(n);
 var mk=o?"كاثوليكي":"غير منشور في المصدر الكاثوليكي — معروض على الجدول الأرثوذكسي";
 var c=(n===cur)?" suntcur":"";
-h+='<button class="tile sunt2'+c+'" onclick="window.__sunBack=\'sunMonth(\'+cy+\',\'+m+\')\';sunRd('+n+')"><b>'+sunName(n,idx,m)+'</b><span>'+gdate(n)+' — '+mk+'</span></button>'}
+h+='<button class="tile sunt2'+c+'" onclick="window.__sunBack=this.dataset.b;sunRd('+n+')" data-b="sunMonth('+cy+','+m+')"><b>'+sunName(n,idx,m)+'</b><span>'+gdate(n)+' — '+mk+'</span></button>'}
 el(h,"sunm");
 setTimeout(function(){try{var c=document.querySelector(".suntcur");if(c)c.scrollIntoView({block:"center"})}catch(e){}},50)};
 window.sunSpecial=function(cy){
@@ -110,7 +110,7 @@ else if(o.k==="pente")off=49;
 if(off===null)return;
 var n=E+off;if(!KAT[KD(n)])return;
 var c=(n===cur)?" suntcur":"";
-h+='<button class="tile sunt2'+c+'" onclick="window.__sunBack=\'sunSpecial(\'+cy+\')\';sunRd('+n+')"><b>'+o.n+'</b><span>'+DAYN[dowOf(n)]+' '+copTxt(n)+' — '+gdate(n)+' — كاثوليكي</span></button>'});
+h+='<button class="tile sunt2'+c+'" onclick="window.__sunBack=this.dataset.b;sunRd('+n+')" data-b="sunSpecial('+cy+')"><b>'+o.n+'</b><span>'+DAYN[dowOf(n)]+' '+copTxt(n)+' — '+gdate(n)+' — كاثوليكي</span></button>'});
 el(h,"suns");
 setTimeout(function(){try{var c=document.querySelector(".suntcur");if(c)c.scrollIntoView({block:"center"})}catch(e){}},50)};
 try{var st=document.createElement("style");st.textContent=".suntcur{outline:2.5px solid #c9a227;outline-offset:-2px}";document.head.appendChild(st)}catch(e){}
