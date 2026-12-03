@@ -269,10 +269,9 @@
       var ref = m ? m[1].trim() : '';
       var verse = (m ? body.slice(0, m.index) : body).replace(/^\u00ab/, '').replace(/\u00bb$/, '').trim();
       if (verse) {
-        if (typeof _toast === 'function') _toast('\u062c\u0627\u0631\u064d \u062a\u062d\u0636\u064a\u0631 \u0627\u0644\u0635\u0648\u0631\u0629...');
         var src = normImg(it.image);
-        if (src && typeof _shareBg === 'function') { _shareBg({ src: src }, verse, ref); return; }
-        if (typeof shareArt === 'function') { shareArt(verse, ref, ''); return; }
+        if (typeof _shareBg === 'function') { _shareBg(src ? { src: src } : { col: ['#3b2a26', '#1d140c'] }, verse, ref); return; }
+        if (typeof shareArt === 'function') { shareArt(verse, ref, src || ''); return; }
       }
     } catch (e) {}
     plain();
@@ -286,6 +285,7 @@
     css();
     if (document.getElementById('nt-ov')) return true;
     var items = (list || []).slice().sort(function (a, b) { return (b.id || 0) - (a.id || 0); });
+    try { items.forEach(function (x) { var s0 = normImg(x.image); if (s0 && typeof _img === 'function') _img(s0); }); } catch (e) {}
     if (ex && typeof ex === 'object' && (ex.t || ex.b)) {
       var found = null;
       for (var k = 0; k < items.length; k++) {

@@ -117,13 +117,21 @@ function _natOrPrev(sm,u,r){
   else t="status: "+String(st).slice(0,160);
   t+=" | img: "+(sm?String(sm.length)+"b":"empty")+" | png: "+(u?String(u.length)+"b":"empty");
  }catch(e){t="note error"}return t}
- function prev(st){try{showImg(u,function(){try{if(window.Native&&Native.shareImage){Native.shareImage(sm,r);return true}}catch(e){_toast("تعذر فتح المشاركة، احفظ الصورة")}return false},note(st))}catch(e){_toast("تعذر تحضير الصورة")}}
+ function prev(st){try{
+  if(window.Native&&Native.saveImage){
+   var r2="";
+   try{r2=String(Native.saveImage(sm))}catch(e){r2="err:"+((e&&e.message)?e.message:e)}
+   if(r2==="ok"){_toast("الصورة اتحفظت في التنزيلات - شاركها من الاستوديو");return}
+   _toast(note(st)+" | save:"+r2);return
+  }
+ }catch(e){}
+ _toast(note(st))}
  try{
   if(sm&&window.Native&&Native.shareImage){
    var st=null;
    try{st=Native.shareImage(sm,r)}catch(e){st="err:"+((e&&e.message)?e.message:e)}
    if(st===null||st===undefined||st==="ok"){
-    setTimeout(function(){try{if(document.visibilityState!=="hidden"&&!document.getElementById("imgov"))prev(st)}catch(e){}},2400);
+    setTimeout(function(){try{if(document.visibilityState!=="hidden"&&!document.getElementById("imgov"))_toast("لم تفتح نافذة المشاركة")}catch(e){}},6000);
     return
    }
    prev(st);return
@@ -184,10 +192,10 @@ function _shareBg(g,t,r){const q=(t.charAt(0)==="«"&&t.slice(-1)==="»")?t:"«"
  if(g.col){try{_shareCv(_drawColor(g.col,q,r),t,r);return}catch(e){}}
  var im=_img(g.src);
  function ok(){try{var cv=_drawArt(im,q,r);var u=cv.toDataURL("image/png");if(!u||u.length<2000)return false;_shareCv(cv,t,r);return true}catch(e){return false}}
+ function no(){_toast("صورة الإشعار مش متاحة للمشاركة")}
  if(_ready(im)){if(ok())return}
- _toast("جارٍ تحضير الصورة...");
- function fall(){_toast("صورة الإشعار مش متاحة — اختار خلفية");try{shareArt(t,r,"")}catch(e){_toast("تعذر تحضير الصورة")}}
- im.onload=function(){if(!ok())fall()};im.onerror=fall;if(!im.src)im.src=g.src}
+ if(im.complete&&!im.naturalWidth){no();return}
+ im.onload=function(){if(!ok())no()};im.onerror=no;if(!im.src)im.src=g.src}
 function shBg(t,r,defSrc){var o0=document.getElementById("shbgo");if(o0)o0.remove();
  var L=_bgList(defSrc);
  var o=document.createElement("div");o.id="shbgo";
