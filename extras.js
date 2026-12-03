@@ -113,12 +113,13 @@ function _natOrPrev(sm,u,r){
  function prev(){try{showImg(u,function(){try{if(window.Native&&Native.shareImage){Native.shareImage(sm,r);return true}}catch(e){_toast("تعذر فتح المشاركة، احفظ الصورة")}return false})}catch(e){_toast("تعذر تحضير الصورة")}}
  try{
   if(sm&&window.Native&&Native.shareImage){
-   var ok=true;
-   try{Native.shareImage(sm,r)}catch(e){ok=false}
-   if(ok){
+   var st=null;
+   try{st=Native.shareImage(sm,r)}catch(e){st="err"}
+   if(st===null||st===undefined||st==="ok"){
     setTimeout(function(){try{if(document.visibilityState!=="hidden"&&!document.getElementById("imgov"))prev()}catch(e){}},2400);
     return
    }
+   prev();return
   }
  }catch(e){}
  prev()}
