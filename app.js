@@ -62,7 +62,7 @@ const tkOn=()=>TK&&typeof BTK!=="undefined";
 function tkt(cb){const want=!tkOn();const done=()=>{TK=want;try{localStorage.setItem("tk",TK?"1":"0")}catch(e){}eval(cb)};
 if(!want||typeof BTK!=="undefined"){done();return}
 lds("bible_tk",5,cb,"جارٍ تحميل النص المشكول (حوالي ٧ ميجابايت، مرة واحدة)...",()=>{window.BTK=[].concat(...window.BTKP);done()})}
-const BJV=18;
+const BJV=19;
 /* اليسوعية: السماع بصوت الجهاز (بلا ملفات ولا خطط مدفوعة) — يقرأ نص اليسوعية نفسه كما هو مع تشكيله */
 function jsTxt(i,c){const x=(typeof BJS!=="undefined")?BJS[i+":"+(c+1)]:null;if(!x)return [];return x.v.map(t=>t.replace(/\n/g," ").trim())}
 var AUDON=false;/* مفتاح صوت الكتاب المقدس: false = مفيش صوت خالص في قسم الكتاب. خليها true يرجّع الشريطين */try{window.AUDON=AUDON}catch(e){}
