@@ -67,7 +67,7 @@ if(window.Native&&Native.shareImage){Native.shareImage(url.split(",")[1],r);retu
 cv.toBlob(async b=>{const f=new File([b],"verse.png",{type:"image/png"});
 try{if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f]});return}}catch(e){if(e&&e.name==="AbortError")return}
 showImg(url)},"image/png")}
-function showImg(u,sh){const o=document.createElement("div");o.id="imgov";o.style.cssText="position:fixed;inset:0;background:rgba(0,0,0,.85);z-index:99;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:16px";
+function showImg(u,sh){const o=document.createElement("div");o.id="imgov";o.style.cssText="position:fixed;inset:0;background:rgba(0,0,0,.85);z-index:999999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:16px";
 o.innerHTML=`<img src="${u}" style="max-width:100%;max-height:72vh;border-radius:10px">${sh?'<button class="tkb" id="imsh">مشاركة</button>':''}<a download="verse.png" href="${u}" class="tkb" style="text-decoration:none">حفظ الصورة</a><button class="tkb" onclick="document.getElementById('imgov').remove()">إغلاق</button>`;document.body.appendChild(o);if(sh){const sb=o.querySelector("#imsh");if(sb)sb.onclick=function(){try{sh()}catch(e){}}}return o}
 
 /* ---------- prayer journal (private) ---------- */
@@ -107,7 +107,7 @@ const _AC={};
 function _img(src){var c=_AC[src];if(!c){c=new Image();try{var a=document.createElement("a");a.href=src;var same=(a.origin===location.origin)||String(src).indexOf("data:")===0||String(src).indexOf("blob:")===0;if(!same)c.crossOrigin="anonymous"}catch(e){try{c.crossOrigin="anonymous"}catch(e2){}}_AC[src]=c;c.src=src}return c}
 function _ready(im){try{return !!(im&&im.complete&&im.naturalWidth>0)}catch(e){return false}}
 try{SHARTS.forEach(function(s){_img(s)})}catch(e){}
-function _toast(m){try{var d=document.createElement("div");d.textContent=m;d.style.cssText="position:fixed;left:50%;bottom:96px;transform:translateX(-50%);z-index:120;background:#3b2a26;color:#fff;padding:10px 16px;border-radius:999px;font-size:14px;direction:rtl;max-width:86%;text-align:center";document.body.appendChild(d);setTimeout(function(){try{d.remove()}catch(e){}},2200)}catch(e){}}
+function _toast(m){try{var d=document.createElement("div");d.textContent=m;d.style.cssText="position:fixed;left:50%;bottom:96px;transform:translateX(-50%);z-index:999999;background:#3b2a26;color:#fff;padding:10px 16px;border-radius:999px;font-size:14px;direction:rtl;max-width:86%;text-align:center";document.body.appendChild(d);setTimeout(function(){try{d.remove()}catch(e){}},2200)}catch(e){}}
 function _smallB64(cv){try{var w=720,h=Math.round(cv.height*w/cv.width);var c=document.createElement("canvas");c.width=w;c.height=h;var x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,w,h);x.drawImage(cv,0,0,w,h);return c.toDataURL("image/jpeg",0.92).split(",")[1]}catch(e){return ""}}
 function _natOrPrev(sm,u,r){
  function prev(){try{showImg(u,function(){try{if(window.Native&&Native.shareImage){Native.shareImage(sm,r);return true}}catch(e){_toast("تعذر فتح المشاركة، احفظ الصورة")}return false})}catch(e){_toast("تعذر تحضير الصورة")}}
@@ -184,7 +184,7 @@ function _shareBg(g,t,r){const q=(t.charAt(0)==="«"&&t.slice(-1)==="»")?t:"«"
 function shBg(t,r,defSrc){var o0=document.getElementById("shbgo");if(o0)o0.remove();
  var L=_bgList(defSrc);
  var o=document.createElement("div");o.id="shbgo";
- o.style.cssText="position:fixed;inset:0;z-index:100;background:rgba(0,0,0,.72);display:flex;align-items:flex-end;justify-content:center;direction:rtl";
+ o.style.cssText="position:fixed;inset:0;z-index:999999;background:rgba(0,0,0,.72);display:flex;align-items:flex-end;justify-content:center;direction:rtl";
  var b=document.createElement("div");
  b.style.cssText="background:var(--bg,#fff);color:var(--ink,#222);width:100%;max-width:560px;border-radius:18px 18px 0 0;padding:14px 14px 16px;max-height:82vh;overflow:auto";
  var arts=[],cols=[];
