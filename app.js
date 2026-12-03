@@ -65,7 +65,7 @@ lds("bible_tk",5,cb,"جارٍ تحميل النص المشكول (حوالي ٧ 
 const BJV=14;
 /* اليسوعية: السماع بصوت الجهاز (بلا ملفات ولا خطط مدفوعة) — يقرأ نص اليسوعية نفسه كما هو مع تشكيله */
 function jsTxt(i,c){const x=(typeof BJS!=="undefined")?BJS[i+":"+(c+1)]:null;if(!x)return [];return x.v.map(t=>t.replace(/\n/g," ").trim())}
-const JSAUD={1:1,2:1,4:1};
+const JSAUD={1:1,2:1,4:1,5:1};
 function jsAudBar(i,c){try{const n=(window.JSAUD||JSAUD)[c+1];if(n){return '<button onclick="jsPlay(1,'+c+')">صوت ١ (رجل)</button><button onclick="jsPlay(2,'+c+')">صوت ٢ (امرأة)</button><audio id="jsa" controls preload="none" style="width:100%;margin:4px 0"></audio>'}}catch(e){}
 return '<button onclick="jsSpeak('+i+','+c+')">🔊 اسمع الإصحاح</button><button onclick="speechSynthesis.cancel()">إيقاف</button>'}
 function jsPlay(v,c){const a=document.getElementById('jsa');if(!a)return;const f='audio/bible/js/'+(v===1?'m':'f')+'/mat_'+String(c+1).padStart(2,'0')+'.mp3';if(a.dataset.src===f){a.paused?a.play():a.pause();return}a.dataset.src=f;a.src=f;try{a.play().catch(()=>{})}catch(e){}}
