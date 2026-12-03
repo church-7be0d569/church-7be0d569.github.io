@@ -26,8 +26,7 @@
     { t: 'القديس اليوم', g: '✨', c: '#8a6a2c', go: function () { return tap('القديس'); } },
     { t: 'تواصل', g: '💬', c: '#2f6f6a', go: function () { return tap('تواصل'); } },
     { t: 'إحصائيات الكنيسة', g: '📊', c: '#4a4a52', go: function () {
-        var k = prompt('مفتاح الإحصائيات');
-        if (k) location.href = 'https://church-push.parish-7be0d569.workers.dev/stats?t=' + encodeURIComponent(k);
+        location.href = 'https://church-push.parish-7be0d569.workers.dev/panel';
       } }
   ];
 

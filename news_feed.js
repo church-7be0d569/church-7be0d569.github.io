@@ -50,7 +50,11 @@
       x = list[i] || {};
       t = String(x.t || '').trim();
       if (!t) continue;
-      items.push({ t: esc(t), d: esc(x.d || ''), b: esc(x.b || ''), img: img(x.img), nid: Number(x.id) || 0, pub: 1 });
+      var ims = [];
+      if (x.imgs && x.imgs.length) { for (var k = 0; k < x.imgs.length && ims.length < 10; k++) { var u = img(x.imgs[k]); if (u) ims.push(u); } }
+      var cover = img(x.img) || ims[0] || '';
+      if (!ims.length && cover) ims = [cover];
+      items.push({ t: esc(t), d: esc(x.d || ''), b: esc(x.b || ''), img: cover, imgs: ims, nid: Number(x.id) || 0, pub: 1 });
     }
     for (i = NEWS.length - 1; i >= 0; i--) if (NEWS[i] && NEWS[i].pub) NEWS.splice(i, 1);
     if (!items.length) return false;
