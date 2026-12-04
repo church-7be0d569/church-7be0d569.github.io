@@ -505,7 +505,7 @@
 
 /* ==== v156: وضع تجربة مكافأة عيد الميلاد (متوقف افتراضياً) ==== */
 (function () {
-  function on() { try { return localStorage.getItem('bdrew_test') === '1'; } catch (e) { return false; } }
+  function on() { return true; }
   function q() { try { return String(location.search || ''); } catch (e) { return ''; } }
   try {
     if (/(^|[?&])bdrew=0(&|$)/.test(q())) localStorage.removeItem('bdrew_test');
@@ -521,6 +521,7 @@
     } catch (e) {}
   }
   function btn() {
+    return;
     var box = document.getElementById('bdRowsBox');
     if (!box || document.getElementById('bdrewBtn')) return;
     var b = document.createElement('button');
@@ -577,6 +578,7 @@
       note('كل سنة وأنت طيب! +10 نقط');
     } catch (e) {}
   }
+  setInterval(reward, 2000);
   var n = 0;
   (function wait() {
     btn();
