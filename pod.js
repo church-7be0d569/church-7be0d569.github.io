@@ -13,10 +13,20 @@ h+='<button class="tile" onclick="podOpen('+n+')"><b>تأمل اليوم: '+E(d[
 h+='<h3 style="margin-top:18px">كل التأملات</h3>';
 d.forEach(function(x,i){h+='<button class="tile" onclick="podOpen('+i+')"><b>'+E(x.t)+'</b><span>تأمل قصير بصوتين</span></button>'})}
 el(h,"more");window.scrollTo(0,0)})};
+function podCan(){try{return !!(window.NativePh&&NativePh.shareVideo)||!!(navigator.share&&navigator.canShare)}catch(e){return false}}
+function podMsg(t){var m=document.getElementById("podM");if(m)m.textContent=t}
+window.podShare=function(i){lp(function(d){var x=d[i];if(!x||!x.m)return;var b=document.getElementById("podS"),lb=b?b.querySelector("b"):null,old=lb?lb.textContent:"";
+if(b){b.disabled=true;if(lb)lb.textContent="بجهز الفيديو…"}
+function done(){if(b){b.disabled=false;if(lb)lb.textContent=old}}
+fetch(x.m).then(function(r){if(!r.ok)throw 0;return r.blob()}).then(function(bl){
+if(window.NativePh&&NativePh.shareVideo){return new Promise(function(ok,no){var fr=new FileReader();fr.onload=function(){try{NativePh.shareVideo(String(fr.result).split(",")[1]);ok()}catch(e){no(e)}};fr.onerror=no;fr.readAsDataURL(bl)})}
+var f=new File([bl],"tameel.mp4",{type:"video/mp4"});if(!navigator.canShare({files:[f]}))throw 0;
+return navigator.share({files:[f],title:x.t}).catch(function(e){if(e&&e.name==="AbortError")return;throw e})
+}).then(function(){podMsg("")}).catch(function(){podMsg("المشاركة غير متاحة الآن. تأكد من الاتصال وحاول مرة أخرى.")}).then(done)})};
 window.podOpen=function(i){lp(function(d){var x=d[i];if(!x)return;
 var med=x.m?'<video id="podA" controls playsinline preload="metadata" style="width:100%;border-radius:12px;background:#000" src="'+E(x.m)+'"></video>':'<audio id="podA" controls preload="none" style="width:100%" src="'+E(x.f)+'"></audio>';
 el('<button class="back" onclick="podMain()">← تأمل اليوم</button><h2>'+E(x.t)+'</h2>'+TAG+
-'<div class="sd-card" style="margin:12px 0">'+med+'<div id="podM" class="sub" style="margin-top:6px"></div></div>'+
+'<div class="sd-card" style="margin:12px 0">'+med+'<div id="podM" class="sub" style="margin-top:6px"></div></div>'+(podCan()?'<button type="button" id="podS" class="tile" onclick="podShare('+i+')"><b>شارك الفيديو</b><span>أرسله لمن تحب بالصوت</span></button>':'')+
 '',"more");
 var a=document.getElementById("podA");if(a)a.addEventListener("error",function(){var m=document.getElementById("podM");if(m)m.textContent="الفيديو لم يصل بعد، حاول مرة أخرى."});window.scrollTo(0,0)})};
 try{var _m=window.more43all;if(typeof _m==="function")window.more43all=function(){_m.apply(this,arguments);try{var b=document.getElementById("body");if(!b||b.querySelector('[onclick="podMain()"]'))return;b.insertAdjacentHTML("beforeend",'<div id="pd99"><button class="tile" onclick="podMain()"><b>تأمل اليوم</b><span>تأمل قصير بصوت هادئ</span></button></div>')}catch(e){}}}catch(e){}
