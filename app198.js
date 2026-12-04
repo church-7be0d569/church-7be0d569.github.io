@@ -1,0 +1,372 @@
+/* عدّاد الأجهزة: معرّف عشوائي لكل جهاز + نوع الجهاز والنظام، يُرسل عند فتح التطبيق */
+(function(){try{
+var k='dev_id_v1';var id='';try{id=localStorage.getItem(k)||''}catch(e){}
+if(!/^[0-9a-f-]{20,64}$/i.test(id)){if(window.crypto&&crypto.randomUUID){id=crypto.randomUUID()}else{var h='';for(var i=0;i<24;i++){h+='0123456789abcdef'[Math.floor(Math.random()*16)]}id=h+Date.now().toString(16)}
+try{localStorage.setItem(k,id)}catch(e){}}
+var info={id:id};
+var ua=navigator.userAgent||'';
+info.os=/iPhone|iPad/.test(ua)?'iOS':(/Android/.test(ua)?'Android':(/Windows/.test(ua)?'Windows':(/Mac OS/.test(ua)?'macOS':(/Linux/.test(ua)?'Linux':''))));
+info.br=window.NativePh?'new':(window.Native?'old':'web');
+try{var m=ua.match(/Android[^;)]*;\s*([^;)]+?)(?:\s+Build)?[;)]/);if(m&&m[1]&&!/^(wv|ar_|ar-)/i.test(m[1]))info.model=m[1].trim()}catch(e){}
+try{info.phone=localStorage.getItem('sg_acct_v1')||localStorage.getItem('sg_acct_v1')||''}catch(e){}
+var send=function(){
+try{if(navigator.userAgentData&&navigator.userAgentData.getHighEntropyValues){navigator.userAgentData.getHighEntropyValues(['model','platform','platformVersion']).then(function(h){if(h){if(h.platform)info.os=h.platform;if(h.model)info.model=h.model;if(h.platformVersion)info.osv=h.platformVersion}go()}).catch(go);return}}catch(e){}
+go()};
+var go=function(){try{
+// مزامنة وقت آية اليوم مع المنبه المحلي في الـ APK: كل فتحة مع نت، نقرأ الوقت من السيرفر ونجدوله محليًا
+try{var NB=window.Native;if(NB&&typeof NB.token==='function'){var tk=NB.token();if(typeof tk==='string'&&/^[A-Za-z0-9_:.\-]{100,400}$/.test(tk))info.ft=tk;else delete info.ft}}catch(e){}
+try{var av=0;if(window.NativePh){if(typeof NativePh.version==='function')av=parseInt(NativePh.version(),10)||0;else if(typeof NativePh.getVersion==='function')av=parseInt(NativePh.getVersion(),10)||0}if(!av&&window.Native&&typeof Native.version==='function')av=parseInt(Native.version(),10)||0;if(av>0&&av<100000)info.v=av;else delete info.v}catch(e){}
+try{info.lv='L126'}catch(e){}
+try{var pv=localStorage.getItem('wq_pts');if(pv!==null&&/^-?\d{1,6}$/.test(pv))info.pts=parseInt(pv,10);else delete info.pts}catch(e){}
+var dn=[];try{dn=JSON.parse(localStorage.getItem('wq_adj_done')||'[]');if(!Array.isArray(dn))dn=[]}catch(e){}
+if(dn.length)info.applied=dn.slice(-20);else delete info.applied;
+try{var qs=JSON.parse(localStorage.getItem('qst_v1')||'null');if(qs&&typeof qs==='object'&&/^\d{1,6}$/.test(String(+qs.a||0))){info.qs={p:+qs.p||0,a:+qs.a||0,ok:+qs.ok||0,bad:+qs.bad||0}}else delete info.qs}catch(e){}
+fetch('https://church-push.parish-7be0d569.workers.dev/dev/ping',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(info),keepalive:true}).then(function(r){return r.json()}).then(function(j){
+if(j&&j.ph){try{if(localStorage.getItem('sg_ph_v1')!==j.ph)localStorage.setItem('sg_ph_v1',j.ph);}catch(e){}}if(j&&j.acct===0&&localStorage.getItem('sg_acct_v1')){try{localStorage.removeItem('sg_acct_v1')}catch(e){}try{if(window.Signup&&Signup.open){Signup.open()}else{location.reload()}}catch(e){}return}if(j&&j.gone===1&&localStorage.getItem('sg_acct_v1')){try{localStorage.removeItem('sg_acct_v1');localStorage.removeItem('sg_prof_v1');localStorage.removeItem('church_birthday_v2');localStorage.removeItem('wq_pts');localStorage.removeItem('wq_adj_done');try{delete info.phone}catch(e){}}catch(e){}try{if(window.Signup&&Signup.open){Signup.open()}else{location.reload()}}catch(e){}return}if(!j||!Array.isArray(j.adj)||!j.adj.length)return;
+var d2=[];try{d2=JSON.parse(localStorage.getItem('wq_adj_done')||'[]');if(!Array.isArray(d2))d2=[]}catch(e){}
+var n=0,ch=0,sv=0;try{n=parseInt(localStorage.getItem('wq_pts')||'0',10)||0}catch(e){}
+j.adj.slice(0,10).forEach(function(x){if(!x||typeof x.id!=='string'||d2.indexOf(x.id)>=0)return;var am=parseInt(x.amount,10)||0;
+if(x.type==='reset')n=0;else if(x.type==='bonus'&&am>=1&&am<=1000)n+=am;else if(x.type==='sub'&&am>=1&&am<=1000)n-=am;else return;
+if(x.srv)sv=1;d2.push(x.id);ch=1});
+if(sv&&typeof j.pt==='number'&&j.pt>=0&&j.pt<1000000)n=j.pt;
+if(ch){window.__ptq_off=1;try{localStorage.setItem('wq_pts',String(n));localStorage.setItem('wq_adj_done',JSON.stringify(d2.slice(-50)))}catch(e){}window.__ptq_off=0;
+try{if(window.v44upd)v44upd()}catch(e){}
+if(!go.__a){go.__a=1;setTimeout(go,1500)}}
+}).catch(function(){})}catch(e){}};
+send();
+}catch(e){}})();
+function schedCards(){return SCHED.map(c=>`<div class="tile mass"><b>${c.t}</b>${c.rows?`<table class="sch">${c.rows.map(r=>`<tr>${r.map(x=>`<td>${x}</td>`).join("")}</tr>`).join("")}</table>`:""}${c.note?`<span class="tag">${c.note}</span>`:""}</div>`).join("")}
+const app=document.getElementById("app");
+let tab="nt",cur="home";
+const $=s=>document.querySelector(s);
+const TABS=[["home","الرئيسية"],["bible","الكتاب المقدس"],["khu","الخولاجي"],["lit","القداس"],["rites","الطقوس"],["kiahk","كيهك"],["hym","ترانيم"],["plan","القراءة اليومية"],["ros","المسبحة"],["way","درب الصليب"],["news","أخبار الكنيسة"],["ag","الأجبية"],["year","السنة والأعياد"]];
+function bar(){return `<nav class="tabs">${TABS.map(t=>`<button class="${cur===t[0]?"on":""}" onclick="go('${t[0]}')">${t[1]}</button>`).join("")}</nav><input id="q" class="q" placeholder="ابحث عن سفر أو صلاة أو طقس" oninput="srch(this.value)"><div id="res"></div>`}
+function go(k){if(k==="kiahk"){location.assign("tasbeha.html?g=k");return}k==="plan"?plan():k==="ros"?ros():k==="way"?way():k==="info"?info():k==="hym"?hyl():k==="home"?home():k==="bible"?books():k==="ag"?agl():k==="news"?nws():lst(k)}
+const _nz=x=>(x||"").replace(/[\u064B-\u0652\u0670\u0640]/g,"").replace(/\s+/g," ").trim();const el=(h,k)=>{const y=window.scrollY,t=_nz((app.querySelector("#body h2")||{}).textContent);if(k)cur=k;app.innerHTML=bar()+`<div id="body">${h}</div>`;const t2=_nz((app.querySelector("#body h2")||{}).textContent);window.scrollTo(0,t&&t===t2?y:0)};
+const back=(a,l)=>`<button class="back" onclick="${a}">← ${l}</button>`;
+function srch(v){v=v.trim();const r=$("#res"),b=$("#body");if(!v){r.innerHTML="";b.style.display="";return}
+let o=[];BIBLE.forEach((x,i)=>{if(NAMES[i].includes(v))o.push(`<button class="tile" onclick="chs(${i})"><b>${NAMES[i]}</b><span>سفر</span></button>`)});
+NEWS.forEach((x,i)=>{if(x.t.includes(v))o.push(`<button class="tile" onclick="nwd(${i})"><b>${x.t}</b><span>أخبار الكنيسة</span></button>`)});
+PL.forEach((x,i)=>{if(x[0].includes(v))o.push(`<button class="tile" onclick="pd(${i})"><b>${x[0]}</b><span>صلوات عامة</span></button>`)});
+for(const k in SEC)SEC[k].items.forEach((n,j)=>{if(n.includes(v)||SEC[k].t.includes(v))o.push(`<button class="tile" onclick="det('${k}',${j})"><b>${n}</b><span>${SEC[k].t}</span></button>`)});
+b.style.display="none";r.innerHTML=o.length?o.slice(0,30).join(""):'<p class="sub">لا توجد نتائج</p>'}
+function home(){el(`${vodCard()}${schedCards()}<button class="tile" onclick="books()"><b>الكتاب المقدس</b><span>٦٦ سفرًا، ترجمة فان دايك</span><span class="tag">نص حقيقي كامل</span></button>
+<button class="tile" onclick="pr()"><b>صلوات عامة</b><span>تسابيح، مزامير، تطويبات، ونصوص من الرسائل</span><span class="tag">من نص فان دايك · يراجع مع كاهن الرعية قبل النشر</span></button>`+`<button class="tile" onclick="nws()"><b>أخبار الكنيسة</b><span>إعلانات ومواعيد الكنيسة</span><span class="tag">أخبار تجريبية</span></button>`+`<button class="tile" onclick="agl()"><b>الأجبية</b><span>مزامير وإنجيل كل ساعة، من فان دايك</span><span class="tag">مخطط مجمّع · يراجع مع كاهن الرعية</span></button>`+Object.keys(SEC).map(k=>`<button class="tile" onclick="lst('${k}')"><b>${SEC[k].t}</b><span>${SEC[k].d}</span><span class="tag">نص تجريبي</span></button>`).join(""),"home")}
+let TK=false,VER="vd";try{TK=localStorage.getItem("tk")==="1";VER=localStorage.getItem("ver")==="vd"?"vd":localStorage.getItem("ver")==="on"?"on":"js"}catch(e){}
+function BC(i,c){try{if(TK&&typeof BTK!=="undefined"&&BTK[i]&&BTK[i][c])return BTK[i][c]}catch(e){}try{return(BIBLE[i]&&BIBLE[i].ch[c])||[]}catch(e){return[]}}
+function BR(i,c){if(VER==="js"){const x=(typeof BJS!=="undefined")?BJS[i+":"+(c+1)]:null;return x?x.v:null}return(VER==="on"&&typeof BON!=="undefined")?BON[i][c]:BC(i,c)}
+function JHD(i,c){if(VER!=="js"||typeof BJS==="undefined")return null;const x=BJS[i+":"+(c+1)];return(x&&x.h)?x.h:null}
+function hk(i,c,k){return(VER==="on"?"o":VER==="js"?"j":"")+i+":"+c+":"+k}
+const CRED="النسخة المفتوحة الجديدة (Biblica Open New Arabic Version) © ١٩٨٨ ١٩٩٧ ٢٠١٢ Biblica, Inc. مرخصة بترخيص CC BY-SA 4.0. <bdi dir=\"ltr\">The original work by Biblica, Inc. is available for free at www.biblica.com and open.bible</bdi>. يجوز النسخ والمشاركة مع ذكر المصدر، وأي نسخة معدلة تشارك بنفس الترخيص.";
+function vb(cb){const q=cb.replace(/'/g,"\\'");return `<div class="seg"><button class="${VER==="js"?"on":""}" onclick="vsw('js','${q}')">اليسوعية</button><button class="${VER==="vd"?"on":""}" onclick="vsw('vd','${q}')">فان دايك</button><button class="${VER==="on"?"on":""}" onclick="vsw('on','${q}')">الترجمة المفتوحة الجديدة</button></div>`+(VER==="vd"?`<button class="tkb ${tkOn()?"on":""}" onclick="tkt('${q}')">التشكيل: ${tkOn()?"مفعّل":"غير مفعّل"}</button><p class="sub tkn">${tkOn()?"نص فان دايك المشكول من eBible.org (ملك عام)":"اضغط لتفعيل النص المشكول (فان دايك، eBible.org، ملك عام)"}</p>`:VER==="js"?`<p class="sub tkn">الترجمة اليسوعية كاملة: العهد القديم بالأسفار القانونية الثانية، والعهد الجديد.</p>`:`<p class="sub tkn">${CRED}</p>`)}
+function lds(pre,N,cb,msg,ok,fail){const m=document.createElement("div");m.className="note";m.style.cssText="position:fixed;bottom:14px;left:12px;right:12px;z-index:50;box-shadow:0 2px 10px #0003";m.textContent=msg;document.getElementById("app").prepend(m);let k=0;const ld=()=>{if(k===N){ok();return}const sc=document.createElement("script");sc.src=pre+k+".js?v=8";k++;sc.onload=ld;sc.onerror=()=>{m.textContent="تعذر التحميل. تأكد من الاتصال بالإنترنت وحاول مرة أخرى."};document.head.appendChild(sc)};ld()}
+const tkOn=()=>TK&&typeof BTK!=="undefined";
+function tkt(cb){const want=!tkOn();const done=()=>{TK=want;try{localStorage.setItem("tk",TK?"1":"0")}catch(e){}eval(cb)};
+if(!want||typeof BTK!=="undefined"){done();return}
+lds("bible_tk",5,cb,"جارٍ تحميل النص المشكول (حوالي ٧ ميجابايت، مرة واحدة)...",()=>{window.BTK=[].concat(...window.BTKP);done()})}
+const BJV=53;
+/* اليسوعية: السماع بصوت الجهاز (بلا ملفات ولا خطط مدفوعة) — يقرأ نص اليسوعية نفسه كما هو مع تشكيله */
+function jsTxt(i,c){const x=(typeof BJS!=="undefined")?BJS[i+":"+(c+1)]:null;if(!x)return [];return x.v.map(t=>t.replace(/\n/g," ").trim())}
+var AUDON=true;/* مفتاح صوت الكتاب المقدس: false = مفيش صوت خالص في قسم الكتاب. خليها true يرجّع الشريطين */try{window.AUDON=AUDON}catch(e){}
+const JSAUD={1:1,2:1,3:1,4:1,5:1,6:1,7:1,8:1,9:1,10:1,11:1,12:1,13:1,14:1,15:1,16:1,17:1,18:1,19:1,20:1,21:1,22:1,23:1,24:1,25:1,26:1,27:1,28:1};
+function jsRateGet(){try{const r=parseFloat(localStorage.getItem("jsrate2"));return r>0?r:1}catch(e){return 1}}
+function jsRate(r){try{localStorage.setItem("jsrate2",r)}catch(e){}
+const a=document.getElementById("jsa");if(a)a.playbackRate=r;
+document.querySelectorAll("[data-jr]").forEach(b=>{b.classList.toggle("on",parseFloat(b.dataset.jr)===r)})}
+function jsRateBtns(){const r=jsRateGet();return '<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:0;direction:rtl">'+[[0.5,"٠٫٥×"],[0.75,"٠٫٧٥×"],[1,"١×"],[1.25,"١٫٢٥×"],[1.5,"١٫٥×"],[2,"٢×"]].map(x=>'<button data-jr="'+x[0]+'" class="'+(r===x[0]?"on":"")+'" style="padding:4px 0;font-size:12.5px;min-width:0;width:100%" onclick="jsRate('+x[0]+')">'+x[1]+'</button>').join("")+'</div>'}
+function jsAudBar(i,c,noAud){try{if(i!==39)return '';const n=(window.JSAUD||JSAUD)[c+1];if(n){return '<div style="display:flex;flex-direction:column;gap:6px;width:100%;flex:1 1 100%;direction:rtl"><button style="width:100%;white-space:nowrap" onclick="jsPlay(1,'+c+')">🔊 اسمع الإصحاح (صوت رجل)</button>'+(noAud?'':'<audio id="jsa" controls preload="none" style="width:100%;margin:0"></audio>'+jsRateBtns())+'</div>'}}catch(e){}
+return ''}
+function jsPlay(v,c){const a=document.getElementById('jsa');if(!a)return;const f='audio/bible/js/'+(v===1?'m':'f')+'/mat_'+String(c+1).padStart(2,'0')+'.mp3';if(a.dataset.src===f){a.paused?a.play():a.pause();return}a.dataset.src=f;a.src=f;a.playbackRate=jsRateGet();a.onloadedmetadata=function(){this.playbackRate=jsRateGet()};try{a.play().catch(()=>{})}catch(e){}}
+function jsSpeak(i,c){try{const parts=jsTxt(i,c);if(!parts.length)return;
+if(!("speechSynthesis"in window)){note("الصوت غير متاح على هذا المتصفح.");return}
+const vs=speechSynthesis.getVoices();if(vs.length&&!vs.some(v=>/^ar/i.test(v.lang||""))){note("الصوت العربي غير مثبت على هذا الجهاز. ثبّته من إعدادات الهاتف ثم جرّب.");return}
+speechSynthesis.cancel();const chunks=[];let buf="";parts.forEach(p=>{if(buf&&(buf+" "+p).length>220){chunks.push(buf);buf=p}else buf=buf?buf+" "+p:p});if(buf)chunks.push(buf);
+chunks.forEach(ch=>{const u=new SpeechSynthesisUtterance(ch);u.lang="ar";u.rate=0.85;u.pitch=1;speechSynthesis.speak(u)})}catch(e){note("تعذر تشغيل الصوت.")}}/*نسخة ملف نص اليسوعية: تُزاد مع كل إصحاح جديد*/
+function ldJs(cb,quiet){if(typeof BJS!=="undefined"){cb();return}
+if(quiet){const sc=document.createElement("script");sc.src="bible_js0.js?v="+BJV;sc.onload=()=>{window.BJS=window.BJS||{};cb()};sc.onerror=()=>{};document.head.appendChild(sc);return}
+const m=document.createElement("div");m.className="note";m.style.cssText="position:fixed;bottom:14px;left:12px;right:12px;z-index:50;box-shadow:0 2px 10px #0003";m.textContent="جارٍ تحميل النص اليسوعي...";document.getElementById("app").prepend(m);const sc=document.createElement("script");sc.src="bible_js0.js?v="+BJV;sc.onload=()=>{m.remove();window.BJS=window.BJS||{};cb()};sc.onerror=()=>{m.textContent="تعذر التحميل. تأكد من الاتصال بالإنترنت وحاول مرة أخرى."};document.head.appendChild(sc)}
+function vsw(v,cb){const done=()=>{VER=v;try{localStorage.setItem("ver",v)}catch(e){}eval(cb)};
+if(v==="js"){ldJs(done);return}
+if(v==="vd"||typeof BON!=="undefined"){done();return}
+lds("bible_on",6,cb,"جارٍ تحميل الترجمة المفتوحة الجديدة (حوالي ٨ ميجابايت، مرة واحدة)...",()=>{window.BON=[].concat(...window.BONP);done()})}
+const JEX=["طوبيا","يهوديت","الحكمة","يشوع بن سيراخ","باروك","المكابيين الأول","المكابيين الثاني"];
+const JCH={26:14,28:4,38:3,66:14,67:16,68:19,69:51,70:6,71:16,72:15};
+const JORD={ot:[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,66,67,16,71,72,17,18,19,20,21,68,69,22,23,24,70,25,26,27,28,29,30,31,32,33,34,35,36,37,38],nt:[39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65]};
+function jxn(){try{if(NAMES.length===66)JEX.forEach(n=>NAMES.push(n))}catch(e){}}
+function NCH(i){return(VER==="js"&&JCH[i])?JCH[i]:(BIBLE[i]?BIBLE[i].ch.length:0)}
+function books(t){if(t)tab=t;const ot=tab==="ot";jxn();
+const b=JORD[ot?"ot":"nt"].map(i=>`<button onclick="chs(${i})">${NAMES[i]}</button>`).join("");
+el(`<div class="seg"><button class="${!ot?"on":""}" onclick="books('nt')">العهد الجديد</button><button class="${ot?"on":""}" onclick="books('ot')">العهد القديم</button></div>${vb("books()")}<div class="grid">${b}</div>`,"bible")}
+function chs(i){jxn();if(i>=66&&VER!=="js"){vsw("js","chs("+i+")");return}el(`${back("books()","الكتاب المقدس")}<h2>${NAMES[i]}</h2><p class="sub">اختر الإصحاح</p>${vb(`chs(${i})`)}<div class="grid ch">${Array.from({length:NCH(i)},(_,c)=>`<button onclick="rd(${i},${c})">${c+1}</button>`).join("")}</div>`,"bible")}
+const COL={y:["#fff0a8","أصفر"],g:["#cdebcf","أخضر"],b:["#cfe3f7","أزرق"],p:["#f8d3dc","وردي"],o:["#ffdcb8","برتقالي"],v:["#e3d6f5","بنفسجي"],t:["#c6ece8","تركوازي"],r:["#f7c6c0","أحمر فاتح"],e:["#e0e0e0","رمادي"],l:["#e6f0b5","ليموني"]};
+function HL(){try{return JSON.parse(localStorage.getItem("hl1")||"{}")}catch(e){return {}}}
+function setHL(k,c){const h=HL();c?h[k]=c:delete h[k];try{localStorage.setItem("hl1",JSON.stringify(h))}catch(e){window.__hl=h}}
+let sel=null;
+function rd(i,c){jxn();if(VER!=="js"&&(i>=66||c>=BIBLE[i].ch.length)){if(i>=66)vsw("js","rd("+i+","+c+")");else chs(i);return}const v=BR(i,c),h=HL();sel=null;
+if(!v){el(`${back(`chs(${i})`,"سفر "+NAMES[i])}<h2>${NAMES[i]} <span class="cn">${c+1}</span></h2>${vb(`rd(${i},${c})`)}<div class="note">هذا الإصحاح لم يُضف بعد في الترجمة اليسوعية. الإصحاحات تُضاف واحدة واحدة، والنص لا يُستبدل بترجمة أخرى.</div><div class="nav"><button onclick="vsw('vd','rd(${i},${c})')">اقرأه بفان دايك</button></div>`,"bible");return}
+const jx=(VER==="js"&&typeof BJS!=="undefined")?BJS[i+":"+(c+1)]:null;const jh=JHD(i,c);const jcls=VER==="js"?"txt ntk":"txt";const jt=t=>VER==="js"?t.replace(/\n/g,"<br>"):t;
+el(`${back(`chs(${i})`,"سفر "+NAMES[i])}<h2>${NAMES[i]} <span class="cn">${c+1}</span></h2><p class="sub">اضغط على آية لتلوينها</p>${vb(`rd(${i},${c})`)}${(VER==="js"&&AUDON)?`<div class="nav" id="jsaw">${jsAudBar(i,c)}</div>`:""}<div class="${jcls}">${v.map((t,k)=>{const key=hk(i,c,k),col=h[key];return ((jh&&jh[k])?(Array.isArray(jh[k])?jh[k]:[jh[k]]).map(x=>`<h3 class="gh">${x}</h3>`).join(""):"")+(t?`<p class="v" id="v${k}" style="${col?"background:"+COL[col][0]:""}" onclick="pick(${i},${c},${k})"><span class="vn">${(jx&&jx.n)?jx.n[k]:k+1}</span>${jt(t)}</p><div class="pal" id="p${k}" hidden></div>`:"")}).join("")}${(jx&&jx.p)?`<p class="sub">الآيات ${jx.p} لم تُضف بعد في هذه الترجمة.</p>`:""}</div>${(VER==="js"&&AUDON)?`<div class="nav" id="jsab">${jsAudBar(i,c,1)}</div>`:""}
+<div class="nav"><button ${c===0?"disabled":""} onclick="rd(${i},${c-1})">الإصحاح السابق</button><button ${c===NCH(i)-1?"disabled":""} onclick="rd(${i},${c+1})">الإصحاح التالي</button></div>`,"bible")}
+function pick(i,c,k){document.querySelectorAll(".pal").forEach(p=>{p.hidden=true;p.innerHTML=""});if(sel===k){sel=null;return}sel=k;const p=$("#p"+k);
+p.innerHTML=Object.keys(COL).map(x=>`<button style="background:${COL[x][0]}" onclick="paint(${i},${c},${k},'${x}')">${COL[x][1]}</button>`).join("")+`<button onclick="paint(${i},${c},${k},'')">إزالة التلوين</button>`;p.hidden=false}
+function paint(i,c,k,x){setHL(hk(i,c,k),x);const v=$("#v"+k);v.style.background=x?COL[x][0]:"";$("#p"+k).hidden=true;$("#p"+k).innerHTML="";sel=null}
+function vs(b,c,a,z){return BC(b,c-1).slice(a-1,z).map((t,k)=>`<p><span class="vn">${a+k}</span>${t}</p>`).join("")}
+const PG=[
+["تسابيح الكتاب المقدس",[["تسبحة العذراء مريم (النفخة)",41,1,46,55],["تسبحة زكريا",41,1,68,79],["تسبحة سمعان الشيخ",41,2,29,32],["المجد لله في الأعالي",41,2,14,14],["تحية الملاك لمريم",41,1,28,28],["تطويب إليصابات",41,1,42,45],["الصلاة الربية",39,6,9,13],["التطويبات",39,5,3,12],["تسبحة التجسد (فيلبي ٢)",49,2,5,11],["المسيح صورة الله (كولوسي ١)",50,1,15,20],["تسبحة القديسين (رؤيا ٥)",65,5,9,13],["قدوس قدوس قدوس (إشعياء ٦)",22,6,1,4]]],
+["مزامير الصباح",[["مزمور ٥",18,5,1,12],["مزمور ٣٠",18,30,1,12],["مزمور ٦٣",18,63,1,11],["مزمور ٩٠",18,90,1,17],["مزمور ٩٢",18,92,1,15]]],
+["مزامير المساء",[["مزمور ٤",18,4,1,8],["مزمور ١٤١",18,141,1,10],["مزمور ١٣٤",18,134,1,3],["مزمور ١٣٦",18,136,1,26]]],
+["مزامير التوبة",[["مزمور ٥١",18,51,1,19],["مزمور ٣٢",18,32,1,11],["مزمور ١٣٠",18,130,1,8],["مزمور ٦",18,6,1,10],["مزمور ٣٨",18,38,1,22]]],
+["مزامير الشكر والتسبيح",[["مزمور ١٠٠",18,100,1,5],["مزمور ١٠٣",18,103,1,22],["مزمور ١٤٨",18,148,1,14],["مزمور ١٥٠",18,150,1,6],["مزمور ٩٥",18,95,1,11],["مزمور ٦٧",18,67,1,7]]],
+["مزامير الثقة والرجاء",[["مزمور ٢٣",18,23,1,6],["مزمور ٩١",18,91,1,16],["مزمور ١٢١",18,121,1,8],["مزمور ٢٧",18,27,1,14],["مزمور ٤٦",18,46,1,11],["مزمور ١٣٩",18,139,1,24]]],
+["من الرسائل والأناجيل",[["نشيد المحبة (١ كورنثوس ١٣)",45,13,1,13],["في البدء كان الكلمة (يوحنا ١)",42,1,1,14],["لا شيء يفصلنا عن محبة المسيح (رومية ٨)",44,8,31,39],["صلاة بولس لأجل أفسس (أفسس ٣)",48,3,14,21],["الله محبة (١ يوحنا ٤)",61,4,7,12],["ثمر الروح (غلاطية ٥)",47,5,22,25]]]];
+const PL=[];PG.forEach((g,gi)=>g[1].forEach(x=>PL.push(x)));
+function ref(x){return NAMES[x[1]]+" "+(x[2])+(x[4]>=x[3]&&!(x[3]===1&&x[4]>=BIBLE[x[1]].ch[x[2]-1].length&&0)?": "+(x[3]===x[4]?x[3]:x[3]+"-"+x[4]):"")}
+function pr(){let n=0;el(`${back("home()","الرئيسية")}<h2>صلوات عامة</h2><div class="note">يراجع مع كاهن الرعية قبل النشر. كل النصوص هنا مأخوذة حرفيًا من الكتاب المقدس (فان دايك، ملك عام) مع ذكر المرجع.</div>`+PG.map(g=>`<h3>${g[0]}</h3>`+g[1].map(x=>{const i=PL.indexOf(x);return `<button class="tile" onclick="pd(${i})"><b>${x[0]}</b><span>${ref(x)}</span></button>`}).join("")).join("")+`<h3>بانتظار صيغة معتمدة</h3><ul class="list"><li><span class="n">•</span><div><strong>السلام عليك يا مريم (الصيغة الكاملة)</strong></div></li><li><span class="n">•</span><div><strong>قانون الإيمان</strong></div></li><li><span class="n">•</span><div><strong>المجد للآب</strong></div></li><li><span class="n">•</span><div><strong>علامة الصليب</strong></div></li></ul>`,"home")}
+function pd(i){const x=PL[i];el(`${back("pr()","الصلوات")}<h2>${x[0]}</h2><p class="sub">المصدر: ${ref(x)} (فان دايك، ملك عام)</p><div class="note">يراجع مع كاهن الرعية قبل النشر.</div><div class="txt">${vs(x[1],x[2],x[3],x[4])}</div><div class="nav"><button ${i===0?"disabled":""} onclick="pd(${i-1})">السابق</button><button ${i===PL.length-1?"disabled":""} onclick="pd(${i+1})">التالي</button></div>`,"home")}
+
+function basil(k){const sec=k==="lit"?"القداس":"الخولاجي";
+const h=BAS.map(b=>b[0]==="h"?`<h3>${b[1]}</h3>`:b[0]==="t"?"":b[0]==="r"?`<p class="rub">${b[1]}</p>`:`<div class="bp">${b[1]?`<b>${b[1]}</b>`:""}<div>${b[2].join("<br>")}</div></div>`).join("");
+el(`${back(`lst('${k}')`,sec)}<h2>القداس القبطي للقديس باسيليوس الكبير</h2><div class="note">منقول من موقع البطريركية القبطية الكاثوليكية - الإذن الكتابي مطلوب قبل النشر العام.</div><p class="sub">المصدر: coptcatholic.net/4276 (كنيسة الإسكندرية للأقباط الكاثوليك بمصر). نسخة للعرض على كاهن الرعية فقط.</p><div class="txt basil">${h}</div><p class="sub">${BASFOOT.replace(/^\[1\]\s*/,"* ")}</p>`,k)}
+function agl(){el(`<h2>الأجبية</h2><div class="note">مخطط مجمّع للمراجعة مع كاهن الرعية: المزامير (فان دايك، ملك عام) والإنجيل لكل ساعة. بدون الصلوات والقطع والتحاليل الأخرى لعدم توفر نص حر مرخص. ترتيب المزامير والإنجيل مأخوذ من copticchurch.net/liturgy/agpeya.</div><p class="sub">أرقام المزامير في الأجبية على الترجمة السبعينية، وهنا تُعرض بترقيم فان دايك (العبري) مع الرقم السبعيني بين قوسين.</p>`+AGH.map((x,i)=>`<button class="tile" onclick="agd(${i})"><b>${x.n}</b><span>${x.ps.length} مزمورًا + إنجيل ${x.gr}</span></button>`).join(""),"ag")}
+function psr(p){const r=p[2]?`${NAMES[18]} ${p[1]}: ${p[2]}-${p[3]}`:`${NAMES[18]} ${p[1]}`;return r}
+function psb(p){const v=BC(18,p[1]-1);const a=p[2]?p[2]:1,z=p[3]?p[3]:v.length;return v.slice(a-1,z).map((t,k)=>`<p><span class="vn">${a+k}</span>${t}</p>`).join("")}
+function agd(i){const x=AGH[i];
+el(`${back("agl()","الأجبية")}<h2>${x.n}</h2><div class="note">مخطط مجمّع - يراجع مع كاهن الرعية قبل النشر. نص المزامير والإنجيل: فان دايك.</div><h3>المزامير</h3>`+x.ps.map(p=>`<h3 class="ph">${psr(p)}${p[0]!==p[1]&&!p[2]?` (سبعينية ${p[0]})`:""}</h3><div class="txt">${psb(p)}</div>`).join("")+`<h3>الإنجيل: ${x.gr}</h3><div class="txt">${x.g.map(g=>vs(g[0],g[1],g[2],g[3])).join("")}</div><div class="nav"><button ${i===0?"disabled":""} onclick="agd(${i-1})">السابق</button><button ${i===AGH.length-1?"disabled":""} onclick="agd(${i+1})">التالي</button></div>`,"ag")}
+function nws(){var L=(typeof NEWS!=="undefined"&&NEWS)?NEWS:[];el(`<h2>أخبار الكنيسة</h2>`+(L.length?L.map(function(x,i){var raw=String(x.b||"");var t=raw.replace(/<br\s*\/?>/gi,"\n").replace(/<[^>]+>/g,"");var im=x.img?`<img class="nimg" src="${x.img}" alt="" loading="lazy">`:"";return `<button class="ncard${x.img?"":" noimg"}" onclick="nwd(${i})">${im}<span class="nd">${x.d||""}</span><b class="nt">${x.t}</b>${t?`<span class="nb">${raw.replace(/<br\s*\/?>/gi,"\n")}</span>`:""}${t.length>140?`<span class="nm">اقرأ المزيد</span>`:""}</button>`}).join(""):`<div class="note">لا توجد أخبار منشورة بعد.</div>`),"news")}
+function nimgs(x){var a=[];if(x.imgs&&x.imgs.length){for(var i=0;i<x.imgs.length&&a.length<10;i++){if(x.imgs[i])a.push(x.imgs[i])}}else if(x.img)a=[x.img];return a}
+function narD(n){return String(n).replace(/[0-9]/g,function(c){return"٠١٢٣٤٥٦٧٨٩"[+c]})}
+function ncol(x,i){var A=nimgs(x);if(!A.length)return"";if(A.length===1)return`<img src="${A[0]}" alt="" onclick="nview(${i},0)" style="width:100%;border-radius:16px;margin:10px 0;display:block;cursor:pointer">`;var n=Math.min(A.length,5);var cells="";for(var k=0;k<n;k++){cells+=`<div class="ci" onclick="nview(${i},${k})"><img src="${A[k]}" alt="" loading="lazy">${k===4&&A.length>5?`<div class="more">+${narD(A.length-5)}</div>`:""}</div>`}return`<div class="ncoll n${n}">${cells}</div>`}
+function nview(ni,ii){var x=NEWS[ni];if(!x)return;var A=nimgs(x);if(!A.length)return;var cur=ii||0;
+var v=document.createElement("div");v.className="nviewer";
+function rend(){v.innerHTML=`<img src="${A[cur]}" alt=""><button class="nvx" aria-label="إغلاق">✕</button>`+(A.length>1?`<div class="nvc" dir="rtl">${narD(cur+1)} من ${narD(A.length)}</div>`:"")}
+rend();document.body.appendChild(v);document.body.style.overflow="hidden";
+function cls(){if(v.parentNode)v.parentNode.removeChild(v);document.body.style.overflow=""}
+v.onclick=function(e){if(e.target===v||(e.target.classList&&e.target.classList.contains("nvx")))cls()};
+var sx=0,sy=0;v.addEventListener("touchstart",function(e){sx=e.touches[0].clientX;sy=e.touches[0].clientY},{passive:true});
+v.addEventListener("touchend",function(e){var dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;if(Math.abs(dx)>40&&Math.abs(dx)>Math.abs(dy)){if(dx<0&&cur<A.length-1){cur++;rend()}else if(dx>0&&cur>0){cur--;rend()}}},{passive:true})}
+function nwd(i){const x=NEWS[i];el(`${back("nws()","الأخبار")}<h2>${x.t}</h2><p class="sub">${x.d}</p>${x.s?'<div class="note">خبر تجريبي - يستبدل بخبر حقيقي معتمد.</div>':""}${ncol(x,i)}<div class="txt"><p style="white-space:pre-line">${x.b}</p></div><button class="shr" onclick="shn(${i})"><svg viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><path d="M8.6 10.6l6.8-4M8.6 13.4l6.8 4"></path></svg>مشاركة الخبر</button><div class="nav"><button ${i===0?"disabled":""} onclick="nwd(${i-1})">الأحدث</button><button ${i===NEWS.length-1?"disabled":""} onclick="nwd(${i+1})">الأقدم</button></div>`,"news")}
+function lst(k){if(k==="kiahk"){location.assign("tasbeha.html?g=k");return}const s=SEC[k];const o=OUT[k];if(o){el(`<h2>${s.t}</h2><div class="note">${OUTN}</div><p class="sub">${o.n}</p>${o.groups.map(g=>`<h3 class="gh">${g.h}</h3><ul class="list">${g.items.map(x=>`<li class="lk"><div><strong>${x[0]}</strong><small>${x[1]}</small></div></li>`).join("")}</ul>${g.note?`<p class="sub">${g.note}</p>`:""}`).join("")}`,k);return}
+el(`<h2>${s.t}</h2><div class="note">عرض تجريبي: الأقسام والترتيب للتجربة فقط، والنصوص تجريبية وتستبدل بالنص المعتمد من الكنيسة.</div><ul class="list">${s.items.map((x,n)=>`<li class="lk" onclick="det('${k}',${n})"><span class="n">${n+1}</span><div><strong>${x}</strong><small>${PH}</small></div></li>`).join("")}</ul>`,k)}
+function det(k,n){if(k==="kiahk"){location.assign("tasbeha.html?g=k");return}if((k==="khu"||k==="lit")&&n===0&&BAS.length)return basil(k);const s=SEC[k],m=s.items.length;
+el(`${back(`lst('${k}')`,s.t)}<h2>${s.items[n]}</h2><p class="sub">${s.t}</p><div class="note">${PH}</div>`+["الكاهن","الشماس","الشعب","ترنيمة"].map(r=>`<div class="step"><b>${r}</b><span>${PH}</span></div>`).join("")+`<div class="nav"><button ${n===0?"disabled":""} onclick="det('${k}',${n-1})">السابق</button><button ${n===m-1?"disabled":""} onclick="det('${k}',${n+1})">التالي</button></div>`,k)}
+const HY=[["تسبحة العذراء (ماجنيفيكات)",41,1,46,55,"لوقا ١: ٤٦-٥٥"],["تسبحة زكريا (بندكتوس)",41,1,68,79,"لوقا ١: ٦٨-٧٩"],["تسبحة سمعان الشيخ",41,2,29,32,"لوقا ٢: ٢٩-٣٢"],["تسبحة الملائكة (المجد لله)",41,2,14,14,"لوقا ٢: ١٤"],["تسبحة موسى",1,15,1,19,"الخروج ١٥: ١-١٩"],["مزمور ٢٣",18,23,1,99,"المزامير ٢٣"],["مزمور ٥١",18,51,1,99,"المزامير ٥١"],["مزمور ١٠٠",18,100,1,99,"المزامير ١٠٠"],["مزمور ١١٧",18,117,1,99,"المزامير ١١٧"],["مزمور ١٥٠",18,150,1,99,"المزامير ١٥٠"]];
+const HYN="ترانيم كتابية: نص فان دايك (١٨٦٥)، ملك عام، منسوخ حرفيًا بلا تعديل. لا توجد ألحان. يراجع مع كاهن الرعية لاختيار ما يرتل. لا توجد هنا كلمات ترانيم حديثة لأن حقوقها محفوظة.";
+function hyl(){el(`<h2>ترانيم</h2><div class="note">${HYN}</div><ul class="list">${HY.map((x,n)=>`<li class="lk" onclick="hyd(${n})"><span class="n">${n+1}</span><div><strong>${x[0]}</strong><small>${x[5]}</small></div></li>`).join("")}</ul>`,"hym")}
+function hyd(n){const x=HY[n];el(`${back("hyl()","ترانيم")}<h2>${x[0]}</h2><p class="sub">${x[5]}</p>${vs(x[1],x[2],x[3],x[4])}<div class="nav"><button ${n===0?"disabled":""} onclick="hyd(${n-1})">السابق</button><button ${n===HY.length-1?"disabled":""} onclick="hyd(${n+1})">التالي</button></div>`,"hym")}
+/* ===== آية اليوم، القراءة اليومية، المسبحة، درب الصليب، عن الكنيسة ===== */
+const VOD=[[42,3,16],[18,46,10],[18,121,2],[18,27,14],[22,41,10],[22,53,5],[39,5,3],[39,5,9],[39,5,14],[39,6,33],[39,7,7],[39,11,28],[39,28,20],[40,10,45],[40,12,30],[41,6,36],[41,11,9],[41,15,7],[42,1,1],[42,1,14],[42,8,12],[42,10,10],[42,13,34],[42,14,6],[42,14,27],[42,15,5],[42,15,12],[42,16,33],[43,1,8],[44,5,8],[44,8,28],[44,8,38],[44,12,12],[45,13,4],[45,13,13],[46,5,17],[47,2,20],[47,5,22],[48,2,8],[49,4,6],[49,4,13],[50,3,23],[51,5,16],[57,11,1],[57,13,8],[58,1,22],[59,5,7],[61,4,8],[61,4,19],[65,3,20]];
+function dayN(){const d=new Date();return Math.floor((Date.UTC(d.getFullYear(),d.getMonth(),d.getDate()))/864e5)}
+function refTxt(b,c,v1,v2){return NAMES[b]+" \u2066"+c+": "+v1+(v2&&v2!==v1?"-"+v2:"")+"\u2069"}
+function vodCard(){const vi=dayN()%VOD.length,x=VOD[vi];return `<div class="tile vod"><span class="tag">آية اليوم</span><p class="vt">${(window.VODTK&&VODTK[vi])||BC(x[0],x[1]-1)[x[2]-1]}</p><span>${refTxt(x[0],x[1],x[2])}</span></div>`}
+/* قراءة الأناجيل: فصل كل يوم بالترتيب (متى ثم مرقس ثم لوقا ثم يوحنا) */
+const PLAN=[];[[39,28],[40,16],[41,24],[42,21]].forEach(a=>{for(let c=1;c<=a[1];c++)PLAN.push([a[0],c])});
+function planI(){let n=0;try{n=parseInt(localStorage.getItem("plan")||"0")}catch(e){}return(n%PLAN.length+PLAN.length)%PLAN.length}
+function planSet(n){try{localStorage.setItem("plan",String(n))}catch(e){}plan()}
+function plan(){const i=planI(),p=PLAN[i],v=BC(p[0],p[1]-1);
+el(`<h2>القراءة اليومية</h2><div class="note">خطة بسيطة بترتيب من وضعنا: فصل واحد كل يوم من الأناجيل الأربعة بالترتيب (${PLAN.length} فصلًا ثم تعاد). النص من فان دايك (ملك عام). يراجع مع كاهن الرعية إن أرادت الكنيسة ترتيب قراءات آخر.</div><p class="sub">اليوم ${i+1} من ${PLAN.length}: ${NAMES[p[0]]} ${p[1]}</p><div class="txt">${v.map((t,k)=>`<p><span class="vn">${k+1}</span>${t}</p>`).join("")}</div><div class="nav"><button ${i===0?"disabled":""} onclick="planSet(${i-1})">السابق</button><button onclick="planSet(${i+1})">تمت القراءة، التالي</button></div><p class="sub">يحفظ التطبيق مكانك في هذا الجهاز فقط.</p>`,"plan")}
+/* المسبحة: الأسماء والترتيب فقط، والنصوص من الإنجيل (فان دايك) */
+const ROS=[
+{t:"أسرار الفرح",d:"الاثنين والسبت",m:[["البشارة",41,1,38,38],["الزيارة",41,1,41,41],["الميلاد",41,2,7,7],["التقدمة في الهيكل",41,2,22,22],["العثور على يسوع في الهيكل",41,2,46,46]]},
+{t:"أسرار الحزن",d:"الثلاثاء والجمعة",m:[["الصلاة في البستان",41,22,42,42],["الجلد",42,19,1,1],["إكليل الشوك",39,27,29,29],["حمل الصليب",42,19,17,17],["الصلب والموت",41,23,46,46]]},
+{t:"أسرار المجد",d:"الأربعاء والأحد",m:[["القيامة",39,28,6,6],["الصعود",41,24,51,51],["حلول الروح القدس",43,2,4,4],["انتقال السيدة العذراء (تقليد، يراجع مع الكاهن)",41,1,48,49],["إكليل السيدة العذراء (تقليد، يراجع مع الكاهن)",65,12,1,1]]},
+{t:"أسرار النور",d:"الخميس",m:[["معمودية يسوع",39,3,17,17],["عرس قانا",42,2,5,5],["إعلان ملكوت الله",40,1,15,15],["التجلي",41,9,35,35],["تأسيس سر الإفخارستيا",41,22,19,19]]}];
+function ros(){const t=["أسرار الفرح","أسرار الحزن","أسرار المجد","أسرار النور"],g=[2,0,1,2,3,1,0,2];
+const dw=new Date().getDay(),today=[2,0,1,2,3,1,0][ (dw+6)%7 ]; /* الاثنين=0 */
+const map={1:0,2:1,3:2,4:3,5:1,6:0,0:2};const ti=map[dw];
+el(`<h2>المسبحة</h2><div class="note">ترتيب الأسرار وعدد الصلوات فقط، مع آيات من الإنجيل (فان دايك). لا توجد نصوص صلوات من عندنا. ترتيب أيام الأسبوع تقليد معروف، ويراجع مع كاهن الرعية قبل الاعتماد.</div><div class="tile"><b>الترتيب في كل سر</b><span>أبانا (مرة واحدة)، السلام لك يا مريم (١٠ مرات)، المجد للآب (مرة واحدة)</span><span class="tag">النص المعتمد لـ "المجد للآب" ولطلبة العذراء يضاف من الكنيسة</span></div><div class="tile"><b>اليوم: ${ROS[ti].t}</b><span>${ROS[ti].d}</span></div>`+ROS.map((r,i)=>`<button class="tile" onclick="rosd(${i})"><b>${r.t}</b><span>${r.d}</span></button>`).join("")+`<button class="tile" onclick="rosp()"><b>أبانا والسلام لك يا مريم</b><span>من آيات الإنجيل فقط (فان دايك)</span></button>`,"ros")}
+function rosd(i){const r=ROS[i];el(`${back("ros()","المسبحة")}<h2>${r.t}</h2><p class="sub">${r.d} · في كل سر: أبانا، ١٠ السلام لك يا مريم، المجد للآب</p>`+r.m.map((m,k)=>`<div class="tile"><span class="tag">السر ${k+1}</span><b>${m[0]}</b><p class="vt">${vs(m[1],m[2],m[3],m[4])}</p><span>${refTxt(m[1],m[2],m[3],m[4])}</span></div>`).join(""),"ros")}
+function rosp(){el(`${back("ros()","المسبحة")}<h2>أبانا والسلام لك يا مريم</h2><div class="note">كلها آيات من الإنجيل كما في فان دايك. صيغة الصلاة المستعملة في الكنيسة (مثل طلبة "يا قديسة مريم") تضاف من النص المعتمد ولم نكتبها.</div><div class="tile"><b>أبانا الذي في السماوات</b><div class="txt">${vs(39,6,9,13)}</div><span>متى ٦: ٩-١٣</span></div><div class="tile"><b>السلام لك يا مريم</b><div class="txt">${vs(41,1,28,28)}${vs(41,1,42,42)}</div><span>لوقا ١: ٢٨ و٤٢</span></div>`,"ros")}
+/* درب الصليب: العناوين بصياغتنا، والآيات من فان دايك. المحطات المعلمة تقليد وليست من الإنجيل مباشرة */
+const WAY=[
+["المحطة ١: يسوع يحكم عليه بالموت",39,27,26,26,0],["المحطة ٢: يسوع يحمل الصليب",42,19,17,17,0],["المحطة ٣: يسوع يسقط أول مرة",22,53,4,4,1],["المحطة ٤: يسوع يلتقي بأمه",42,19,25,25,1],["المحطة ٥: سمعان القيرواني يساعد يسوع",41,23,26,26,0],["المحطة ٦: امرأة تمسح وجه يسوع",39,25,40,40,1],["المحطة ٧: يسوع يسقط ثاني مرة",22,53,7,7,1],["المحطة ٨: يسوع يكلم نساء أورشليم",41,23,27,28,0],["المحطة ٩: يسوع يسقط ثالث مرة",39,11,28,28,1],["المحطة ١٠: يسوع يجرد من ثيابه",42,19,23,23,0],["المحطة ١١: يسوع يسمر على الصليب",41,23,33,33,0],["المحطة ١٢: يسوع يموت على الصليب",41,23,46,46,0],["المحطة ١٣: يسوع ينزل عن الصليب",41,23,52,53,0],["المحطة ١٤: يسوع يوضع في القبر",42,19,41,42,0]];
+function way(){el(`<h2>درب الصليب</h2><div class="note">أربع عشرة محطة. العناوين بصياغتنا والآيات من الإنجيل (فان دايك). المحطات المكتوب عليها "تقليد" (٣ و٤ و٦ و٧ و٩) ليست من الإنجيل مباشرة، والآية المذكورة تناسب المعنى فقط. يراجع مع كاهن الرعية قبل الاعتماد. لا توجد صلوات مكتوبة هنا.</div><ul class="list">${WAY.map((w,n)=>`<li class="lk" onclick="wayd(${n})"><span class="n">${n+1}</span><div><strong>${w[0]}</strong><small>${w[5]?"تقليد · ":""}${refTxt(w[1],w[2],w[3],w[4])}</small></div></li>`).join("")}</ul>`,"way")}
+function wayd(n){const w=WAY[n];el(`${back("way()","درب الصليب")}<h2>${w[0]}</h2><p class="sub">${w[5]?"محطة من التقليد، والآية للتأمل · ":""}${refTxt(w[1],w[2],w[3],w[4])}</p><div class="txt">${vs(w[1],w[2],w[3],w[4])}</div><div class="nav"><button ${n===0?"disabled":""} onclick="wayd(${n-1})">السابقة</button><button ${n===WAY.length-1?"disabled":""} onclick="wayd(${n+1})">التالية</button></div>`,"way")}
+/* عن الكنيسة: البيانات من INFO في content.js، والفارغ يظهر "لم تدخل بعد" */
+function info(){const r=(k,v)=>`<div class="step"><b>${k}</b><span>${v&&v.trim()?v:"<i>لم تدخل بعد، تكتب في content.js</i>"}</span></div>`;
+el(`<h2>عن الكنيسة</h2><div class="note">هذه الصفحة تعرض فقط البيانات التي أدخلتها الكنيسة في ملف content.js (الجزء INFO). لم نكتب أي بيانات من عندنا.</div><h3 class="gh">${INFO.name}</h3><div>${r("العنوان",INFO.address)}${r("الكاهن",INFO.priest)}${r("التليفون",INFO.phone)}${r("واتساب",INFO.whatsapp)}${r("مواعيد المكتب أو الاستقبال",INFO.hours)}${r("الخريطة (وصف المكان)",INFO.map)}${r("ملاحظات",INFO.note)}</div>`,"info")}
+home();
+if(VER==="js")ldJs(()=>{if(cur==="bible")books()},true);
+
+// ===== تنبيه آية اليوم + عدّاد زيارات خاص (بلا بيانات شخصية) =====
+function u8(s){s=s.replace(/-/g,"+").replace(/_/g,"/");const r=atob(s);return Uint8Array.from(r,c=>c.charCodeAt(0))}
+function pushOk(){return typeof PUSH_URL==="string"&&PUSH_URL&&"serviceWorker"in navigator&&"PushManager"in window&&"Notification"in window}
+async function pushSt(){try{const r=await navigator.serviceWorker.ready;return !!(await r.pushManager.getSubscription())&&Notification.permission==="granted"}catch(_){return false}}
+async function pushTg(){const m=document.getElementById("pushm"),b=document.getElementById("pushb");b.disabled=true;try{const _ac=(function(){try{return localStorage.getItem("sg_acct_v1")||""}catch(e){return ""}})();if(!_ac){m.textContent="سجّل حسابك الأول عشان تفعّل التنبيهات.";b.disabled=false;try{if(window.Signup&&Signup.open)Signup.open()}catch(e){}return}const reg=await navigator.serviceWorker.ready;let s=await reg.pushManager.getSubscription();if(s&&Notification.permission==="granted"){await fetch(PUSH_URL+"/unsub",{method:"POST",body:JSON.stringify({endpoint:s.endpoint})});await s.unsubscribe();m.textContent="تم إيقاف التنبيه.";b.textContent="تفعيل التنبيه اليومي"}else{const p=await Notification.requestPermission();if(p!=="granted"){m.textContent="لم يتم السماح بالتنبيهات. يمكنك السماح بها من إعدادات المتصفح للموقع.";b.disabled=false;return}const k=(await (await fetch(PUSH_URL+"/key")).json()).key;s=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:u8(k)});const r=await fetch(PUSH_URL+"/sub",{method:"POST",body:JSON.stringify({endpoint:s.endpoint,phone:_ac})});if(!r.ok){await s.unsubscribe();m.textContent=r.status===409?"عدد المشتركين وصل للحد في هذا النموذج.":"تعذر التفعيل الآن، حاول لاحقًا.";b.disabled=false;return}m.textContent="تم التفعيل. ستصلك آية كل يوم الساعة ٨ صباحًا تقريبًا.";b.textContent="إيقاف التنبيه اليومي"}}catch(_){m.textContent="تعذر الاتصال الآن. تأكد من الإنترنت وحاول مرة أخرى."}b.disabled=false}
+function pushCard(){if(!pushOk())return;const on=false;const h=document.getElementById("app");if(!h||document.getElementById("pushc"))return;const d=document.createElement("div");d.className="tile";d.id="pushc";d.innerHTML=`<b>تنبيه آية اليوم</b><span>إشعار يومي بآية من الكتاب المقدس (فان دايك).</span><button class="tkb" id="pushb" onclick="pushTg()">${on?"إيقاف التنبيه اليومي":"تفعيل التنبيه اليومي"}</button><p class="sub tkn" id="pushm">لا نحفظ أي بيانات شخصية، فقط عنوان تقني مجهول للمتصفح لإرسال التنبيه، ويمكنك إيقافه في أي وقت.</p>`;const v=h.querySelector(".vod");v?v.after(d):h.prepend(d);pushSt().then(o=>{const b=document.getElementById("pushb");if(b&&o)b.textContent="إيقاف التنبيه اليومي"})}
+{const _h=home;home=function(){_h();pushCard()}}
+(function(){if(typeof PUSH_URL!=="string"||!PUSH_URL)return;const t=new Date().toISOString().slice(0,10);if(localStorage.getItem("cnt")===t)return;fetch(PUSH_URL+"/hit",{method:"POST",body:"{}",keepalive:true}).then(r=>{if(r.ok)localStorage.setItem("cnt",t)}).catch(()=>{})})();
+if(document.querySelector(".vod"))pushCard();
+document.addEventListener("selectstart",e=>{const t=e.target&&e.target.nodeType===1?e.target:e.target&&e.target.parentElement;if(t&&t.closest&&t.closest("input,textarea"))return;e.preventDefault()});
+document.addEventListener("contextmenu",e=>{const t=e.target&&e.target.closest?e.target.closest("input,textarea"):null;if(t)return;e.preventDefault()});
+
+/* core fallback: verse card on top even if extras10.js fails to load */
+{const _hc=home;home=function(){_hc();if(window.__x10)return;const b=document.getElementById("body");if(!b)return;const v=b.querySelector(".tile.vod");if(v)b.prepend(v)}}
+/* share a news item (v21+): system share sheet with the flyer when possible, else copy the text */
+function nwsShare(i){var x=NEWS[i]||{};var b=String(x.b||"").replace(/<br\s*\/?>/gi,"\n").replace(/<[^>]+>/g,"").replace(/&amp;/g,"&").replace(/&lt;/g,"<").replace(/&gt;/g,">").replace(/&quot;/g,'"').replace(/&#39;/g,"'").replace(/\n{3,}/g,"\n\n").replace(/^\s+|\s+$/g,"");var link=x.nid?("https://church-push.parish-7be0d569.workers.dev/n/"+x.nid):"https://church-7be0d569.github.io/";return "كنيسة مارجرجس للأقباط الكاثوليك بجهينة\n"+(x.t||"")+(x.d?"\n"+x.d:"")+(b?"\n\n"+b:"")+"\n\n"+link}
+function nwsCard(i,cb){
+  var x=NEWS[i]||{};
+  var W=1080,PAD=56,IW=W-PAD*2,IH=560;
+  var FAM='system-ui,"Segoe UI",Tahoma,Arial,sans-serif';
+  var body=String(x.b||"").replace(/<br\s*\/?>/gi,"\n").replace(/<[^>]+>/g,"").replace(/&amp;/g,"&").replace(/&lt;/g,"<").replace(/&gt;/g,">").replace(/&quot;/g,'"').replace(/&#39;/g,"'").replace(/[ \t]+/g," ");
+  function mk(img){
+    var c=document.createElement("canvas"),g=c.getContext("2d");
+    g.direction="rtl";g.textAlign="right";g.textBaseline="top";
+    function wrap(txt,font,maxW,maxLines){g.font=font;var out=[],paras=String(txt||"").split("\n"),p,w,words,line,test;
+      for(p=0;p<paras.length;p++){words=paras[p].split(/\s+/);line="";
+        for(w=0;w<words.length;w++){test=line?line+" "+words[w]:words[w];
+          if(line&&g.measureText(test).width>maxW){out.push(line);line=words[w]}else line=test}
+        out.push(line||" ");
+        if(out.length>=maxLines)break}
+      if(out.length>maxLines)out=out.slice(0,maxLines);
+      return out}
+    var fT="700 46px "+FAM,fB="400 34px "+FAM,fD="400 27px "+FAM,fN="700 31px "+FAM,fF="400 25px "+FAM;
+    var tl=wrap(x.t||"",fT,IW,3),bl=wrap(body,fB,IW,11);
+    var H=PAD+46+(img?22+IH+30:18)+(x.d?42:0)+tl.length*64+18+bl.length*56+50+PAD;
+    c.width=W;c.height=H;
+    g.direction="rtl";g.textAlign="right";g.textBaseline="top";
+    g.fillStyle="#fdfbf9";g.fillRect(0,0,W,H);
+    var y=PAD,a;
+    g.font=fN;g.fillStyle="#8c1f24";g.fillText("كنيسة مارجرجس للأقباط الكاثوليك بجهينة",W-PAD,y);y+=46;
+    if(img){g.save();var r=28,ix=PAD,iy=y,iw=IW,ih=IH;
+      g.beginPath();g.moveTo(ix+r,iy);g.lineTo(ix+iw-r,iy);g.quadraticCurveTo(ix+iw,iy,ix+iw,iy+r);g.lineTo(ix+iw,iy+ih-r);g.quadraticCurveTo(ix+iw,iy+ih,ix+iw-r,iy+ih);g.lineTo(ix+r,iy+ih);g.quadraticCurveTo(ix,iy+ih,ix,iy+ih-r);g.lineTo(ix,iy+r);g.quadraticCurveTo(ix,iy,ix+r,iy);g.closePath();g.clip();
+      var tr=iw/ih,ir=img.width/img.height,sw,sh,sx,sy;
+      if(ir>tr){sh=img.height;sw=sh*tr;sx=(img.width-sw)/2;sy=0}else{sw=img.width;sh=sw/tr;sx=0;sy=(img.height-sh)/2}
+      g.drawImage(img,sx,sy,sw,sh,ix,iy,iw,ih);g.restore();y+=IH+30}
+    if(x.d){g.font=fD;g.fillStyle="#7a6a64";g.fillText(x.d,W-PAD,y);y+=42}
+    g.fillStyle="#3b2a26";g.font=fT;
+    for(a=0;a<tl.length;a++){g.fillText(tl[a],W-PAD,y);y+=64}
+    y+=18;g.font=fB;g.fillStyle="#5b4a44";
+    for(a=0;a<bl.length;a++){g.fillText(bl[a],W-PAD,y);y+=56}
+    y+=10;g.font=fF;g.fillStyle="#8c1f24";g.fillText("أخبار الكنيسة",W-PAD,y);
+    return c}
+  function fin(){var c;try{c=mk(im)}catch(e){cb(null,null);return}
+    try{c.toBlob(function(bl){cb(bl,c)},"image/jpeg",0.92)}catch(e){cb(null,null)}}
+  var im=null;
+  if(x.img){var o=new Image();o.crossOrigin="anonymous";o.onload=function(){im=o;fin()};o.onerror=function(){im=null;fin()};o.src=x.img+(String(x.img).indexOf("?")<0?"?cors=1":"")}
+  else fin();
+}
+function shn(i){var x=NEWS[i]||{},cap=nwsShare(i);
+function note(m){try{var d=document.createElement("div");d.textContent=m;d.style.cssText="position:fixed;left:50%;bottom:28px;transform:translateX(-50%);z-index:999;background:#3B2A20;color:#fff;padding:11px 18px;border-radius:999px;font-size:14px;font-family:inherit;direction:rtl";document.body.appendChild(d);setTimeout(function(){try{d.remove()}catch(e){}},3000)}catch(e){}}
+var N=window.Native;
+if(N&&typeof N.shareText!=="undefined"){try{N.shareText(cap);return}catch(e){}}
+if(navigator.share){try{navigator.share({text:cap,title:x.t||""}).catch(function(){});return}catch(e){}}
+try{navigator.clipboard.writeText(cap);note("الخبر اتنسخ، الصقه في واتساب")}catch(e){note("المشاركة مش متاحة هنا")}}
+function shni(i){var x=NEWS[i]||{};function note(m){try{var d=document.createElement("div");d.textContent=m;d.style.cssText="position:fixed;left:50%;bottom:28px;transform:translateX(-50%);z-index:999;background:#3B2A20;color:#fff;padding:11px 18px;border-radius:999px;font-size:14px;font-family:inherit;direction:rtl";document.body.appendChild(d);setTimeout(function(){try{d.remove()}catch(e){}},3000)}catch(e){}}
+var N=window.Native;if(!N||typeof N.shareImage==="undefined"){note("مشاركة الصورة غير متاحة هنا");return}
+var cp=false;try{var bb=String(x.b||"").replace(/<br\s*\/?>/gi,"\n").replace(/<[^>]+>/g,"");var tt=nwsShare(i);var ta=document.createElement("textarea");ta.value=tt;ta.style.cssText="position:fixed;top:0;left:0;opacity:0";document.body.appendChild(ta);ta.focus();ta.select();cp=document.execCommand("copy");ta.remove();if(!cp&&navigator.clipboard){navigator.clipboard.writeText(tt);cp=true}}catch(e){}
+if(cp)note("الكابشن اتنسخ، الصقه مع الصورة");
+var im=new Image();im.onload=function(){try{var c=document.createElement("canvas");c.width=im.naturalWidth;c.height=im.naturalHeight;c.getContext("2d").drawImage(im,0,0);var u=c.toDataURL("image/png").split(",")[1];N.shareImage(u,"news.png")}catch(e){note("المشاركة: "+((e&&e.message)||e))}};im.onerror=function(){note("تعذر تحميل الصورة")};im.crossOrigin="anonymous";im.src=x.img+(String(x.img).indexOf("?")<0?"?cors=1":"")}
+
+/* صورة شخصية اختيارية: صورة الشخص لو ضافها، وإلا صورة افتراضية على حسب النوع */
+(function(){
+  var P="https://church-push.parish-7be0d569.workers.dev";
+  function ls(k){try{return localStorage.getItem(k)||""}catch(e){return ""}}
+  function prof(){try{return JSON.parse(ls("sg_prof_v1")||"null")||{}}catch(e){return {}}}
+  function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+  function av(g){
+    var bg=g==="female"?"#fbe1ea":(g==="male"?"#dce9f7":"#e9e5dd");
+    var shirt=g==="female"?"#d98cae":(g==="male"?"#7ba7d7":"#b7b1a5");
+    var hair=g==="female"?"#5b3a2b":"#4a3427";
+    var s="<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 96 96'>"
+      +"<circle cx='48' cy='48' r='48' fill='"+bg+"'/>"
+      +"<path d='M18 96c0-14 13-24 30-24s30 10 30 24z' fill='"+shirt+"'/>"
+      +"<circle cx='48' cy='44' r='20' fill='#f0c8a0'/>"
+      +(g==="female"
+        ?"<path d='M26 44c0-16 9-27 22-27s22 11 22 27v18c0 5-6 6-7 1-1-5-1-10-1-15-5 4-9 5-14 5s-9-1-14-5c0 5 0 10-1 15-1 5-7 4-7-1z' fill='"+hair+"'/>"
+        :"<path d='M28 44a20 20 0 0 1 40 0c0-5-2-9-6-11-5 3-10 4-14 4s-9-1-14-4c-4 2-6 6-6 11z' fill='"+hair+"'/>")
+      +"<circle cx='41' cy='45' r='2.6' fill='#3b2a26'/><circle cx='55' cy='45' r='2.6' fill='#3b2a26'/>"
+      +"<path d='M42 52c2.5 2.5 9.5 2.5 12 0' stroke='#b5563f' stroke-width='2.2' fill='none' stroke-linecap='round'/>"
+      +(g==="female"?"<circle cx='68' cy='30' r='5' fill='#e06a9a'/>":"")
+      +"</svg>";
+    try{return "data:image/svg+xml;base64,"+btoa(s);}catch(e){return "data:image/svg+xml;charset=utf-8,"+encodeURIComponent(s);}
+  }
+  function css(){
+    if(document.getElementById("sgp-css"))return;
+    var st=document.createElement("style");st.id="sgp-css";
+    st.textContent=".sgp{display:flex;flex-direction:column;gap:8px;padding:12px 12px 6px;border-bottom:1px solid #e6dccb;margin-bottom:6px}"
+      +".sgp-h{display:flex;align-items:center;gap:10px}"
+      +".sgp-h img{width:52px;height:52px;border-radius:50%;object-fit:cover;background:#eee5d6;border:2px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.12)}"
+      +".sgp-h b{font-size:15px;color:#3b2a26;line-height:1.3}"
+      +".sgp-b{font:inherit;border:0;border-radius:12px;padding:9px 12px;background:#f1e7d6;color:#3b2a26}"
+      +".sgp-x{background:#f7e3e0;color:#a33a2c}"
+      +".sgp-w{font-size:12px;color:#7a6a5c}";
+    document.head.appendChild(st);
+  }
+  function cur(){
+    var pr=prof(),g=String(pr.gender||"").toLowerCase(),id=ls("sg_ph_v1");
+    return {pr:pr,g:g,id:id,src:id?(P+"/ph/"+id+".jpg"):av(g),sig:id+"|"+g+"|"+(pr.name||"")};
+  }
+  function paint(){
+    var d=document.getElementById("drw"); if(!d)return;
+    var c=cur();
+    var el=document.getElementById("sgp");
+    if(el&&d.contains(el)&&el.getAttribute("data-sig")===c.sig)return;
+    css();
+    if(!el||!d.contains(el)){el=document.createElement("div");el.id="sgp";d.insertBefore(el,d.firstChild);}
+    el.className="sgp";el.setAttribute("data-sig",c.sig);
+    el.innerHTML="<div class='sgp-h'><img id='sgp-img' alt=''><div><b>"+(c.pr.name?esc(c.pr.name):"حسابي")+"</b></div></div>"
+      +"<button class='sgp-b' id='sgp-add'>"+(c.id?"تغيير الصورة الشخصية":"إضافة صورة شخصية")+"</button>"
+      +(c.id?"<button class='sgp-b sgp-x' id='sgp-del'>مسح الصورة الشخصية</button>":"")
+      +"<div class='sgp-w'>اختيارية. لو ما ضفتش صورة، بنعرض صورة افتراضية.</div>"
+      +"<input id='sgp-f' type='file' accept='image/*' style='display:none'>";
+    var img=el.querySelector("#sgp-img");
+    img.onerror=function(){this.onerror=null;this.src=av(c.g);};
+    img.src=c.src;
+    var f=el.querySelector("#sgp-f");
+    el.querySelector("#sgp-add").onclick=function(){f.value="";f.click();};
+    f.onchange=function(){var fl=f.files&&f.files[0];if(!fl)return;shrink(fl,upload);};
+    var dl=el.querySelector("#sgp-del");
+    if(dl)dl.onclick=function(){del_();};
+  }
+  function shrink(file,cb){
+    var r=new FileReader();
+    r.onload=function(){
+      var im=new Image();
+      im.onload=function(){
+        try{
+          var mx=512,w=im.width,h=im.height;
+          if(w>h&&w>mx){h=Math.round(h*mx/w);w=mx;}else if(h>=w&&h>mx){w=Math.round(w*mx/h);h=mx;}
+          var cv=document.createElement("canvas");cv.width=w;cv.height=h;
+          var cx=cv.getContext("2d");cx.fillStyle="#fff";cx.fillRect(0,0,w,h);cx.drawImage(im,0,0,w,h);
+          cb(cv.toDataURL("image/jpeg",0.82));
+        }catch(e){cb(null);}
+      };
+      im.onerror=function(){cb(null);};
+      im.src=String(r.result||"");
+    };
+    r.onerror=function(){cb(null);};
+    r.readAsDataURL(file);
+  }
+  function note(t){var el=document.getElementById("sgp");if(!el)return;var w=el.querySelector(".sgp-w");if(w)w.textContent=t;}
+  function upload(data){
+    if(!data){note("الصورة دي مش مقروءة. جرّب صورة تانية.");return;}
+    var ph=prof().phone||ls("sg_acct_v1")||"";
+    if(!/^01[0125]\d{8}$/.test(ph)){note("سجّل رقمك الأول، وبعدين ضيف الصورة.");return;}
+    note("بنرفع الصورة...");
+    fetch(P+"/ph/save",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({phone:ph,data:data})})
+      .then(function(r){return r.json();})
+      .then(function(j){
+        if(j&&j.ok&&j.id){try{localStorage.setItem("sg_ph_v1",j.id);}catch(e){}paint();}
+        else note(j&&j.error==="storage"?"التخزين مش قادر يستقبل دلوقتي. جرّب بعد شوية.":(j&&j.error==="too big"?"الصورة كبيرة. جرّب صورة أصغر.":"الصورة ما اترفعتش. جرّب تاني."));
+      })
+      .catch(function(){note("مفيش اتصال. جرّب تاني.");});
+  }
+  function del_(){
+    var ph=prof().phone||ls("sg_acct_v1")||"";
+    try{localStorage.removeItem("sg_ph_v1");}catch(e){}
+    paint();
+    if(/^01[0125]\d{8}$/.test(ph))fetch(P+"/ph/del",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({phone:ph})}).catch(function(){});
+  }
+  window.sgpaint=paint;
+  setInterval(paint,900);
+  setTimeout(paint,700);
+})();
+
+/* play-time points: every change of wq_pts is sent to the server as a signed amount within about a second */
+(function(){try{if(window.__ptq)return;window.__ptq=1;var S=Storage.prototype,orig=S.setItem,acc=0,tm=0;
+function flush(){tm=0;var d=acc;acc=0;if(!d)return;var ph='';try{ph=localStorage.getItem('sg_acct_v1')||''}catch(e){}if(!ph)return;
+if(d>60)d=60;if(d<-60)d=-60;var u=Date.now().toString(36)+Math.random().toString(36).slice(2,10);
+try{fetch('https://church-push.parish-7be0d569.workers.dev/dev/pts',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({phone:ph,d:d,u:u}),keepalive:true}).catch(function(){})}catch(e){}}
+S.setItem=function(k,v){var r;if(k==='wq_pts'&&this===window.localStorage&&!window.__ptq_off){var pv=null;try{pv=this.getItem('wq_pts')}catch(e){}
+r=orig.apply(this,arguments);if(pv!==null&&/^-?\d{1,6}$/.test(pv)&&/^-?\d{1,6}$/.test(String(v))){var dd=parseInt(v,10)-parseInt(pv,10);if(dd){acc+=dd;if(!tm)tm=setTimeout(flush,700)}}return r}return orig.apply(this,arguments)};
+}catch(e){}})();
