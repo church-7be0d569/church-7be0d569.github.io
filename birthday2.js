@@ -270,7 +270,20 @@
       (function loop() { drawAnim(ctx, (performance.now() - LIVE.t0) / 1000, liveOpts()); LIVE.raf = requestAnimationFrame(loop); })();
     } catch (e) {
       try { var c = document.getElementById('bdLive'); if (c && c.parentNode) c.parentNode.removeChild(c); } catch (e2) {}
+      try { liveFallback(); } catch (e3) {}
     }
+  }
+  /* static card art when the live canvas cannot start (old WebView / no recording APIs) */
+  function liveFallback() {
+    var wrap = document.querySelector('#bdCelebrate .videoWrap'); if (!wrap) return;
+    if (document.getElementById('bdFallback')) return;
+    var im = document.createElement('img');
+    im.id = 'bdFallback';
+    im.src = state.voice === 'f' ? 'birthday-poster-f.png' : 'birthday-poster.png';
+    im.style.cssText = 'position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover;display:block;z-index:2';
+    wrap.insertBefore(im, wrap.firstChild);
+    var ov = wrap.querySelector('.nameOverlay'), nm = document.getElementById('bdVideoName');
+    if (ov && nm && state.name) { nm.textContent = state.name; ov.style.display = 'flex'; ov.style.zIndex = '3'; }
   }
   function stopLive() { try { cancelAnimationFrame(LIVE.raf); } catch (e) {} }
 
