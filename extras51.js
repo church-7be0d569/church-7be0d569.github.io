@@ -116,7 +116,7 @@ function openList(){
     }
     html+='<button class="fc-i" data-i="'+r.i+'"><span>'+esc(r.n)+'<br>'+sub+'</span><span class="fc-badge">'+when+'</span></button>';
   });
-  html+='<div style="font-size:12.5px;opacity:.7;margin-top:6px">غربي = تاريخ الكنيسة الكاثوليكية، شرقي = تاريخ الكنيسة القبطية الأرثوذكسية. اضغط على العيد لعمل بطاقة معايدة جاهزة للمشاركة.</div></div></div>';
+  html+='<div style="font-size:12.5px;opacity:.7;margin-top:6px">غربي = تاريخ الكنيسة الكاثوليكية، شرقي = تاريخ الكنيسة القبطية. اضغط على العيد لعمل بطاقة معايدة جاهزة للمشاركة.</div></div></div>';
   var d=document.createElement('div');d.innerHTML=html.trim();var ov=d.firstChild;document.body.appendChild(ov);
   ov.querySelector('#fc-x').onclick=function(){ov.remove()};
   Array.prototype.forEach.call(ov.querySelectorAll('.fc-i'),function(b){b.onclick=function(){var i=+b.getAttribute('data-i');ov.remove();openCard(i);}});

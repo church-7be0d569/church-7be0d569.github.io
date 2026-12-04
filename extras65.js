@@ -24,7 +24,7 @@ var _kO3=window.kOpen;
 if(typeof _kO3==="function")window.kOpen=function(n,si,li,gi){
 var r=_kO3(n,si,li,gi);
 try{if(isKk(n)){
-setTimeout(function(){try{document.querySelectorAll("#body .note").forEach(function(t){if(t.textContent.indexOf("الأرثوذكسي")>=0||t.textContent.indexOf("فان دايك")>=0)t.textContent="الجدول من دلال القطمارس الكاثوليكي المنشور لشهر كيهك، والنص اليسوعي. (مسودة للمراجعة)"})}catch(e){}},0);var _kt=0,_kiv=setInterval(function(){_kt++;try{document.querySelectorAll("#body [id^='kr']").forEach(function(dv){var hd=dv.querySelector("h2");if(hd&&hd.textContent.indexOf("يراجع")>=0)dv.querySelectorAll(".cend,.note.cend").forEach(function(x){x.remove()})})}catch(e){}if(_kt>20)clearInterval(_kiv)},250)}}catch(e){}
+setTimeout(function(){try{document.querySelectorAll("#body .note").forEach(function(t){if(t.textContent.indexOf("فان دايك")>=0)t.textContent="الجدول من دلال القطمارس الكاثوليكي المنشور لشهر كيهك، والنص اليسوعي. (مسودة للمراجعة)"})}catch(e){}},0);var _kt=0,_kiv=setInterval(function(){_kt++;try{document.querySelectorAll("#body [id^='kr']").forEach(function(dv){var hd=dv.querySelector("h2");if(hd&&hd.textContent.indexOf("يراجع")>=0)dv.querySelectorAll(".cend,.note.cend").forEach(function(x){x.remove()})})}catch(e){}if(_kt>20)clearInterval(_kiv)},250)}}catch(e){}
 return r};
 var _r4=window.readings;
 if(typeof _r4==="function")window.readings=function(n){var r=_r4(n);try{if(isKk(n))setTimeout(function(){try{document.querySelectorAll("#body .note").forEach(function(t){if(t.classList&&t.classList.contains("kiahknote"))return;if(t.textContent.indexOf("القطمارس")>=0||t.textContent.indexOf("فان دايك")>=0)t.remove()})}catch(e){}},30)}catch(e){}return r};
