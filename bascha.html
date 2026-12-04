@@ -49,9 +49,13 @@ var CAL='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width
 var BOOK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6.5C10.5 5 8.5 4.5 6 4.5c-1 0-1.6.1-2 .3v13c.4-.2 1-.3 2-.3 2.5 0 4.5.5 6 2 1.5-1.5 3.5-2 6-2 1 0 1.6.1 2 .3v-13c-.4-.2-1-.3-2-.3-2.5 0-4.5.5-6 2z"/><path d="M12 6.5v13"/></svg>';
 var ARN=function(x){return String(x).replace(/[0-9]/g,function(c){return "٠١٢٣٤٥٦٧٨٩"[+c]})};
 function esc(x){return String(x).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c]})}
+/* bidi: keep Latin-digit runs (scripture refs like 17: 8-16) in one LTR isolate so they do not reorder in RTL text */
+var ISO_RE=/[0-9]+(?:\s*:\s*[0-9]+)(?:\s*-\s*[0-9]+)*:?|[0-9]+:?/g;
+function isoC(x){return esc(x).replace(ISO_RE,function(m){return "\u2066"+m+"\u2069"})}
+function iso(x){return esc(x).replace(ISO_RE,function(m){return '<bdi dir="ltr" style="white-space:nowrap">'+m+"</bdi>"})}
 function q(name){var m=location.search.match(new RegExp("[?&]"+name+"=([^&]*)"));return m?decodeURIComponent(m[1]):""}
-function card(t,i,href,sub){return '<a class="dcard" href="'+href+'">'+(i===null?'<span class="dico">'+CAL+'</span>':'<span class="dnum">'+ARN(i+1)+'</span>')+'<span class="dtx"><b>'+esc(t)+'</b>'+(sub?'<small>'+esc(sub)+'</small>':'')+'</span><span class="dchev">&#8249;</span></a>'}
-function hdr(title,sub){return '<div class="hdr"><span class="hico">'+BOOK+'</span><h1>'+esc(title)+'</h1>'+(sub?'<div class="hsub">'+esc(sub)+'</div>':'')+'<div class="hrule"><i></i><i></i></div></div>'}
+function card(t,i,href,sub){return '<a class="dcard" href="'+href+'">'+(i===null?'<span class="dico">'+CAL+'</span>':'<span class="dnum">'+ARN(i+1)+'</span>')+'<span class="dtx"><b>'+iso(t)+'</b>'+(sub?'<small>'+iso(sub)+'</small>':'')+'</span><span class="dchev">&#8249;</span></a>'}
+function hdr(title,sub){return '<div class="hdr"><span class="hico">'+BOOK+'</span><h1>'+iso(title)+'</h1>'+(sub?'<div class="hsub">'+iso(sub)+'</div>':'')+'<div class="hrule"><i></i><i></i></div></div>'}
 var REV='';
 var FOOT='';
 var REV='';
@@ -84,9 +88,9 @@ function jumpBoxes(g,src,cur){
   var G2=groupsOf(src);if(G2.keys.length<2||G2.keys.length>=src.length)return "";
   var ck="",i2=0;
   for(var k in G2.map){if(G2.map[k].indexOf(cur)>=0){ck=k;break}}
-  var h='<div class="jump"><b>الساعات والأقسام في هذا اليوم</b><div class="chips">'+G2.keys.map(function(k){return '<a class="chip'+(k===ck?' on':'')+'" href="?g='+g+'&s='+G2.map[k][0]+'">'+esc(k)+'</a>'}).join("")+'</div></div>';
+  var h='<div class="jump"><b>الساعات والأقسام في هذا اليوم</b><div class="chips">'+G2.keys.map(function(k){return '<a class="chip'+(k===ck?' on':'')+'" href="?g='+g+'&s='+G2.map[k][0]+'">'+iso(k)+'</a>'}).join("")+'</div></div>';
   var parts=G2.map[ck]||[];
-  if(parts.length>1)h+='<div class="jump"><b>أجزاء '+esc(ck)+'</b><div class="chips">'+parts.map(function(i){return '<a class="chip'+(i===cur?' on':'')+'" href="?g='+g+'&s='+i+'">'+esc(lab(src[i].t))+'</a>'}).join("")+'</div></div>';
+  if(parts.length>1)h+='<div class="jump"><b>أجزاء '+iso(ck)+'</b><div class="chips">'+parts.map(function(i){return '<a class="chip'+(i===cur?' on':'')+'" href="?g='+g+'&s='+i+'">'+iso(lab(src[i].t))+'</a>'}).join("")+'</div></div>';
   return h;
 }
 (function(){
@@ -120,12 +124,12 @@ function nextHref(g,i,src){
   return "bascha.html";
 }
 function fbar(g,i,src){
-  var dayOpts=HORDER.map(function(k){return '<option value="'+k+'"'+(k===g?' selected':'')+'>'+esc(String(G[k][0]).replace("البصخة — ",""))+'</option>'}).join("");
+  var dayOpts=HORDER.map(function(k){return '<option value="'+k+'"'+(k===g?' selected':'')+'>'+isoC(String(G[k][0]).replace("البصخة — ",""))+'</option>'}).join("");
   var opts="",cur=null,open=0;
   src.forEach(function(x,j){
     var ph=phase(x.t)||"أجزاء أخرى";
     if(ph!==cur){if(open)opts+='</optgroup>';opts+='<optgroup label="'+esc(ph)+'">';open=1;cur=ph}
-    opts+='<option value="'+j+'"'+(j===i?' selected':'')+'>'+ARN(j+1)+'. '+esc(lab(x.t))+'</option>';
+    opts+='<option value="'+j+'"'+(j===i?' selected':'')+'>'+ARN(j+1)+'. '+isoC(lab(x.t))+'</option>';
   });
   if(open)opts+='</optgroup>';
   return '<div class="fbar"><select aria-label="اليوم" onchange="location.href=\'?g=\'+this.value">'+dayOpts+'</select><select aria-label="الجزء" onchange="location.href=\'?g='+g+'&s=\'+this.value">'+opts+'</select></div>';
@@ -151,7 +155,7 @@ function render(){
   if(!G[g]){
     h='<a class="backd" href="./">&#8249; الرئيسية</a>'+hdr("البصخة المقدسة","أسبوع الآلام")+REV;
     var ORD=[["b6"],["b7"],["n8"],["d8"],["n9"],["d9"],["n10"],["d10"],["n3"],["d3"],["n4"],["d4"],["b5"],["b11"],["b1"],["b2"]];
-    h+='<div class="dlist">'+ORD.map(function(o){if(o[0]==="ph")return '<div class="dcard" style="opacity:.55"><div class="dtx"><b>'+esc(o[1])+'</b><small>لم تضف بعد</small></div></div>';var k=o[0];return card(String(G[k][0]).replace("البصخة — ",""),null,"?g="+k,ARN((DATA[k]||[]).length)+" جزء")}).join("")+'</div>';
+    h+='<div class="dlist">'+ORD.map(function(o){if(o[0]==="ph")return '<div class="dcard" style="opacity:.55"><div class="dtx"><b>'+iso(o[1])+'</b><small>لم تضف بعد</small></div></div>';var k=o[0];return card(String(G[k][0]).replace("البصخة — ",""),null,"?g="+k,ARN((DATA[k]||[]).length)+" جزء")}).join("")+'</div>';
     h+=FOOT;
   }else{
     var src=DATA[g]||[], title=G[g][0];
@@ -160,14 +164,14 @@ function render(){
       var G3=groupsOf(src),last="";
       h+='<div class="dlist">'+src.map(function(x,i){
         var k=phase(x.t);
-        var pre=(k&&k!==last&&G3.keys.length<src.length)?'<h3 class="gh">'+esc(k)+'</h3>':"";
+        var pre=(k&&k!==last&&G3.keys.length<src.length)?'<h3 class="gh">'+iso(k)+'</h3>':"";
         if(k)last=k;
         return pre+card(x.t,i,"?g="+g+"&s="+i)
       }).join("")+'</div>'+FOOT;
     }else{
       var sec=src[+s];
       if(!sec){location.replace("?g="+g);return}
-      h=fbar(g,+s,src)+'<a class="backd" href="?g='+g+'">&#8249; '+esc(title)+'</a><h1>'+esc(sec.t)+'</h1>'+jumpBoxes(g,src,+s)+REV+'<section class="sec"><h2>'+esc(sec.t)+'</h2>'+sec.p.map(function(l){return "<p>"+esc(l)+"</p>"}).join("")+'</section>'+repBox(g,+s,src)+bbar(g,+s,src)+FOOT;
+      h=fbar(g,+s,src)+'<a class="backd" href="?g='+g+'">&#8249; '+iso(title)+'</a><h1>'+iso(sec.t)+'</h1>'+jumpBoxes(g,src,+s)+REV+'<section class="sec"><h2>'+iso(sec.t)+'</h2>'+sec.p.map(function(l){return "<p>"+iso(l)+"</p>"}).join("")+'</section>'+repBox(g,+s,src)+bbar(g,+s,src)+FOOT;
     }
   }
   document.getElementById("m").innerHTML=h;
