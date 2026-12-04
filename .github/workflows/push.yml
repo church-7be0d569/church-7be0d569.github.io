@@ -4,7 +4,6 @@ permissions:
 on:
   schedule:
     - cron: "0 5 * * *"
-    - cron: "0 8 * * *"
   workflow_dispatch:
     inputs:
       kind:
@@ -39,20 +38,17 @@ jobs:
           import google.auth.transport.requests
           from google.oauth2 import service_account
           now = datetime.datetime.now(zoneinfo.ZoneInfo("Africa/Cairo"))
-          kind = "verse"; title = ""; body = ""; image = ""
+          kind = "update"; title = ""; body = ""; image = ""
           if os.environ["EVENT"] == "workflow_dispatch":
               kind = os.environ.get("KIND") or "update"
               title = os.environ.get("TITLE", ""); body = os.environ.get("BODY", "")
               image = (os.environ.get("IMAGE") or "").strip()
               if image and not image.startswith(("http://", "https://")):
                   image = "https://church-7be0d569.github.io/" + image.lstrip("/")
-          elif now.hour != 10:
-              print("not 8am in Cairo, skip"); raise SystemExit(0)
-          if kind == "verse" and not body:
-              a = json.load(urllib.request.urlopen("https://church-7be0d569.github.io/vod.json"))
-              day = (datetime.date(now.year, now.month, now.day) - datetime.date(1970, 1, 1)).days
-              o = a[day % len(a)]
-              title = "آية اليوم · " + o["r"]; body = o["t"]
+          else:
+              print("scheduled runs do nothing: the daily verse is sent by the worker only"); raise SystemExit(0)
+          if kind == "verse":
+              print("verse kind disabled: the daily verse is sent by the worker only"); raise SystemExit(0)
           info = json.loads(os.environ["FCM_SA"])
           cr = service_account.Credentials.from_service_account_info(info, scopes=["https://www.googleapis.com/auth/firebase.messaging"])
           cr.refresh(google.auth.transport.requests.Request())
