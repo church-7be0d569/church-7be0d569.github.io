@@ -66,7 +66,7 @@ const BJV=53;
 /* اليسوعية: السماع بصوت الجهاز (بلا ملفات ولا خطط مدفوعة) — يقرأ نص اليسوعية نفسه كما هو مع تشكيله */
 function jsTxt(i,c){const x=(typeof BJS!=="undefined")?BJS[i+":"+(c+1)]:null;if(!x)return [];return x.v.map(t=>t.replace(/\n/g," ").trim())}
 var AUDON=true;/* مفتاح صوت الكتاب المقدس: false = مفيش صوت خالص في قسم الكتاب. خليها true يرجّع الشريطين */try{window.AUDON=AUDON}catch(e){}
-const JSAUD={1:1,2:1,3:1,4:1,5:1,6:1,7:1};
+const JSAUD={1:1,2:1,3:1,4:1,5:1,6:1,7:1,8:1,9:1,10:1,11:1,12:1,13:1,14:1,15:1,16:1,17:1,18:1,19:1,20:1,21:1,22:1,23:1,24:1,25:1,26:1,27:1,28:1};
 function jsRateGet(){try{const r=parseFloat(localStorage.getItem("jsrate2"));return r>0?r:1}catch(e){return 1}}
 function jsRate(r){try{localStorage.setItem("jsrate2",r)}catch(e){}
 const a=document.getElementById("jsa");if(a)a.playbackRate=r;
