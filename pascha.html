@@ -33,20 +33,13 @@ p{margin:0 0 10px}
 .chip{font-size:13px;line-height:1.45;padding:5px 10px;border-radius:999px;background:#f6efdf;color:#5c4a2a;text-decoration:none;border:1px solid #e6dcc4}
 .chip.on{background:#7a1f2b;color:#fff;border-color:#7a1f2b;font-weight:700}
 h3.gh{font-size:15px;color:#8a6a1f;margin:14px 0 6px;border-bottom:1px solid #e6dcc4;padding-bottom:4px}
-.pnav{display:flex;gap:10px;margin:22px 0 8px}
-.pnav a{flex:1 1 0;text-align:center;padding:16px 12px;border-radius:16px;text-decoration:none;font-weight:700;font-size:17px;border:1px solid #e2cfa9;color:#7a1f2b;background:#fffdf7;display:block}
-.pnav a.nx{background:#7a1f2b;color:#fff;border-color:#7a1f2b}
-.pnav a:active{opacity:.85}
-.sbar{position:sticky;top:0;z-index:9;display:flex;align-items:center;gap:8px;background:#fbf7ee;border-bottom:1px solid #e6dcc4;padding:6px 0;margin:0 0 4px}
-.sbar .sb-b{flex:0 0 auto;text-decoration:none;color:#7a1f2b;font-size:20px;line-height:1;padding:6px 10px;border-radius:10px;background:#fde8ec}
-.sbar .sb-t{flex:1 1 auto;min-width:0;font-size:14px;font-weight:700;color:#5c4a2a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.sbar .sb-j{flex:0 0 auto;border:1px solid #e2cfa9;background:#fffdf7;color:#7a1f2b;font:inherit;font-size:13px;font-weight:700;padding:7px 12px;border-radius:999px}
-.jsh{position:fixed;inset:0;background:rgba(0,0,0,.35);z-index:30;display:none}
-.jsh.on{display:block}
-.jsp{position:fixed;left:0;right:0;top:0;z-index:31;background:#fffdf7;border-bottom:1px solid #e6dcc4;padding:10px 12px 12px;max-height:72vh;overflow:auto;display:none;box-shadow:0 6px 18px rgba(0,0,0,.18)}
-.jsp.on{display:block}
-.jsp .jump{margin:0 0 8px}
-.jsp .x{display:block;width:100%;border:0;background:transparent;color:#8a6a1f;font:inherit;font-size:14px;font-weight:700;padding:8px}
+body.part{padding-top:58px}
+.fbar{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;gap:6px;padding:7px 8px;background:#fbf7ee;border-bottom:1px solid #e6dcc4;box-shadow:0 2px 6px rgba(0,0,0,.06)}
+.fbar select{flex:1 1 0;min-width:0;font:inherit;font-size:13.5px;font-weight:700;color:#5c4a2a;background:#fffdf7;border:1px solid #e2cfa9;border-radius:10px;padding:9px 6px;text-align:center;-webkit-appearance:none;appearance:none}
+.bbar{position:fixed;bottom:0;left:0;right:0;z-index:20;display:flex;gap:8px;padding:8px 10px;background:#fbf7ee;border-top:1px solid #e6dcc4;box-shadow:0 -2px 6px rgba(0,0,0,.06)}
+.bbar a,.bbar button{flex:1 1 0;text-align:center;font:inherit;font-size:22px;line-height:1.1;padding:12px 0;border-radius:14px;border:1px solid #e2cfa9;background:#fffdf7;color:#7a1f2b;text-decoration:none;font-weight:700;cursor:pointer}
+.bbar a.nx{background:#7a1f2b;color:#fff;border-color:#7a1f2b}
+body.part main{padding-bottom:96px}
 </style>
 </style><script src="fonts.js?v=1"></script></head><body><main id="m"></main>
 <script>
@@ -107,17 +100,19 @@ function nextHref(g,i,src){
   if(gi>=0&&gi<HORDER.length-1){var ng=HORDER[gi+1];if((DATA[ng]||[]).length)return "?g="+ng+"&s=0"}
   return "pascha.html";
 }
-function sbar(g,sec){
-  var t=phase(sec.t)||G[g][0];
-  return '<div class="sbar"><a class="sb-b" href="?g='+g+'" aria-label="رجوع">&#8250;</a><span class="sb-t">'+esc(t)+'</span><button class="sb-j" onclick="jOpen(1)">الانتقال</button></div>';
+function fbar(g,i,src){
+  var dayOpts=HORDER.map(function(k){return '<option value="'+k+'"'+(k===g?' selected':'')+'>'+esc(String(G[k][0]).replace("البصخة — ",""))+'</option>'}).join("");
+  var opts="",cur=null,open=0;
+  src.forEach(function(x,j){
+    var ph=phase(x.t)||"أجزاء أخرى";
+    if(ph!==cur){if(open)opts+='</optgroup>';opts+='<optgroup label="'+esc(ph)+'">';open=1;cur=ph}
+    opts+='<option value="'+j+'"'+(j===i?' selected':'')+'>'+ARN(j+1)+'. '+esc(lab(x.t))+'</option>';
+  });
+  if(open)opts+='</optgroup>';
+  return '<div class="fbar"><select aria-label="اليوم" onchange="location.href=\'?g=\'+this.value">'+dayOpts+'</select><select aria-label="الجزء" onchange="location.href=\'?g='+g+'&s=\'+this.value">'+opts+'</select></div>';
 }
-function jOpen(o){
-  var a=document.getElementById("jsh"),b=document.getElementById("jsp");
-  if(a)a.className=o?"jsh on":"jsh";
-  if(b)b.className=o?"jsp on":"jsp";
-}
-function pnav(g,i,src){
-  return '<div class="pnav"><a class="pv" href="'+prevHref(g,i)+'">&#8250; السابق</a><a class="nx" href="'+nextHref(g,i,src)+'">التالي &#8249;</a></div>';
+function bbar(g,i,src){
+  return '<div class="bbar"><a class="pv" href="'+prevHref(g,i)+'" aria-label="السابق">&#8250;</a><button onclick="window.scrollTo(0,0)" aria-label="أعلى">&#8963;</button><a class="nx" href="'+nextHref(g,i,src)+'" aria-label="التالي">&#8249;</a></div>';
 }
 function render(){
   var g=q("g"), s=q("s"), h="";
@@ -139,10 +134,11 @@ function render(){
     }else{
       var sec=src[+s];
       if(!sec){location.replace("?g="+g);return}
-      h=sbar(g,sec)+'<a class="backd" href="?g='+g+'">&#8249; '+esc(title)+'</a><h1>'+esc(sec.t)+'</h1>'+jumpBoxes(g,src,+s)+REV+'<section class="sec"><h2>'+esc(sec.t)+'</h2>'+sec.p.map(function(l){return "<p>"+esc(l)+"</p>"}).join("")+'</section>'+pnav(g,+s,src)+FOOT+'<div id="jsh" class="jsh" onclick="jOpen(0)"></div><div id="jsp" class="jsp">'+jumpBoxes(g,src,+s)+'<button class="x" onclick="jOpen(0)">إغلاق</button></div>';
+      h=fbar(g,+s,src)+'<a class="backd" href="?g='+g+'">&#8249; '+esc(title)+'</a><h1>'+esc(sec.t)+'</h1>'+jumpBoxes(g,src,+s)+REV+'<section class="sec"><h2>'+esc(sec.t)+'</h2>'+sec.p.map(function(l){return "<p>"+esc(l)+"</p>"}).join("")+'</section>'+bbar(g,+s,src)+FOOT;
     }
   }
   document.getElementById("m").innerHTML=h;
+  document.body.className=(G[g]&&s!=="")?"part":"";
   window.scrollTo(0,0);
 }
 render();
