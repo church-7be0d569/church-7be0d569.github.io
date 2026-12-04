@@ -65,15 +65,15 @@ lds("bible_tk",5,cb,"جارٍ تحميل النص المشكول (حوالي ٧ 
 const BJV=53;
 /* اليسوعية: السماع بصوت الجهاز (بلا ملفات ولا خطط مدفوعة) — يقرأ نص اليسوعية نفسه كما هو مع تشكيله */
 function jsTxt(i,c){const x=(typeof BJS!=="undefined")?BJS[i+":"+(c+1)]:null;if(!x)return [];return x.v.map(t=>t.replace(/\n/g," ").trim())}
-var AUDON=false;/* مفتاح صوت الكتاب المقدس: false = مفيش صوت خالص في قسم الكتاب. خليها true يرجّع الشريطين */try{window.AUDON=AUDON}catch(e){}
+var AUDON=true;/* مفتاح صوت الكتاب المقدس: false = مفيش صوت خالص في قسم الكتاب. خليها true يرجّع الشريطين */try{window.AUDON=AUDON}catch(e){}
 const JSAUD={1:1,2:1,3:1,4:1,5:1,6:1,7:1};
 function jsRateGet(){try{const r=parseFloat(localStorage.getItem("jsrate2"));return r>0?r:1}catch(e){return 1}}
 function jsRate(r){try{localStorage.setItem("jsrate2",r)}catch(e){}
 const a=document.getElementById("jsa");if(a)a.playbackRate=r;
 document.querySelectorAll("[data-jr]").forEach(b=>{b.classList.toggle("on",parseFloat(b.dataset.jr)===r)})}
-function jsRateBtns(){const r=jsRateGet();return '<div style="display:grid;grid-template-columns:repeat(6,1fr);gap:4px;margin:4px 0;direction:rtl">'+[[0.5,"٠٫٥×"],[0.75,"٠٫٧٥×"],[1,"١×"],[1.25,"١٫٢٥×"],[1.5,"١٫٥×"],[2,"٢×"]].map(x=>'<button data-jr="'+x[0]+'" class="'+(r===x[0]?"on":"")+'" style="padding:4px 0;font-size:12.5px;min-width:0;width:100%" onclick="jsRate('+x[0]+')">'+x[1]+'</button>').join("")+'</div>'}
-function jsAudBar(i,c,noAud){try{const n=(window.JSAUD||JSAUD)[c+1];if(n){return '<button onclick="jsPlay(1,'+c+')">صوت ١ (رجل)</button><button onclick="jsPlay(2,'+c+')">صوت ٢ (امرأة)</button>'+(noAud?'':'<audio id="jsa" controls preload="none" style="width:100%;margin:4px 0"></audio>'+jsRateBtns())}}catch(e){}
-return '<button onclick="jsSpeak('+i+','+c+')">🔊 اسمع الإصحاح</button><button onclick="speechSynthesis.cancel()">إيقاف</button>'}
+function jsRateBtns(){const r=jsRateGet();return '<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:0;direction:rtl">'+[[0.5,"٠٫٥×"],[0.75,"٠٫٧٥×"],[1,"١×"],[1.25,"١٫٢٥×"],[1.5,"١٫٥×"],[2,"٢×"]].map(x=>'<button data-jr="'+x[0]+'" class="'+(r===x[0]?"on":"")+'" style="padding:4px 0;font-size:12.5px;min-width:0;width:100%" onclick="jsRate('+x[0]+')">'+x[1]+'</button>').join("")+'</div>'}
+function jsAudBar(i,c,noAud){try{if(i!==39)return '';const n=(window.JSAUD||JSAUD)[c+1];if(n){return '<div style="display:flex;flex-direction:column;gap:6px;width:100%;flex:1 1 100%;direction:rtl"><button style="width:100%;white-space:nowrap" onclick="jsPlay(1,'+c+')">🔊 اسمع الإصحاح (صوت رجل)</button>'+(noAud?'':'<audio id="jsa" controls preload="none" style="width:100%;margin:0"></audio>'+jsRateBtns())+'</div>'}}catch(e){}
+return ''}
 function jsPlay(v,c){const a=document.getElementById('jsa');if(!a)return;const f='audio/bible/js/'+(v===1?'m':'f')+'/mat_'+String(c+1).padStart(2,'0')+'.mp3';if(a.dataset.src===f){a.paused?a.play():a.pause();return}a.dataset.src=f;a.src=f;a.playbackRate=jsRateGet();a.onloadedmetadata=function(){this.playbackRate=jsRateGet()};try{a.play().catch(()=>{})}catch(e){}}
 function jsSpeak(i,c){try{const parts=jsTxt(i,c);if(!parts.length)return;
 if(!("speechSynthesis"in window)){note("الصوت غير متاح على هذا المتصفح.");return}
