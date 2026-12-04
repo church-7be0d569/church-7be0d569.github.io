@@ -12,6 +12,8 @@
  function read() { try { var r = localStorage.getItem(KEY); return r ? JSON.parse(r) : null; } catch (e) { return null; } }
  function write(o) { try { localStorage.setItem(KEY, JSON.stringify(o)); } catch (e) {} }
  var state = read() || { name: '', birth: '', voice: '', lastCelebrated: '' };
+ /* one-time reset: unblocks phones whose day was marked celebrated by a build that never showed the card */
+ try { if (state.bdReset !== 'r1') { state.lastCelebrated = ''; state.celebrateShown = ''; state.bdReset = 'r1'; write(state); } } catch (e) {}
  var pendingGender = '';
 
  function todayKey() {
