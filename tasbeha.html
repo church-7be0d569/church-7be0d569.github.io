@@ -33,7 +33,7 @@ var KDAYS=[["sun","الأحد"],["mon","الاثنين"],["tue","الثلاثا�
 var KDAYSUB={sun:"الأجزاء المشتركة + القطعة ٧، ٨، ٩ من ثيؤطوكية الأحد",mon:"الأجزاء المشتركة + إبصالية وثيؤطوكية ولبش الاثنين",tue:"الأجزاء المشتركة + إبصالية وثيؤطوكية ولبش الثلاثاء",wed:"الأجزاء المشتركة + إبصالية وثيؤطوكية ولبش الأربعاء",thu:"الأجزاء المشتركة + إبصالية وثيؤطوكية ولبش الخميس",fri:"الأجزاء المشتركة + إبصالية وثيؤطوكية ولبش الجمعة",sat:"الأجزاء المشتركة فقط — المصدر لا ينسب للسبت مادة خاصة"};
 var KMAP=DATA.kmap;
 var KDAYNOTE={sun:"المصدر يذكر للأحد «القطعة ٧، ٨، ٩ من ثيؤطوكية الأحد» فقط، ولا يذكر إبصاليةً ولا لبشًا ولا ثيؤطوكيةً كاملة للأحد.",sat:"المصدر لا ينسب للسبت أي مادة خاصة: لا إبصالية ولا ثيؤطوكية ولا لبش. المعروض هنا الأجزاء المشتركة فقط، وهذه ثغرة في المصدر تحتاج مراجعة مع أبونا."};
-var NOTE={k:"<b>المصدر:</b> difa3iat.com — صفحة «تسبحة كيهك». <b>الطقس:</b> قبطي أرثوذكسي. عُدّلت فيه أسماء الكرسي فقط في «مجمع التسبحة» (البابا لاون بابا روما، ثم البطريرك الأنبا إبراهيم، ثم المطران الأنبا توما مطراننا)، وما عدا ذلك منقول حرفيًا."};
+var NOTE={};
 var CAL='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5.5" width="17" height="15" rx="2.5"/><path d="M3.5 10.5h17M8 3.5v4M16 3.5v4"/><path d="M8 14h3M8 17h3M14 14h2"/></svg>';
 var BOOK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6.5C10.5 5 8.5 4.5 6 4.5c-1 0-1.6.1-2 .3v13c.4-.2 1-.3 2-.3 2.5 0 4.5.5 6 2 1.5-1.5 3.5-2 6-2 1 0 1.6.1 2 .3v-13c-.4-.2-1-.3-2-.3-2.5 0-4.5.5-6 2z"/><path d="M12 6.5v13"/></svg>';
 var ARN=function(x){return String(x).replace(/[0-9]/g,function(c){return "٠١٢٣٤٥٦٧٨٩"[+c]})};
@@ -49,17 +49,17 @@ function render(){
     if(!d){
       h='<a class="backd" href="/">&#8249; الرئيسية</a>'+hdr("تسبحة كيهك","اختر يوم الصلاة لتظهر أجزاء تسبحته");
       h+='<div class="dlist">'+KDAYS.map(function(x){return card(x[1],null,"?g=k&d="+x[0],KDAYSUB[x[0]])}).join("")+'</div>';
-      h+='<div class="note">التسبحة تختلف حسب اليوم: الأجزاء المشتركة كما هي، وأجزاء اليوم كما نسبها المصدر لليوم المختار. لم يُوزَّع أي جزء بالتخمين.</div><div class="note">'+NOTE.k+'</div>';
+      h+='<div class="note">التسبحة تختلف حسب اليوم: الأجزاء المشتركة كما هي، وأجزاء اليوم كما نسبها المصدر لليوم المختار. لم يُوزَّع أي جزء بالتخمين.</div>';
     }else{
       var dn="";KDAYS.forEach(function(x){if(x[0]===d)dn=x[1]});
       var list=(KMAP[d]||[]).map(function(i){return DATA.k[i]}).filter(Boolean);
       if(s===""){
         h='<a class="backd" href="?g=k">&#8249; كل الأيام</a>'+(KDAYNOTE[d]?'<div class="note">'+KDAYNOTE[d]+'</div>':"");
-        h+='<h1>تسبحة كيهك — يوم '+esc(dn)+'</h1><div class="dlist">'+list.map(function(x,i){return card(x.t,i,"?g=k&d="+d+"&s="+i)}).join("")+'</div><div class="note">'+NOTE.k+'</div>';
+        h+='<h1>تسبحة كيهك — يوم '+esc(dn)+'</h1><div class="dlist">'+list.map(function(x,i){return card(x.t,i,"?g=k&d="+d+"&s="+i)}).join("")+'</div>';
       }else{
         var sec=list[+s];
         if(!sec){location.replace("?g=k&d="+d);return}
-        h='<a class="backd" href="?g=k&d='+d+'">&#8249; يوم '+esc(dn)+'</a><h1>'+esc(sec.t)+'</h1><div class="note">'+NOTE.k+'</div><section class="sec"><h2>'+esc(sec.t)+'</h2>'+sec.p.map(function(l){return "<p>"+esc(l)+"</p>"}).join("")+'</section>';
+        h='<a class="backd" href="?g=k&d='+d+'">&#8249; يوم '+esc(dn)+'</a><h1>'+esc(sec.t)+'</h1><section class="sec"><h2>'+esc(sec.t)+'</h2>'+sec.p.map(function(l){return "<p>"+esc(l)+"</p>"}).join("")+'</section>';
       }
     }
   }else{
