@@ -146,55 +146,13 @@
  }
  }
 
-  function normName(s) {
-    s = (s || '').replace(/[\u064B-\u0652\u0670\u0640]/g, '').replace(/[أإآٱ]/g, 'ا').replace(/ة/g, 'ه').replace(/ى/g, 'ي').replace(/ؤ/g, 'و').replace(/ئ/g, 'ي').toLowerCase().replace(/['\u2019`\-\.]/g, '').trim();
-    var w = s.split(/\s+/); var k = w[0] || '';
-    if (k === 'عبد' && w[1]) k = k + w[1];
-    return k;
-  }
-  var NIDX = null;
-  function ensureIdx() {
-    return Promise.resolve(NIDX || fetch('bdn-index.json').then(function (r) { return r.ok ? r.json() : {}; }).catch(function () { return {}; })).then(function (ix) { NIDX = ix; return ix; });
-  }
-  function greetGender() {
-    try {
-      var ix = NIDX;
-      if (ix && ix.male && ix.female) {
-        var k = normName(state.name || '');
-        if (k) { var inM = !!ix.male[k], inF = !!ix.female[k]; if (inM && !inF) return 'm'; if (inF && !inM) return 'f'; }
-      }
-    } catch (e) {}
-    return state.voice === 'f' ? 'f' : 'm';
-  }
-  function greetText(withName) {
-    var f = greetGender() === 'f';
-    var s = f ? 'كل سنة وأنتِ طيبة' : 'كل سنة وأنت طيب';
-    if (withName && state.name) s += ' يا ' + state.name;
-    return s + (f ? '. النهاردة يوم ميلادك وكلنا فرحانين بيكِ. سنة حلوة مع يسوع' : '. النهاردة يوم ميلادك وكلنا فرحانين بيك. سنة حلوة مع يسوع');
-  }
-  function nameFile() {
-    return Promise.resolve(NIDX || fetch('bdn-index.json').then(function (r) { return r.ok ? r.json() : {}; }).catch(function () { return {}; })).then(function (ix) {
-      NIDX = ix; var gg = greetGender(); var m = ix[gg === 'f' ? 'female' : 'male'] || ix[gg === 'f' ? 'f' : 'm'] || {}; var kk = normName(state.name); if (m[kk]) return m[kk]; if (/^[a-z]+$/.test(kk)) { var fz = function (x) { return x.replace(/ph/g, 'f').replace(/[ck]/g, 'k').replace(/y/g, 'i').replace(/ee|ea/g, 'i').replace(/oo|ou/g, 'u').replace(/(.)\1+/g, '$1').replace(/h/g, ''); }; var F = m.__fz; if (!F) { F = {}; Object.keys(m).forEach(function (q) { if (/^[a-z]+$/.test(q) && !F[fz(q)]) F[fz(q)] = m[q]; }); try { Object.defineProperty(m, '__fz', { value: F }); } catch (e) {} } return F[fz(kk)] || null; } return null;
-    });
-  }
-  var nameAudio = null;
-  function playGreeting() {
-    try {
-      if (audio) { audio.pause(); audio = null; }
-      if (nameAudio) { nameAudio.pause(); nameAudio = null; }
-      var g = null;
-      nameFile().then(function (fn) {
-        if (audio) return;
-        g = new Audio(greetGender() === 'f' ? 'birthday-female.mp3?v=2' : 'birthday-male.mp3?v=2'); audio = g;
-        if (!fn) { var p0 = g.play(); if (p0 && p0.catch) p0.catch(function () {}); return; }
-        var n = new Audio(fn); nameAudio = n;
-        n.onended = function () { setTimeout(function () { if (audio === g) { var p2 = g.play(); if (p2 && p2.catch) p2.catch(function () {}); } }, 120); };
-        n.onerror = function () { if (audio === g) { var p3 = g.play(); if (p3 && p3.catch) p3.catch(function () {}); } };
-        var p1 = n.play(); if (p1 && p1.catch) p1.catch(function () { if (audio === g) { var p4 = g.play(); if (p4 && p4.catch) p4.catch(function () {}); } });
-      });
-    } catch (e) {}
-  }
-
+ function playGreeting() {
+ try {
+ if (audio) { audio.pause(); audio = null; }
+ audio = new Audio(state.voice === 'f' ? 'birthday-female.mp3' : 'birthday-male.mp3');
+ var p = audio.play(); if (p && p.catch) p.catch(function () {});
+ } catch (e) {}
+ }
 
  function applySkin() {
  try {
@@ -228,7 +186,6 @@
  function closeCelebration() {
  $('bdCelebrate').classList.remove('on');
  try { $('bdVideo').pause(); } catch (e) {}
- try { if (nameAudio) { nameAudio.pause(); nameAudio = null; } } catch (e) {}
  if (audio) { audio.pause(); audio = null; }
  }
 
