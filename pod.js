@@ -2,7 +2,7 @@
 (function(){
 if(window.__pod99)return;window.__pod99=1;
 function E(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")}
-var TAG='<span class="tag">يراجع مع كاهن الرعية</span>';
+var TAG='';
 var PD=null;
 function lp(cb){if(PD)return cb(PD);fetch("pod.json",{cache:"no-cache"}).then(function(r){return r.json()}).then(function(d){PD=d;cb(d)}).catch(function(){cb([])})}
 window.podMain=function(){lp(function(d){
