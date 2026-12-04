@@ -171,7 +171,7 @@ if(i<10&&/^\s*(\+|النبوات\s+من)/.test(t)){if(/\)/.test(t)){t=t.replace(
 else if(hid&&i<11){hid=0;if(/\)/.test(t))t=t.replace(/^[^)]*\)\s*/,'');}
 t=t.replace(/\*/g,'').replace(VNR,function(m,p,n){return p+'\uE000'+n+'\uE001'}).replace(/\s{2,}/g,' ');
 if(t.trim())out.push(t)});return out}
-function bodyHTML(sec){var ps=prepNum(sec.p||[]),out='',buf=[];
+function bodyHTML(sec){var ps=prepNum((sec.p||[]).filter(function(l,i){return !(i<10&&/^\s*(الإنجيل|الانجيل)\s+من\s+\S+\s+ص(\s|$)/.test(l)&&l.length<45)})),out='',buf=[];
 function flush(){if(buf.length){out+=pp(buf.join(' '));buf=[]}}
 var AMEN=/(آمين|أمين)[.\s]*$/;
 ps.forEach(function(l){var m=l.match(/^([^\u0621-\u064A]*[A-Za-z`]{2,}[^\u0621-\u064A]*)\s+([\s\S]*[\u0621-\u064A][\s\S]*)$/);
