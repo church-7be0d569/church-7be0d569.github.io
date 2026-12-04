@@ -15,12 +15,12 @@ d.forEach(function(x,i){h+='<button class="tile" onclick="podOpen('+i+')"><b>'+E
 el(h,"more");window.scrollTo(0,0)})};
 function podCan(){try{return !!(window.NativePh&&NativePh.shareVideo)||!!(navigator.share&&navigator.canShare)}catch(e){return false}}
 function podMsg(t){var m=document.getElementById("podM");if(m)m.textContent=t}
-window.podShare=function(i){lp(function(d){var x=d[i];if(!x||!x.m)return;var b=document.getElementById("podS"),lb=b?b.querySelector("b"):null,old=lb?lb.textContent:"";
+window.podShare=function(i){lp(function(d){var x=d[i];if(!x)return;var f0=x.s||x.m;if(!f0)return;var b=document.getElementById("podS"),lb=b?b.querySelector("b"):null,old=lb?lb.textContent:"";
 if(b){b.disabled=true;if(lb)lb.textContent="بجهز الفيديو…"}
 function done(){if(b){b.disabled=false;if(lb)lb.textContent=old}}
-fetch(x.m).then(function(r){if(!r.ok)throw 0;return r.blob()}).then(function(bl){
+fetch(f0).then(function(r){if(!r.ok)throw 0;return r.blob()}).then(function(bl){
 if(window.NativePh&&NativePh.shareVideo){return new Promise(function(ok,no){var fr=new FileReader();fr.onload=function(){try{NativePh.shareVideo(String(fr.result).split(",")[1]);ok()}catch(e){no(e)}};fr.onerror=no;fr.readAsDataURL(bl)})}
-var f=new File([bl],"tameel.mp4",{type:"video/mp4"});if(!navigator.canShare({files:[f]}))throw 0;
+var f=new File([bl],"tameel-alyoum.mp4",{type:"video/mp4"});if(!navigator.canShare({files:[f]}))throw 0;
 return navigator.share({files:[f],title:x.t}).catch(function(e){if(e&&e.name==="AbortError")return;throw e})
 }).then(function(){podMsg("")}).catch(function(){podMsg("المشاركة غير متاحة الآن. تأكد من الاتصال وحاول مرة أخرى.")}).then(done)})};
 window.podOpen=function(i){lp(function(d){var x=d[i];if(!x)return;
