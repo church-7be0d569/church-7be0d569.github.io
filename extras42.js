@@ -2,9 +2,8 @@
 (function(){
 var CATS=[
 ["القداس والخولاجي","مراحل القداس وأقسام الخولاجي",["القداس","lst('lit')","مراحل القداس"],["الخولاجي","lst('khu')","أقسام الكتاب الطقسي"]],
-["البصخة","أسبوع الآلام من سبت لعازر إلى القيامة","lst('pascha')"],
 ["الأجبية","مزامير وإنجيل كل ساعة","agl()"],
-["شهر كيهك","إطار الشهر ومكونات التسبحة","lst('kiahk')"],
+["تسبحة كيهك","أجزاء التسبحة لكل يوم من أيام الأسبوع","lst('kiahk')"],
 ["الأسرار والطقوس","المعمودية والإكليل والجنازات وغيرها","lst('rites')"],
 ["المسبحة ودرب الصليب","المسبحة وعدادها ومحطات درب الصليب",["المسبحة","ros()","أسرار الفرح والحزن والمجد والنور"],["عداد المسبحة","rosCount()","اضغط عند كل «السلام لك يا مريم»"],["درب الصليب","way()","أربع عشرة محطة"]],
 ["ترانيم","ترانيم الكنيسة","hyl()"],
@@ -18,7 +17,7 @@ TABS.push(["prayers","الصلوات"]);
 var _g=go;go=function(k){k==="prayers"?prayers():_g(k)};
 /* home: hide the tiles that now live under الصلوات, add one tile */
 var HID=["pry29()","jr()","exm()","rosCount()","guide()","pr()","agl()","lst('khu')","lst('lit')","lst('rites')","lst('pascha')","lst('kiahk')"];
-function fix(){var b=document.getElementById("body");if(!b||cur!=="home")return;var first=null;[].forEach.call(b.querySelectorAll(".tile"),function(t){var o=t.getAttribute("onclick")||"";if(HID.indexOf(o)>=0){if(!first)first=t;t.style.display="none"}});if(b.querySelector(".p42"))return;var d=document.createElement("div");d.innerHTML='<button class="tile p42" onclick="prayers()"><b>الصلوات</b><span>القداس والبصخة والأجبية وكيهك والمسبحة وغيرها</span></button>';var n=d.firstChild,k=[].slice.call(b.querySelectorAll(".tile")).find(function(t){return(t.getAttribute("onclick")||"")==="times30()"});if(k)b.insertBefore(n,k);else if(first)b.insertBefore(n,first);else b.appendChild(n)}
+function fix(){var b=document.getElementById("body");if(!b||cur!=="home")return;var first=null;[].forEach.call(b.querySelectorAll(".tile"),function(t){var o=t.getAttribute("onclick")||"";if(HID.indexOf(o)>=0){if(!first)first=t;t.style.display="none"}});if(b.querySelector(".p42"))return;var d=document.createElement("div");d.innerHTML='<button class="tile p42" onclick="prayers()"><b>الصلوات</b><span>القداس والأجبية وكيهك والمسبحة وغيرها</span></button>';var n=d.firstChild,k=[].slice.call(b.querySelectorAll(".tile")).find(function(t){return(t.getAttribute("onclick")||"")==="times30()"});if(k)b.insertBefore(n,k);else if(first)b.insertBefore(n,first);else b.appendChild(n)}
 {var _h=home;home=function(){_h();try{fix()}catch(x){}}}
 var tm=0;new MutationObserver(function(){clearTimeout(tm);tm=setTimeout(function(){try{fix()}catch(x){}},120)}).observe(document.getElementById("app")||document.body,{childList:true,subtree:true});
 /* drawer: one entry instead of the prayer group */

@@ -49,19 +49,19 @@ function render(){
   var g=q("g")||"k", d=q("d"), s=q("s"), h="";
   if(g==="k"){
     if(!d){
-      h=hdr("تسبحة كيهك","اختر يوم الصلاة لتظهر أجزاء تسبحته")+REV;
+      h='<a class="backd" href="/">&#8249; الرئيسية</a>'+hdr("تسبحة كيهك","اختر يوم الصلاة لتظهر أجزاء تسبحته");
       h+='<div class="dlist">'+KDAYS.map(function(x){return card(x[1],null,"?g=k&d="+x[0],KDAYSUB[x[0]])}).join("")+'</div>';
-      h+='<div class="note">التسبحة تختلف حسب اليوم: الأجزاء المشتركة كما هي، وأجزاء اليوم كما نسبها المصدر لليوم المختار. لم يُوزَّع أي جزء بالتخمين.</div><div class="note">'+NOTE.k+'</div>'+FOOT;
+      h+='<div class="note">التسبحة تختلف حسب اليوم: الأجزاء المشتركة كما هي، وأجزاء اليوم كما نسبها المصدر لليوم المختار. لم يُوزَّع أي جزء بالتخمين.</div><div class="note">'+NOTE.k+'</div>';
     }else{
       var dn="";KDAYS.forEach(function(x){if(x[0]===d)dn=x[1]});
       var list=(KMAP[d]||[]).map(function(i){return DATA.k[i]}).filter(Boolean);
       if(s===""){
         h='<a class="backd" href="?g=k">&#8249; كل الأيام</a>'+(KDAYNOTE[d]?'<div class="note">'+KDAYNOTE[d]+'</div>':"");
-        h+='<h1>تسبحة كيهك — يوم '+esc(dn)+'</h1>'+REV+'<div class="dlist">'+list.map(function(x,i){return card(x.t,i,"?g=k&d="+d+"&s="+i)}).join("")+'</div><div class="note">'+NOTE.k+'</div>'+FOOT;
+        h+='<h1>تسبحة كيهك — يوم '+esc(dn)+'</h1><div class="dlist">'+list.map(function(x,i){return card(x.t,i,"?g=k&d="+d+"&s="+i)}).join("")+'</div><div class="note">'+NOTE.k+'</div>';
       }else{
         var sec=list[+s];
         if(!sec){location.replace("?g=k&d="+d);return}
-        h='<a class="backd" href="?g=k&d='+d+'">&#8249; يوم '+esc(dn)+'</a><h1>'+esc(sec.t)+'</h1>'+REV+'<div class="note">'+NOTE.k+'</div><section class="sec"><h2>'+esc(sec.t)+'</h2>'+sec.p.map(function(l){return "<p>"+esc(l)+"</p>"}).join("")+'</section>'+FOOT;
+        h='<a class="backd" href="?g=k&d='+d+'">&#8249; يوم '+esc(dn)+'</a><h1>'+esc(sec.t)+'</h1><div class="note">'+NOTE.k+'</div><section class="sec"><h2>'+esc(sec.t)+'</h2>'+sec.p.map(function(l){return "<p>"+esc(l)+"</p>"}).join("")+'</section>';
       }
     }
   }else{

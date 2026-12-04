@@ -153,7 +153,7 @@
     var vt=document.querySelector("#body .tile.vod");
     if(vt){var vp=vt.querySelector(".vt"),sp=vt.querySelectorAll("span");h.querySelector(".tx").textContent=vp?vp.textContent:"";h.querySelector(".rf").textContent=sp.length?sp[sp.length-1].textContent.replace(/[\u2066\u2069]/g,""):""}
     grid().forEach(function(g){var b=document.createElement("button");b.className="gt";b.innerHTML=I[g[1]]+"<span>"+g[0]+"</span>";b.onclick=g[2];h.querySelector(".grid").appendChild(b)});
-    [["الخولاجي","القداس الباسيلي - رفع بخور عشية وباكر","cross","#7a1f2b",khol],["آياتي المفضلة","احفظ آياتك المفضلة","star","#b8892f",T("آياتي المفضلة")],["القطمارس","قراءات القداس واليوم","book","#2f6b73",T("القطمارس")]].forEach(function(r){
+    [["تسبحة كيهك","أجزاء تسبحة كل يوم من أيام الأسبوع","hy","#7a1f2b",A("kiahk")],["الخولاجي","القداس الباسيلي - رفع بخور عشية وباكر","cross","#7a1f2b",khol],["آياتي المفضلة","احفظ آياتك المفضلة","star","#b8892f",T("آياتي المفضلة")],["القطمارس","قراءات القداس واليوم","book","#2f6b73",T("القطمارس")]].forEach(function(r){
       var b=document.createElement("button");b.className="row";b.innerHTML='<div class="ic" style="background:'+r[3]+'">'+I[r[2]]+'</div><div><b>'+r[0]+'</b><small>'+r[1]+'</small></div><span class="ch">‹</span>';b.onclick=r[4];h.querySelector(".rows").appendChild(b)});
     
     var sb=h.querySelector("#sh61");if(sb)sb.onclick=function(ev){ev.stopPropagation();shareV()};body.insertBefore(h,body.firstChild);paintRel()}
@@ -161,7 +161,7 @@
     function wheel(){if(typeof v41open==="function")v41open();else T("عجلة الآية")()}
     var G=[["",[["الرئيسية","home",A("home"),"on"],["القطمارس","book",T("القطمارس")]]],
      ["العبادة والصلوات",[["القداس","chal",A("lit")],["الصلوات","pray",A("prayers")],["الأجبية","book",A("ag")],["المسبحة","star",A("ros")],["درب الصليب","cross",A("way")]]],
-     ["الطقوس والمواسم",[["الطقوس","cross",A("rites")],["البصخة","cross",A("pascha")],["شهر كيهك","hy",A("kiahk")],["السنة والأعياد","cal",A("year")]]],
+     ["الطقوس والمواسم",[["الطقوس","cross",A("rites")],["شهر كيهك","hy",A("kiahk")],["السنة والأعياد","cal",A("year")]]],
      ["الكتاب والقراءة",[["الكتاب المقدس","book",bib],["القراءة اليومية","list",A("plan")],["الترانيم","hy",A("hym")]]],
      ["التعلم",[["اكتشف إيمانك","compass",A("faith")],["افهم القداس","cap",A("mass")],["أكاديمية الإيمان","cap",A("acad")]]],
      ["الكنيسة",[["سير القديسين","ppl",A("saint")],["أخبار الكنيسة","news",A("news")],["مواعيد الاجتماعات","cal",T("المواعيد")],["مدارس الأحد","ppl",A("sund")]]],
