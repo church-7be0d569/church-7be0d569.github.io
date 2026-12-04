@@ -71,3 +71,12 @@ if(typeof cur!=="undefined"&&cur==="bible"&&window.__bibBT&&window.__bibBT.lvl>0
 if(typeof cur!=="undefined"&&cur==="bible"&&window.__bibBT&&(s.n==null||!SC[s.n]||SC[s.n].k==="bible")){restoring=1;try{var hb=window.__bibHome;if(hb&&hb.h){app.innerHTML=hb.h;cur=hb.k;window.scrollTo(0,hb.y||0)}else{home()}window.__bibBT=null;for(var q in SC){if(SC[q]&&SC[q].k==="bible")SC[q]={h:app.innerHTML,k:cur,y:0,id:"x"}}if(SC[s.n])SC[s.n]={h:app.innerHTML,k:cur,y:0,id:"x"};curN=(s.n!=null?s.n:curN);key=ident()}catch(e){}setTimeout(function(){restoring=0},150);return}
 if(s.n==null||!SC[s.n]||s.n===curN)return;var c=SC[s.n];if(c.k==="bible"){restoring=1;try{var hb=window.__bibHome;if(hb&&hb.h){app.innerHTML=hb.h;cur=hb.k;window.scrollTo(0,hb.y||0)}else{home()}window.__bibBT=null;for(var q in SC){if(SC[q]&&SC[q].k==="bible")SC[q]={h:app.innerHTML,k:cur,y:0,id:"x"}}SC[s.n]={h:app.innerHTML,k:cur,y:0,id:"x"};try{history.replaceState({n:s.n},"")}catch(e2){}curN=s.n;key=ident()}catch(e){}setTimeout(function(){restoring=0},150);return}restoring=1;curN=s.n;app.innerHTML=c.h;cur=c.k;key=c.id;window.scrollTo(0,c.y||0);window.__bibBT=null;setTimeout(function(){restoring=0},150)});
 })();
+
+/* Back at the app home: a guard entry sits under the home entry. First Back shows a hint and stays, second Back within 2.5s exits */
+(function(){var armed=0,t,bx;
+function toast(){try{if(!bx){bx=document.createElement("div");bx.style.cssText="position:fixed;left:50%;bottom:70px;transform:translateX(-50%);background:rgba(30,26,20,.88);color:#fff;font-size:14px;padding:9px 16px;border-radius:999px;z-index:99999;font-family:inherit;pointer-events:none;transition:opacity .2s";bx.textContent="اضغط رجوع مرة أخرى للخروج";document.body.appendChild(bx)}bx.style.opacity="1";setTimeout(function(){if(bx)bx.style.opacity="0"},2300)}catch(e){}}
+try{if(!(history.state&&history.state.g)){history.replaceState({g:1},"");history.pushState({n:0},"")}}catch(e){}
+window.addEventListener("popstate",function(e){var s=e.state||{};if(!s.g)return;
+if(armed){armed=0;clearTimeout(t);history.back();return}
+armed=1;toast();clearTimeout(t);t=setTimeout(function(){armed=0},2500);try{history.pushState({n:0},"")}catch(x){}});
+})();
