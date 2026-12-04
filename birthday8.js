@@ -69,7 +69,7 @@
     ['bdDay', 'bdMonth', 'bdYear', 'bdName'].forEach(function (id) { var e = $(id); if (e) e.disabled = lk; });
     var gb = $('bdGender').querySelectorAll('button');
     for (var k = 0; k < gb.length; k++) gb[k].disabled = lk;
-    var sv = $('bdSave'); if (sv) sv.style.display = lk ? 'none' : '';
+    var sv = $('bdSave'); if (sv) { var sc = lk && isBirthdayToday(state.birth); sv.style.display = sc ? '' : (lk ? 'none' : ''); sv.textContent = sc ? 'اعرض كارت عيد الميلاد' : 'حفظ'; }
     var h = $('bdLockHint');
     if (h) h.textContent = lk ? 'بياناتك اتسجّلت ومينفعش تتغيّر.' : 'اختار الاسم وتاريخ الميلاد والنوع بحرص: بتتسجّل مرة واحدة بس ومبتتغيّرش بعد كده.';
   }
@@ -96,7 +96,7 @@
     var y = $('bdYear').value;
     var yearOk = !!y && +y >= 1900 && +y <= new Date().getFullYear();
     var ok = nameOk($('bdName').value) && !!$('bdDay').value && !!$('bdMonth').value && yearOk && !!pendingGender;
-    $('bdSave').disabled = !ok || isLocked();
+    $('bdSave').disabled = (isLocked() && isBirthdayToday(state.birth)) ? false : (!ok || isLocked());
   }
 
   function refreshRows() {

@@ -16,6 +16,7 @@ var go=function(){try{
 // مزامنة وقت آية اليوم مع المنبه المحلي في الـ APK: كل فتحة مع نت، نقرأ الوقت من السيرفر ونجدوله محليًا
 try{var NB=window.Native;if(NB&&typeof NB.token==='function'){var tk=NB.token();if(typeof tk==='string'&&/^[A-Za-z0-9_:.\-]{100,400}$/.test(tk))info.ft=tk;else delete info.ft}}catch(e){}
 try{var av=0;if(window.NativePh){if(typeof NativePh.version==='function')av=parseInt(NativePh.version(),10)||0;else if(typeof NativePh.getVersion==='function')av=parseInt(NativePh.getVersion(),10)||0}if(!av&&window.Native&&typeof Native.version==='function')av=parseInt(Native.version(),10)||0;if(av>0&&av<100000)info.v=av;else delete info.v}catch(e){}
+try{info.lv='L125'}catch(e){}
 try{var pv=localStorage.getItem('wq_pts');if(pv!==null&&/^-?\d{1,6}$/.test(pv))info.pts=parseInt(pv,10);else delete info.pts}catch(e){}
 var dn=[];try{dn=JSON.parse(localStorage.getItem('wq_adj_done')||'[]');if(!Array.isArray(dn))dn=[]}catch(e){}
 if(dn.length)info.applied=dn.slice(-20);else delete info.applied;
