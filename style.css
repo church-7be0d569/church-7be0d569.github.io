@@ -115,3 +115,22 @@ html[data-th=dark] .ncoll .ci{background:#2a2320}
 .nviewer img{max-width:100%;max-height:100%;object-fit:contain}
 .nviewer .nvx{position:absolute;top:14px;left:14px;color:#fff;background:rgba(0,0,0,.4);border:0;border-radius:999px;width:42px;height:42px;font-size:20px;z-index:2}
 .nviewer .nvc{position:absolute;bottom:18px;left:0;right:0;text-align:center;color:#fff;font-size:15px;background:rgba(0,0,0,.35);width:fit-content;margin:auto;padding:4px 14px;border-radius:999px}
+
+/* dark mode contrast fixes: fixed dark colours left on a dark background, and light text left on a fixed white card */
+html[data-th=dark] #h61 h3{color:var(--ink)}
+html[data-th=dark] .sgp-h b{color:var(--ink)}
+html[data-th=dark] .bdl li{background:#2b221f;border-color:#4a3a35;color:var(--ink)}
+html[data-th=dark] .bdl .val{color:var(--ink2)}
+html[data-th=dark] #bdRowsBox h3{color:var(--ink)}
+html[data-th=dark] #apkls div[dir=ltr],html[data-th=dark] #apkl div[dir=ltr]{color:#2a1a12}
+
+/* the profile drawer keeps its own light styling: give it the same dark palette */
+html[data-th=dark] #dr61 .pn{background:#221a17}
+html[data-th=dark] #dr61 .pf,html[data-th=dark] #dr61 .hd{border-bottom-color:#4a3a35}
+html[data-th=dark] #dr61 .pf .nm,html[data-th=dark] #dr61 .it,html[data-th=dark] #dr61 .x{color:var(--ink)}
+html[data-th=dark] #dr61 .gp,html[data-th=dark] #dr61 .pf .gr{color:var(--ink2)}
+html[data-th=dark] #dr61 .gp{border-top-color:#3a2e2a}
+html[data-th=dark] #dr61 .hd b{color:#e0bd6d}
+html[data-th=dark] #dr61 .it.on{background:#3a2326;color:#e6b3b7}
+html[data-th=dark] #dr61 .pf .ed{background:#3a2326;color:#e6b3b7}
+html[data-th=dark] #dr61 .x{color:var(--ink)!important}
