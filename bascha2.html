@@ -119,21 +119,30 @@ Object.keys(NM).forEach(function(b){
 });
 })();
 
+function hourInfo(src,i){var G2=groupsOf(src);if(G2.keys.length<2||G2.keys.length>=src.length)return null;
+for(var n=0;n<G2.keys.length;n++){var k=G2.keys[n];if(G2.map[k].indexOf(i)>=0)return {G2:G2,n:n,k:k,arr:G2.map[k]}}return null}
 var HORDER=["b6","b7","n8","d8","n9","d9","n10","d10","n3","d3","n4","d4","b5","b11","b1","b2"];
 function prevHref(g,i){
-  if(i>0)return "?g="+g+"&s="+(i-1);
+  var hi=hourInfo(DATA[g]||[],i);
+  if(hi){if(hi.n>0)return "?g="+g+"&s="+hi.G2.map[hi.G2.keys[hi.n-1]][0]}
+  else if(i>0)return "?g="+g+"&s="+(i-1);
   var gi=HORDER.indexOf(g);
-  if(gi>0){var pg=HORDER[gi-1];var n=(DATA[pg]||[]).length;if(n)return "?g="+pg+"&s="+(n-1)}
+  if(gi>0){var pg=HORDER[gi-1];var n=(DATA[pg]||[]).length;if(n){var ph=hourInfo(DATA[pg],n-1);return "?g="+pg+"&s="+(ph?ph.arr[0]:n-1)}}
   return "?g="+g;
 }
 function nextHref(g,i,src){
-  if(i<src.length-1)return "?g="+g+"&s="+(i+1);
+  var hi=hourInfo(src,i);
+  if(hi){if(hi.n<hi.G2.keys.length-1)return "?g="+g+"&s="+hi.G2.map[hi.G2.keys[hi.n+1]][0]}
+  else if(i<src.length-1)return "?g="+g+"&s="+(i+1);
   var gi=HORDER.indexOf(g);
   if(gi>=0&&gi<HORDER.length-1){var ng=HORDER[gi+1];if((DATA[ng]||[]).length)return "?g="+ng+"&s=0"}
   return "bascha.html";
 }
 function fbar(g,i,src){
   var dayOpts=HORDER.map(function(k){return '<option value="'+k+'"'+(k===g?' selected':'')+'>'+isoC(String(G[k][0]).replace("البصخة — ",""))+'</option>'}).join("");
+  var hi=hourInfo(src,i);
+  if(hi){var ho=hi.G2.keys.map(function(k,n){return '<option value="'+hi.G2.map[k][0]+'"'+(n===hi.n?' selected':'')+'>'+isoC(k)+'</option>'}).join("");
+    return '<div class="fbar"><select aria-label="اليوم" onchange="location.href=\'?g=\'+this.value">'+dayOpts+'</select><select aria-label="الساعة" onchange="location.href=\'?g='+g+'&s=\'+this.value">'+ho+'</select></div>'}
   var opts="",cur=null,open=0;
   src.forEach(function(x,j){
     var ph=phase(x.t)||"أجزاء أخرى";
@@ -145,6 +154,8 @@ function fbar(g,i,src){
 }
 function repBox(g,i,src){
   if(["b5","n3","d3","n4","d4","n8","d8","n9","d9","n10","d10"].indexOf(g)<0)return "";
+  return repBox2(g,i,src)}
+function repBox2(g,i,src){
   var G2=groupsOf(src),ck="";
   for(var k in G2.map){if(G2.map[k].indexOf(i)>=0){ck=k;break}}
   var arr=G2.map[ck]||[i];
@@ -194,6 +205,7 @@ function render(){
     if(s===""){
       h='<a class="backd" href="bascha.html">&#8249; البصخة</a>'+hdr(title,G[g][1])+REV;
       var G3=groupsOf(src),last="";
+      if(G3.keys.length>=2&&G3.keys.length<src.length){h+='<div class="dlist">'+G3.keys.map(function(k,n){return card(k,n,"?g="+g+"&s="+G3.map[k][0],ARN(G3.map[k].length)+" جزء")}).join("")+'</div>'+FOOT}else
       h+='<div class="dlist">'+src.map(function(x,i){
         var k=phase(x.t);
         var pre=(k&&k!==last&&G3.keys.length<src.length)?'<h3 class="gh">'+iso(k)+'</h3>':"";
@@ -203,6 +215,11 @@ function render(){
     }else{
       var sec=src[+s];
       if(!sec){location.replace("?g="+g);return}
+      var hi=hourInfo(src,+s);
+      if(hi){
+        var body=hi.arr.map(function(j){var x=src[j];return '<section class="sec"><h2>'+iso(x.h||x.t)+'</h2>'+bodyHTML(x)+'</section>'}).join("");
+        h=fbar(g,+s,src)+'<a class="backd" href="?g='+g+'">&#8249; '+iso(title)+'</a><h1 class="hourbox">'+esc(hi.k)+'</h1>'+REV+body+repBox(g,hi.arr[hi.arr.length-1],src)+bbar(g,+s,src)+FOOT;
+      }else
       h=fbar(g,+s,src)+'<a class="backd" href="?g='+g+'">&#8249; '+iso(title)+'</a>'+hourTitle(sec)+jumpBoxes(g,src,+s)+REV+'<section class="sec"><h2>'+iso(sec.h||sec.t)+'</h2>'+bodyHTML(sec)+'</section>'+repBox(g,+s,src)+bbar(g,+s,src)+FOOT;
     }
   }
