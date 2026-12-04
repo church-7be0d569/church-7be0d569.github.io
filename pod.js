@@ -28,7 +28,15 @@ var med=x.m?'<video id="podA" controls playsinline preload="metadata" style="wid
 el('<button class="back" onclick="podMain()">← تأمل اليوم</button><h2>'+E(x.t)+'</h2>'+TAG+
 '<div class="sd-card" style="margin:12px 0">'+med+'<div id="podM" class="sub" style="margin-top:6px"></div></div>'+(podCan()?'<button type="button" id="podS" class="tile" onclick="podShare('+i+')"><b>شارك الفيديو</b><span>أرسله لمن تحب بالصوت</span></button>':'')+
 '',"more");
-var a=document.getElementById("podA");if(a)a.addEventListener("error",function(){var m=document.getElementById("podM");if(m)m.textContent="الفيديو لم يصل بعد، حاول مرة أخرى."});window.scrollTo(0,0)})};
+var a=document.getElementById("podA");
+if(a){
+  var tries=0,src0=a.getAttribute("src")||"";
+  var fail=function(){var m=document.getElementById("podM");if(m)m.textContent="الفيديو مش بيفتح على الموبايل ده. جرّب تحدّث التطبيق أو افتحه تاني."};
+  var retry=function(){if(tries>=1){fail();return}tries++;try{a.src=src0+(src0.indexOf("?")>=0?"&":"?")+"r="+Date.now();a.load()}catch(e){fail()}};
+  a.addEventListener("error",retry);
+  setTimeout(function(){try{if(!a.duration||isNaN(a.duration))retry()}catch(e){}},7000)
+}
+window.scrollTo(0,0)})};
 try{var _m=window.more43all;if(typeof _m==="function")window.more43all=function(){_m.apply(this,arguments);try{var b=document.getElementById("body");if(!b||b.querySelector('[onclick="podMain()"]'))return;b.insertAdjacentHTML("beforeend",'<div id="pd99"><button class="tile" onclick="podMain()"><b>تأمل اليوم</b><span>تأمل قصير بصوت هادئ</span></button></div>')}catch(e){}}}catch(e){}
 try{var _b=bar;bar=function(){var s=_b.apply(this,arguments);try{if(s.indexOf("podMain()")>=0)return s;return s.replace(/(<h4 class="ah[^"]*" onclick="acc43\(this\)">المزيد<\/h4><div class="acc[^"]*">[\s\S]*?)(<\/div>)/,function(m,a,c){return a+'<button class="di" onclick="dr(0);podMain();scrollTo(0,0)">تأمل اليوم</button>'+c})}catch(e){return s}}}catch(e){}
 })();
