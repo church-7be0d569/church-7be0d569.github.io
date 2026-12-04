@@ -37,6 +37,16 @@ h3.gh{font-size:15px;color:#8a6a1f;margin:14px 0 6px;border-bottom:1px solid #e6
 .pnav a{flex:1 1 0;text-align:center;padding:16px 12px;border-radius:16px;text-decoration:none;font-weight:700;font-size:17px;border:1px solid #e2cfa9;color:#7a1f2b;background:#fffdf7;display:block}
 .pnav a.nx{background:#7a1f2b;color:#fff;border-color:#7a1f2b}
 .pnav a:active{opacity:.85}
+.sbar{position:sticky;top:0;z-index:9;display:flex;align-items:center;gap:8px;background:#fbf7ee;border-bottom:1px solid #e6dcc4;padding:6px 0;margin:0 0 4px}
+.sbar .sb-b{flex:0 0 auto;text-decoration:none;color:#7a1f2b;font-size:20px;line-height:1;padding:6px 10px;border-radius:10px;background:#fde8ec}
+.sbar .sb-t{flex:1 1 auto;min-width:0;font-size:14px;font-weight:700;color:#5c4a2a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sbar .sb-j{flex:0 0 auto;border:1px solid #e2cfa9;background:#fffdf7;color:#7a1f2b;font:inherit;font-size:13px;font-weight:700;padding:7px 12px;border-radius:999px}
+.jsh{position:fixed;inset:0;background:rgba(0,0,0,.35);z-index:30;display:none}
+.jsh.on{display:block}
+.jsp{position:fixed;left:0;right:0;top:0;z-index:31;background:#fffdf7;border-bottom:1px solid #e6dcc4;padding:10px 12px 12px;max-height:72vh;overflow:auto;display:none;box-shadow:0 6px 18px rgba(0,0,0,.18)}
+.jsp.on{display:block}
+.jsp .jump{margin:0 0 8px}
+.jsp .x{display:block;width:100%;border:0;background:transparent;color:#8a6a1f;font:inherit;font-size:14px;font-weight:700;padding:8px}
 </style>
 </style><script src="fonts.js?v=1"></script></head><body><main id="m"></main>
 <script>
@@ -97,6 +107,15 @@ function nextHref(g,i,src){
   if(gi>=0&&gi<HORDER.length-1){var ng=HORDER[gi+1];if((DATA[ng]||[]).length)return "?g="+ng+"&s=0"}
   return "pascha.html";
 }
+function sbar(g,sec){
+  var t=phase(sec.t)||G[g][0];
+  return '<div class="sbar"><a class="sb-b" href="?g='+g+'" aria-label="رجوع">&#8250;</a><span class="sb-t">'+esc(t)+'</span><button class="sb-j" onclick="jOpen(1)">الانتقال</button></div>';
+}
+function jOpen(o){
+  var a=document.getElementById("jsh"),b=document.getElementById("jsp");
+  if(a)a.className=o?"jsh on":"jsh";
+  if(b)b.className=o?"jsp on":"jsp";
+}
 function pnav(g,i,src){
   return '<div class="pnav"><a class="pv" href="'+prevHref(g,i)+'">&#8250; السابق</a><a class="nx" href="'+nextHref(g,i,src)+'">التالي &#8249;</a></div>';
 }
@@ -120,7 +139,7 @@ function render(){
     }else{
       var sec=src[+s];
       if(!sec){location.replace("?g="+g);return}
-      h='<a class="backd" href="?g='+g+'">&#8249; '+esc(title)+'</a><h1>'+esc(sec.t)+'</h1>'+jumpBoxes(g,src,+s)+REV+'<section class="sec"><h2>'+esc(sec.t)+'</h2>'+sec.p.map(function(l){return "<p>"+esc(l)+"</p>"}).join("")+'</section>'+pnav(g,+s,src)+jumpBoxes(g,src,+s)+FOOT;
+      h=sbar(g,sec)+'<a class="backd" href="?g='+g+'">&#8249; '+esc(title)+'</a><h1>'+esc(sec.t)+'</h1>'+jumpBoxes(g,src,+s)+REV+'<section class="sec"><h2>'+esc(sec.t)+'</h2>'+sec.p.map(function(l){return "<p>"+esc(l)+"</p>"}).join("")+'</section>'+pnav(g,+s,src)+FOOT+'<div id="jsh" class="jsh" onclick="jOpen(0)"></div><div id="jsp" class="jsp">'+jumpBoxes(g,src,+s)+'<button class="x" onclick="jOpen(0)">إغلاق</button></div>';
     }
   }
   document.getElementById("m").innerHTML=h;
