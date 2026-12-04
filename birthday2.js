@@ -678,7 +678,9 @@
   })();
   setInterval(function () { if (!complete() && !$('bdSheetWrap').classList.contains('on') && !document.getElementById('v71o')) openSheet(); }, 4000);
 
-  window.ChurchBirthday = {
+  setInterval(function () { try { var fr = read(); if (fr) state = fr; var bw = $('bdSheetWrap'); if (bw && bw.classList.contains('on')) return; if (document.getElementById('v71o') || document.querySelector('.sg-ok')) return; if (isBirthdayToday(state.birth) && complete() && state.lastCelebrated !== todayKey()) celebrate(true); } catch (e) {} }, 1500);
+
+ window.ChurchBirthday = {
     celebrate: function (n) { celebrate(false, n); },
     isRegistered: function () { return complete(); },
     isBirthdayToday: function () { return isBirthdayToday(state.birth); }

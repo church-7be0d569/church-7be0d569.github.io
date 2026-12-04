@@ -428,6 +428,8 @@
  })();
  setInterval(function () { try { var fr = read(); if (fr) state = fr; } catch (e) {} var bdw = $('bdSheetWrap'); var on = bdw && bdw.classList.contains('on'); if (complete() && on) { closeSheet(); return; } if (!complete() && !sgDone() && !on && !document.getElementById('v71o')) openSheet(); }, 4000);
 
+ setInterval(function () { try { var fr = read(); if (fr) state = fr; var bw = $('bdSheetWrap'); if (bw && bw.classList.contains('on')) return; if (document.getElementById('v71o') || document.querySelector('.sg-ok')) return; if (isBirthdayToday(state.birth) && complete() && state.lastCelebrated !== todayKey()) celebrate(true); } catch (e) {} }, 1500);
+
  window.ChurchBirthday = {
  celebrate: function (n) { celebrate(false, n); },
  isRegistered: function () { return complete(); },
