@@ -28,5 +28,8 @@ setTimeout(function(){try{document.querySelectorAll("#body .note").forEach(funct
 return r};
 var _r4=window.readings;
 if(typeof _r4==="function")window.readings=function(n){var r=_r4(n);try{if(isKk(n))setTimeout(function(){try{document.querySelectorAll("#body .note").forEach(function(t){if(t.classList&&t.classList.contains("kiahknote"))return;if(t.textContent.indexOf("القطمارس")>=0||t.textContent.indexOf("فان دايك")>=0)t.remove()})}catch(e){}},30)}catch(e){}return r};
-
+var _kRef=window.kRef;
+if(typeof _kRef==="function")window.kRef=function(x){try{if(x&&x[0]===-1)return "«يراجع»"}catch(e){}return _kRef(x)};
+var _kTxt=window.kTxt;
+if(typeof _kTxt==="function")window.kTxt=function(x){try{if(x&&x[0]===-1)return ""}catch(e){}return _kTxt(x)};
 })();
