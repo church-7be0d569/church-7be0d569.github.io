@@ -19,9 +19,17 @@ o.push({n:"صوم الميلاد",s:DN(Y,11,23),e:DN(Y+1,0,6),k:"fast",u:0},{n:"
 o.forEach(x=>{if(x.e==null)x.e=x.s});
 return o.filter(x=>x.e>=t).sort((a,b)=>a.s-b.s||a.e-b.e).filter((x,i,a)=>a.findIndex(y=>y.n===x.n&&y.s===x.s)===i)}
 function relTxt(x){const t=TODAY();if(x.s<=t&&t<=x.e){const l=x.e-t;return x.k==="fast"?(l===0?"آخر يوم من الصوم":"جارٍ الآن · ينتهي بعد "+AR(l)+" يومًا"):"اليوم"}const d=x.s-t;return d===1?"غدًا":"بعد "+AR(d)+" يومًا"}
-function cal(){const l=evts().slice(0,14);
+const FIMG=[["عيد الميلاد المجيد","christmas","42%",190],["ختان السيد المسيح","circumcision","22%",190],["عيد الغطاس","epiphany","10%",190],["أحد الشعانين","palm","12%",190],["الجمعة العظيمة","good-friday","8%",190],["عيد القيامة المجيد","easter","14%",190],["عرس قانا","cana","14%",190],["دخول السيد المسيح الهيكل","presentation","13%",190],["البشارة","annunciation","10%",190],["استشهاد مارجرجس","st-george","6%",190],["دخول العائلة","flight-egypt","13%",190],["الصعود","ascension","2%",190],["العنصرة","pentecost","20%",190],["بطرس وبولس","peter-paul","3%",190],["رأس السنة القبطية","nayrouz","42%",190],["عيد الصليب","cross","3%",190],["صوم الميلاد","nativity-fast","20%",110],["صوم نينوى","nineveh-fast","10%",110],["الصوم الكبير","great-lent","43%",110],["صوم الرسل","apostles-fast","37%",110],["صوم السيدة العذراء","theotokos-fast","9%",110],["انتقال السيدة العذراء","dormition","13%",190],["عيد التجلي","transfiguration","3%",190]];
+try{const st=document.createElement("style");st.textContent=".fstt{position:relative;overflow:hidden;border-radius:16px;height:190px;background:#1a1a1a;box-shadow:0 3px 10px rgba(0,0,0,.28);display:block;margin:0 0 12px;text-align:right}.fstt img,.fband img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.fstt .ov{position:absolute;inset:auto 0 0 0;padding:26px 14px 10px;text-align:right;background:linear-gradient(to top,rgba(0,0,0,.9) 0%,rgba(0,0,0,.55) 50%,rgba(0,0,0,0) 100%)}.fstt .ov b{display:block;color:#fff;font-size:19.5px;line-height:1.28;text-shadow:0 1px 4px rgba(0,0,0,.7)}.fstt .ov i{display:block;color:#f0e6cd;font-size:13px;font-style:normal;margin-top:2px;text-shadow:0 1px 4px rgba(0,0,0,.7)}.fband{position:relative;overflow:hidden;border-radius:16px 16px 0 0;background:#1a1a1a;margin-bottom:-1px}.fband+.step{border-top-left-radius:0;border-top-right-radius:0;border-top:0;margin-top:0}";document.head.appendChild(st)}catch(e){}
+function calRow(x){const d=x.k==="fast"?"صوم · من "+FD(x.s)+" إلى "+FD(x.e)+"، "+AR(x.e-x.s+1)+" يوم":FD(x.s),t=relTxt(x)+(x.u?" · يراجع مع كاهن الرعية":"");
+const g=FIMG.find(f=>x.n.indexOf(f[0])>=0);
+if(!g)return `<div class="step"><b>${x.n}</b><span>${d}</span><span class="tag" style="display:block">${t}</span></div>`;
+const im=`<img loading="lazy" src="mimg/fst/${g[1]}.jpg" style="object-position:center ${g[2]}" alt="">`;
+if(g[3]<150)return `<div class="fband" style="height:${g[3]}px">${im}</div><div class="step"><b>${x.n}</b><span>${d}</span><span class="tag" style="display:block">${t}</span></div>`;
+return `<div class="fstt" style="height:${g[3]}px">${im}<div class="ov"><b>${x.n}</b><i>${d} · ${t}</i></div></div>`}
+function cal(){const l=evts().slice(0,24);
 el(`${back("home()","الرئيسية")}<h2>الأعياد والأصوام</h2><div class="note">التقويم هنا بحسب الكنيسة القبطية الكاثوليكية في مصر كما وجدناه في مصادر الكنيسة. عيد القيامة بالحساب الإسكندري. ما عليه علامة «يراجع» لم نتأكد من موعده، ويراجع كل شيء مع كاهن الرعية.</div>`+
-l.map(x=>`<div class="step"><b>${x.n}</b><span>${x.k==="fast"?"صوم · من "+FD(x.s)+" إلى "+FD(x.e)+"، "+AR(x.e-x.s+1)+" يوم":FD(x.s)}</span><span class="tag" style="display:block">${relTxt(x)}${x.u?" · يراجع مع كاهن الرعية":""}</span></div>`).join(""),"cal")}
+l.map(calRow).join(""),"cal")}
 function nextEv(){return evts()[0]}
 
 /* reminders: need the Android app (the browser cannot schedule them reliably) */

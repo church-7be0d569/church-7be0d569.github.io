@@ -97,6 +97,8 @@ var c=(n===cur)?" suntcur":"";
 h+='<button class="tile sunt2'+c+'" onclick="window.__sunBack=this.dataset.b;sunRd('+n+')" data-b="sunMonth('+cy+','+m+')"><b>'+sunName(n,idx,m)+'</b><span>'+gdate(n)+' — '+mk+'</span></button>'}
 el(h,"sunm");
 setTimeout(function(){try{var c=document.querySelector(".suntcur");if(c)c.scrollIntoView({block:"center"})}catch(e){}},50)};
+var SIMG={"أحد رفاع الصوم":["rafa","12%"],"الأحد الأول من الصوم":["sun1","10%"],"الأحد الثاني من الصوم":["sun2","18%"],"الأحد الثالث من الصوم":["sun3","15%"],"الأحد الرابع من الصوم":["sun4","22%"],"الأحد الخامس من الصوم":["sun5","22%"]};
+try{var st2=document.createElement("style");st2.textContent=".sunt2.imgt{position:relative;overflow:hidden;border-radius:16px;height:190px;padding:0;border:0;background:#1a1a1a;box-shadow:0 3px 10px rgba(0,0,0,.28);display:block;margin:0 0 12px;width:100%;text-align:right}.sunt2.imgt img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.sunt2.imgt .ov{position:absolute;inset:auto 0 0 0;padding:30px 14px 12px;text-align:right;background:linear-gradient(to top,rgba(0,0,0,.88) 0%,rgba(0,0,0,.55) 48%,rgba(0,0,0,0) 100%)}.sunt2.imgt .ov b{display:block;color:#fff;font-size:19.5px;line-height:1.3;text-shadow:0 1px 4px rgba(0,0,0,.7)}.sunt2.imgt .ov i{display:block;color:#f0e6cd;font-size:13.5px;font-style:normal;margin-top:3px;text-shadow:0 1px 4px rgba(0,0,0,.7)}";document.head.appendChild(st2)}catch(e){}
 window.sunSpecial=function(cy){
 var cur=curSun();
 var h=back('sunList('+cy+')','قراءات الآحاد')+'<h2>الصوم المقدس والشعانين والخماسين</h2>';
@@ -110,7 +112,9 @@ else if(o.k==="pente")off=49;
 if(off===null)return;
 var n=E+off;if(!KAT[KD(n)])return;
 var c=(n===cur)?" suntcur":"";
-h+='<button class="tile sunt2'+c+'" onclick="window.__sunBack=this.dataset.b;sunRd('+n+')" data-b="sunSpecial('+cy+')"><b>'+o.n+'</b><span>'+DAYN[dowOf(n)]+' '+copTxt(n)+' — '+gdate(n)+' — كاثوليكي</span></button>'});
+var im=SIMG[o.n],sub=DAYN[dowOf(n)]+' '+copTxt(n)+' — '+gdate(n)+' — كاثوليكي';
+if(im)h+='<button class="tile sunt2 imgt'+c+'" onclick="window.__sunBack=this.dataset.b;sunRd('+n+')" data-b="sunSpecial('+cy+')"><img loading="lazy" src="mimg/sun/'+im[0]+'.jpg" style="object-position:center '+im[1]+'" alt=""><span class="ov"><b>'+o.n+'</b><i>'+sub+'</i></span></button>';
+else h+='<button class="tile sunt2'+c+'" onclick="window.__sunBack=this.dataset.b;sunRd('+n+')" data-b="sunSpecial('+cy+')"><b>'+o.n+'</b><span>'+sub+'</span></button>'});
 el(h,"suns");
 setTimeout(function(){try{var c=document.querySelector(".suntcur");if(c)c.scrollIntoView({block:"center"})}catch(e){}},50)};
 try{var st=document.createElement("style");st.textContent=".suntcur{outline:2.5px solid #c9a227;outline-offset:-2px}";document.head.appendChild(st)}catch(e){}
