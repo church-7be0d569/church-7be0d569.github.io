@@ -83,8 +83,15 @@ const vs=speechSynthesis.getVoices();if(vs.length&&!vs.some(v=>/^ar/i.test(v.lan
 speechSynthesis.cancel();const chunks=[];let buf="";parts.forEach(p=>{if(buf&&(buf+" "+p).length>220){chunks.push(buf);buf=p}else buf=buf?buf+" "+p:p});if(buf)chunks.push(buf);
 chunks.forEach(ch=>{const u=new SpeechSynthesisUtterance(ch);u.lang="ar";u.rate=0.85;u.pitch=1;speechSynthesis.speak(u)})}catch(e){note("تعذر تشغيل الصوت.")}}/*نسخة ملف نص اليسوعية: تُزاد مع كل إصحاح جديد*/
 function ldJs(cb,quiet){if(typeof BJS!=="undefined"){cb();return}
-if(quiet){const sc=document.createElement("script");sc.src="bible_js0.js?v="+BJV;sc.onload=()=>{window.BJS=window.BJS||{};cb()};sc.onerror=()=>{};document.head.appendChild(sc);return}
-const m=document.createElement("div");m.className="note";m.style.cssText="position:fixed;bottom:14px;left:12px;right:12px;z-index:50;box-shadow:0 2px 10px #0003";m.textContent="جارٍ تحميل النص اليسوعي...";document.getElementById("app").prepend(m);const sc=document.createElement("script");sc.src="bible_js0.js?v="+BJV;sc.onload=()=>{m.remove();window.BJS=window.BJS||{};cb()};sc.onerror=()=>{m.textContent="تعذر التحميل. تأكد من الاتصال بالإنترنت وحاول مرة أخرى."};document.head.appendChild(sc)}
+if(quiet){const sc=document.createElement("script");sc.src="bible_js0.js?v="+BJV;sc.onload=()=>{window.BJS=window.BJS||{};cb()};sc.onerror=()=>{jsFail(cb,true)};document.head.appendChild(sc);return}
+const m=document.createElement("div");m.className="note";m.style.cssText="position:fixed;bottom:14px;left:12px;right:12px;z-index:50;box-shadow:0 2px 10px #0003";m.textContent="جارٍ تحميل النص اليسوعي...";document.getElementById("app").prepend(m);const sc=document.createElement("script");sc.src="bible_js0.js?v="+BJV;sc.onload=()=>{m.remove();window.BJS=window.BJS||{};cb()};sc.onerror=()=>{jsFail(cb,false)};document.head.appendChild(sc)}
+function jsFail(cb,quiet){try{
+window.__bjsFails=(window.__bjsFails||0)+1;
+if(window.__bjsFails===1){ldJs(cb,quiet);return}
+var m=document.getElementById("bjsnote");
+if(!m&&!quiet){m=document.createElement("div");m.id="bjsnote";m.className="note";m.style.cssText="position:fixed;bottom:14px;left:12px;right:12px;z-index:50;box-shadow:0 2px 10px #0003";document.body.appendChild(m)}
+if(m)m.textContent="النص اليسوعي بينزل مرة واحدة على التليفون (حوالي ٧ ميجا)، والتنزيل المرة دي ما كملش. اتأكد إن فيه نت وجرّب تاني.";
+}catch(e){}}
 function vsw(v,cb){const done=()=>{VER=v;try{localStorage.setItem("ver",v)}catch(e){}eval(cb)};
 if(v==="js"){ldJs(done);return}
 if(v==="vd"||typeof BON!=="undefined"){done();return}
@@ -103,7 +110,7 @@ function HL(){try{return JSON.parse(localStorage.getItem("hl1")||"{}")}catch(e){
 function setHL(k,c){const h=HL();c?h[k]=c:delete h[k];try{localStorage.setItem("hl1",JSON.stringify(h))}catch(e){window.__hl=h}}
 let sel=null;
 function rd(i,c){jxn();if(VER!=="js"&&(i>=66||c>=BIBLE[i].ch.length)){if(i>=66)vsw("js","rd("+i+","+c+")");else chs(i);return}const v=BR(i,c),h=HL();sel=null;
-if(!v){el(`${back(`chs(${i})`,"سفر "+NAMES[i])}<h2>${NAMES[i]} <span class="cn">${c+1}</span></h2>${vb(`rd(${i},${c})`)}<div class="note">هذا الإصحاح لم يُضف بعد في الترجمة اليسوعية. الإصحاحات تُضاف واحدة واحدة، والنص لا يُستبدل بترجمة أخرى.</div><div class="nav"><button onclick="vsw('vd','rd(${i},${c})')">اقرأه بفان دايك</button></div>`,"bible");return}
+if(!v){el(`${back(`chs(${i})`,"سفر "+NAMES[i])}<h2>${NAMES[i]} <span class="cn">${c+1}</span></h2>${vb(`rd(${i},${c})`)}${((window.__bjsFails||0)>0||typeof BJS==="undefined"||!Object.keys(window.BJS||{}).length)?`<div class="note">النص اليسوعي بينزل مرة واحدة على التليفون (حوالي ٧ ميجا)، والتنزيل ما كملش. اتأكد إن فيه نت واضغط الزرار.</div><div class="nav"><button onclick="window.__bjsFails=0;ldJs(()=>rd(${i},${c}),false)">جرّب تنزيل النص تاني</button></div>`:`<div class="note">هذا الإصحاح لم يُضف بعد في الترجمة اليسوعية. الإصحاحات تُضاف واحدة واحدة، والنص لا يُستبدل بترجمة أخرى.</div><div class="nav"><button onclick="vsw('vd','rd(${i},${c})')">اقرأه بفان دايك</button></div>`}`,"bible");return}
 const jx=(VER==="js"&&typeof BJS!=="undefined")?BJS[i+":"+(c+1)]:null;const jh=JHD(i,c);const jcls=VER==="js"?"txt ntk":"txt";const jt=t=>VER==="js"?t.replace(/\n/g,"<br>"):t;
 el(`${back(`chs(${i})`,"سفر "+NAMES[i])}<h2>${NAMES[i]} <span class="cn">${c+1}</span></h2><p class="sub">اضغط على آية لتلوينها</p>${vb(`rd(${i},${c})`)}${(VER==="js"&&AUDON)?`<div class="nav" id="jsaw">${jsAudBar(i,c)}</div>`:""}<div class="${jcls}">${v.map((t,k)=>{const key=hk(i,c,k),col=h[key];return ((jh&&jh[k])?(Array.isArray(jh[k])?jh[k]:[jh[k]]).map(x=>`<h3 class="gh">${x}</h3>`).join(""):"")+(t?`<p class="v" id="v${k}" style="${col?"background:"+COL[col][0]:""}" onclick="pick(${i},${c},${k})"><span class="vn">${(jx&&jx.n)?jx.n[k]:k+1}</span>${jt(t)}</p><div class="pal" id="p${k}" hidden></div>`:"")}).join("")}${(jx&&jx.p)?`<p class="sub">الآيات ${jx.p} لم تُضف بعد في هذه الترجمة.</p>`:""}</div>${(VER==="js"&&AUDON)?`<div class="nav" id="jsab">${jsAudBar(i,c,1)}</div>`:""}
 <div class="nav"><button ${c===0?"disabled":""} onclick="rd(${i},${c-1})">الإصحاح السابق</button><button ${c===NCH(i)-1?"disabled":""} onclick="rd(${i},${c+1})">الإصحاح التالي</button></div>`,"bible")}
