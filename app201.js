@@ -371,18 +371,7 @@ S.setItem=function(k,v){var r;if(k==='wq_pts'&&this===window.localStorage&&!wind
 r=orig.apply(this,arguments);if(pv!==null&&/^-?\d{1,6}$/.test(pv)&&/^-?\d{1,6}$/.test(String(v))){var dd=parseInt(v,10)-parseInt(pv,10);if(dd){acc+=dd;if(!tm)tm=setTimeout(flush,700)}}return r}return orig.apply(this,arguments)};
 }catch(e){}})();
 
-/* سجل النقاط: كل تغيير يتسجل (كان / الفرق / بقى / الوقت / السبب) على الموبايل فقط */
-(function(){try{if(window.__ptlog)return;window.__ptlog=1;
-var S=Storage.prototype,o=S.setItem,K='ptlog_v1',MAX=200;
-S.setItem=function(k,v){var b=null;if(k==='wq_pts'&&this===window.localStorage){try{b=this.getItem('wq_pts')}catch(e){}}
-var r=o.apply(this,arguments);
-try{if(k==='wq_pts'&&b!==null&&/^-?\d{1,6}$/.test(b)&&/^-?\d{1,6}$/.test(String(v))){var bv=parseInt(b,10),av=parseInt(v,10);
-if(bv!==av){var L=JSON.parse(this.getItem(K)||'[]');if(!Array.isArray(L))L=[];
-var c='';try{c=(window.__ptc&&Date.now()-window.__ptc.t<5000)?window.__ptc.n:''}catch(e){}
-L.push({t:Date.now(),b:bv,a:av,d:av-bv,c:c||'غير معروف'});if(L.length>MAX)L=L.slice(-MAX);
-o.call(this,K,JSON.stringify(L))}}}catch(e){}
-return r};
-}catch(e){}})();
+
 
 /* profile picture: a small 640px copy is sent to the admin stats page when the person adds, changes or removes their photo (the full picture stays on the phone) */
 (function(){try{if(window.__avs)return;window.__avs=1;var KEY='church_birthday_v2',SK='wq_avsent3',tm=0,busy=0;
