@@ -201,7 +201,7 @@ setInterval(put,700);put();
 /* top tab: saints, just before settings */
 {const i=TABS.findIndex(t=>t[0]==="settings");TABS.splice(i<0?TABS.length:i,0,["saint","سير القديسين"]);const _g=go;go=function(k){k==="saint"?saint():_g(k)}}
 
-{const _sg=settings;settings=function(){_sg();var b=document.getElementById("body");if(!b)return;var g=window.__dg||{},d=document.createElement("div");d.className="sub";d.style.cssText="margin:14px 0;font-size:12px;opacity:.75";d.textContent="نسخة التطبيق: "+g.a+" · أحدث نسخة: "+g.l+" · الفحص: "+g.r+(g.t?" · "+g.t:"")+(window.__FL&&__FL.length?" · تعذر تحميل: "+__FL.join(" ، "):"");b.appendChild(d)}}
+{const _sg=settings;settings=function(){_sg();var b=document.getElementById("body");if(!b)return;var g=window.__dg||{},d=document.createElement("div");d.className="sub";d.style.cssText="margin:14px 0;font-size:12px;opacity:.75";var rel=g.r;try{var A=Number(g.a),L=Number(g.l);if(A>0&&L>0)rel=(L>A)?"في نسخة أحدث على الموقع":((L<A)?"الموقع لسه على نسخة أقدم من اللي عندك":"عندك أحدث نسخة")}catch(e){}d.textContent="النسخة اللي على تليفونك: "+g.a+" · أحدث نسخة على الموقع: "+g.l+" · "+rel+(g.t?" · "+g.t:"")+(window.__FL&&__FL.length?" · تعذر تحميل: "+__FL.join(" ، "):"");b.appendChild(d)}}
 
 /* update banner pinned at top of home */
 setInterval(function(){try{var b=document.getElementById("body"),o=document.getElementById("apkb");if(!window.__apkNew||cur!=="home"||!b){if(o&&cur!=="home")o.remove();return}if(o&&o.parentNode===b&&b.firstChild===o)return;if(o)o.remove();var d=document.createElement("div");d.id="apkb";d.innerHTML=apkBanner();b.insertBefore(d,b.firstChild)}catch(e){}},700);

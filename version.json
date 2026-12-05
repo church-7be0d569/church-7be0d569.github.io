@@ -1,14 +1,16 @@
 {
- "apk": 63,
- "url": "church-app-v63.apk",
+ "apk": 66,
+ "url": "church-app-v66.apk",
  "notes_ar": [
-  "تحسين وصول تنبيه القراءة للتطبيق",
-  "التطبيق بقى يبلّغ إن التنبيه وصله، عشان نعرف نتابع أي مشكلة بسرعة",
-  "لو لسه مفتحتش الكتاب المقدس، التنبيه بيفضل على الشاشة بعداد تنازلي لحد نص الليل"
+  "شكل الإشعار الكبير: العنوان بقى «قراءات النهاردة» والأرقام إنجليزي",
+  "اسم الكنيسة واسم التطبيق بيظهروا مع مشاركة فيديو البودكاست",
+  "شاشة قراءات النهاردة من الكتاب المقدس",
+  "رقم النسخة بقى واضح في الإعدادات"
  ],
  "notes_en": [
-  "Better delivery of the reading reminder to the app",
-  "The app now reports back that the reminder arrived, so we can trace problems quickly",
-  "If the Bible has not been read yet, the reminder stays on screen with a live countdown until midnight"
+  "Big reminder card: title is now the readings header, digits in Latin form",
+  "Church name and app name travel with a shared podcast video",
+  "Today's readings screen from the app's own Bible text",
+  "The installed version number is now unmistakable in settings"
  ]
 }
