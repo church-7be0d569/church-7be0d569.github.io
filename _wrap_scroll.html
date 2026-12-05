@@ -1,0 +1,42 @@
+<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0;background:#fff;font:16px/1.5 sans-serif}iframe{width:375px;height:700px;border:0;display:block}#out{padding:10px;white-space:pre-wrap;direction:ltr}</style></head><body>
+<div id="out">running…</div>
+<script>
+localStorage.setItem('sg_prof_v1',JSON.stringify({phone:'01206588055',name:'بيتر رأفت',birth:'2000-01-15',gender:'male'}));
+localStorage.setItem('sg_acct_v1','01206588055');localStorage.setItem('wq_asked','1');localStorage.setItem('wq_sent','1');localStorage.setItem('wq_name','بيتر');
+var out=document.getElementById('out'),log=[];
+function say(k,v){log.push(k+': '+v);out.textContent=log.join('\n')}
+var f=document.createElement('iframe');f.id='f';f.src='/?z='+Date.now();
+f.onload=function(){setTimeout(run,3500)};
+document.body.insertBefore(f,out);
+function run(){
+  var w=f.contentWindow;
+  say('app ready', typeof w.saint);
+  try{Array.from(w.document.body.children).forEach(function(d){var s=w.getComputedStyle(d);if(s.position==='fixed'&&parseInt(s.zIndex||'0')>=50)d.remove()})}catch(e){}
+  setTimeout(function(){
+    try{w.saint()}catch(e){say('saint ERR',e.message)}
+    setTimeout(function(){
+      w.scrollTo(0,900); say('list scrolled to', w.scrollY);
+      try{w.saintOne(0)}catch(e){say('one ERR',e.message)}
+      setTimeout(function(){
+        say('life page scrollY', w.scrollY);
+        w.scrollTo(0,600); say('life scrolled to', w.scrollY);
+        try{w.saint()}catch(e){say('back ERR',e.message)}
+        setTimeout(function(){
+          say('back to list scrollY (want 900)', w.scrollY);
+          try{w.home()}catch(e){say('home ERR',e.message)}
+          setTimeout(function(){
+            say('home scrollY', w.scrollY);
+            w.scrollTo(0,1200); say('home scrolled to', w.scrollY);
+            try{w.saint()}catch(e){}
+            setTimeout(function(){
+              say('list again scrollY (want 900)', w.scrollY);
+              try{w.home()}catch(e){}
+              setTimeout(function(){ say('home back scrollY (want 1200)', w.scrollY); say('DONE','1') },600);
+            },700);
+          },700);
+        },800);
+      },900);
+    },900);
+  },700);
+}
+</script></body></html>
