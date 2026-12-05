@@ -82,7 +82,7 @@ function sNext(s){var t=TODAY()*864e5;
 function sDate(s){if(s[5]==="c"){var c=g2c(TODAY()*864e5),g=c2g(s[0],s[1],c.y),d=new Date(g);
  return AR(s[1])+" "+CMN[s[0]-1]+" ("+AR(d.getUTCDate())+" "+MN[d.getUTCMonth()]+")"}
  return AR(s[1])+" "+MN[s[0]-1]}
-function saintFor(){var t=TODAY(),tm=new Date(t*864e5).getUTCMonth()+1,td=new Date(t*864e5).getUTCDate();var hit=null;SAINTS.forEach(function(s){if(s[5]!=="c"&&s[0]===tm&&s[1]===td)hit={n:0,s:s}});if(hit)return hit;var cop=null,rom=null;SAINTS.forEach(function(s){var n=Math.round(sNext(s)/864e5);if(s[5]==="c"){if(!cop||n<cop.n)cop={n:n,s:s}}else{if(!rom||n<rom.n)rom={n:n,s:s}}});return rom||cop}
+function saintFor(){var t=TODAY(),tm=new Date(t*864e5).getUTCMonth()+1,td=new Date(t*864e5).getUTCDate();var hit=null;SAINTS.forEach(function(s){if(s[5]!=="c"&&s[0]===tm&&s[1]===td)hit={n:t,s:s}});if(hit)return hit;var cop=null,rom=null;SAINTS.forEach(function(s){var n=Math.round(sNext(s)/864e5);if(s[5]==="c"){if(!cop||n<cop.n)cop={n:n,s:s}}else{if(!rom||n<rom.n)rom={n:n,s:s}}});return rom||cop}
 function saintOne(i){const s=SAINTS[i];el(back("saint()","سير القديسين")+`<h2>${s[2]}</h2>`
  +`<div class="note">${sDate(s)}</div>`+(s[5]?`<img src="${s[5]}" alt="" style="width:100%;max-height:300px;object-fit:cover;border-radius:16px;margin:12px 0">`:"")
  +`<p style="margin:12px 0;line-height:1.95;font-size:17px">${s[4]}</p>`,"saintone")}
