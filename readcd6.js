@@ -41,4 +41,10 @@ function hookGo(){if(typeof window.rd!=='function'||typeof window.go!=='function
  try{window.addEventListener('pagehide',function(){window.__rdLeave=1;flush();window.__rdLeave=0})}catch(e){}
  ['books','chs','home'].forEach(function(n){wrap(n,stopT)});return true}
 if(!hookGo())[300,900,1800,3000,5000].forEach(function(t){setTimeout(hookGo,t)});
-setInterval(tick,1500);document.addEventListener('DOMContentLoaded',tick);[800,1600,2600,4000,6000,8000].forEach(function(t){setTimeout(tick,t)});}catch(e){}})();
+setInterval(tick,1500);document.addEventListener('DOMContentLoaded',tick);[800,1600,2600,4000,6000,8000].forEach(function(t){setTimeout(tick,t)});var __s60=null;
+setInterval(function(){try{
+ var s=SESS; if(!s){__s60=null;return}
+ if(__s60===s)return;
+ if(Date.now()-s.t>=READ_SECS*1000){__s60=s;send({k:'read',b:s.b||'',c:s.c||0,s:new Date(s.t).toISOString(),e:new Date().toISOString()});}
+}catch(e){}},4000);
+}catch(e){}})();
