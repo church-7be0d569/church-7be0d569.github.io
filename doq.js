@@ -218,4 +218,10 @@ window.cornerTile=cornerTile;
 try{var _h=home;home=function(){_h.apply(this,arguments);try{cornerTile()}catch(e){}}}catch(e){}
 try{var _t=0;new MutationObserver(function(){clearTimeout(_t);_t=setTimeout(function(){try{cornerTile()}catch(e){}},150)}).observe(document.getElementById('app')||document.body,{childList:true,subtree:true})}catch(e){}
 try{document.addEventListener('DOMContentLoaded',function(){setTimeout(cornerTile,900)})}catch(e){}
+
+/* v2: the home "المسابقة" tile and the menu item go through go('quiz'); route them to the corner too. */
+try{var _go2=(typeof go==="function")?go:window.go;
+if(typeof _go2==="function"){window.go=function(k){if(k==="quiz"){try{quizcorner();return}catch(e){}}return _go2.apply(this,arguments)};try{go=window.go}catch(e){}}
+}catch(e){}
+
 })();
