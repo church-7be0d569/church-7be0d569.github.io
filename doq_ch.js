@@ -1,0 +1,145 @@
+/* ركن المسابقات + مسابقة العقيدة (شكل من سيربح المليون). مقترح، مش منشور. */
+(function(){
+if(window.__doq1)return;window.__doq1=1;
+function E(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")}
+var CSS='#doq{background:radial-gradient(120% 90% at 50% 0%,#1b3570 0%,#0d1b3d 45%,#070d1f 100%);height:100vh;max-height:100vh;overflow:hidden;box-sizing:border-box;display:flex;flex-direction:column;padding:4px 14px 145px;color:#fff;margin:-12px;direction:rtl;font-family:inherit}'
++'#doq .dtop{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}'
++'#doq .dback{background:rgba(255,255,255,.08);border:1px solid rgba(212,175,55,.45);color:#f3e3b3;border-radius:12px;padding:7px 12px;font-size:14px}'
++'#doq .dttl{font-size:14px;color:#d4af37;font-weight:700}'
++'#doq .dq{background:linear-gradient(180deg,#12224d,#0b1734);border:2px solid #d4af37;border-radius:18px;padding:16px;box-shadow:0 0 24px rgba(212,175,55,.18);display:flex;flex-direction:column;flex:0 0 auto;height:210px;overflow:hidden}'
++'#doq .dnum{font-size:11.5px;color:#9fb2d8;margin-bottom:6px}'
++'#doq .dtx{font-size:20px;line-height:1.55;font-weight:700;margin:auto 0}'
++'#doq .dtm{display:flex;align-items:center;gap:8px;padding-top:12px}'
++'#doq .dtr{flex:1;height:7px;border-radius:6px;background:rgba(255,255,255,.12);overflow:hidden}'
++'#doq .df{height:100%;width:100%;background:linear-gradient(90deg,#d4af37,#f0d68a);border-radius:6px;transition:width .1s linear}'
++'#doq .dn{flex:0 0 26px;height:26px;border-radius:50%;border:1.5px solid rgba(212,175,55,.75);color:#ffe9a8;font-size:13px;display:flex;align-items:center;justify-content:center;font-weight:700}'
++'#doq .dl{font-size:12px;color:#9fb2d8}'
++'#doq .dops{display:grid;grid-template-columns:1fr;grid-template-rows:repeat(4,minmax(40px,1fr));gap:10px;margin-top:12px;flex:1 1 auto;min-height:0;max-height:none}'
++'#doq .dop{display:flex;align-items:center;gap:8px;background:linear-gradient(180deg,#16295c,#0e1c3f);border:1.5px solid #3a5590;border-radius:14px;padding:11px 10px;font-size:14px;line-height:1.4;min-height:64px;color:#fff;text-align:right}'
++'#doq .dop b{flex:0 0 25px;height:25px;border-radius:50%;background:#d4af37;color:#0a1024;display:flex;align-items:center;justify-content:center;font-size:13px}'
++'#doq .dop.ok{border-color:#2fa85a;background:linear-gradient(180deg,#12502c,#0b3a1f)}'
++'#doq .dop.bad{border-color:#b8433f;background:linear-gradient(180deg,#5a1a18,#3a0f0e)}'
++'#doq .dop.off{opacity:.25}'
++'#doq .dpct{font-size:12px;color:#ffe9a8;margin-right:auto}'
++'#doq .dstrip{display:flex;gap:6px;margin-top:12px}'
++'#doq .dseg{flex:1;height:36px;border-radius:9px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);display:flex;align-items:center;justify-content:center;font-size:12px;color:#8fa1c7}'
++'#doq .dseg.done{background:linear-gradient(180deg,#1d6b3a,#0f4a28);border-color:#2fa85a;color:#c9f5d6}'
++'#doq .dseg.cur{background:linear-gradient(180deg,#d4af37,#a8842a);border-color:#ffe9a8;color:#1a1206;font-weight:800}'
++'#doq .dinfo{margin-top:8px;font-size:12px;color:#9fb2d8;text-align:center}'
++'#doq .dsrc{margin-top:10px;background:rgba(212,175,55,.1);border:1px dashed rgba(212,175,55,.6);border-radius:14px;padding:11px 12px;font-size:13.5px;line-height:1.6;color:#ffeec2}'
++'#doq .dsrc b{color:#ffd66b}'
++'#doq .dnext{margin-top:10px;width:100%;padding:14px;border-radius:14px;border:1px solid #d4af37;background:linear-gradient(180deg,#d4af37,#a8842a);color:#1a1206;font-weight:800;font-size:17px}'
++'#doq .dll{display:flex;gap:8px;margin-top:10px}'
++'#doq .dll button{flex:1;padding:12px 6px;border-radius:12px;border:1px solid rgba(212,175,55,.5);background:rgba(255,255,255,.06);color:#f3e3b3;font-size:13px;font-weight:700}'
++'#doq .dll button:disabled{opacity:.35}'
++'#doq .dfr{margin-top:10px;background:rgba(255,255,255,.06);border:1px solid rgba(212,175,55,.35);border-radius:14px;padding:11px;font-size:13.5px;line-height:1.6;color:#e8eefb}'
++'#doq .dfr b{color:#ffd66b}'
++'@media (max-height:820px){#doq{padding-bottom:145px}#doq .dtop{margin-bottom:6px}#doq .dq{height:180px}#doq .dtx{font-size:16px;line-height:1.45}#doq .dops{grid-template-rows:repeat(4,minmax(40px,1fr));min-height:0;gap:7px;margin-top:8px}#doq .dop{font-size:13.5px;min-height:40px}#doq .dll{margin-top:7px}#doq .dll button{padding:8px 5px;font-size:12px}#doq .dstrip{margin-top:7px}#doq .dseg{height:24px;font-size:10.5px}#doq .dinfo{font-size:11px;margin-top:5px}#doq .dsrc{font-size:11.5px;padding:7px 9px;margin-top:7px;line-height:1.5}#doq .dnext{padding:10px;font-size:14px;margin-top:7px}}'
++'@media (max-height:730px){#doq{padding-bottom:145px}#doq .dq{height:140px}#doq .dtx{font-size:15px}#doq .dops{grid-template-rows:repeat(4,minmax(38px,1fr));min-height:0}#doq .dop{min-height:38px;font-size:13px}#doq .dinfo{display:none}#doq .dsrc{font-size:11px;padding:6px 8px}#doq .dnext{padding:9px;font-size:13.5px}}'
++'#corner{min-height:calc(100vh - 140px);background:#fff;padding-bottom:8px;display:flex;flex-direction:column;box-sizing:border-box}'
++'#corner .ct{display:flex;align-items:center;gap:14px;width:100%;text-align:right;background:#fff;border:1px solid #e6dcc8;border-radius:18px;padding:20px 16px;margin-bottom:14px}'
++'#corner .ct .ic{flex:0 0 46px;height:46px;border-radius:14px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:20px}'
++'#corner .ct b{display:block;font-size:19px;margin-bottom:3px}'
++'#corner .ct small{color:#7a6a64;font-size:13.5px}';
+var st=document.createElement('style');st.textContent=CSS;document.head.appendChild(st);
+
+var POOL=[{q:"مين رأس اجتماع القداس؟",o:["المسيح نفسه","الكاهن لوحده","الشعب","المرتل"],a:0,s:"تعليم الكنيسة الكاثوليكية، فقرة ١٣٤٨"}];
+var Q=[];
+/* draw 10 at random from the pool; a question is not repeated until the pool runs out */
+function used(){try{var u=JSON.parse(localStorage.getItem('doq_used_v1')||'[]');return Array.isArray(u)?u:[]}catch(e){return []}}
+function saveUsed(u){try{localStorage.setItem('doq_used_v1',JSON.stringify(u))}catch(e){}}
+function draw(){
+ var u=used(),idx=[],i;
+ for(i=0;i<POOL.length;i++)if(u.indexOf(i)<0)idx.push(i);
+ if(idx.length<10){u=[];idx=[];for(i=0;i<POOL.length;i++)idx.push(i)}
+ for(i=idx.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=idx[i];idx[i]=idx[j];idx[j]=t}
+ var pick=idx.slice(0,10);
+ saveUsed(u.concat(pick));
+ var out=[];
+ for(i=0;i<pick.length;i++){
+  var q0=POOL[pick[i]],ord=[0,1,2,3],j,t2,k;
+  for(j=3;j>0;j--){k=Math.floor(Math.random()*(j+1));t2=ord[j];ord[j]=ord[k];ord[k]=t2}
+  var o2=[],a2=0;
+  for(j=0;j<4;j++){o2.push(q0.o[ord[j]]);if(ord[j]===q0.a)a2=j}
+  out.push({q:q0.q,o:o2,a:a2,s:q0.s});
+ }
+ return out;
+}
+var LET=["أ","ب","ج","د"];
+var S={i:0,score:0,wrong:0,answered:false,chosen:-1,left:[true,true,true],pct:null,friend:""};
+var T=null,left_ms=0;
+function ar(n){return String(n).replace(/\d/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[d]})}
+function paint(h){el('<div id="doq">'+h+'</div>',"more");window.scrollTo(0,0)}
+function strip(){var h='<div class="dstrip">';for(var k=0;k<10;k++){var c=k<S.i?'done':(k===S.i?'cur':'');h+='<div class="dseg '+c+'">'+ar(k+1)+'</div>'}return h+'</div>'}
+function opts(){
+var x=Q[S.i],h='<div class="dops">';
+for(var k=0;k<4;k++){
+ var cls='dop',tag='';
+ if(S.answered){if(k===x.a){cls+=' ok';tag=' ✓'}else if(k===S.chosen){cls+=' bad'}}
+ if(S.off&&S.off.indexOf(k)>=0)cls+=' off';
+ var pct=S.pct?'<span class="dpct">'+ar(S.pct[k])+'٪</span>':'';
+ h+='<button type="button" class="'+cls+'" onclick="doqPick('+k+')" '+(S.answered?'disabled':'')+'><b>'+LET[k]+'</b><span>'+E(x.o[k])+tag+'</span>'+pct+'</button>';
+}
+return h+'</div>'}
+function llbar(){var h='<div class="dll">';
+h+='<button type="button" onclick="doqLL(0)" '+(S.left[0]&&!S.answered?'':'disabled')+'>٥٠:٥٠</button>';
+h+='<button type="button" onclick="doqLL(1)" '+(S.left[1]&&!S.answered?'':'disabled')+'>الجمهور</button>';
+h+='<button type="button" onclick="doqLL(2)" '+(S.left[2]&&!S.answered?'':'disabled')+'>صديق</button>';
+return h+'</div>'}
+function qscreen(){
+var x=Q[S.i];
+var h='<div class="dtop"><button class="dback" onclick="go(\'home\')">← الرئيسية</button><span class="dttl">مسابقة العقيدة</span></div>';
+h+='<div class="dq"><div class="dnum">السؤال '+ar(S.i+1)+' من ١٠</div><div class="dtx">'+E(x.q)+'</div>';
+var _sec=S.answered?Math.max(0,Math.ceil(left_ms/1000)):10;var _pct=S.answered?Math.max(0,Math.min(100,left_ms/100)):100;
+h+='<div class="dtm"><div class="dtr"><div class="df" id="dfill" style="width:'+_pct+'%"></div></div><div class="dn" id="dsec">'+ar(_sec)+'</div><div class="dl">ثانية</div></div></div>';
+h+=opts()+llbar()+strip();
+h+='<div class="dinfo">'+(S.answered?(S.chosen===x.a?'صح':'غلط'):'لسه ما جاوبتش')+' · المستوى '+ar(S.i+1)+' من ١٠</div>';
+if(S.answered){h+='<div class="dsrc"><b>الإجابة الصح:</b> '+E(x.o[x.a])+'<br><b>المصدر:</b> '+E(x.s)+'</div>';
+ h+='<button type="button" class="dnext" onclick="doqNext()">'+(S.i<9?'السؤال اللي بعده':'خلصت المسابقة')+'</button>'}
+if(S.friend)h+='<div class="dfr"><b>الصديق:</b> '+E(S.friend)+'</div>';
+if(!S.answered)left_ms=10000;
+paint(h);
+if(!S.answered)startTimer()}
+function startTimer(){
+ stopTimer();
+ T=setInterval(function(){
+  left_ms-=100;
+  if(left_ms<=0){stopTimer();doqTimeout();return}
+  var f=document.getElementById('dfill'),n=document.getElementById('dsec');
+  if(f)f.style.width=Math.max(0,left_ms/100)+'%';
+  if(n){var sec=Math.ceil(left_ms/1000);if(sec<1)sec=1;n.textContent=ar(sec)}
+ },100)}
+function stopTimer(){if(T){clearInterval(T);T=null}}
+window.doqStart=function(){Q=[POOL[0],POOL[0],POOL[0],POOL[0],POOL[0],POOL[0],POOL[0],POOL[0],POOL[0],POOL[0]];S={i:0,score:0,wrong:0,answered:false,chosen:-1,left:[true,true,true],pct:null,friend:"",off:null};qscreen()};
+window.doqPick=function(k){if(S.answered)return;stopTimer();S.answered=true;S.chosen=k;
+ if(k===Q[S.i].a)S.score++;else S.wrong++;qscreen()};
+function doqTimeout(){if(S.answered)return;S.answered=true;S.chosen=-1;S.wrong++;qscreen()}
+window.doqNext=function(){stopTimer();if(S.i>=9){var h='<div class="dtop"><button class="dback" onclick="go(\'home\')">← الرئيسية</button><span class="dttl">مسابقة العقيدة</span></div>';
+ h+='<div class="dq"><div class="dtx">خلصت المسابقة</div><div class="dinfo" style="margin-top:10px">صح: '+ar(S.score)+' · غلط: '+ar(S.wrong)+'</div></div>';
+ h+='<button type="button" class="dnext" onclick="doqStart()">ابدأ من جديد</button>';
+ paint(h);return}
+ S.i++;S.answered=false;S.chosen=-1;S.pct=null;S.friend="";S.off=null;qscreen()};
+window.doqLL=function(n){if(S.answered||!S.left[n])return;
+ if(n===0){var wrongs=[0,1,2,3].filter(function(k){return k!==Q[S.i].a});var drop=[];while(drop.length<2){var k=wrongs[Math.floor(Math.random()*wrongs.length)];if(drop.indexOf(k)<0)drop.push(k)}S.off=drop;S.left[0]=false;qscreen();return}
+ if(n===1){var a=Q[S.i].a,p=[0,0,0,0],rest=[0,1,2,3].filter(function(k){return k!==a});var ra=55+Math.floor(Math.random()*25);p[a]=ra;var leftp=100-ra;var r1=Math.floor(leftp*(0.4+Math.random()*0.4));p[rest[0]]=r1;p[rest[1]]=leftp-r1;p[rest[2]]=0;S.pct=p;S.left[1]=false;qscreen();return}
+ var lean=Math.random()<0.65?Q[S.i].a:[0,1,2,3].filter(function(k){return k!==Q[S.i].a})[Math.floor(Math.random()*3)];
+ S.friend='أنا ميال ناحية ('+LET[lean]+'). شوف انت بقه.';S.left[2]=false;qscreen()};
+window.quizcorner=function(){
+ var h='<div id="corner"><button class="back" onclick="go(\'home\')">← الرئيسية</button><h2>ركن المسابقات</h2><p class="sub">اختار المسابقة اللي عايزها. كل واحدة لوحدها.</p>';
+ h+='<button class="ct" onclick="quiz()"><div class="ic" style="background:linear-gradient(180deg,#c9a227,#9d7d1c)">🏆</div><div><b>مسابقة الكتاب المقدس</b><small>أسئلة من الكتاب المقدس بمستويات</small></div></button>';
+ h+='<button class="ct" onclick="doqStart()"><div class="ic" style="background:linear-gradient(180deg,#2f57a8,#16306b);font-size:17px">✦</div><div><b>مسابقة العقيدة</b><small>أسئلة من تعليم الكنيسة الكاثوليكية</small></div></button>';
+ h+='<div class="sub" style="margin-top:6px;background:#fff8e6;border:1px dashed #e0c98a;border-radius:14px;padding:12px;color:#7a5f22">كل سؤال في مسابقة العقيدة بيظهر معاه الإجابة الصح والمصدر، حتى لو الإجابة غلط.</div></div>';
+ el(h,"more");window.scrollTo(0,0)};
+function cornerTile(){
+try{
+ if(typeof cur!=="undefined"&&cur!=="home")return;
+ var b=document.getElementById('body');if(!b)return;
+ var t=b.querySelector('button[onclick="quiz()"]');if(!t)return;
+ if(t.getAttribute('data-cnr')==="1")return;
+ t.setAttribute('data-cnr','1');t.setAttribute('onclick','quizcorner()');
+}catch(e){}}
+window.cornerTile=cornerTile;
+try{var _h=home;home=function(){_h.apply(this,arguments);try{cornerTile()}catch(e){}}}catch(e){}
+try{var _t=0;new MutationObserver(function(){clearTimeout(_t);_t=setTimeout(function(){try{cornerTile()}catch(e){}},150)}).observe(document.getElementById('app')||document.body,{childList:true,subtree:true})}catch(e){}
+try{document.addEventListener('DOMContentLoaded',function(){setTimeout(cornerTile,900)})}catch(e){}
+})();
