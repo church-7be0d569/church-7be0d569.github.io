@@ -15,7 +15,8 @@ function mount(id){var h=document.getElementById('podS'),m=document.getElementBy
 var c=CNT[id]||{l:0,s:0};anchor.insertAdjacentHTML('afterend',rowHTML(id,c));
 var b=document.getElementById('plkb');if(b)b.onclick=function(){var v=!liked(id);setLiked(id,v);var cc=CNT[id]||{l:0,s:0};cc={l:Math.max(0,(cc.l||0)+(v?1:-1)),s:cc.s||0};CNT[id]=cc;var p=document.getElementById('plk');if(p)p.outerHTML=rowHTML(id,cc);var b2=document.getElementById('plkb');if(b2)b2.onclick=b.onclick;post(id,v?'like':'unlike')};
 fetch(W+'/pod/counts').then(function(r){return r.json()}).then(function(j){if(j&&j.ok&&j.c&&j.c[id])paint(id,j.c[id])}).catch(function(){})}
-if(window.podOpen){var po=window.podOpen;window.podOpen=function(i){po.apply(this,arguments);setTimeout(function(){mount(i+1)},60)}}
-if(window.podShare){var ps=window.podShare;window.podShare=function(i){ps.apply(this,arguments);post(i+1,'share')}}
+function eid(i){try{return window.podId?window.podId(i):String(i+1)}catch(e){return String(i+1)}}
+if(window.podOpen){var po=window.podOpen;window.podOpen=function(i){po.apply(this,arguments);setTimeout(function(){mount(eid(i))},60)}}
+if(window.podShare){var ps=window.podShare;window.podShare=function(i){ps.apply(this,arguments);post(eid(i),'share')}}
 window.__plkRow=rowHTML;
 }catch(e){}})();
