@@ -84,14 +84,14 @@ function sDate(s){if(s[5]==="c"){var c=g2c(TODAY()*864e5),g=c2g(s[0],s[1],c.y),d
  return AR(s[1])+" "+MN[s[0]-1]}
 function saintFor(){var cop=null,rom=null;SAINTS.forEach(function(s){var n=Math.round(sNext(s)/864e5);if(s[5]==="c"){if(!cop||n<cop.n)cop={n:n,s:s}}else{if(!rom||n<rom.n)rom={n:n,s:s}}});return cop||rom}
 function saintOne(i){const s=SAINTS[i];el(back("saint()","سير القديسين")+`<h2>${s[2]}</h2>`
- +`<div class="note">${sDate(s)}</div>`+(s[5]?`<img src="${s[5]}" alt="" style="width:100%;max-height:300px;object-fit:cover;border-radius:16px;margin:12px 0">`:"")
+ +`<div class="note">${sDate(s)}</div>`
  +`<p style="margin:12px 0;line-height:1.95;font-size:17px">${s[4]}</p>`,"saintone")}
 function saint(){const b=saintFor(),t=TODAY(),s=b.s;
 el(`${back("home()","الرئيسية")}<h2>سير القديسين</h2><div class="note">السير مكتوبة لهذا التطبيق من مصادر موثقة. التواريخ القبطية حسب تقويم الكنيسة القبطية، ومعها التاريخ الميلادي لهذا العام.</div>`
 +`${b.n===t?"":'<p class="sub">لا يوجد في قائمتنا قديس لهذا اليوم، وهذا أقرب تذكار قادم:</p>'}`
 +`<h3>قديس اليوم</h3><div class="step" onclick="saintOne(${SAINTS.indexOf(s)})"><span>${sDate(s)}${b.n===t?" · اليوم":""}</span>`
 +`<b style="font-size:22px">${s[2]}</b><p style="margin:8px 0;line-height:1.95">${s[4]}</p></div>`
-+`<h3>كل القديسين في القائمة</h3>`+SAINTS.map((x,k)=>`<div class="step" onclick="saintOne(${k})">${x[5]?`<img src="${x[5]}" loading="lazy" alt="" style="width:56px;height:56px;border-radius:14px;object-fit:cover;float:right;margin-left:12px">`:""}<b>${x[2]}</b><span>${sDate(x)}</span></div>`).join(""),"saint")}
++`<h3>كل القديسين في القائمة</h3>`+SAINTS.map((x,k)=>`<div class="step" onclick="saintOne(${k})"><b>${x[2]}</b><span>${sDate(x)}</span></div>`).join(""),"saint")}
 
 /* children's Bible stories: retold in our own words, followed by the Van Dyck verses (public domain) */
 const STORIES=[
