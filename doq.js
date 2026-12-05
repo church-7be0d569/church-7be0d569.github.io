@@ -189,8 +189,9 @@ function stopTimer(){if(T){clearInterval(T);T=null}}
 function addPts(d){try{var v=(parseInt(localStorage.getItem("wq_pts")||"0",10)||0)+d;localStorage.setItem("wq_pts",String(v))}catch(e){}try{if(window.v44upd)v44upd()}catch(e){}}
 window.doqStart=function(){Q=draw();S={i:0,score:0,wrong:0,net:0,answered:false,chosen:-1,left:[true,true,true],pct:null,friend:"",off:null};qscreen()};
 window.doqPick=function(k){if(S.answered)return;stopTimer();S.answered=true;S.chosen=k;
- if(k===Q[S.i].a){S.score++;S.net+=5;addPts(5)}else{S.wrong++;S.net-=2;addPts(-2)}qscreen()};
-function doqTimeout(){if(S.answered)return;S.answered=true;S.chosen=-1;S.wrong++;S.net-=2;addPts(-2);qscreen()}
+ var bn=(S.i>=9),pp=bn?5:1,pm=bn?2:1;
+ if(k===Q[S.i].a){S.score++;S.net+=pp;addPts(pp)}else{S.wrong++;S.net-=pm;addPts(-pm)}qscreen()};
+function doqTimeout(){if(S.answered)return;S.answered=true;S.chosen=-1;S.wrong++;var pm=(S.i>=9)?2:1;S.net-=pm;addPts(-pm);qscreen()}
 window.doqNext=function(){stopTimer();if(S.i>=9){var h='<div class="dtop"><button class="dback" onclick="go(\'home\')">← الرئيسية</button><span class="dttl">مسابقة العقيدة</span></div>';
  h+='<div class="dq"><div class="dtx">خلصت المسابقة</div><div class="dinfo" style="margin-top:10px">صح: '+ar(S.score)+' · غلط: '+ar(S.wrong)+'</div><div class="dinfo" style="margin-top:6px;font-size:14px;color:#ffe9a8">نقاط المسابقة: '+ar(S.net>0?'+'+S.net:String(S.net))+'</div></div>';
  h+='<button type="button" class="dnext" onclick="doqStart()">ابدأ من جديد</button>';
