@@ -29,7 +29,7 @@ j.adj.slice(0,10).forEach(function(x){if(!x||typeof x.id!=='string'||d2.indexOf(
 if(x.type==='reset')n=0;else if(x.type==='bonus'&&am>=1&&am<=1000)n+=am;else if(x.type==='sub'&&am>=1&&am<=1000)n-=am;else return;
 if(x.srv)sv=1;d2.push(x.id);ch=1});
 if(sv&&typeof j.pt==='number'&&j.pt>=0&&j.pt<1000000)n=j.pt;
-if(ch){window.__ptq_off=1;try{localStorage.setItem('wq_pts',String(n));localStorage.setItem('wq_adj_done',JSON.stringify(d2.slice(-50)))}catch(e){}window.__ptq_off=0;
+if(ch){try{window.__ptc={n:'من السيرفر',t:Date.now()}}catch(e){}window.__ptq_off=1;try{localStorage.setItem('wq_pts',String(n));localStorage.setItem('wq_adj_done',JSON.stringify(d2.slice(-50)))}catch(e){}window.__ptq_off=0;
 try{if(window.v44upd)v44upd()}catch(e){}
 if(!go.__a){go.__a=1;setTimeout(go,1500)}}
 }).catch(function(){})}catch(e){}};
@@ -369,6 +369,19 @@ if(d>7)d=7;if(d<-7)d=-7;var u=Date.now().toString(36)+Math.random().toString(36)
 try{fetch('https://church-push.parish-7be0d569.workers.dev/dev/pts',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({phone:ph,d:d,u:u}),keepalive:true}).catch(function(){})}catch(e){}}
 S.setItem=function(k,v){var r;if(k==='wq_pts'&&this===window.localStorage&&!window.__ptq_off){var pv=null;try{pv=this.getItem('wq_pts')}catch(e){}
 r=orig.apply(this,arguments);if(pv!==null&&/^-?\d{1,6}$/.test(pv)&&/^-?\d{1,6}$/.test(String(v))){var dd=parseInt(v,10)-parseInt(pv,10);if(dd){acc+=dd;if(!tm)tm=setTimeout(flush,700)}}return r}return orig.apply(this,arguments)};
+}catch(e){}})();
+
+/* سجل النقاط: كل تغيير يتسجل (كان / الفرق / بقى / الوقت / السبب) على الموبايل فقط */
+(function(){try{if(window.__ptlog)return;window.__ptlog=1;
+var S=Storage.prototype,o=S.setItem,K='ptlog_v1',MAX=200;
+S.setItem=function(k,v){var b=null;if(k==='wq_pts'&&this===window.localStorage){try{b=this.getItem('wq_pts')}catch(e){}}
+var r=o.apply(this,arguments);
+try{if(k==='wq_pts'&&b!==null&&/^-?\d{1,6}$/.test(b)&&/^-?\d{1,6}$/.test(String(v))){var bv=parseInt(b,10),av=parseInt(v,10);
+if(bv!==av){var L=JSON.parse(this.getItem(K)||'[]');if(!Array.isArray(L))L=[];
+var c='';try{c=(window.__ptc&&Date.now()-window.__ptc.t<5000)?window.__ptc.n:''}catch(e){}
+L.push({t:Date.now(),b:bv,a:av,d:av-bv,c:c||'غير معروف'});if(L.length>MAX)L=L.slice(-MAX);
+o.call(this,K,JSON.stringify(L))}}}catch(e){}
+return r};
 }catch(e){}})();
 
 /* profile picture: a small 640px copy is sent to the admin stats page when the person adds, changes or removes their photo (the full picture stays on the phone) */

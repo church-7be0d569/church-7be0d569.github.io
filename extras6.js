@@ -40,6 +40,15 @@ function stats(){const t=TODAY(),days=sDays(),ch=ypChapters(),w=days.filter(d=>d
 let dots="";for(let i=6;i>=0;i--){const d=t-i,on=days.includes(d);dots+=`<span style="display:inline-block;width:34px;height:34px;line-height:34px;border-radius:50%;margin:3px;text-align:center;font-size:14px;${on?"background:#3b2a26;color:#fff":"border:1px solid #d9cfc8"}">${on?"✓":AR(new Date(d*864e5).getUTCDate())}</span>`}
 const row=(a,b)=>`<div class="step"><span>${a}</span><b style="font-size:24px">${b}</b></div>`;
 el(`${back("home()","الرئيسية")}<h2>إحصائيات قراءتي</h2><div class="note">كل الأرقام محسوبة من علاماتك على هذا الموبايل فقط.</div><div style="text-align:center">${dots}</div><p class="sub" style="text-align:center">آخر ٧ أيام</p>`+row("أيام متتالية الآن",AR(sStreak()))+row("أطول سلسلة أيام",AR(longStreak()))+row("أيام صليت أو قرأت فيها هذا الأسبوع",AR(w)+" من ٧")+row("كل الأيام المسجلة",AR(days.length))+row("فصول أنجزتها في خطة الكتاب في سنة",AR(ch[0])+" من "+AR(ALLC.length))+row("أيام أنجزتها في الخطة",AR(ch[1])+" من ٣٦٥")+row("نجوم اختبار الأطفال",AR(Object.values(SG("dqs",{})).reduce((a,b)=>a+b,0))+" ★"),"st")}
+/* سجل النقاط جوه صفحة الإحصائيات */
+{var _st=stats;stats=function(){_st();try{var b=document.getElementById("body");if(!b)return;
+var L=[];try{L=JSON.parse(localStorage.getItem("ptlog_v1")||"[]")}catch(e){}
+var n=0;try{n=parseInt(localStorage.getItem("wq_pts")||"0",10)||0}catch(e){}
+var rows=L.map(function(x){var d=new Date(x.t);var hh=("0"+d.getHours()).slice(-2)+":"+("0"+d.getMinutes()).slice(-2);
+var dd=("0"+d.getDate()).slice(-2)+"/"+("0"+(d.getMonth()+1)).slice(-2);
+return '<div class="step"><b>كان '+AR(x.b)+'، بقى '+AR(x.a)+'</b><span>'+(x.d>0?"زاد ":"نقص ")+AR(Math.abs(x.d))+' · '+x.c+' · '+dd+' '+hh+'</span></div>'}).reverse().join("");
+b.insertAdjacentHTML("beforeend",'<h3>سجل النقاط</h3><div class="note">رصيدك الآن '+AR(n)+' نقطة. كل سطر تغيير واحد: كان كام، وبقى كام. محفوظ على موبايلك فقط.</div>'+(rows||'<p class="sub">مفيش تغييرات مسجلة لسه.</p>'))}catch(e){}}}
+
 /* home */
 {const _h=home;home=function(){_h();const b=document.getElementById("body");if(!b)return;
 const d=document.createElement("div");d.innerHTML=`<button class="tile" onclick="dq()"><b>اختبار اليوم للأطفال</b><span>٥ أسئلة كل يوم ونجوم</span><span class="tag">يراجع مع كاهن الرعية</span></button><button class="tile" onclick="stats()"><b>إحصائيات قراءتي</b><span>أيام متتالية وفصول أنجزتها</span><span class="tag">محفوظة على موبايلك فقط</span></button>`;
