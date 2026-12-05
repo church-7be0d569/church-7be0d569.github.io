@@ -1,0 +1,9 @@
+<!doctype html><html><head><meta charset="utf-8"><title>pending</title></head><body><script>
+var out=[];
+var F=["frd_a.ogg","frd_b.ogg","frd_j.ogg","frd_d.ogg","frd_u.ogg"];
+var AC=new (window.AudioContext||window.webkitAudioContext)();
+var n=0;
+F.forEach(function(f){fetch(f).then(function(r){return r.arrayBuffer().then(function(b){return {s:r.status,n:b.byteLength,b:b}})}).then(function(o){
+ return new Promise(function(res){AC.decodeAudioData(o.b,function(buf){out.push([f,o.s,o.n,Math.round(buf.duration*100)/100,buf.numberOfChannels,buf.sampleRate]);res()},function(e){out.push([f,o.s,o.n,"DECODE_FAIL"]);res()})});
+}).catch(function(e){out.push([f,"ERR",String(e).slice(0,60)])}).then(function(){if(++n===F.length)document.title=JSON.stringify(out)})});
+</script></body></html>

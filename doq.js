@@ -142,6 +142,8 @@ function draw(){
  return out;
 }
 var LET=["أ","ب","ج","د"];
+var FRD={0:"frd_a",1:"frd_b",2:"frd_j",3:"frd_d",u:"frd_u"};var FA=null;
+function frSrc(n){var ok=false;try{var t=document.createElement("audio");ok=!!(t.canPlayType&&t.canPlayType('audio/ogg; codecs="opus"'))}catch(e){}return n+(ok?".ogg":".m4a")}
 var S={i:0,score:0,wrong:0,answered:false,chosen:-1,left:[true,true,true],pct:null,friend:""};
 var T=null,left_ms=0,LIM_MS=15000,lastSec=-1;
 function ar(n){return String(n).replace(/\d/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[d]})}
@@ -192,6 +194,17 @@ function startTimer(){
  },100)}
 function stopTimer(){if(T){clearInterval(T);T=null}}
 function addPts(d){try{var v=(parseInt(localStorage.getItem("wq_pts")||"0",10)||0)+d;localStorage.setItem("wq_pts",String(v))}catch(e){}try{if(window.v44upd)v44upd()}catch(e){}}
+function frPlay(k){
+ var src=frSrc(FRD[k]||FRD.u);if(!src)return;
+ try{
+  stopTimer();
+  var a=new Audio(src);FA=a;
+  var done=function(){if(FA===a)FA=null;if(!S.answered)startTimer()};
+  a.onended=done;a.onerror=done;
+  var pr=a.play();
+  if(pr&&pr.catch)pr.catch(function(){done()});
+ }catch(e){if(!S.answered)startTimer()}
+}
 window.doqStart=function(){Q=draw();S={i:0,score:0,wrong:0,net:0,answered:false,chosen:-1,left:[true,true,true],pct:null,friend:"",off:null};qscreen()};
 window.doqPick=function(k){if(S.answered)return;stopTimer();S.answered=true;S.chosen=k;
  var bn=(S.i>=9),pp=bn?5:1,pm=bn?2:1;
@@ -206,7 +219,7 @@ window.doqLL=function(n){if(S.answered||!S.left[n])return;
  if(n===0){var wrongs=[0,1,2,3].filter(function(k){return k!==Q[S.i].a});var drop=[];while(drop.length<2){var k=wrongs[Math.floor(Math.random()*wrongs.length)];if(drop.indexOf(k)<0)drop.push(k)}S.off=drop;S.left[0]=false;qscreen();return}
  if(n===1){var a=Q[S.i].a,p=[0,0,0,0],rest=[0,1,2,3].filter(function(k){return k!==a});var ra=55+Math.floor(Math.random()*25);p[a]=ra;var leftp=100-ra;var r1=Math.floor(leftp*(0.4+Math.random()*0.4));p[rest[0]]=r1;p[rest[1]]=leftp-r1;p[rest[2]]=0;S.pct=p;S.left[1]=false;qscreen();return}
  var lean=Math.random()<0.65?Q[S.i].a:[0,1,2,3].filter(function(k){return k!==Q[S.i].a})[Math.floor(Math.random()*3)];
- S.friend='أنا ميال ناحية ('+LET[lean]+'). شوف انت بقه.';S.left[2]=false;qscreen()};
+ S.friend='أنا ميال ناحية ('+LET[lean]+'). شوف انت بقه.';S.left[2]=false;qscreen();frPlay(lean)};
 window.quizcorner=function(){
  var h='<div id="corner"><button class="back" onclick="go(\'home\')">← الرئيسية</button><h2>ركن المسابقات</h2><p class="sub">اختار المسابقة اللي عايزها. كل واحدة لوحدها.</p>';
  h+='<button class="ct" onclick="quiz()"><div class="ic" style="background:linear-gradient(180deg,#c9a227,#9d7d1c)">🏆</div><div><b>مسابقة الكتاب المقدس</b><small>أسئلة من الكتاب المقدس بمستويات</small></div></button>';

@@ -1,0 +1,6 @@
+<!doctype html><meta charset=utf-8><body><div id="o">RMS:pending</div><script>
+(function(){var C=window.OfflineAudioContext||window.webkitOfflineAudioContext;var el=document.getElementById("o");
+try{var oac=new C(1,4410,44100);var o=oac.createOscillator(),g=oac.createGain();o.frequency.value=1040;o.connect(g);g.connect(oac.destination);
+g.gain.setValueAtTime(0.0001,0);g.gain.linearRampToValueAtTime(0.085,0.012);g.gain.exponentialRampToValueAtTime(0.0001,0.1);o.start(0);o.stop(0.13);
+oac.startRendering().then(function(b){var d=b.getChannelData(0),s=0;for(var i=0;i<d.length;i++)s+=d[i]*d[i];el.textContent="RMS:"+Math.sqrt(s/d.length).toFixed(5)}).catch(function(e){el.textContent="RMS:rej "+e})}catch(e){el.textContent="RMS:err "+e.message}})();
+</script></body>
