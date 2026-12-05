@@ -16,7 +16,7 @@ var go=function(){try{
 // مزامنة وقت آية اليوم مع المنبه المحلي في الـ APK: كل فتحة مع نت، نقرأ الوقت من السيرفر ونجدوله محليًا
 try{var NB=window.Native;if(NB&&typeof NB.token==='function'){var tk=NB.token();if(typeof tk==='string'&&/^[A-Za-z0-9_:.\-]{100,400}$/.test(tk))info.ft=tk;else delete info.ft}}catch(e){}
 try{var av=0;if(window.NativePh){if(typeof NativePh.version==='function')av=parseInt(NativePh.version(),10)||0;else if(typeof NativePh.getVersion==='function')av=parseInt(NativePh.getVersion(),10)||0}if(!av&&window.Native&&typeof Native.version==='function')av=parseInt(Native.version(),10)||0;if(av>0&&av<100000)info.v=av;else delete info.v}catch(e){}
-try{info.lv='L127'}catch(e){}
+try{info.lv='L129'}catch(e){}
 try{var pv=localStorage.getItem('wq_pts');if(pv!==null&&/^-?\d{1,6}$/.test(pv))info.pts=parseInt(pv,10);else delete info.pts}catch(e){}
 var dn=[];try{dn=JSON.parse(localStorage.getItem('wq_adj_done')||'[]');if(!Array.isArray(dn))dn=[]}catch(e){}
 if(dn.length)info.applied=dn.slice(-20);else delete info.applied;
@@ -41,7 +41,7 @@ let tab="nt",cur="home";
 const $=s=>document.querySelector(s);
 const TABS=[["home","الرئيسية"],["bible","الكتاب المقدس"],["khu","الخولاجي"],["lit","القداس"],["rites","الطقوس"],["kiahk","كيهك"],["hym","ترانيم"],["plan","القراءة اليومية"],["ros","المسبحة"],["way","درب الصليب"],["news","أخبار الكنيسة"],["ag","الأجبية"],["year","السنة والأعياد"]];
 function bar(){return `<nav class="tabs">${TABS.map(t=>`<button class="${cur===t[0]?"on":""}" onclick="go('${t[0]}')">${t[1]}</button>`).join("")}</nav><input id="q" class="q" placeholder="ابحث عن سفر أو صلاة أو طقس" oninput="srch(this.value)"><div id="res"></div>`}
-function go(k){if(k==="kiahk"){location.assign("tasbeha.html?g=k");return}k==="plan"?plan():k==="ros"?ros():k==="way"?way():k==="info"?info():k==="hym"?hyl():k==="home"?home():k==="bible"?books():k==="ag"?agl():k==="news"?nws():lst(k)}
+function go(k){if(k==="kiahk"){location.assign("tasbeha.html?g=k");return}k==="rd"?rdt():k==="plan"?plan():k==="ros"?ros():k==="way"?way():k==="info"?info():k==="hym"?hyl():k==="home"?home():k==="bible"?books():k==="ag"?agl():k==="news"?nws():lst(k)}
 const _nz=x=>(x||"").replace(/[\u064B-\u0652\u0670\u0640]/g,"").replace(/\s+/g," ").trim();const el=(h,k)=>{const y=window.scrollY,t=_nz((app.querySelector("#body h2")||{}).textContent);if(k)cur=k;app.innerHTML=bar()+`<div id="body">${h}</div>`;const t2=_nz((app.querySelector("#body h2")||{}).textContent);window.scrollTo(0,t&&t===t2?y:0)};
 const back=(a,l)=>`<button class="back" onclick="${a}">← ${l}</button>`;
 function srch(v){v=v.trim();const r=$("#res"),b=$("#body");if(!v){r.innerHTML="";b.style.display="";return}
@@ -50,7 +50,7 @@ NEWS.forEach((x,i)=>{if(x.t.includes(v))o.push(`<button class="tile" onclick="nw
 PL.forEach((x,i)=>{if(x[0].includes(v))o.push(`<button class="tile" onclick="pd(${i})"><b>${x[0]}</b><span>صلوات عامة</span></button>`)});
 for(const k in SEC)SEC[k].items.forEach((n,j)=>{if(n.includes(v)||SEC[k].t.includes(v))o.push(`<button class="tile" onclick="det('${k}',${j})"><b>${n}</b><span>${SEC[k].t}</span></button>`)});
 b.style.display="none";r.innerHTML=o.length?o.slice(0,30).join(""):'<p class="sub">لا توجد نتائج</p>'}
-function home(){el(`${vodCard()}${schedCards()}<button class="tile" onclick="books()"><b>الكتاب المقدس</b><span>٦٦ سفرًا، ترجمة فان دايك</span><span class="tag">نص حقيقي كامل</span></button>
+function home(){el(`${vodCard()}${schedCards()}${rdTile()}<button class="tile" onclick="books()"><b>الكتاب المقدس</b><span>٦٦ سفرًا، ترجمة فان دايك</span><span class="tag">نص حقيقي كامل</span></button>
 <button class="tile" onclick="pr()"><b>صلوات عامة</b><span>تسابيح، مزامير، تطويبات، ونصوص من الرسائل</span><span class="tag">من نص فان دايك · يراجع مع كاهن الرعية قبل النشر</span></button>`+`<button class="tile" onclick="nws()"><b>أخبار الكنيسة</b><span>إعلانات ومواعيد الكنيسة</span><span class="tag">أخبار تجريبية</span></button>`+`<button class="tile" onclick="agl()"><b>الأجبية</b><span>مزامير وإنجيل كل ساعة، من فان دايك</span><span class="tag">مخطط مجمّع · يراجع مع كاهن الرعية</span></button>`+Object.keys(SEC).map(k=>`<button class="tile" onclick="lst('${k}')"><b>${SEC[k].t}</b><span>${SEC[k].d}</span><span class="tag">نص تجريبي</span></button>`).join(""),"home")}
 let TK=false,VER="vd";try{TK=localStorage.getItem("tk")==="1";VER=localStorage.getItem("ver")==="vd"?"vd":localStorage.getItem("ver")==="on"?"on":"js"}catch(e){}
 function BC(i,c){try{if(TK&&typeof BTK!=="undefined"&&BTK[i]&&BTK[i][c])return BTK[i][c]}catch(e){}try{return(BIBLE[i]&&BIBLE[i].ch[c])||[]}catch(e){return[]}}
@@ -385,3 +385,33 @@ function later(ms){if(!tm)tm=setTimeout(sync,ms)}
 var S=Storage.prototype,o=S.setItem;S.setItem=function(k){var r=o.apply(this,arguments);if(k===KEY&&this===window.localStorage)later(1500);return r};
 later(6000);setInterval(function(){later(100)},300000);
 }catch(e){}})();
+
+/* قراءات اليوم: نصوص قطمارس الرعية كما أرسلها بيتر، والتاريخ القبطي يُحسب من rd.js */
+const RD_MN=["توت","بابة","هاتور","كيهك","طوبة","أمشير","برمهات","برمودة","بشنس","بؤونة","أبيب","مسرى","النسئ"];
+const RD_GN=["يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"];
+const RD_DY=["الأحد","الاثنين","الثلاثاء","الأربعاء","الخميس","الجمعة","السبت"];
+const rdAr=n=>String(n).replace(/\d/g,d=>"٠١٢٣٤٥٦٧٨٩"[d]);
+function rdTile(){return `<button class="tile" onclick="rdt()"><b>قراءات اليوم</b><span>البولس والكاثوليكون والإبركسيس والمزمور والإنجيل</span><span class="tag">من قطمارس الرعية</span></button>`}
+function rdSaint(dt){try{const m=dt.getMonth()+1,d=dt.getDate();const hit=SAINTS.find(x=>x[0]===m&&x[1]===d);return hit?hit[2]:""}catch(e){return ""}}
+function rdCard(t,ref,body){return `<section style="background:#fff;border:1px solid #e8dfd6;border-radius:16px;padding:12px 14px;margin:10px 0"><h3 style="margin:0 0 2px;font-size:16px;color:#6b1f2a">${t}</h3><span style="display:block;font-size:12px;color:#8a7a72;margin-bottom:8px">${ref||""}</span><p style="margin:0;font-size:15px;line-height:1.95;color:#2f2a28">${body}</p></section>`}
+function rdt(){
+  const dt=new Date();
+  const cop=(window.rdCoptic?window.rdCoptic(dt):null);
+  const ym=cop?cop[0]:0, mo=cop?cop[1]:0, dd=cop?cop[2]:0;
+  const dateLine=`${RD_DY[dt.getDay()]} ${rdAr(dt.getDate())} ${RD_GN[dt.getMonth()]} ${rdAr(dt.getFullYear())}`+(cop?` · ${rdAr(dd)} ${RD_MN[mo-1]||""} ${rdAr(ym)}`:"");
+  const saint=rdSaint(dt);
+  let rec=null; try{rec=(window.RD&&window.RD[String(mo)])?window.RD[String(mo)][String(dd)]:null}catch(e){rec=null}
+  let h=`<h2>قراءات اليوم</h2><div style="font-size:13px;color:#7a6a64;margin-bottom:10px">${dateLine}</div>`;
+  if(saint)h+=`<div style="background:#fff8e6;border:1px solid #e6d9bf;border-radius:14px;padding:10px 12px;margin-bottom:12px"><b style="display:block;font-size:12px;color:#8a6a3a;margin-bottom:4px">قديس اليوم</b><span style="font-size:15px;color:#6b1f2a;font-weight:700">${saint}</span></div>`;
+  if(rec){
+    if(rec.b)h+=rdCard("البولس",rec.b[0],rec.b[1]);
+    if(rec.k)h+=rdCard("الكاثوليكون",rec.k[0],rec.k[1]);
+    if(rec.a)h+=rdCard("الإبركسيس",rec.a[0],rec.a[1]);
+    if(rec.z){const m=rec.z.match(/^مزمور\s*([^"]*)"(.*)"\s*$/);h+=rdCard("المزمور",m?m[1].trim():"",m?m[2].trim():rec.z)}
+    if(rec.g)h+=rdCard("الإنجيل",rec.g[0],rec.g[1]);
+  }else{
+    h+=`<div style="background:#fff8e6;border:1px solid #e6d9bf;border-radius:14px;padding:14px;margin:10px 0;font-size:15px;color:#6b1f2a">القراءات غير متاحة بعد</div><p style="font-size:13px;color:#7a6a64;line-height:1.8">هذا اليوم من الأيام التي لم تصل قراءاتها بعد. لن تُملأ من مصدر آخر.</p>`;
+  }
+  h+=`<p style="font-size:12px;color:#8a7a72;line-height:1.7;margin-top:16px">النصوص من قطمارس الرعية. الأيام التي لا قراءات لها في الملفات تظهر برسالة صريحة، ولا تُملأ من مصدر آخر.</p>`;
+  el(h,"rd");
+}
