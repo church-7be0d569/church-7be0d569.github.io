@@ -651,7 +651,7 @@
       if (localStorage.getItem('bdrew_year') === y) return;
       var p = parseInt(localStorage.getItem('wq_pts') || '0', 10);
       if (!isFinite(p)) p = 0;
-      localStorage.setItem('wq_pts', String(p + 10));
+      try{window.__ptq_src="birthday";localStorage.setItem('wq_pts', String(p + 10));window.__ptq_src=""}catch(e2){try{window.__ptq_src=""}catch(x){}}
       localStorage.setItem('bdrew_year', y);
       note('كل سنة وأنت طيب! +10 نقط');
     } catch (e) {}

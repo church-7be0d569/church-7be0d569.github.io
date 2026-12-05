@@ -363,12 +363,12 @@ var im=new Image();im.onload=function(){try{var c=document.createElement("canvas
 })();
 
 /* play-time points: every change of wq_pts is sent to the server as a signed amount within about a second */
-(function(){try{if(window.__ptq)return;window.__ptq=1;var S=Storage.prototype,orig=S.setItem,acc=0,tm=0;
-function flush(){tm=0;var d=acc;acc=0;if(!d)return;var ph='';try{ph=localStorage.getItem('sg_acct_v1')||''}catch(e){}if(!ph)return;
+(function(){try{if(window.__ptq)return;window.__ptq=1;var S=Storage.prototype,orig=S.setItem,acc=0,tm=0,accS='app';
+function flush(){tm=0;var d=acc,s=accS;acc=0;accS='app';if(!d)return;var ph='';try{ph=localStorage.getItem('sg_acct_v1')||''}catch(e){}if(!ph)return;
 if(d>7)d=7;if(d<-7)d=-7;var u=Date.now().toString(36)+Math.random().toString(36).slice(2,10);
-try{fetch('https://church-push.parish-7be0d569.workers.dev/dev/pts',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({phone:ph,d:d,u:u}),keepalive:true}).catch(function(){})}catch(e){}}
+try{fetch('https://church-push.parish-7be0d569.workers.dev/dev/pts',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({phone:ph,d:d,u:u,s:s}),keepalive:true}).catch(function(){})}catch(e){}}
 S.setItem=function(k,v){var r;if(k==='wq_pts'&&this===window.localStorage&&!window.__ptq_off){var pv=null;try{pv=this.getItem('wq_pts')}catch(e){}
-r=orig.apply(this,arguments);if(pv!==null&&/^-?\d{1,6}$/.test(pv)&&/^-?\d{1,6}$/.test(String(v))){var dd=parseInt(v,10)-parseInt(pv,10);if(dd){acc+=dd;if(!tm)tm=setTimeout(flush,700)}}return r}return orig.apply(this,arguments)};
+r=orig.apply(this,arguments);if(pv!==null&&/^-?\d{1,6}$/.test(pv)&&/^-?\d{1,6}$/.test(String(v))){var dd=parseInt(v,10)-parseInt(pv,10);if(dd){acc+=dd;try{accS=window.__ptq_src||'app'}catch(e){accS='app'}if(!tm)tm=setTimeout(flush,700)}}return r}return orig.apply(this,arguments)};
 }catch(e){}})();
 
 
