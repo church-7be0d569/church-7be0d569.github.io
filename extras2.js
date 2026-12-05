@@ -214,6 +214,20 @@ no.onclick=function(){try{sessionStorage.setItem("updPopX",String(j.apk))}catch(
 {const _h=home;home=function(){_h();apkCheck();const n=nextEv(),s=saintFor().s,d=document.createElement("div");
 d.innerHTML=annHTML()+`<button class="tile" onclick="cal()"><b>الأعياد والأصوام</b><span>${n.n}: ${relTxt(n)}</span><span class="tag">بحسب الكنيسة القبطية الكاثوليكية · يراجع مع كاهن الرعية</span></button><button class="tile" onclick="saint()"><b>سير القديسين</b><span>قديس اليوم: ${s[2]} · ${AR(SAINTS.length)} قديسًا</span><span class="tag">سير مختصرة · يراجع مع كاهن الرعية</span></button><button class="tile" onclick="kids()"><b>قصص الأطفال</b><span>قصص من الكتاب المقدس بأسلوب بسيط</span><span class="tag">يراجع مع كاهن الرعية</span></button><button class="tile" onclick="guide()"><b>كيف أصلي؟</b><span>دليل المبتدئين وصلاة الأطفال</span><span class="tag">يراجع مع كاهن الرعية</span></button><button class="tile" onclick="qa()"><b>أسئلة عن الإيمان</b><span>إجابات قصيرة وبسيطة</span><span class="tag">يراجع مع كاهن الرعية</span></button><button class="tile" onclick="church()"><b>الكنيسة والمواعيد</b><span>المواعيد والعنوان</span><span class="tag">مواعيد تجريبية</span></button><button class="tile" onclick="shareApp()"><b>شارك التطبيق</b><span>رمز QR ورابط</span></button>`;
 const body=document.getElementById("body"),t=body.querySelector(".tile.vod");[...d.children].reverse().forEach(c=>t?t.after(c):body.prepend(c))}}
+/* the new home (extras62) hides whatever we put in #body, so the feasts entry goes inside that home's own list */
+(function(){try{
+function put(){try{
+ var h=document.getElementById("h61");if(!h)return;
+ var rows=h.querySelector(".rows");if(!rows)return;
+ var ex=rows.querySelector("[data-fc61]");if(ex){if(rows.firstElementChild!==ex)rows.insertBefore(ex,rows.firstElementChild);return}
+ var n=nextEv(),b=document.createElement("button");
+ b.className="row";b.setAttribute("data-fc61","1");
+ b.innerHTML='<div class="ic" style="background:#7a1f2b"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></div><div><b>الأعياد والأصوام</b><small>'+n.n+': '+relTxt(n)+'</small></div><span class="ch">‹</span>';
+ b.onclick=function(){cal()};
+ rows.insertBefore(b,rows.firstChild)
+}catch(e){}}
+setInterval(put,700);put();
+}catch(e){}})();
 /* top tab: saints, just before settings */
 {const i=TABS.findIndex(t=>t[0]==="settings");TABS.splice(i<0?TABS.length:i,0,["saint","سير القديسين"]);const _g=go;go=function(k){k==="saint"?saint():_g(k)}}
 
