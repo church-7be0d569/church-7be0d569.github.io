@@ -30,7 +30,7 @@ function podMsg(t){var m=document.getElementById("podM");if(m)m.textContent=t}
 window.podShare=function(i){lp(function(d){var x=d[i];if(!x)return;var f0=x.s||x.m;if(!f0)return;var b=document.getElementById("podS"),lb=b?b.querySelector("b"):null,old=lb?lb.textContent:"";
 if(b){b.disabled=true;if(lb)lb.textContent="بجهز الفيديو…"}
 function done(){if(b){b.disabled=false;if(lb)lb.textContent=old}}
-fetch(f0).then(function(r){if(!r.ok)throw 0;return r.blob()}).then(function(bl){
+var fb=(f0!==x.m&&x.m)?x.m:null;function grab(u){return fetch(u).then(function(r){if(!r.ok)throw 0;return r.blob()})}var P=grab(f0);if(fb)P=P.catch(function(){return grab(fb)});P.then(function(bl){
 if(window.NativePh&&NativePh.shareVideo){return new Promise(function(ok,no){var fr=new FileReader();fr.onload=function(){try{NativePh.shareVideo(String(fr.result).split(",")[1]);ok()}catch(e){no(e)}};fr.onerror=no;fr.readAsDataURL(bl)})}
 var f=new File([bl],"podcast.mp4",{type:"video/mp4"});if(!navigator.canShare({files:[f]}))throw 0;
 return navigator.share({files:[f],title:SHN,text:SHN+"\n"+SHS}).catch(function(e){if(e&&e.name==="AbortError")return;throw e})
