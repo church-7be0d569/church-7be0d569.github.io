@@ -50,6 +50,7 @@ if(a){
 window.scrollTo(0,0)})};
 function podRow(){
 try{
+ if(typeof cur!=="undefined"&&cur!=="home")return;
  var b=document.getElementById('body');if(!b)return;
  var rows=b.querySelector('.rows');if(!rows)return;
  if(rows.querySelector('.podrow'))return;
@@ -59,6 +60,8 @@ try{
  d.innerHTML='<div class="ic" style="background:#6b1f2a"><svg viewBox="0 0 24 24"><path d="M12 3a3 3 0 0 1 3 3v5a3 3 0 0 1-6 0V6a3 3 0 0 1 3-3z"></path><path d="M5 11a7 7 0 0 0 14 0"></path><path d="M12 18v3"></path></svg></div><div><b>بودكاست</b><small>حلقات وتأملات قصيرة</small></div><span class="ch">&#8249;</span>';
  rows.insertBefore(d,rows.firstChild);
 }catch(e){}}
+window.podRow=podRow;
 try{var _h=home;home=function(){_h.apply(this,arguments);try{podRow()}catch(e){}}}catch(e){}
+try{var _pt=0;new MutationObserver(function(){clearTimeout(_pt);_pt=setTimeout(function(){try{podRow()}catch(e){}},150)}).observe(document.getElementById('app')||document.body,{childList:true,subtree:true})}catch(e){}
 try{document.addEventListener('DOMContentLoaded',function(){setTimeout(podRow,900)})}catch(e){}
 })();
