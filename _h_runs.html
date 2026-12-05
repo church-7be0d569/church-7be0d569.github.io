@@ -1,0 +1,14 @@
+<!doctype html><html><head><meta charset="utf-8"><title>x</title></head><body><script>
+localStorage.clear();
+</script>
+<script src="doq.js"></script>
+<script>
+setTimeout(function(){
+ var seen={},runs=[],dupInRun=0;
+ for(var r=0;r<9;r++){
+  var q=draw();var ids=q.map(function(x){return x.q});runs.push(ids.length);
+  var local={};ids.forEach(function(k){if(local[k])dupInRun++;local[k]=1;if(seen[k])window.__dup=(window.__dup||0)+1;seen[k]=1});
+ }
+ document.title=JSON.stringify({runs:runs,dupsAcrossRuns:window.__dup||0,dupInRun:dupInRun,stored:JSON.parse(localStorage.getItem('doq_used_v1')||'[]').length});
+},200);
+</script></body></html>
