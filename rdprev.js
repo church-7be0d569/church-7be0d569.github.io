@@ -1,11 +1,11 @@
-/* once-per-install look at the reading reminder card, for the app only (v56+).
+/* once-per-install look at the reading reminder card, for the app only (v58+).
    fires Native.rdPrev(); the card removes itself after 90 seconds. */
 (function(){try{
-  var K='rdprev1';
+  var K='rdprev2';
   try{ if(localStorage.getItem(K)==='1') return; }catch(e){ return; }
   var v=0;
   try{ v=(window.Native&&typeof window.Native.version==='function')?parseInt(window.Native.version(),10):0 }catch(e){ v=0; }
-  if(!(v>=56)) return;
+  if(!(v>=58)) return;
   var t=0;
   function fire(){
     t++;
