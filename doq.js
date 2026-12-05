@@ -12,7 +12,7 @@ var CSS='#doq{background:radial-gradient(120% 90% at 50% 0%,#1b3570 0%,#0d1b3d 4
 +'#doq .dtm{display:flex;align-items:center;gap:8px;padding-top:12px}'
 +'#doq .dtr{flex:1;height:7px;border-radius:6px;background:rgba(255,255,255,.12);overflow:hidden}'
 +'#doq .df{height:100%;width:100%;background:linear-gradient(90deg,#d4af37,#f0d68a);border-radius:6px;transition:width .1s linear}'
-+'#doq .dn{flex:0 0 26px;height:26px;border-radius:50%;border:1.5px solid rgba(212,175,55,.75);color:#ffe9a8;font-size:13px;display:flex;align-items:center;justify-content:center;font-weight:700}'
++'#doq .dn{flex:0 0 26px;height:26px;border-radius:50%;border:1.5px solid rgba(212,175,55,.75);color:#ffe9a8;font-size:13px;display:flex;align-items:center;justify-content:center;font-weight:700}'+'#doq .dn.red{border-color:#ff5a52;color:#ffd7d3;background:rgba(255,90,82,.22);box-shadow:0 0 10px rgba(255,90,82,.45)}'
 +'#doq .dl{font-size:12px;color:#9fb2d8}'
 +'#doq .dops{display:flex;flex-direction:column;justify-content:space-between;gap:10px;margin-top:12px;flex:1 1 auto;min-height:0}'
 +'#doq .dop{display:flex;align-items:center;gap:8px;background:linear-gradient(180deg,#16295c,#0e1c3f);border:1.5px solid #3a5590;border-radius:14px;padding:11px 10px;font-size:14px;line-height:1.4;min-height:58px;flex:0 0 auto;color:#fff;text-align:right}'
@@ -143,7 +143,7 @@ function draw(){
 }
 var LET=["أ","ب","ج","د"];
 var S={i:0,score:0,wrong:0,answered:false,chosen:-1,left:[true,true,true],pct:null,friend:""};
-var T=null,left_ms=0;
+var T=null,left_ms=0,LIM_MS=15000,lastSec=-1;
 function ar(n){return String(n).replace(/\d/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[d]})}
 function paint(h){el('<div id="doq">'+h+'</div>',"more");window.scrollTo(0,0)}
 function strip(){var h='<div class="dstrip">';for(var k=0;k<10;k++){var c=k<S.i?'done':(k===S.i?'cur':'');h+='<div class="dseg '+c+'">'+ar(k+1)+'</div>'}return h+'</div>'}
@@ -166,24 +166,29 @@ function qscreen(){
 var x=Q[S.i];
 var h='<div class="dtop"><button class="dback" onclick="go(\'home\')">← الرئيسية</button><span class="dttl">مسابقة العقيدة</span></div>';
 h+='<div class="dq"><div class="dnum">السؤال '+ar(S.i+1)+' من ١٠</div><div class="dtx">'+E(x.q)+'</div>';
-var _sec=S.answered?Math.max(0,Math.ceil(left_ms/1000)):10;var _pct=S.answered?Math.max(0,Math.min(100,left_ms/100)):100;
+var _sec=S.answered?Math.max(0,Math.ceil(left_ms/1000)):15;var _pct=S.answered?Math.max(0,Math.min(100,(left_ms/LIM_MS)*100)):100;
 h+='<div class="dtm"><div class="dtr"><div class="df" id="dfill" style="width:'+_pct+'%"></div></div><div class="dn" id="dsec">'+ar(_sec)+'</div><div class="dl">ثانية</div></div></div>';
 h+=opts()+llbar()+strip();
 h+='<div class="dinfo">'+(S.answered?(S.chosen===x.a?'صح':'غلط'):'لسه ما جاوبتش')+' · المستوى '+ar(S.i+1)+' من ١٠</div>';
 if(S.answered){h+='<div class="dsrc"><b>الإجابة الصح:</b> '+E(x.o[x.a])+'<br><b>المصدر:</b> '+E(x.s)+'</div>';
  h+='<button type="button" class="dnext" onclick="doqNext()">'+(S.i<9?'السؤال اللي بعده':'خلصت المسابقة')+'</button>'}
 if(S.friend)h+='<div class="dfr"><b>الصديق:</b> '+E(S.friend)+'</div>';
-if(!S.answered)left_ms=10000;
+if(!S.answered){left_ms=LIM_MS;lastSec=-1;}
 paint(h);
 if(!S.answered)startTimer()}
+var AC=null;
+function actx(){try{if(!AC){var C=window.AudioContext||window.webkitAudioContext;if(!C)return null;AC=new C()}if(AC.state==='suspended'){try{AC.resume()}catch(e){}}return AC}catch(e){return null}}
+function tick(sec){try{var a=actx();if(!a)return;var loud=sec<=5;var o=a.createOscillator(),g=a.createGain();o.type='sine';o.frequency.value=loud?1040:740;o.connect(g);g.connect(a.destination);var t=a.currentTime,v=loud?0.085:0.028;g.gain.setValueAtTime(0.0001,t);g.gain.linearRampToValueAtTime(v,t+0.012);g.gain.exponentialRampToValueAtTime(0.0001,t+0.1);o.start(t);o.stop(t+0.13)}catch(e){}}
 function startTimer(){
  stopTimer();
  T=setInterval(function(){
   left_ms-=100;
   if(left_ms<=0){stopTimer();doqTimeout();return}
   var f=document.getElementById('dfill'),n=document.getElementById('dsec');
-  if(f)f.style.width=Math.max(0,left_ms/100)+'%';
-  if(n){var sec=Math.ceil(left_ms/1000);if(sec<1)sec=1;n.textContent=ar(sec)}
+  if(f)f.style.width=Math.max(0,(left_ms/LIM_MS)*100)+'%';
+  var sec=Math.ceil(left_ms/1000);if(sec<1)sec=1;
+  if(n){n.textContent=ar(sec);var cl=sec<=5?'dn red':'dn';if(n.className!==cl)n.className=cl}
+  if(sec!==lastSec){lastSec=sec;tick(sec)}
  },100)}
 function stopTimer(){if(T){clearInterval(T);T=null}}
 function addPts(d){try{var v=(parseInt(localStorage.getItem("wq_pts")||"0",10)||0)+d;localStorage.setItem("wq_pts",String(v))}catch(e){}try{if(window.v44upd)v44upd()}catch(e){}}
