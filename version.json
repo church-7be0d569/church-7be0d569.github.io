@@ -1,14 +1,14 @@
 {
- "apk": 53,
- "url": "church-app-v53.apk",
+ "apk": 61,
+ "url": "church-app-v61.apk",
  "notes_ar": [
-  "مشاركة صورة الآية من التطبيق بقت تشتغل من غير ما تتعلّق",
-  "لو المشاركة مش متاحة، الصورة تتحفظ في التنزيلات برسالة توضح لك",
-  "لو الصورة مش متاحة، يتشارك كارت الآية الملون بدل ما يقف ساكت"
+  "تنبيه كل يوم الساعة ٧ بالليل لو لسه مقريتش الكتاب المقدس، بعداد تنازلي بالساعات والدقايق والثواني",
+  "التنبيه مايتشالش بالسحب، وبيختفي لوحده بعد نص الليل أو لما تفتح الكتاب المقدس",
+  "أيقونة التنبيه بقت واضحة"
  ],
  "notes_en": [
-  "Sharing a verse image from the app works now and no longer hangs",
-  "If sharing is unavailable, the image is saved to Downloads with a clear message",
-  "If the image cannot be loaded, the coloured verse card is shared instead of nothing"
+  "A daily 7pm reminder if you haven't read the Bible yet, with a live countdown in hours, minutes and seconds",
+  "The reminder cannot be swiped away; it clears itself after midnight or when you open the Bible",
+  "Clearer notification icon"
  ]
 }
