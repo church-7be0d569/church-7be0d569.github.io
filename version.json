@@ -1,14 +1,14 @@
 {
- "apk": 61,
- "url": "church-app-v61.apk",
+ "apk": 63,
+ "url": "church-app-v63.apk",
  "notes_ar": [
-  "تنبيه كل يوم الساعة ٧ بالليل لو لسه مقريتش الكتاب المقدس، بعداد تنازلي بالساعات والدقايق والثواني",
-  "التنبيه مايتشالش بالسحب، وبيختفي لوحده بعد نص الليل أو لما تفتح الكتاب المقدس",
-  "أيقونة التنبيه بقت واضحة"
+  "تحسين وصول تنبيه القراءة للتطبيق",
+  "التطبيق بقى يبلّغ إن التنبيه وصله، عشان نعرف نتابع أي مشكلة بسرعة",
+  "لو لسه مفتحتش الكتاب المقدس، التنبيه بيفضل على الشاشة بعداد تنازلي لحد نص الليل"
  ],
  "notes_en": [
-  "A daily 7pm reminder if you haven't read the Bible yet, with a live countdown in hours, minutes and seconds",
-  "The reminder cannot be swiped away; it clears itself after midnight or when you open the Bible",
-  "Clearer notification icon"
+  "Better delivery of the reading reminder to the app",
+  "The app now reports back that the reminder arrived, so we can trace problems quickly",
+  "If the Bible has not been read yet, the reminder stays on screen with a live countdown until midnight"
  ]
 }
