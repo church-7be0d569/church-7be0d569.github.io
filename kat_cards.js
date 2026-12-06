@@ -70,4 +70,3 @@ var isRd=/^(القطمارس|قراءات|توت|بابة|هاتور|كيهك|ط
 try{new MutationObserver(function(){clearTimeout(window.__kt);window.__kt=setTimeout(run,150)}).observe(document.body,{childList:true,subtree:true})}catch(e){}
 setTimeout(run,700);
 })();
-(function(){try{var m=/kattest=([123])/.exec(location.search);if(!m)return;var n=+m[1];setTimeout(function(){try{if(n===1&&window.kmGrid)kmGrid();else if(n===2&&window.sunList)sunList();else if(n===3&&window.kmRd){var cy=copDate(TODAY()).y;kmRd(0,tout1(cy)+5)}}catch(e){}},2500)}catch(e){}})();
