@@ -33,7 +33,7 @@ function done(){if(b){b.disabled=false;if(lb)lb.textContent=old}}
 var fb=(f0!==x.m&&x.m)?x.m:null;function grab(u){return fetch(u).then(function(r){if(!r.ok)throw 0;return r.blob()})}var P=grab(f0);if(fb)P=P.catch(function(){return grab(fb)});P.then(function(bl){
 if(window.NativePh&&NativePh.shareVideo){return new Promise(function(ok,no){var fr=new FileReader();fr.onload=function(){try{NativePh.shareVideo(String(fr.result).split(",")[1]);ok()}catch(e){no(e)}};fr.onerror=no;fr.readAsDataURL(bl)})}
 var f=new File([bl],"podcast.mp4",{type:"video/mp4"});if(!navigator.canShare({files:[f]}))throw 0;
-return navigator.share({files:[f],title:SHN,text:SHN+"\n"+SHS}).catch(function(e){if(e&&e.name==="AbortError")return;throw e})
+return navigator.share(f0!==x.m?{files:[f],title:SHN}:{files:[f],title:SHN,text:SHN+"\n"+SHS}).catch(function(e){if(e&&e.name==="AbortError")return;throw e})
 }).then(function(){podMsg("")}).catch(function(){podMsg("المشاركة غير متاحة الآن. تأكد من الاتصال وحاول مرة أخرى.")}).then(done)})};
 window.podOpen=function(i){lp(function(d){var x=d[i];if(!x)return;
 var med=x.m?'<video id="podA" controls playsinline preload="metadata" style="width:100%;border-radius:12px;background:#000" src="'+E(x.m)+'"></video>':'<audio id="podA" controls preload="none" style="width:100%" src="'+E(x.f)+'"></audio>';
