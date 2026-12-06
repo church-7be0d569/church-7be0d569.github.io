@@ -42,8 +42,8 @@ function bms(){const l=bmList();
 el(`${back("home()","الرئيسية")}<h2>آياتي المفضلة</h2><p class="sub">محفوظة على موبايلك فقط. تفتح الآية بالضغط عليها، والنص من فان دايك (ملك عام).</p>`+
 (l.length?l.map((x,n)=>`<div class="step"><b>${refTxt(x[0],x[1]+1,x[2]+1)}</b><p class="vt">${BC(x[0],x[1])[x[2]]}</p><div class="seg"><button onclick="rd(${x[0]},${x[1]})">افتح الإصحاح</button><button onclick="shV(${x[0]},${x[1]},${x[2]})">صورة</button><button id="bd${n}" onclick="bmDel(${n})">حذف</button></div></div>`).join(""):`<div class="note">لا توجد آيات مفضلة بعد. افتح أي إصحاح، اضغط على آية، ثم اختر «إضافة للمفضلة».</div>`),"bm")}
 let _del=-1;function bmDel(n){if(_del!==n){_del=n;const b=$("#bd"+n);b.textContent="اضغط للتأكيد";return}_del=-1;const l=bmList();l.splice(n,1);SW("bm1",l);bms()}
-{const _p=pick;pick=function(i,c,k){_p(i,c,k);const p=$("#p"+k);if(p&&!p.hidden){p.innerHTML+=`<button onclick="bmT(${i},${c},${k})">${bmHas(i,c,k)?"إزالة من المفضلة":"إضافة للمفضلة ★"}</button><button onclick="shV(${i},${c},${k})">صورة للمشاركة</button>`}}}
-{const _r=rd;rd=function(i,c){_r(i,c);mark(i,c)}}
+if(typeof pick==="function"){const _p=pick;pick=function(i,c,k){_p(i,c,k);const p=$("#p"+k);if(p&&!p.hidden){p.innerHTML+=`<button onclick="bmT(${i},${c},${k})">${bmHas(i,c,k)?"إزالة من المفضلة":"إضافة للمفضلة ★"}</button><button onclick="shV(${i},${c},${k})">صورة للمشاركة</button>`}}}
+if(typeof rd==="function"){const _r=rd;rd=function(i,c){_r(i,c);mark(i,c)}}
 
 /* ---------- verse as image ---------- */
 const SHS=[["#3b2a26","#6b4a40","#e3cf9a","#fbf4e0","#cdbfb7"],["#14223f","#2c4a7a","#e8d8a0","#f4f7fb","#b8c4d8"],["#1f3a2a","#3f6b4c","#e6d9a8","#f3f8ee","#bcd0c0"],["#4a1420","#7a2a3c","#f0d9a8","#fff3ec","#d8b8bc"],["#fbf4e0","#efe0bb","#6b3a2a","#3b2a26","#7a6a60"],["#2e1a4a","#5a3a8a","#ecd9a0","#f6f0fb","#c9bde0"],["#0f3b40","#25707a","#f0dfa8","#f0fafa","#b5d6d9"],["#161616","#2b2b2b","#e3c26a","#f5f1e6","#b5b0a4"],["#fbe4ea","#f3c6d2","#8a2f4a","#4a1f2c","#8a6470"],["#d6ecfa","#a9d3ef","#1d4f7a","#17324a","#5b7a94"],["#e9d7a8","#d2b87a","#5a3a1a","#3a2610","#6f5a3a"]],SHN=["بني وذهبي","أزرق ليلي","أخضر","عنابي","عاجي فاتح","بنفسجي","تركوازي","فحمي وذهبي","وردي هادئ","أزرق سماوي","رق قديم"];
@@ -94,12 +94,12 @@ function exS(id,v){const s=SG("ex1",{});s[id]=s[id]===v?"":v;SW("ex1",s);const y
 let _er=0;function exR(){if(!_er){_er=1;$("#exr").innerHTML="<b>اضغط مرة أخرى للتأكيد</b>";return}_er=0;SW("ex1",{});exm()}
 
 /* ---------- home tiles + header gear ---------- */
-{const _h=home;home=function(){_h();const d=document.createElement("div");
+if(typeof home==="function"){const _h=home;home=function(){_h();const d=document.createElement("div");
 d.innerHTML=`<button class="tile" onclick="bms()"><b>آياتي المفضلة</b><span>${bmList().length?AR(bmList().length)+" آية محفوظة":"احفظ آياتك المحببة"}</span><span class="tag">محفوظة على موبايلك فقط</span></button><button class="tile" onclick="jr()"><b>مفكرة الصلاة</b><span>اكتب صلواتك وشكرك</span><span class="tag">خاصة بك على موبايلك فقط</span></button><button class="tile" onclick="exm()"><b>فحص الضمير</b><span>استعداد للاعتراف بأسئلة قصيرة</span><span class="tag">خاص</span></button><button class="tile" onclick="settings()"><b>الإعدادات</b><span>الوضع الداكن، حجم الخط، الألوان، التذكيرات</span></button>`;
 const t=document.querySelector("#body .tile:not(.vod)");[...d.children].forEach(c=>t?t.before(c):document.getElementById("body").appendChild(c))}}
 function remUI(){return `<p class="sub">قريبًا في هذه الصفحة.</p>`}
 TABS.push(["settings","الإعدادات"]);
-{const _g=go;go=function(k){k==="settings"?settings():_g(k)}}
+if(typeof go==="function"){const _g=go;go=function(k){k==="settings"?settings():_g(k)}}
 
 function ar2(n){return String(n).replace(/[0-9]/g,function(d){return "٠١٢٣٤٥٦٧٨٩"[+d]})}
 function shRef2(i,c,k){var x=(typeof BJS!=="undefined")?BJS[i+":"+(c+1)]:null;var vn=(x&&x.n)?x.n[k]:ar2(k+1);return NAMES[i]+" "+ar2(c+1)+": "+vn}

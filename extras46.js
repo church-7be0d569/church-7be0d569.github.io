@@ -42,7 +42,7 @@ window.svAddM=function(){var n=v("svm");if(!n)return;db.team.push({id:nid(),name
 window.svTog=function(id){att[id]=att[id]==="y"?"n":att[id]==="n"?undefined:"y";svc()};
 window.svSave=function(){var sid=g("svs")?g("svs").value:"",s=db.services.filter(function(x){return String(x.id)===String(sid)})[0],y=Object.keys(att).filter(function(k){return att[k]==="y"}).length;
 db.attendance.unshift({date:g("svd").value,svc:s?s.name:"-",present:y,total:db.team.length});if(db.attendance.length>30)db.attendance.length=30;att={};save();svc()};
-TABS.push(["svc","تنظيم الخدمة"]);
-var _g=go;go=function(k){k==="svc"?svc():_g(k)};
-var _b=bar;bar=function(){var s=_b.apply(this,arguments);return s.replace("</aside>",'<h4>خدمة الكنيسة</h4><button class="di'+(cur=="svc"?" on":"")+'" onclick="dgo(\'svc\')">تنظيم الخدمة</button></aside>')};
+if(typeof TABS!=="undefined")TABS.push(["svc","تنظيم الخدمة"]);
+var _g=(typeof go!=="undefined"&&go)?go:function(){};go=function(k){k==="svc"?svc():_g(k)};
+var _b=(typeof bar!=="undefined"&&bar)?bar:function(){return ""};bar=function(){var s=_b.apply(this,arguments);return s.replace("</aside>",'<h4>خدمة الكنيسة</h4><button class="di'+(cur=="svc"?" on":"")+'" onclick="dgo(\'svc\')">تنظيم الخدمة</button></aside>')};
 })();

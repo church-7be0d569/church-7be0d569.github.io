@@ -1,5 +1,5 @@
 // Extras 37: sticky bottom switcher on the stacked Mass page + القطمارس in the side menu.
-{const _k=kAll;kAll=function(n,si,foc){_k(n,si,foc);try{const day=KAT[KD(n)];const es=day.filter(z=>z[0]===si).sort((a,b)=>KORD.indexOf(a[1])-KORD.indexOf(b[1]));
+if(typeof kAll==="function"){const _k=kAll;kAll=function(n,si,foc){_k(n,si,foc);try{const day=KAT[KD(n)];const es=day.filter(z=>z[0]===si).sort((a,b)=>KORD.indexOf(a[1])-KORD.indexOf(b[1]));
 const old=document.getElementById("kbar37");if(old)old.remove();const sp=document.createElement("div");sp.id="kbar37sp";sp.style.height="64px";document.getElementById("body").appendChild(sp);
 const bar=document.createElement("div");bar.id="kbar37";bar.style.cssText="position:fixed;left:0;right:0;bottom:0;z-index:50;display:flex;gap:6px;padding:8px;background:var(--bg,#fff);border-top:1px solid rgba(0,0,0,.15);box-shadow:0 -2px 8px rgba(0,0,0,.12)";
 bar.innerHTML=es.map(e=>`<button class="tkb" style="flex:1;margin:0;padding:10px 2px;font-size:14px" onclick="kJump(${e[1]})">${KSL[e[1]]}</button>`).join("");document.body.appendChild(bar)}catch(e){}}}

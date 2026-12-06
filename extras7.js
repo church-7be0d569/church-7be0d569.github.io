@@ -19,4 +19,4 @@ h+=`<h3>${KSV[s]}</h3>`+es.map(e=>e[2].map((x,gi)=>`<button class="tile" onclick
 h+=nav;
 const dw=dowOf(n),s0=n+((7-dw)%7||7);h+=`<h3>قراءات الأحد القادمة</h3>`+[0,1,2,3].map(i=>{const d=s0+7*i;return KAT[KD(d)]?`<button class="tile" onclick="readings(${d})"><b>${DAYN[0]} ${FD(d)}</b><span>${copTxt(d)}</span></button>`:""}).join("");
 h+=`<p class="sub">بيانات الجدول: @andraws/lectionary-data، حقوق جورج أندراوس، ترخيص CC BY 4.0، مأخوذة من قراءات موقع copticchurch.net.</p>`;el(h,"rd")}
-{const _hm=home;home=function(){_hm();const t=[...document.querySelectorAll("#body .tile")].find(x=>(x.getAttribute("onclick")||"")==="readings()");if(t){const sp=t.querySelectorAll("span");if(sp[0])sp[0].textContent="قراءات القداس واليوم والأحد بنص فان دايك";if(sp[1])sp[1].textContent="القطمارس"}}}
+if(typeof home==="function"){const _hm=home;home=function(){_hm();const t=[...document.querySelectorAll("#body .tile")].find(x=>(x.getAttribute("onclick")||"")==="readings()");if(t){const sp=t.querySelectorAll("span");if(sp[0])sp[0].textContent="قراءات القداس واليوم والأحد بنص فان دايك";if(sp[1])sp[1].textContent="القطمارس"}}}

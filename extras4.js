@@ -55,10 +55,10 @@ function NB(s){return s}
 let _enObs=null;
 function enWalk(root){const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let n;while(n=w.nextNode()){const o=n.nodeValue,t=enT(o);if(t!==o&&/[\u0600-\u06FF]/.test(o))n.nodeValue=t}
 if(root.querySelectorAll)root.querySelectorAll("[placeholder]").forEach(e=>{const t=enT(e.placeholder);if(t!==e.placeholder)e.placeholder=t})}
-function langA(){const en=SG("lang","ar")==="en",d=document.documentElement;d.lang=en?"en":"ar";d.dir=en?"ltr":"rtl";
+function langA(){if(typeof SG!=="function")return;const en=SG("lang","ar")==="en",d=document.documentElement;d.lang=en?"en":"ar";d.dir=en?"ltr":"rtl";
 if(en&&!_enObs){_enObs=new MutationObserver(ms=>{_enObs.disconnect();try{enWalk(document.body)}catch(e){}_enObs.observe(document.body,{childList:true,subtree:true,characterData:true})});enWalk(document.body);_enObs.observe(document.body,{childList:true,subtree:true,characterData:true})}
 if(!en&&_enObs){_enObs.disconnect();_enObs=null}
 const m=document.title;document.title=en?"St. George Coptic Catholic Church, Gehena":"كنيسة مارجرجس للأقباط الكاثوليك بجهينة"}
 function setLang(v){SW("lang",v);if(v==="ar"){location.reload();return}langA();settings()}
-{const _r=remUI;remUI=function(){return `<h3>Language / اللغة</h3><div class="seg"><button class="${SG("lang","ar")==="ar"?"on":""}" onclick="setLang('ar')">العربية</button><button class="${SG("lang","ar")==="en"?"on":""}" onclick="setLang('en')">English</button></div><p class="sub tkn">English covers the menus, buttons and notes. The Bible text, prayers, saint biographies, children's stories and Q&A answers stay in Arabic for now.</p>`+_r()}}
+if(typeof remUI==="function"){const _r=remUI;remUI=function(){return `<h3>Language / اللغة</h3><div class="seg"><button class="${SG("lang","ar")==="ar"?"on":""}" onclick="setLang('ar')">العربية</button><button class="${SG("lang","ar")==="en"?"on":""}" onclick="setLang('en')">English</button></div><p class="sub tkn">English covers the menus, buttons and notes. The Bible text, prayers, saint biographies, children's stories and Q&A answers stay in Arabic for now.</p>`+_r()}}
 document.addEventListener("DOMContentLoaded",langA);if(document.readyState!=="loading")langA();

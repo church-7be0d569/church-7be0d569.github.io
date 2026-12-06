@@ -1,6 +1,6 @@
 // Extras 44: home date box: Gregorian date on top, Coptic date below, no tomorrow line.
 (function(){
-var _h=home;home=function(){_h.apply(this,arguments);try{
+if(typeof home!=="function")return;var _h=home;home=function(){_h.apply(this,arguments);try{
 var b=document.getElementById("body");if(!b)return;
 var n=[].slice.call(b.querySelectorAll(".note")).filter(function(x){var q=x.textContent.replace(/[\u064B-\u0652\u0670\u0640]/g,"").replace(/[أإآ]/g,"ا");return q.indexOf("غدا")>=0||q.indexOf("محسوب في التطبيق")>=0})[0];
 if(!n)return;

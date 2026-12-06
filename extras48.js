@@ -15,8 +15,8 @@ window.sund=function(){el(list(),"sund")};
 window.sundL=function(i){el('<button class="back" onclick="sund()">← مدارس الأحد</button><h2>'+LS[i].t+'</h2>'+LS[i].h,"sund");window.scrollTo(0,0)};
 var _s=window.svc;
 window.svc=function(){_s();var h=document.querySelector("#app h2,main h2")||document.querySelector("h2");if(h&&!document.querySelector(".sd-bk"))h.insertAdjacentHTML("beforebegin",'<button class="back sd-bk" onclick="sund()">\u2190 مدارس الأحد</button>')};
-for(var j=TABS.length-1;j>=0;j--)if(TABS[j][0]==="svc")TABS.splice(j,1);
-var _b=bar;bar=function(){return _b.apply(this,arguments).replace(/<button class="di[^"]*" onclick="dgo\('svc'\)">تنظيم الخدمة<\/button>/,"").replace(/<button class="di" onclick="dr\(0\);mo43\(2\);scrollTo\(0,0\)">للأطفال<\/button>/,"")};
+if(typeof TABS!=="undefined")for(var j=TABS.length-1;j>=0;j--)if(TABS[j][0]==="svc")TABS.splice(j,1);
+var _b=(typeof bar!=="undefined"&&bar)?bar:function(){return ""};bar=function(){return _b.apply(this,arguments).replace(/<button class="di[^"]*" onclick="dgo\('svc'\)">تنظيم الخدمة<\/button>/,"").replace(/<button class="di" onclick="dr\(0\);mo43\(2\);scrollTo\(0,0\)">للأطفال<\/button>/,"")};
 })();
 
 ;(function(){try{var s=document.createElement("script");s.src="plus.js?v=123";document.body.appendChild(s)}catch(x){}})();

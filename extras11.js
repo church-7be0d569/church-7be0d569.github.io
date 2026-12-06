@@ -109,6 +109,6 @@ window.acert=function(c){var n=SG("cname","");el(bk("acadc("+c+")",ACAD[c][0])+h
 window.cnm=function(){var e=document.getElementById("cnm");if(e)e.textContent=SG("cname","")||"............"};
 window.ask=function(){var q=SG("askq","");el(hdr("اسأل كاهنا","سؤال عن الإيمان أو الطقوس أو الأسرار")+'<div class="note"><b>الإرسال غير مفعل بعد.</b> هذه شاشة تجريبية: سؤالك يحفظ على جهازك فقط ولا يرسله التطبيق لأحد. عندما يحدد كاهن الرعية طريقة الاستلام (رقم أو بريد) نربطها هنا.</div><textarea id="aq" class="q" rows="6" placeholder="اكتب سؤالك هنا" oninput="SW(\'askq\',this.value)">'+q+'</textarea><button class="tile" disabled style="opacity:.55"><b>إرسال إلى كاهن الرعية</b><span>قريبا: الرقم أو البريد غير مضاف بعد</span></button><button class="tile" onclick="askc()"><b>انسخ السؤال</b><span>لتلصقه في رسالة ترسلها بنفسك لكاهن الرعية</span></button><div class="note">لا ترسل في السؤال معلومات خاصة جدا. الاعتراف لا يكون عبر التطبيق.</div>',"ask")};
 window.askc=function(){var t=SG("askq","");try{navigator.clipboard.writeText(t).then(function(){alert("تم النسخ")},function(){alert("تعذر النسخ، حدد النص وانسخه")})}catch(e){alert("تعذر النسخ")}};
-var _g=go;go=function(k){k==="faith"?faith():k==="mass"?mass():k==="acad"?acad():k==="ask"?home():_g(k)};
-TABS.push(["faith","اكتشف إيمانك"],["mass","افهم القداس"],["acad","أكاديمية الإيمان"]);
+var _g=(typeof go!=="undefined"&&go)?go:function(){};go=function(k){k==="faith"?faith():k==="mass"?mass():k==="acad"?acad():k==="ask"?home():_g(k)};
+if(typeof TABS!=="undefined")TABS.push(["faith","اكتشف إيمانك"],["mass","افهم القداس"],["acad","أكاديمية الإيمان"]);
 })();

@@ -52,14 +52,14 @@ return `${ok?"":'<div class="note">التذكيرات تعمل داخل تطبي
 <p class="sub tkn">يخفي القوائم ويكبر المسافات في صفحات القراءة.</p>`}
 
 /* calm reading */
-function calmA(){document.documentElement.classList.toggle("calm",!!SG("calm",0))}calmA();
+function calmA(){if(typeof SG!=="function")return;document.documentElement.classList.toggle("calm",!!SG("calm",0))}calmA();
 function calmT(){SW("calm",SG("calm",0)?0:1);calmA();const p=cur;if(p==="settings")settings()}
-{const _r=rd;rd=function(i,c){_r(i,c);const h=document.querySelector("#body h2");if(h)h.insertAdjacentHTML("afterend",`<button class="tkb ${SG("calm",0)?"on":""}" onclick="calmT();rd(${i},${c})">القراءة الهادئة</button>`)}}
+if(typeof rd==="function"){const _r=rd;rd=function(i,c){_r(i,c);const h=document.querySelector("#body h2");if(h)h.insertAdjacentHTML("afterend",`<button class="tkb ${SG("calm",0)?"on":""}" onclick="calmT();rd(${i},${c})">القراءة الهادئة</button>`)}}
 
 /* reading progress */
 const rl=()=>SG("plog",[]);
-{const _ps=planSet;planSet=function(n){const i=planI();if(n>i){const l=rl(),d=TODAY();if(!l.includes(d)){l.push(d);SW("plog",l)}const c=SG("pdone",0)+1;SW("pdone",c)}_ps(n)}}
-{const _p=plan;plan=function(){_p();const l=rl(),t=TODAY();let s=0,d=l.includes(t)?t:t-1;while(l.includes(d)){s++;d--}const pc=SG("pdone",0);
+if(typeof planSet==="function"){const _ps=planSet;planSet=function(n){const i=planI();if(n>i){const l=rl(),d=TODAY();if(!l.includes(d)){l.push(d);SW("plog",l)}const c=SG("pdone",0)+1;SW("pdone",c)}_ps(n)}}
+if(typeof plan==="function"){const _p=plan;plan=function(){_p();const l=rl(),t=TODAY();let s=0,d=l.includes(t)?t:t-1;while(l.includes(d)){s++;d--}const pc=SG("pdone",0);
 const h=`<div class="step"><b>تقدمك</b><span>أنهيت ${AR(pc)} فصلًا في المجموع · عدد أيام القراءة: ${AR(l.length)} · أيام متتالية: ${AR(s)}</span><div style="height:10px;border-radius:6px;background:var(--line);margin-top:8px"><div style="height:10px;border-radius:6px;background:var(--ink);width:${Math.min(100,Math.round(planI()/PLAN.length*100))}%"></div></div><span class="tag" style="display:block">${AR(Math.round(planI()/PLAN.length*100))}٪ من الخطة · محفوظ على موبايلك فقط</span></div>`;
 const x=document.querySelector("#body h2");if(x)x.insertAdjacentHTML("afterend",h)}}
 
@@ -351,7 +351,7 @@ if(navigator.share){navigator.share({title:t,text:t,url:u}).catch(()=>{});return
 try{navigator.clipboard.writeText(u);alert("تم نسخ الرابط")}catch(e){}}
 
 /* Bible text search added to the existing search */
-{const _s=srch;srch=function(v){_s(v);v=v.trim();if(v.length<3)return;const r=$("#res"),o=[];
+if(typeof srch==="function"){const _s=srch;srch=function(v){_s(v);v=v.trim();if(v.length<3)return;const r=$("#res"),o=[];
 outer:for(let b=0;b<BIBLE.length;b++)for(let c=0;c<BIBLE[b].ch.length;c++)for(let k=0;k<BIBLE[b].ch[c].length;k++)if(BIBLE[b].ch[c][k].includes(v)){o.push(`<button class="tile" onclick="rd(${b},${c})"><b>${refTxt(b,c+1,k+1)}</b><span>${BIBLE[b].ch[c][k].slice(0,140)}</span></button>`);if(o.length>=20)break outer}
 if(o.length){if(r.querySelector(".sub"))r.innerHTML="";r.insertAdjacentHTML("beforeend",`<h3>في الكتاب المقدس (فان دايك)</h3>`+o.join(""))}}}
 
@@ -382,7 +382,7 @@ no.onclick=function(){try{sessionStorage.setItem("updPopX",String(j.apk))}catch(
 
 function greatFeastToday(){const t=TODAY();const f=evts().filter(function(x){return x.k==="feast"&&x.g&&x.s===t});return f.length?f[0].n:null}
 /* home tiles */
-{const _h=home;home=function(){_h();apkCheck();const n=nextEv(),s=saintFor().s,gf=greatFeastToday(),d=document.createElement("div");
+if(typeof home==="function"){const _h=home;home=function(){_h();apkCheck();const n=nextEv(),s=saintFor().s,gf=greatFeastToday(),d=document.createElement("div");
 d.innerHTML=annHTML()+`<button class="tile" onclick="cal()"><b>الأعياد والأصوام</b><span>${n.n}: ${relTxt(n)}</span><span class="tag">بحسب الكنيسة القبطية الكاثوليكية</span></button><button class="tile" onclick="saint()"><b>سير القديسين</b><span>${gf?"عيد: "+gf:"قديس اليوم: "+s[2]} · ${AR(SAINTS.length)} قديسًا</span><span class="tag">سير مختصرة من مصادر موثقة</span></button><button class="tile" onclick="kids()"><b>قصص الأطفال</b><span>قصص من الكتاب المقدس بأسلوب بسيط</span></button><button class="tile" onclick="guide()"><b>كيف أصلي؟</b><span>دليل المبتدئين وصلاة الأطفال</span></button><button class="tile" onclick="qa()"><b>أسئلة عن الإيمان</b><span>إجابات قصيرة وبسيطة</span></button><button class="tile" onclick="church()"><b>الكنيسة والمواعيد</b><span>المواعيد والعنوان</span></button><button class="tile" onclick="shareApp()"><b>شارك التطبيق</b><span>رمز QR ورابط</span></button>`;
 const body=document.getElementById("body"),t=body.querySelector(".tile.vod");[...d.children].reverse().forEach(c=>t?t.after(c):body.prepend(c))}}
 /* the new home (extras62) hides whatever we put in #body, so the feasts entry goes inside that home's own list */
@@ -400,9 +400,9 @@ function put(){try{
 setInterval(put,700);put();
 }catch(e){}})();
 /* top tab: saints, just before settings */
-{const i=TABS.findIndex(t=>t[0]==="settings");TABS.splice(i<0?TABS.length:i,0,["saint","سير القديسين"]);const _g=go;go=function(k){k==="saint"?saint():_g(k)}}
+if(typeof TABS!=="undefined"){const i=TABS.findIndex(t=>t[0]==="settings");TABS.splice(i<0?TABS.length:i,0,["saint","سير القديسين"]);const _g=(typeof go!=="undefined"&&go)?go:function(){};go=function(k){k==="saint"?saint():_g(k)}}
 
-{const _sg=settings;settings=function(){_sg();var b=document.getElementById("body");if(!b)return;var g=window.__dg||{},d=document.createElement("div");d.className="sub";d.style.cssText="margin:14px 0;font-size:12px;opacity:.75";var rel=g.r;try{var A=Number(g.a),L=Number(g.l);if(A>0&&L>0)rel=(L>A)?"في نسخة أحدث على الموقع":((L<A)?"الموقع لسه على نسخة أقدم من اللي عندك":"عندك أحدث نسخة")}catch(e){}d.textContent="النسخة اللي على تليفونك: "+g.a+" · أحدث نسخة على الموقع: "+g.l+" · "+rel+(g.t?" · "+g.t:"")+(window.__FL&&__FL.length?" · تعذر تحميل: "+__FL.join(" ، "):"");b.appendChild(d)}}
+if(typeof settings==="function"){const _sg=settings;settings=function(){_sg();var b=document.getElementById("body");if(!b)return;var g=window.__dg||{},d=document.createElement("div");d.className="sub";d.style.cssText="margin:14px 0;font-size:12px;opacity:.75";var rel=g.r;try{var A=Number(g.a),L=Number(g.l);if(A>0&&L>0)rel=(L>A)?"في نسخة أحدث على الموقع":((L<A)?"الموقع لسه على نسخة أقدم من اللي عندك":"عندك أحدث نسخة")}catch(e){}d.textContent="النسخة اللي على تليفونك: "+g.a+" · أحدث نسخة على الموقع: "+g.l+" · "+rel+(g.t?" · "+g.t:"")+(window.__FL&&__FL.length?" · تعذر تحميل: "+__FL.join(" ، "):"");b.appendChild(d)}}
 
 /* update banner pinned at top of home */
 setInterval(function(){try{var b=document.getElementById("body"),o=document.getElementById("apkb");if(!window.__apkNew||cur!=="home"||!b){if(o&&cur!=="home")o.remove();return}if(o&&o.parentNode===b&&b.firstChild===o)return;if(o)o.remove();var d=document.createElement("div");d.id="apkb";d.innerHTML=apkBanner();b.insertBefore(d,b.firstChild)}catch(e){}},700);
@@ -414,7 +414,7 @@ window.onUpd=function(k,p){var m={perm:"اسمح بتثبيت التطبيقات
 function vSync(){try{if(window.Native&&Native.setVerse)Native.setVerse(!!SG("vOn",1),!!SG("vLoud",1))}catch(e){}}
 vSync();
 window.vTog=function(k){SW(k,SG(k,1)?0:1);vSync();settings()};
-{const _sv=settings;settings=function(){_sv();var b=document.getElementById("body");if(!b)return;var d=document.createElement("div"),ok=!!(window.Native&&Native.setVerse);d.innerHTML="<h3>آية اليوم</h3>"+(ok?'<button class="tkb '+(SG("vOn",1)?"on":"")+'" onclick="vTog(\'vOn\')">'+(SG("vOn",1)?"إشعار آية اليوم: يعمل":"إشعار آية اليوم: متوقف")+'</button><button class="tkb '+(SG("vLoud",1)?"on":"")+'" onclick="vTog(\'vLoud\')">'+(SG("vLoud",1)?"الصوت العالي (يعمل حتى في وضع الصامت): يعمل":"الصوت العالي: متوقف (إشعار عادي)")+'</button><p class="sub tkn">يصل إشعار آية اليوم في الوقت الذي تحدده الكنيسة، وتصل آية أخرى بدون صوت الساعة ١٢ منتصف الليل.</p>':'<p class="sub tkn">هذه الإعدادات تحتاج النسخة الجديدة من التطبيق.</p>');b.insertBefore(d,b.querySelector(".sub[style*=opacity]")||null)}}
+if(typeof settings==="function"){const _sv=settings;settings=function(){_sv();var b=document.getElementById("body");if(!b)return;var d=document.createElement("div"),ok=!!(window.Native&&Native.setVerse);d.innerHTML="<h3>آية اليوم</h3>"+(ok?'<button class="tkb '+(SG("vOn",1)?"on":"")+'" onclick="vTog(\'vOn\')">'+(SG("vOn",1)?"إشعار آية اليوم: يعمل":"إشعار آية اليوم: متوقف")+'</button><button class="tkb '+(SG("vLoud",1)?"on":"")+'" onclick="vTog(\'vLoud\')">'+(SG("vLoud",1)?"الصوت العالي (يعمل حتى في وضع الصامت): يعمل":"الصوت العالي: متوقف (إشعار عادي)")+'</button><p class="sub tkn">يصل إشعار آية اليوم في الوقت الذي تحدده الكنيسة، وتصل آية أخرى بدون صوت الساعة ١٢ منتصف الليل.</p>':'<p class="sub tkn">هذه الإعدادات تحتاج النسخة الجديدة من التطبيق.</p>');b.insertBefore(d,b.querySelector(".sub[style*=opacity]")||null)}}
 
 /* visible, copyable APK link (home + settings) */
 window.__apkUrl="https://church-7be0d569.github.io/church-app-v17.apk";
@@ -427,7 +427,7 @@ btn.textContent=ok?"تم النسخ ✓":"اضغط مطولًا على الرا�
 d.querySelector(".apkSh").onclick=function(){var u=window.__apkUrl,m="حمّل تطبيق كنيسة مارجرجس للأقباط الكاثوليك بجهينة: "+u;try{if(window.Native&&Native.shareText){Native.shareText(m);return}if(navigator.share){navigator.share({text:m});return}}catch(e){}this.textContent="انسخ الرابط من فوق";var s=this;setTimeout(function(){s.textContent="مشاركة"},2500)};
 return d}
 setInterval(function(){try{var b=document.getElementById("body"),o=document.getElementById("apkl");if(window.Native){if(o)o.remove();return}if(cur!=="home"||!b){if(o&&cur!=="home")o.remove();return}if(o&&o.parentNode===b)return;if(o)o.remove();b.appendChild(apkLinkCard("apkl"))}catch(e){}},900);
-{const _sg2=settings;settings=function(){_sg2();try{var b=document.getElementById("body");if(!b||document.getElementById("apkls"))return;b.appendChild(apkLinkCard("apkls"))}catch(e){}}}
+if(typeof settings==="function"){const _sg2=settings;settings=function(){_sg2();try{var b=document.getElementById("body");if(!b||document.getElementById("apkls"))return;b.appendChild(apkLinkCard("apkls"))}catch(e){}}}
 
 /* photo picker: if the app was rebuilt while the gallery was open, reopen the photo sheet */
 (function(){try{

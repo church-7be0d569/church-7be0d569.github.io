@@ -6,6 +6,6 @@ function legacy(t){var a=document.createElement("textarea");a.value=t;a.style.cs
 window.cpv=function(i,c,k){var p=document.getElementById("v"+k);if(!p)return;var vt=p.textContent.replace(/^\s*[\d\u0660-\u0669]+\s*/,"").trim();var t=vt+"\n("+(AB[i]||"")+" "+(c+1)+": "+(k+1)+")";
 var done=function(){toast("تم النسخ")},fail=function(){if(legacy(t))done();else toast("تعذر النسخ")};
 try{if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(done,fail)}else fail()}catch(e){fail()}};
-var _c=pick;pick=function(i,c,k){_c(i,c,k);var p=document.getElementById("p"+k);if(p&&!p.hidden){var b='<button onclick="cpv('+i+','+c+','+k+')">نسخ</button>';var f=p.firstElementChild;if(f)f.insertAdjacentHTML("afterend",b);else p.insertAdjacentHTML("afterbegin",b)}};
+var _c=(typeof pick!=="undefined"&&pick)?pick:function(){};pick=function(i,c,k){_c(i,c,k);var p=document.getElementById("p"+k);if(p&&!p.hidden){var b='<button onclick="cpv('+i+','+c+','+k+')">نسخ</button>';var f=p.firstElementChild;if(f)f.insertAdjacentHTML("afterend",b);else p.insertAdjacentHTML("afterbegin",b)}};
 })();
 ;(function(){var s=document.createElement("style");s.textContent='html[data-th=dark] .pal button[style*="background"]{color:#3b2a26;font-weight:700;border-color:rgba(0,0,0,.25)}';document.head.appendChild(s)})();

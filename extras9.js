@@ -7,4 +7,4 @@ const GDAY=["الأحد","الاثنين","الثلاثاء","الأربعاء",
 function dateBox(){const t=TODAY(),d=new Date(t*864e5),ev=evts().filter(x=>x.s<=t&&t<=(x.e||x.s)),sn=SAINTS.filter(s=>s[0]===d.getUTCMonth()+1&&s[1]===d.getUTCDate());
 const fe=ev.map(x=>x.n+(x.k==="fast"?" (صوم)":"")+(x.u?"":""));
 return `<b>اليوم:</b> ${GDAY[d.getUTCDay()]} ${AR(d.getUTCDate())} ${MN[d.getUTCMonth()]} ${AR(d.getUTCFullYear())}<br><b>القبطي:</b> ${copTxt(t)}<br><b>غدًا:</b> ${copTxt(t+1)}`+(fe.length?`<br><b>المناسبة:</b> ${fe.join("، ")}`:"")+(sn.length?`<br><b>تذكار:</b> ${sn.map(s=>s[2]).join("، ")}`:"")+`<br><span style="font-size:13px">التاريخ القبطي محسوب في التطبيق من التاريخ الميلادي، والمناسبات<br>التشكيل آلي (آية الكتاب المقدس مشكولة من مصدرها).</span>`}
-{const _h=home;home=function(){_h();const n=[...document.querySelectorAll("#body .note")].find(x=>x.innerText.includes("غدًا"));if(n)n.innerHTML=dateBox()}}
+if(typeof home==="function"){const _h=home;home=function(){_h();const n=[...document.querySelectorAll("#body .note")].find(x=>x.innerText.includes("غدًا"));if(n)n.innerHTML=dateBox()}}
