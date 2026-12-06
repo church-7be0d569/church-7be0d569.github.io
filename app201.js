@@ -104,12 +104,21 @@ function NCH(i){return(VER==="js"&&JCH[i])?JCH[i]:(BIBLE[i]?BIBLE[i].ch.length:0
 function books(t){if(t)tab=t;const ot=tab==="ot";jxn();
 const b=JORD[ot?"ot":"nt"].map(i=>`<button onclick="chs(${i})">${NAMES[i]}</button>`).join("");
 el(`<div class="seg"><button class="${!ot?"on":""}" onclick="books('nt')">العهد الجديد</button><button class="${ot?"on":""}" onclick="books('ot')">العهد القديم</button></div>${vb("books()")}<div class="grid">${b}</div>`,"bible")}
-function chs(i){jxn();if(i>=66&&VER!=="js"){vsw("js","chs("+i+")");return}el(`${back("books()","الكتاب المقدس")}<h2>${NAMES[i]}</h2><p class="sub">اختر الإصحاح</p>${vb(`chs(${i})`)}<div class="grid ch">${Array.from({length:NCH(i)},(_,c)=>`<button onclick="rd(${i},${c})">${c+1}</button>`).join("")}</div>`,"bible")}
+
+// ---- علامة القراءة: آخر إصحاح اتفتح في كل سفر + لون العلامة (على التليفون) ----
+var HCOL={1:{bg:"#fff3cf",bd:"#d4af37",fg:"#6b1f2a"},2:{bg:"#6b1f2a",bd:"#6b1f2a",fg:"#ffffff"},3:{bg:"#cdebcf",bd:"#2f8f4e",fg:"#14532d"},4:{bg:"#cfe3f7",bd:"#2f6f9f",fg:"#123a5a"}};
+function HC(){try{var v=parseInt(localStorage.getItem("rd_hc_v1"),10);return (v>=1&&v<=4)?v:1}catch(e){return 1}}
+function setHC(v){try{localStorage.setItem("rd_hc_v1",String(v))}catch(e){}}
+function RDCH(){try{var o=JSON.parse(localStorage.getItem("rd_ch_v1")||"{}");return (o&&typeof o==="object")?o:{}}catch(e){return {}}}
+function setRDCH(i,c){try{var o=RDCH();o[i]=c;localStorage.setItem("rd_ch_v1",JSON.stringify(o))}catch(e){}}
+function chMark(i,c){try{var o=RDCH();if(o[i]!==c)return "";var k=HCOL[HC()]||HCOL[1];return ' style="background:'+k.bg+';border-color:'+k.bd+';color:'+k.fg+';font-weight:800"'}catch(e){return ""}}
+
+function chs(i){jxn();if(i>=66&&VER!=="js"){vsw("js","chs("+i+")");return}el(`${back("books()","الكتاب المقدس")}<h2>${NAMES[i]}</h2><p class="sub">اختر الإصحاح</p>${vb(`chs(${i})`)}<div class="grid ch">${Array.from({length:NCH(i)},(_,c)=>`<button onclick="rd(${i},${c})"${chMark(i,c)}>${c+1}</button>`).join("")}</div>`,"bible")}
 const COL={y:["#fff0a8","أصفر"],g:["#cdebcf","أخضر"],b:["#cfe3f7","أزرق"],p:["#f8d3dc","وردي"],o:["#ffdcb8","برتقالي"],v:["#e3d6f5","بنفسجي"],t:["#c6ece8","تركوازي"],r:["#f7c6c0","أحمر فاتح"],e:["#e0e0e0","رمادي"],l:["#e6f0b5","ليموني"]};
 function HL(){try{return JSON.parse(localStorage.getItem("hl1")||"{}")}catch(e){return {}}}
 function setHL(k,c){const h=HL();c?h[k]=c:delete h[k];try{localStorage.setItem("hl1",JSON.stringify(h))}catch(e){window.__hl=h}}
 let sel=null;
-function rd(i,c){jxn();if(VER!=="js"&&(i>=66||c>=BIBLE[i].ch.length)){if(i>=66)vsw("js","rd("+i+","+c+")");else chs(i);return}const v=BR(i,c),h=HL();sel=null;
+function rd(i,c){jxn();try{setRDCH(i,c)}catch(e){}if(VER!=="js"&&(i>=66||c>=BIBLE[i].ch.length)){if(i>=66)vsw("js","rd("+i+","+c+")");else chs(i);return}const v=BR(i,c),h=HL();sel=null;
 if(!v){el(`${back(`chs(${i})`,"سفر "+NAMES[i])}<h2>${NAMES[i]} <span class="cn">${c+1}</span></h2>${vb(`rd(${i},${c})`)}${((window.__bjsFails||0)>0||typeof BJS==="undefined"||!Object.keys(window.BJS||{}).length)?`<div class="note">النص اليسوعي بينزل مرة واحدة على التليفون (حوالي ٧ ميجا)، والتنزيل ما كملش. اتأكد إن فيه نت واضغط الزرار.</div><div class="nav"><button onclick="window.__bjsFails=0;ldJs(()=>rd(${i},${c}),false)">جرّب تنزيل النص تاني</button></div>`:`<div class="note">هذا الإصحاح لم يُضف بعد في الترجمة اليسوعية. الإصحاحات تُضاف واحدة واحدة، والنص لا يُستبدل بترجمة أخرى.</div><div class="nav"><button onclick="vsw('vd','rd(${i},${c})')">اقرأه بفان دايك</button></div>`}`,"bible");return}
 const jx=(VER==="js"&&typeof BJS!=="undefined")?BJS[i+":"+(c+1)]:null;const jh=JHD(i,c);const jcls=VER==="js"?"txt ntk":"txt";const jt=t=>VER==="js"?t.replace(/\n/g,"<br>"):t;
 el(`${back(`chs(${i})`,"سفر "+NAMES[i])}<h2>${NAMES[i]} <span class="cn">${c+1}</span></h2><p class="sub">اضغط على آية لتلوينها</p>${vb(`rd(${i},${c})`)}${(VER==="js"&&AUDON)?`<div class="nav" id="jsaw">${jsAudBar(i,c)}</div>`:""}<div class="${jcls}">${v.map((t,k)=>{const key=hk(i,c,k),col=h[key];return ((jh&&jh[k])?(Array.isArray(jh[k])?jh[k]:[jh[k]]).map(x=>`<h3 class="gh">${x}</h3>`).join(""):"")+(t?`<p class="v" id="v${k}" style="${col?"background:"+COL[col][0]:""}" onclick="pick(${i},${c},${k})"><span class="vn">${(jx&&jx.n)?jx.n[k]:k+1}</span>${jt(t)}</p><div class="pal" id="p${k}" hidden></div>`:"")}).join("")}${(jx&&jx.p)?`<p class="sub">الآيات ${jx.p} لم تُضف بعد في هذه الترجمة.</p>`:""}</div>${(VER==="js"&&AUDON)?`<div class="nav" id="jsab">${jsAudBar(i,c,1)}</div>`:""}
@@ -446,3 +455,17 @@ function bdn(){
   h+=sec("نهاية اليوم")+`<h3 style="margin:4px 0">صلاة النوم</h3>`+bdPs("compline");
   el(h,"bd");
 }
+
+(function(){var t=0;
+ function inject(){
+  try{
+   var b=document.getElementById("body");if(!b||document.getElementById("hcpick"))return;
+   var cur=HC();var d=document.createElement("div");d.id="hcpick";d.style.cssText="margin:12px 0 6px;padding:12px 14px;border:1px solid #e6dcc8;border-radius:16px;background:#fffdf8";
+   var row=[1,2,3,4].map(function(v){var k=HCOL[v];var sel=(v===cur);return '<button type="button" onclick="setHC('+v+');settings()" aria-label="لون '+v+'" style="width:44px;height:44px;border-radius:12px;border:2px solid '+(sel?"#6b1f2a":k.bd)+';background:'+k.bg+';color:'+k.fg+';font-weight:800;font-size:16px;margin-inline-end:8px'+(sel?";box-shadow:0 0 0 3px rgba(107,31,42,.18)":"")+'">'+v+'</button>'}).join("");
+   d.innerHTML='<div style="font-weight:800;color:#6b1f2a;margin-bottom:8px">لون علامة القراءة</div><div style="display:flex;align-items:center">'+row+'</div><div class="sub" style="margin-top:8px;color:#7a6a64;font-size:13px">الإصحاح اللي وقفت عنده بيتلوّن في شبكة الإصحاحات بنفس اللون.</div>';
+   var h2=b.querySelector("h2");if(h2&&h2.parentNode)h2.parentNode.insertBefore(d,h2.nextSibling);else b.appendChild(d);
+  }catch(e){}
+ }
+ function hook(){try{if(typeof settings==="function"&&!settings.__hc){var s0=settings;var w=function(){s0.apply(this,arguments);inject()};w.__hc=1;settings=w;return true}}catch(e){}return false}
+ if(!hook()){var iv=setInterval(function(){if(hook()||++t>60)clearInterval(iv)},500)}
+})();
