@@ -102,8 +102,8 @@ const JORD={ot:[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,66,67,16,71,72,17,18,19,20
 function jxn(){try{if(NAMES.length===66)JEX.forEach(n=>NAMES.push(n))}catch(e){}}
 function NCH(i){return(VER==="js"&&JCH[i])?JCH[i]:(BIBLE[i]?BIBLE[i].ch.length:0)}
 function books(t){if(t)tab=t;const ot=tab==="ot";jxn();
-const b=JORD[ot?"ot":"nt"].map(i=>`<button onclick="chs(${i})">${NAMES[i]}</button>`).join("");
-el(`<div class="seg"><button class="${!ot?"on":""}" onclick="books('nt')">العهد الجديد</button><button class="${ot?"on":""}" onclick="books('ot')">العهد القديم</button></div>${vb("books()")}<div class="grid">${b}</div>`,"bible")}
+const b=JORD[ot?"ot":"nt"].map(i=>`<button onclick="chs(${i})"${bkAttr(i)} onpointerdown="bkDown(event,${i})" onpointermove="bkMove(event)" onpointerup="bkUp()" onpointercancel="bkUp()" onpointerleave="bkUp()" oncontextmenu="return false">${NAMES[i]}</button>`).join("");
+el(`<div class="seg"><button class="${!ot?"on":""}" onclick="books('nt')">العهد الجديد</button><button class="${ot?"on":""}" onclick="books('ot')">العهد القديم</button></div>${vb("books()")}<div class="grid">${b}</div><p class="sub" style="margin-top:10px">اضغط مطوّل على اسم السفر عشان تحطله علامة أو تشيلها.</p>`,"bible")}
 
 // ---- علامة القراءة: آخر إصحاح اتفتح في كل سفر + لون العلامة (على التليفون) ----
 var HCOL={1:{bg:"#fff3cf",bd:"#d4af37",fg:"#6b1f2a"},2:{bg:"#6b1f2a",bd:"#6b1f2a",fg:"#ffffff"},3:{bg:"#cdebcf",bd:"#2f8f4e",fg:"#14532d"},4:{bg:"#cfe3f7",bd:"#2f6f9f",fg:"#123a5a"}};
@@ -126,7 +126,26 @@ if(d&&cur===v){mkPaint(i,c);var n0=$("#rdmkn");if(n0)n0.textContent="الإصح�
 setRDCH(i,c,v);try{setHC(v)}catch(e){}
 mkPaint(i,c);var n=$("#rdmkn");if(n)n.textContent=(d?"اتغيّر لون العلامة.":"اتعلّم الإصحاح "+(c+1)+" باللون ده.")+" واللون ده بقى الافتراضي."}
 function clearCh(i,c){unsetRDCH(i,c);mkPaint(i,c);var n=$("#rdmkn");if(n)n.textContent="اتشالت العلامة من الإصحاح "+(c+1)+"."}
-function chs(i){jxn();if(i>=66&&VER!=="js"){vsw("js","chs("+i+")");return}el(`${back("books()","الكتاب المقدس")}<h2>${NAMES[i]}</h2><p class="sub">اختر الإصحاح</p>${vb(`chs(${i})`)}<div class="grid ch">${Array.from({length:NCH(i)},(_,c)=>`<button onclick="rd(${i},${c})"${chMark(i,c)}>${c+1}</button>`).join("")}</div>`,"bible")}
+var BKK="rd_bk_v1";
+function BKM(){try{var o=JSON.parse(localStorage.getItem(BKK)||"{}");return (o&&typeof o==="object")?o:{}}catch(e){return {}}}
+function bkColor(i){var o=BKM();var v=o[i];return (v>=1&&v<=4)?v:0}
+function setBK(i,c){try{var o=BKM();if(c>=1&&c<=4)o[i]=c;else delete o[i];localStorage.setItem(BKK,JSON.stringify(o))}catch(e){}}
+function bkAttr(i){var c=bkColor(i);if(!c)return "";var k=HCOL[c]||HCOL[1];return ' style="border:3px solid '+k.bd+';box-shadow:0 0 0 3px '+k.bg+';font-weight:800"'}
+var __bkt=null,__bkx=0,__bky=0;
+function bkDown(e,i){try{clearTimeout(__bkt);var p=e.touches?e.touches[0]:e;__bkx=p.clientX;__bky=p.clientY;__bkt=setTimeout(function(){__bkt=null;bkSheet(i)},550)}catch(x){}}
+function bkMove(e){try{if(!__bkt)return;var p=e.touches?e.touches[0]:e;if(Math.abs(p.clientX-__bkx)+Math.abs(p.clientY-__bky)>16){clearTimeout(__bkt);__bkt=null}}catch(x){}}
+function bkUp(){try{clearTimeout(__bkt)}catch(x){}__bkt=null}
+function bkClose(){var d=document.getElementById("bksh");if(d&&d.parentNode)d.parentNode.removeChild(d)}
+function bkSheet(i){window.__bkJust=Date.now();bkClose();var cur=bkColor(i);
+var dots=[1,2,3,4].map(function(v){var k=HCOL[v];var on=(cur===v);return '<button type="button" onclick="bkMark('+i+','+v+')" style="width:48px;height:48px;border-radius:50%;border:3px solid '+(on?"#6b1f2a":k.bd)+';background:'+k.bg+';color:'+k.fg+';font-weight:900;font-size:20px;line-height:1;padding:0;display:flex;align-items:center;justify-content:center;box-shadow:'+(on?"0 0 0 3px rgba(107,31,42,.16)":"none")+'">'+(on?"✓":"")+'</button>'}).join("");
+var d=document.createElement("div");d.id="bksh";
+d.style.cssText="position:fixed;top:0;right:0;bottom:0;left:0;z-index:2147483000;background:rgba(20,10,5,.45);display:flex;align-items:flex-end;justify-content:center;direction:rtl";
+d.innerHTML='<div style="width:100%;max-width:430px;background:#fffdf8;border-radius:20px 20px 0 0;padding:18px 16px 24px;box-shadow:0 -4px 18px rgba(0,0,0,.25)"><div style="font-weight:800;color:#6b1f2a;font-size:17px">علامة السفر</div><div style="color:#7a6a64;font-size:13px;margin:4px 0 14px">'+NAMES[i]+'</div><div style="display:flex;gap:16px;justify-content:center;margin:4px 0 16px">'+dots+'</div><div style="display:flex;gap:10px"><button type="button" onclick="bkClose()" style="flex:1;border:1px solid #d9cdb8;background:#fff;color:#3b2a26;font-weight:800;font-size:14px;border-radius:14px;padding:12px">إلغاء</button>'+(cur?'<button type="button" onclick="bkClear('+i+')" style="flex:1;border:1px solid #c98b8b;background:#fff2f2;color:#8b1f1f;font-weight:800;font-size:14px;border-radius:14px;padding:12px">شيل علامة السفر</button>':'')+'</div></div>';
+d.onclick=function(e){if(e.target===d)bkClose()};
+document.body.appendChild(d)}
+function bkMark(i,v){setBK(i,v);bkClose();books();window.__bkJust=Date.now()}
+function bkClear(i){setBK(i,0);bkClose();books();window.__bkJust=Date.now()}
+function chs(i){if(window.__bkJust&&Date.now()-window.__bkJust<900){window.__bkJust=0;return}jxn();if(i>=66&&VER!=="js"){vsw("js","chs("+i+")");return}el(`${back("books()","الكتاب المقدس")}<h2>${NAMES[i]}</h2><p class="sub">اختر الإصحاح</p>${vb(`chs(${i})`)}<div class="grid ch">${Array.from({length:NCH(i)},(_,c)=>`<button onclick="rd(${i},${c})"${chMark(i,c)}>${c+1}</button>`).join("")}</div>`,"bible")}
 const COL={y:["#fff0a8","أصفر"],g:["#cdebcf","أخضر"],b:["#cfe3f7","أزرق"],p:["#f8d3dc","وردي"],o:["#ffdcb8","برتقالي"],v:["#e3d6f5","بنفسجي"],t:["#c6ece8","تركوازي"],r:["#f7c6c0","أحمر فاتح"],e:["#e0e0e0","رمادي"],l:["#e6f0b5","ليموني"]};
 function HL(){try{return JSON.parse(localStorage.getItem("hl1")||"{}")}catch(e){return {}}}
 function setHL(k,c){const h=HL();c?h[k]=c:delete h[k];try{localStorage.setItem("hl1",JSON.stringify(h))}catch(e){window.__hl=h}}
