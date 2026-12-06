@@ -22,6 +22,20 @@ if(fn)b.addEventListener("click",fn);
 return b;
 }
 function icon(t){if(/الأحاد|أحد/.test(t))return"cal";if(/الرسائل|رسائل/.test(t))return"mail";if(/الإنجيل|إنجيل/.test(t))return"book";if(/السنة|شهر/.test(t))return"cal";return"cross"}
+function convList(box,ico,oneCol){
+if(!box||box.dataset.katc)return;
+box.dataset.katc="1";
+var out=document.createElement("div");out.className="katl";
+box.parentNode.insertBefore(out,box);
+var bs=[].slice.call(box.querySelectorAll("button"));
+bs.forEach(function(el){
+var b=el.querySelector("b"),sp=el.querySelector("span");
+if(!b)return;
+var t=(b.textContent||"").trim(),s0=sp?(sp.textContent||"").trim():"";
+out.appendChild(card(t,s0,ico,function(){el.click()}));
+});
+box.style.display="none";
+}
 function narrowGrid(el){
 try{var p=el.parentElement;if(!p)return false;var cs=getComputedStyle(p);if(cs.display!=="grid")return false;
 var t=(cs.gridTemplateColumns||"").trim();if(!t)return false;return t.split(/\s+/).length>1}catch(e){return false}
@@ -60,16 +74,20 @@ var BOOKSVG='<svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke=
 var CROSSSVG='<svg width="20" height="25" viewBox="0 0 17 21" fill="#c9a227"><path d="M7.4 0h2.2v3.1h3.3v2.1H9.6v5.4h3.5l-1 2.2H9.6V21H7.4v-8.2H4.3l-1-2.2h4.1V5.2H4.1V3.1h3.3z"/></svg>';
 function buildHeader(host){
 if(host.querySelector('.kath'))return;
+var CFG={'القطمارس':['قراءات السنة القبطية وترتيبها اليومي','دوس على الشهر تشوف أيامه وقراءاته'],
+'قطمارس الرسائل':['البولس والكاثوليكون والإبركسيس لكل يوم','الشهر أو اليوم اللي لسه مجاش مكتوب عليه «غير متاح بعد»'],
+'قطمارس الإنجيل':['المزامير والإنجيل لكل يوم','الشهر أو اليوم اللي لسه مجاش مكتوب عليه «غير متاح بعد»']};
+var h2=null,kids=host.children,i;
+for(i=0;i<kids.length;i++){if(kids[i].tagName==='H2'&&CFG[(kids[i].textContent||'').trim()]){h2=kids[i];break}}
+if(!h2)return;
+var t=(h2.textContent||'').trim(),cf=CFG[t];
 var st=document.getElementById('kath-css');
 if(!st){st=document.createElement('style');st.id='kath-css';st.textContent=KATH_CSS;document.head.appendChild(st)}
-var h2=null,kids=host.children;
-for(var i=0;i<kids.length;i++){if(kids[i].tagName==='H2'&&/^القطمارس$/.test((kids[i].textContent||'').trim())){h2=kids[i];break}}
-if(!h2)return;
 var d=document.createElement('div');d.className='kath';
-d.innerHTML='<div class="kath-top">'+BOOKSVG+'<h2 class="kath-t">القطمارس</h2></div>'
-+'<div class="kath-sub">قراءات السنة القبطية وترتيبها اليومي</div>'
+d.innerHTML='<div class="kath-top">'+BOOKSVG+'<h2 class="kath-t">'+t+'</h2></div>'
++'<div class="kath-sub">'+cf[0]+'</div>'
 +'<div class="kath-rule"><i></i><u></u>'+CROSSSVG+'<u></u><i></i></div>'
-+'<div class="kath-hint">دوس على الشهر تشوف أيامه وقراءاته</div>';
++'<div class="kath-hint">'+cf[1]+'</div>';
 host.insertBefore(d,h2);
 h2.style.display='none';
 var nx=h2.nextElementSibling;
@@ -106,8 +124,11 @@ function run(){
 var host=document.getElementById("body");if(!host)return;
 var h=host.querySelector("h2"),nm=h?(h.textContent||""):"";
 host.querySelectorAll("button.tile").forEach(convTile);
-if(/^القطمارس$/.test(nm.trim())){buildHeader(host);buildTop(host)}
+buildHeader(host);
+if(/^القطمارس$/.test(nm.trim()))buildTop(host);
 var isRd=/^(القطمارس|قراءات|توت|بابة|هاتور|كيهك|طوبة|أمشير|برمهات|برمودة|بشنس|بؤونة|أبيب|مسرى|النسيء)/.test(nm.trim());if(isRd)sectCards(host);
+convList(host.querySelector(".k66m"),"cal",true);
+convList(host.querySelector(".k66d"),"book",false);
 }
 try{new MutationObserver(function(){clearTimeout(window.__kt);window.__kt=setTimeout(run,150)}).observe(document.body,{childList:true,subtree:true})}catch(e){}
 setTimeout(run,700);
