@@ -210,7 +210,7 @@ function vodCard(){const vi=dayN()%VOD.length,x=VOD[vi];return `<div class="tile
 const PLAN=[];[[39,28],[40,16],[41,24],[42,21]].forEach(a=>{for(let c=1;c<=a[1];c++)PLAN.push([a[0],c])});
 function planI(){let n=0;try{n=parseInt(localStorage.getItem("plan")||"0")}catch(e){}return(n%PLAN.length+PLAN.length)%PLAN.length}
 function planSet(n){try{localStorage.setItem("plan",String(n))}catch(e){}plan()}
-function plan(){const i=planI(),p=PLAN[i],v=BC(p[0],p[1]-1);
+function plan(){const i=planI(),p=PLAN[i],v=BC(p[0],p[1]-1);setTimeout(function(){try{window.__rdSess&&window.__rdSess(NAMES[p[0]],p[1])}catch(e){}},0);
 el(`<h2>القراءة اليومية</h2><div class="note">خطة بسيطة بترتيب من وضعنا: فصل واحد كل يوم من الأناجيل الأربعة بالترتيب (${PLAN.length} فصلًا ثم تعاد). النص من فان دايك (ملك عام). إن أرادت الكنيسة ترتيب قراءات آخر.</div><p class="sub">اليوم ${i+1} من ${PLAN.length}: ${NAMES[p[0]]} ${p[1]}</p><div class="txt">${v.map((t,k)=>`<p><span class="vn">${k+1}</span>${t}</p>`).join("")}</div><div class="nav"><button ${i===0?"disabled":""} onclick="planSet(${i-1})">السابق</button><button onclick="planSet(${i+1})">تمت القراءة، التالي</button></div><p class="sub">يحفظ التطبيق مكانك في هذا الجهاز فقط.</p>`,"plan")}
 /* المسبحة: الأسماء والترتيب فقط، والنصوص من الإنجيل (فان دايك) */
 const ROS=[

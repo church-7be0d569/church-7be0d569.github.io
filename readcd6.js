@@ -44,6 +44,8 @@ function flush(e,keep){if(!SESS)return;var s=SESS;if(!keep)SESS=null;e=e||Date.n
 function sessRestore(){try{var r=JSON.parse(localStorage.getItem('rd_sess_v1')||'null');localStorage.removeItem('rd_sess_v1');if(r&&r.b&&r.t&&!SESS){SESS=r;flush(Math.max(r.t,r.seen||r.t))}}catch(e){}}
 var rdT=null;function stopT(){flush()}
 function wrap(name,fn){var g=window[name];if(typeof g!=='function'||g.__rd)return;var w=function(){var r=g.apply(this,arguments);try{fn.apply(null,arguments)}catch(e){}return r};w.__rd=1;window[name]=w}
+window.__rdSess=function(b,c){try{flush();SESS={b:String(b||""),c:(parseInt(c,10)||0),t:Date.now(),day:dayOf(Date.now())};sessSave()}catch(e){}};
+window.__rdEnd=function(){try{flush()}catch(e){}};
 function hookGo(){if(typeof window.rd!=='function'||typeof window.go!=='function')return false;if(window.rd.__rd)return true;sessRestore();setInterval(sessSave,20000);
  wrap('go',function(s){flush();if(String(s)==='bible')mark()});
  wrap('rd',function(i,c){flush();var bn='';try{bn=NAMES[i]||''}catch(e){}var cn=(parseInt(c,10)||0)+1;var n=Date.now();SESS={b:bn,c:cn,t:n,day:dayOf(n)};sessSave()});
