@@ -72,7 +72,7 @@ function frSrc(n){var ok=false;try{var t=document.createElement("audio");ok=!!(t
 var S={i:0,score:0,wrong:0,answered:false,chosen:-1,left:[true,true,true,true],pct:null,friend:"",res:[]};
 var T=null,left_ms=0,LIM_MS=15000,lastSec=-1;
 function ar(n){return String(n).replace(/\d/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[d]})}
-function paint(h){el('<div id="doq">'+h+'</div>',"more");window.scrollTo(0,0)}
+function paint(h){el('<div id="doq">'+h+'</div>',"more",true);window.scrollTo(0,0)}
 function strip(){var h='<div class="dstrip">';for(var k=0;k<Q.length;k++){var c=k<S.i?(S.res[k]===1?'done':'bad'):(k===S.i?'cur':'');h+='<div class="dseg '+c+'">'+ar(k+1)+'</div>'}return h+'</div>'}
 function opts(){
 var x=Q[S.i],h='<div class="dops">';
@@ -186,7 +186,7 @@ window.quizcorner=function(){
  h+='<button class="ct" onclick="quiz()"><div class="ic" style="background:linear-gradient(180deg,#c9a227,#9d7d1c)">🏆</div><div><b>مسابقة الكتاب المقدس</b><small>أسئلة من الكتاب المقدس بمستويات</small></div></button>';
  h+='<button class="ct" onclick="doqStart()"><div class="ic" style="background:linear-gradient(180deg,#2f57a8,#16306b);font-size:17px">✦</div><div><b>مسابقة العقيدة</b><small>أسئلة من تعليم الكنيسة الكاثوليكية</small></div></button>';
  h+='<div class="sub" style="margin-top:6px;background:#fff8e6;border:1px dashed #e0c98a;border-radius:14px;padding:12px;color:#7a5f22">كل سؤال في مسابقة العقيدة بيظهر معاه الإجابة الصح والمصدر، حتى لو الإجابة غلط.</div></div>';
- el(h,"more");window.scrollTo(0,0)};
+ el(h,"more",true);window.scrollTo(0,0)};
 function cornerTile(){
 try{
  if(typeof cur!=="undefined"&&cur!=="home")return;
