@@ -8,15 +8,16 @@ function cairoHour(){try{var p=new Intl.DateTimeFormat('en-GB',{timeZone:'Africa
 function inWindow(){if(/[?&]cdmin=\d+/.test(location.search))return true;return cairoHour()>=19}
 function read(){try{return localStorage.getItem(KEY())==='1'}catch(e){return false}}
 function txt(m){var h=Math.floor(m/60),mm=m%60;return (h?ar(h)+(h>=3&&h<=10?' ساعات ':' ساعة '):'')+(mm?ar(mm)+' دقيقة':'')+(h||mm?'':'أقل من دقيقة')}
-function bar(){var d=document.getElementById('rcd');if(d)return d;var b=document.getElementById('body');if(!b)return null;
+function bar(){if(onQuiz())return null;var d=document.getElementById('rcd');if(d)return d;var b=document.getElementById('body');if(!b)return null;
  d=document.createElement('div');d.id='rcd';d.style.cssText='margin:10px 0 4px;padding:12px 14px;border-radius:16px;background:#fff8e6;border:1px solid #e6d9bf;display:flex;align-items:center;gap:10px;font-family:inherit';
  d.innerHTML='<div style="flex:1"><b style="display:block;font-size:15px;color:#6b1f2a">قراءات اليوم لسه</b><span id="rcdt" style="font-size:13px;color:#7a6a64;text-wrap:balance"></span></div><button type="button" id="rcdb" style="border:0;border-radius:12px;background:#6b1f2a;color:#fff;font:700 14px/1 inherit;padding:11px 14px">افتح الكتاب المقدس</button>';
  var vb=document.querySelector('#body .vban')||b.querySelector('.vban');var par=vb?vb.parentNode:(b.querySelector('main')||b); d.style.flex='0 0 auto';d.style.width='100%';d.style.boxSizing='border-box'; if(vb)par.insertBefore(d,vb.nextSibling);else par.insertBefore(d,par.firstChild);
  d.querySelector('#rcdb').onclick=function(){try{go('bible')}catch(e){};tick()};return d}
 function nat(fn){try{if(window.Native&&typeof window.Native[fn]==='function')window.Native[fn]()}catch(e){}}
 var armed=0;
+function onQuiz(){try{return (typeof cur!=='undefined'&&cur==='quiz')||!!document.querySelector('.qq')||!!document.querySelector('.qo')}catch(e){return false}}
 function tick(){if(!armed){armed=1;try{if(read())nat('rdOff');else nat('rdArm')}catch(e){}}
- var d=document.getElementById('rcd');if(read()||!inWindow()){if(d&&d.parentNode)d.parentNode.removeChild(d);return}
+ var d=document.getElementById('rcd');if(read()||!inWindow()||onQuiz()){if(d&&d.parentNode)d.parentNode.removeChild(d);return}
  if(!d)d=bar();if(!d)return;var t=d.querySelector('#rcdt');if(t)t.textContent='فاضل '+txt(mins())+' على آخر\u00a0اليوم'}
 function PH(){try{return (localStorage.getItem('sg_acct_v1')||'').replace(/\D/g,'')}catch(e){return ''}}
 function post(o){try{var ph=PH();if(/^01\d{9}$/.test(ph)){o.ph=ph;o.day=KEY().slice(3);return fetch('https://church-push.parish-7be0d569.workers.dev/rd',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(o)})}}catch(e){}return null}
