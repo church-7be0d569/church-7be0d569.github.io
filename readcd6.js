@@ -15,7 +15,7 @@ function bar(){if(onQuiz())return null;var d=document.getElementById('rcd');if(d
  d.querySelector('#rcdb').onclick=function(){try{go('bible')}catch(e){};tick()};return d}
 function nat(fn){try{if(window.Native&&typeof window.Native[fn]==='function')window.Native[fn]()}catch(e){}}
 var armed=0;
-function onQuiz(){try{return (typeof cur!=='undefined'&&cur==='quiz')||!!document.querySelector('.qq')||!!document.querySelector('.qo')}catch(e){return false}}
+function onQuiz(){try{return (typeof cur!=='undefined'&&cur==='quiz')||!!document.querySelector('.qq')||!!document.querySelector('.qo')||!!document.getElementById('doq')||!!document.querySelector('.dop')||!!document.querySelector('#doq .dtx')}catch(e){return false}}
 function tick(){if(!armed){armed=1;try{if(read())nat('rdOff');else nat('rdArm')}catch(e){}}
  var d=document.getElementById('rcd');if(read()||!inWindow()||onQuiz()){if(d&&d.parentNode)d.parentNode.removeChild(d);return}
  if(!d)d=bar();if(!d)return;var t=d.querySelector('#rcdt');if(t)t.textContent='فاضل '+txt(mins())+' على آخر\u00a0اليوم'}

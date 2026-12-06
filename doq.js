@@ -14,7 +14,7 @@ var CSS='#doq{background:radial-gradient(120% 90% at 50% 0%,#1b3570 0%,#0d1b3d 4
 +'#doq .df{height:100%;width:100%;background:linear-gradient(90deg,#d4af37,#f0d68a);border-radius:6px;transition:width .1s linear}'
 +'#doq .dn{flex:0 0 26px;height:26px;border-radius:50%;border:1.5px solid rgba(212,175,55,.75);color:#ffe9a8;font-size:13px;display:flex;align-items:center;justify-content:center;font-weight:700}'+'#doq .dn.red{border-color:#ff5a52;color:#ffd7d3;background:rgba(255,90,82,.22);box-shadow:0 0 10px rgba(255,90,82,.45)}'
 +'#doq .dl{font-size:12px;color:#9fb2d8}'
-+'#doq .dops{display:flex;flex-direction:column;justify-content:space-between;gap:10px;margin-top:12px;flex:1 1 auto;min-height:0}'
++'#doq .dops{display:flex;flex-direction:column;justify-content:flex-start;gap:9px;margin-top:10px;flex:0 0 auto;min-height:0}'
 +'#doq .dop{display:flex;align-items:center;gap:8px;background:linear-gradient(180deg,#16295c,#0e1c3f);border:1.5px solid #3a5590;border-radius:14px;padding:11px 10px;font-size:14px;line-height:1.4;min-height:58px;flex:0 0 auto;color:#fff;text-align:right}'
 +'#doq .dop b{flex:0 0 25px;height:25px;border-radius:50%;background:#d4af37;color:#0a1024;display:flex;align-items:center;justify-content:center;font-size:13px}'
 +'#doq .dop.ok{border-color:#2fa85a;background:linear-gradient(180deg,#12502c,#0b3a1f)}'
@@ -29,7 +29,7 @@ var CSS='#doq{background:radial-gradient(120% 90% at 50% 0%,#1b3570 0%,#0d1b3d 4
 +'#doq .dinfo{margin-top:8px;font-size:12px;color:#9fb2d8;text-align:center}'
 +'#doq .dsrc{margin-top:10px;background:rgba(212,175,55,.1);border:1px dashed rgba(212,175,55,.6);border-radius:14px;padding:11px 12px;font-size:13.5px;line-height:1.6;color:#ffeec2}'
 +'#doq .dsrc b{color:#ffd66b}'
-+'#doq .dnext{margin-top:10px;width:100%;padding:14px;border-radius:14px;border:1px solid #d4af37;background:linear-gradient(180deg,#d4af37,#a8842a);color:#1a1206;font-weight:800;font-size:17px}'
++'#doq .dans{position:fixed;left:0;right:0;bottom:58px;z-index:60;padding:8px 14px 10px;background:linear-gradient(180deg,rgba(7,13,31,.75),#070d1f 45%);border-top:1px solid rgba(212,175,55,.4)}'+'#doq .dans .dsrc{margin-top:0}'+'#doq .dnext{margin-top:10px;width:100%;padding:14px;border-radius:14px;border:1px solid #d4af37;background:linear-gradient(180deg,#d4af37,#a8842a);color:#1a1206;font-weight:800;font-size:17px}'
 +'#doq .dll{display:flex;gap:8px;margin-top:10px}'
 +'#doq .dll button{flex:1;padding:11px 6px;border-radius:12px;border:1.5px solid rgba(212,175,55,.9);background:rgba(212,175,55,.18);color:#ffe9a8;font-size:14px;font-weight:800;letter-spacing:.2px}'
 +'#doq .dll button:disabled{opacity:1;background:rgba(255,255,255,.08);border:1.5px dashed rgba(212,220,240,.55);color:#cfd9ee;text-decoration:line-through;text-decoration-thickness:1.5px;text-decoration-color:rgba(207,217,238,.85)}'
@@ -98,8 +98,9 @@ var _sec=S.answered?Math.max(0,Math.ceil(left_ms/1000)):15;var _pct=S.answered?M
 h+='<div class="dtm"><div class="dtr"><div class="df" id="dfill" style="width:'+_pct+'%"></div></div><div class="dn" id="dsec">'+ar(_sec)+'</div><div class="dl">ثانية</div></div></div>';
 h+=opts()+llbar()+strip();
 h+='<div class="dinfo">'+(S.answered?(S.chosen===x.a?'صح':'غلط'):'لسه ما جاوبتش')+' · المستوى '+ar(S.i+1)+' من '+ar(Q.length)+'</div>';
-if(S.answered){h+='<div class="dsrc"><b>الإجابة الصح:</b> '+E(x.o[x.a])+'<br><b>المصدر:</b> '+E(x.s)+'</div>';
- h+='<button type="button" class="dnext" onclick="doqNext()">'+(S.i<Q.length-1?'السؤال اللي بعده':'خلصت المسابقة')+'</button>'}
+if(S.answered){h+='<div style="height:190px"></div>';
+ h+='<div class="dans"><div class="dsrc"><b>الإجابة الصح:</b> '+E(x.o[x.a])+(x.s?'<br><b>المصدر:</b> '+E(x.s):'')+'</div>';
+ h+='<button type="button" class="dnext" onclick="doqNext()">'+(S.i<Q.length-1?'السؤال اللي بعده':'خلصت المسابقة')+'</button></div>'}
 if(S.friend)h+='<div class="dfr"><b>الصديق:</b> '+E(S.friend)+'</div>';
 if(!S.answered){left_ms=LIM_MS;lastSec=-1;}
 paint(h);
