@@ -263,14 +263,14 @@ function draw(){
   for(j=3;j>0;j--){k=Math.floor(Math.random()*(j+1));t2=ord[j];ord[j]=ord[k];ord[k]=t2}
   var o2=[],a2=0;
   for(j=0;j<4;j++){o2.push(q0.o[ord[j]]);if(ord[j]===q0.a)a2=j}
-  out.push({q:q0.q,o:o2,a:a2,s:q0.s});
+  out.push({q:q0.q,o:o2,a:a2,s:q0.s,i:pick[i]});
  }
  return out;
 }
 var LET=["أ","ب","ج","د"];
 var FRD={0:"frd_a",1:"frd_b",2:"frd_j",3:"frd_d",u:"frd_u"};var FA=null;
 function frSrc(n){var ok=false;try{var t=document.createElement("audio");ok=!!(t.canPlayType&&t.canPlayType('audio/ogg; codecs="opus"'))}catch(e){}return n+(ok?".ogg":".m4a")}
-var S={i:0,score:0,wrong:0,answered:false,chosen:-1,left:[true,true,true],pct:null,friend:"",res:[]};
+var S={i:0,score:0,wrong:0,answered:false,chosen:-1,left:[true,true,true,true],pct:null,friend:"",res:[]};
 var T=null,left_ms=0,LIM_MS=15000,lastSec=-1;
 function ar(n){return String(n).replace(/\d/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[d]})}
 function paint(h){el('<div id="doq">'+h+'</div>',"more");window.scrollTo(0,0)}
@@ -289,6 +289,7 @@ function llbar(){var h='<div class="dll">';
 h+='<button type="button" onclick="doqLL(0)" '+(S.left[0]&&!S.answered?'':'disabled')+'>٥٠:٥٠</button>';
 h+='<button type="button" onclick="doqLL(1)" '+(S.left[1]&&!S.answered?'':'disabled')+'>الجمهور</button>';
 h+='<button type="button" onclick="doqLL(2)" '+(S.left[2]&&!S.answered?'':'disabled')+'>صديق</button>';
+h+='<button type="button" onclick="doqSwap()" '+(S.left[3]&&!S.answered?'':'disabled')+'>تبديل</button>';
 return h+'</div>'}
 function qscreen(){
 var x=Q[S.i];
@@ -319,6 +320,14 @@ function startTimer(){
   if(sec!==lastSec){lastSec=sec;tick(sec)}
  },100)}
 function stopTimer(){if(T){clearInterval(T);T=null}}
+function doqLeave(){
+ stopTimer();
+ try{if(FA){FA.onended=null;FA.onerror=null;try{FA.pause()}catch(e){}try{FA.src=''}catch(e){}FA=null}}catch(e){}
+ try{if(AC&&AC.state==='running'){AC.suspend()}}catch(e){}
+}
+function doqBack(){
+ if(document.hidden)return;if(S.answered)return;if(!document.getElementById('dfill'))return;if(!T)startTimer();
+}
 function addPts(d){try{var v=(parseInt(localStorage.getItem("wq_pts")||"0",10)||0)+d;localStorage.setItem("wq_pts",String(v))}catch(e){}try{if(window.v44upd)v44upd()}catch(e){}}
 function frPlay(k){
  var src=frSrc(FRD[k]||FRD.u);if(!src)return;
@@ -336,12 +345,33 @@ window.doqStart=function(){Q=draw();
   fh+='<div class="dq"><div class="dtx">خلّصت أسئلة المسابقة</div><div class="dinfo" style="margin-top:10px;line-height:1.7">أجبت عن كل أسئلة مسابقة العقيدة. هنضيف أسئلة جديدة مع الوقت.</div></div>';
   fh+='<button type="button" class="dnext" onclick="quizcorner()">ركن المسابقات</button>';
   paint(fh);return}
- S={i:0,score:0,wrong:0,net:0,answered:false,chosen:-1,left:[true,true,true],pct:null,friend:"",off:null,res:[]};qscreen()};
+ S={i:0,score:0,wrong:0,net:0,answered:false,chosen:-1,left:[true,true,true,true],pct:null,friend:"",off:null,res:[]};qscreen()};
+window.doqSwap=function(){
+ if(S.answered||!S.left[3])return;
+ var u=used(),inQ={},k;
+ for(k=0;k<Q.length;k++){if(typeof Q[k].i==="number")inQ[Q[k].i]=1}
+ var cand=[];
+ for(k=0;k<POOL.length;k++){if(u.indexOf(k)<0&&!inQ[k])cand.push(k)}
+ if(!cand.length){S.left[3]=false;qscreen();return}
+ var ni=cand[Math.floor(Math.random()*cand.length)],oldi=Q[S.i].i;
+ var q0=POOL[ni],ord=[0,1,2,3],j,t2,kk,o2=[],a2=0;
+ for(j=3;j>0;j--){kk=Math.floor(Math.random()*(j+1));t2=ord[j];ord[j]=ord[kk];ord[kk]=t2}
+ for(j=0;j<4;j++){o2.push(q0.o[ord[j]]);if(ord[j]===q0.a)a2=j}
+ Q[S.i]={q:q0.q,o:o2,a:a2,s:q0.s,i:ni};
+ S.left[3]=false;S.off=null;S.pct=null;S.friend=null;
+ try{
+  var u2=used(),at=(typeof oldi==="number")?u2.indexOf(oldi):-1;
+  if(at>=0)u2.splice(at,1);
+  if(u2.indexOf(ni)<0)u2.push(ni);
+  saveUsed(u2);
+ }catch(e){}
+ qscreen();
+};
 window.doqPick=function(k){if(S.answered)return;stopTimer();S.answered=true;S.chosen=k;
  var bn=(S.i>=Q.length-1),pp=bn?5:1,pm=bn?2:1;
  S.res[S.i]=(k===Q[S.i].a)?1:0;
  if(k===Q[S.i].a){S.score++;S.net+=pp;addPts(pp)}else{S.wrong++;S.net-=pm;addPts(-pm);try{var _ph='';try{_ph=localStorage.getItem('sg_acct_v1')||''}catch(e){}if(_ph){fetch('https://church-push.parish-7be0d569.workers.dev/quiz/miss',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({phone:_ph,q:Q[S.i].q,p:Q[S.i].o[k],c:Q[S.i].o[Q[S.i].a],l:'',m:'doq',k:'doq',src:Q[S.i].s||''}),keepalive:true}).catch(function(){})}}catch(e){}}qscreen()};
-function doqTimeout(){if(S.answered)return;S.answered=true;S.chosen=-1;S.res[S.i]=0;S.wrong++;var pm=(S.i>=Q.length-1)?2:1;S.net-=pm;addPts(-pm);try{var _ph='';try{_ph=localStorage.getItem('sg_acct_v1')||''}catch(e){}if(_ph){fetch('https://church-push.parish-7be0d569.workers.dev/quiz/miss',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({phone:_ph,q:Q[S.i].q,p:'',c:Q[S.i].o[Q[S.i].a],l:'',m:'doq',k:'doq',src:Q[S.i].s||''}),keepalive:true}).catch(function(){})}}catch(e){}qscreen()}
+function doqTimeout(){if(S.answered)return;if(!document.getElementById("dfill")){stopTimer();return}S.answered=true;S.chosen=-1;S.res[S.i]=0;S.wrong++;var pm=(S.i>=Q.length-1)?2:1;S.net-=pm;addPts(-pm);try{var _ph='';try{_ph=localStorage.getItem('sg_acct_v1')||''}catch(e){}if(_ph){fetch('https://church-push.parish-7be0d569.workers.dev/quiz/miss',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({phone:_ph,q:Q[S.i].q,p:'',c:Q[S.i].o[Q[S.i].a],l:'',m:'doq',k:'doq',src:Q[S.i].s||''}),keepalive:true}).catch(function(){})}}catch(e){}qscreen()}
 window.doqNext=function(){stopTimer();if(S.i>=Q.length-1){var h='<div class="dtop"><button class="dback" onclick="go(\'home\')">← الرئيسية</button><span class="dttl">مسابقة العقيدة</span></div>';
  h+='<div class="dq"><div class="dtx">خلصت المسابقة</div><div class="dinfo" style="margin-top:10px">صح: '+ar(S.score)+' · غلط: '+ar(S.wrong)+'</div><div class="dinfo" style="margin-top:6px;font-size:14px;color:#ffe9a8">نقاط المسابقة: '+ar(S.net>0?'+'+S.net:String(S.net))+'</div></div>';
  h+='<button type="button" class="dnext" onclick="doqStart()">ابدأ من جديد</button>';
@@ -373,7 +403,12 @@ try{document.addEventListener('DOMContentLoaded',function(){setTimeout(cornerTil
 
 /* v2: the home "المسابقة" tile and the menu item go through go('quiz'); route them to the corner too. */
 try{var _go2=(typeof go==="function")?go:window.go;
-if(typeof _go2==="function"){window.go=function(k){if(k==="quiz"){try{quizcorner();return}catch(e){}}return _go2.apply(this,arguments)};try{go=window.go}catch(e){}}
+if(typeof _go2==="function"){window.go=function(k){try{doqLeave()}catch(e){}if(k==="quiz"){try{quizcorner();return}catch(e){}}return _go2.apply(this,arguments)};try{go=window.go}catch(e){}}
 }catch(e){}
 
+try{
+ document.addEventListener("visibilitychange",function(){if(document.hidden){doqLeave()}else{doqBack()}});
+ window.addEventListener("pagehide",function(){doqLeave()});
+ window.addEventListener("pageshow",function(){doqBack()});
+}catch(e){}
 })();
