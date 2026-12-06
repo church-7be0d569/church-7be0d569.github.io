@@ -74,20 +74,27 @@ var BOOKSVG='<svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke=
 var CROSSSVG='<svg width="20" height="25" viewBox="0 0 17 21" fill="#c9a227"><path d="M7.4 0h2.2v3.1h3.3v2.1H9.6v5.4h3.5l-1 2.2H9.6V21H7.4v-8.2H4.3l-1-2.2h4.1V5.2H4.1V3.1h3.3z"/></svg>';
 function buildHeader(host){
 if(host.querySelector('.kath'))return;
-var CFG={'القطمارس':['قراءات السنة القبطية وترتيبها اليومي','دوس على الشهر تشوف أيامه وقراءاته'],
-'قطمارس الرسائل':['البولس والكاثوليكون والإبركسيس لكل يوم','الشهر أو اليوم اللي لسه مجاش مكتوب عليه «غير متاح بعد»'],
-'قطمارس الإنجيل':['المزامير والإنجيل لكل يوم','الشهر أو اليوم اللي لسه مجاش مكتوب عليه «غير متاح بعد»']};
-var h2=null,kids=host.children,i;
-for(i=0;i<kids.length;i++){if(kids[i].tagName==='H2'&&CFG[(kids[i].textContent||'').trim()]){h2=kids[i];break}}
+var RULES=[
+[/^القطمارس$/,'القطمارس','قراءات السنة القبطية وترتيبها اليومي','دوس على الشهر تشوف أيامه وقراءاته'],
+[/^قراءات ال[أآ]حاد$/,'قراءات الآحاد','قراءات القداس لكل أحد من السنة القبطية','دوس على الأحد تشوف قراءاته'],
+[/^قطمارس الرسائل$/,'قطمارس الرسائل','البولس والكاثوليكون والإبركسيس لكل يوم','الشهر أو اليوم اللي لسه مجاش مكتوب عليه «غير متاح بعد»'],
+[/^قطمارس الإنجيل$/,'قطمارس الإنجيل','المزامير والإنجيل لكل يوم','الشهر أو اليوم اللي لسه مجاش مكتوب عليه «غير متاح بعد»'],
+[/^(القطمارس: )?قراءات اليوم$/,'قراءة اليوم','قراءات القداس واليوم بنص فان دايك','الجدول بيعرض إشارات القراءات، والنص من فان دايك']];
+var h2=null,r=null,kids=host.children,i,k;
+for(i=0;i<kids.length;i++){
+if(kids[i].tagName!=='H2')continue;
+var tx=(kids[i].textContent||'').replace(/[\u064B-\u0652\u0670\u0640]/g,'').replace(/\s+/g,' ').trim();
+for(k=0;k<RULES.length;k++){if(RULES[k][0].test(tx)){h2=kids[i];r=RULES[k];break}}
+if(h2)break;
+}
 if(!h2)return;
-var t=(h2.textContent||'').trim(),cf=CFG[t];
 var st=document.getElementById('kath-css');
 if(!st){st=document.createElement('style');st.id='kath-css';st.textContent=KATH_CSS;document.head.appendChild(st)}
 var d=document.createElement('div');d.className='kath';
-d.innerHTML='<div class="kath-top">'+BOOKSVG+'<h2 class="kath-t">'+t+'</h2></div>'
-+'<div class="kath-sub">'+cf[0]+'</div>'
+d.innerHTML='<div class="kath-top">'+BOOKSVG+'<h2 class="kath-t">'+r[1]+'</h2></div>'
++'<div class="kath-sub">'+r[2]+'</div>'
 +'<div class="kath-rule"><i></i><u></u>'+CROSSSVG+'<u></u><i></i></div>'
-+'<div class="kath-hint">'+cf[1]+'</div>';
++'<div class="kath-hint">'+r[3]+'</div>';
 host.insertBefore(d,h2);
 h2.style.display='none';
 var nx=h2.nextElementSibling;
