@@ -110,20 +110,22 @@ var HCOL={1:{bg:"#fff3cf",bd:"#d4af37",fg:"#6b1f2a"},2:{bg:"#6b1f2a",bd:"#6b1f2a
 function HC(){try{var v=parseInt(localStorage.getItem("rd_hc_v1"),10);return (v>=1&&v<=4)?v:1}catch(e){return 1}}
 function setHC(v){try{localStorage.setItem("rd_hc_v1",String(v))}catch(e){}}
 function RDCH(){try{var o=JSON.parse(localStorage.getItem("rd_ch_v1")||"{}");if(!o||typeof o!=="object")return {};var cur=HC(),ch=false;for(var kk in o){var v=o[kk];if(typeof v==="number"){var t={};t[v]=cur;o[kk]=t;ch=true}}if(ch){try{localStorage.setItem("rd_ch_v1",JSON.stringify(o))}catch(e){}}return o}catch(e){return {}}}
-function setRDCH(i,c){try{var o=RDCH();var m=(o[i]&&typeof o[i]==="object")?o[i]:{};m[c]=HC();o[i]=m;localStorage.setItem("rd_ch_v1",JSON.stringify(o))}catch(e){}}
+function setRDCH(i,c,v){try{var o=RDCH();var m=(o[i]&&typeof o[i]==="object")?o[i]:{};m[c]=(v>=1&&v<=4)?v:HC();o[i]=m;localStorage.setItem("rd_ch_v1",JSON.stringify(o))}catch(e){}}
 function chMark(i,c){try{var o=RDCH();var m=o[i];if(!m||typeof m!=="object")return "";var col=m[c];if(!col)return "";var k2=HCOL[col]||HCOL[1];return ' style="background:'+k2.bg+';border-color:'+k2.bd+';color:'+k2.fg+';font-weight:800"'}catch(e){return ""}}
 
 function chDone(i,c){try{var o=RDCH();var m=o[i];return !!(m&&typeof m==="object"&&m[c])}catch(e){return false}}
 function chColor(i,c){try{var o=RDCH();var m=o[i];return (m&&typeof m==="object"&&m[c])?m[c]:0}catch(e){return 0}}
-function mkBtn(i,c){var d=chDone(i,c);var k=d?(HCOL[chColor(i,c)]||HCOL[1]):null;
-var bg=d?k.bg:"#6b1f2a",bd=d?k.bd:"#6b1f2a",fg=d?k.fg:"#f3cd6b";
-var ic=d?'<svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" style="flex:0 0 auto"><path d="M4 12.5l5 5L20 6.5"/></svg>':'<svg viewBox="0 0 24 24" width="21" height="21" fill="currentColor" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" style="flex:0 0 auto"><path d="M6.5 3h11a1 1 0 0 1 1 1v17l-6.5-4.7L5.5 21V4a1 1 0 0 1 1-1z"/></svg>';
-return '<button id="rdmkb" type="button" onclick="markCh('+i+','+c+')" style="display:flex;align-items:center;justify-content:center;gap:10px;width:100%;padding:15px 16px;border-radius:16px;border:2px solid '+bd+';background:'+bg+';color:'+fg+';font-weight:800;font-size:17px;line-height:1.2;letter-spacing:0;box-shadow:0 3px 10px rgba(107,31,42,.20)">'+ic+'<span>'+(d?"معلّم":"علّم الإصحاح")+'</span>'+'</button>'}
-function mkBar(i,c){return '<div id="rdmk" style="margin:12px 0 4px">'+mkBtn(i,c)+'</div><div class="sub" id="rdmkn" style="margin:0 0 10px;min-height:1px;text-align:center"></div>'}
-function markCh(i,c){var n=$("#rdmkn");
-if(chDone(i,c)){if(n)n.textContent="الإصحاح ده معلّم بالفعل.";return}
-setRDCH(i,c);var w=$("#rdmk");if(w)w.innerHTML=mkBtn(i,c);
-if(n)n.textContent="اتعلّم الإصحاح "+(c+1)+" باللون المختار في الإعدادات."}
+function unsetRDCH(i,c){try{var o=RDCH();if(o[i]&&typeof o[i]==="object"){delete o[i][c];if(!Object.keys(o[i]).length)delete o[i];localStorage.setItem("rd_ch_v1",JSON.stringify(o))}}catch(e){}}
+function rdDots(i,c){var cur=chColor(i,c);return [1,2,3,4].map(function(v){var k=HCOL[v];var on=(cur===v);return '<button type="button" onclick="markCh('+i+','+c+','+v+')" aria-label="لون '+v+'" style="width:44px;height:44px;border-radius:50%;border:3px solid '+(on?"#6b1f2a":k.bd)+';background:'+k.bg+';color:'+k.fg+';font-weight:900;font-size:18px;line-height:1;display:flex;align-items:center;justify-content:center;padding:0;box-shadow:'+(on?"0 0 0 3px rgba(107,31,42,.16)":"none")+'">'+(on?"✓":"")+'</button>'}).join("")}
+function mkInner(i,c){var d=chDone(i,c);var t=d?"الإصحاح "+(c+1)+" معلّم. اختار لون تاني تغيّره، أو شيل العلامة.":"دوس على لون تعلّم الإصحاح "+(c+1)+" بيه.";
+return '<div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><div style="font-weight:800;color:#6b1f2a;font-size:15px;margin-inline-end:auto">علامة القراءة</div><div style="display:flex;gap:12px">'+rdDots(i,c)+'</div></div><div style="display:flex;align-items:center;gap:10px;margin-top:10px"><div id="rdmkn" style="margin:0;color:#7a6a64;font-size:13px;flex:1;line-height:1.5">'+t+'</div>'+(d?'<button type="button" onclick="clearCh('+i+','+c+')" style="border:1px solid #c98b8b;background:#fff2f2;color:#8b1f1f;font-weight:800;font-size:13px;border-radius:12px;padding:9px 12px;white-space:nowrap">شيل العلامة</button>':'')+'</div>'}
+function mkBar(i,c){return '<div id="rdmk" style="margin:12px 0 6px;padding:12px 14px;border:1px solid #e6dcc8;border-radius:16px;background:#fffdf8">'+mkInner(i,c)+'</div>'}
+function mkPaint(i,c){var w=$("#rdmk");if(w)w.innerHTML=mkInner(i,c)}
+function markCh(i,c,v){var d=chDone(i,c),cur=chColor(i,c);
+if(d&&cur===v){mkPaint(i,c);var n0=$("#rdmkn");if(n0)n0.textContent="الإصحاح "+(c+1)+" معلّم باللون ده بالفعل.";return}
+setRDCH(i,c,v);try{setHC(v)}catch(e){}
+mkPaint(i,c);var n=$("#rdmkn");if(n)n.textContent=(d?"اتغيّر لون العلامة.":"اتعلّم الإصحاح "+(c+1)+" باللون ده.")+" واللون ده بقى الافتراضي."}
+function clearCh(i,c){unsetRDCH(i,c);mkPaint(i,c);var n=$("#rdmkn");if(n)n.textContent="اتشالت العلامة من الإصحاح "+(c+1)+"."}
 function chs(i){jxn();if(i>=66&&VER!=="js"){vsw("js","chs("+i+")");return}el(`${back("books()","الكتاب المقدس")}<h2>${NAMES[i]}</h2><p class="sub">اختر الإصحاح</p>${vb(`chs(${i})`)}<div class="grid ch">${Array.from({length:NCH(i)},(_,c)=>`<button onclick="rd(${i},${c})"${chMark(i,c)}>${c+1}</button>`).join("")}</div>`,"bible")}
 const COL={y:["#fff0a8","أصفر"],g:["#cdebcf","أخضر"],b:["#cfe3f7","أزرق"],p:["#f8d3dc","وردي"],o:["#ffdcb8","برتقالي"],v:["#e3d6f5","بنفسجي"],t:["#c6ece8","تركوازي"],r:["#f7c6c0","أحمر فاتح"],e:["#e0e0e0","رمادي"],l:["#e6f0b5","ليموني"]};
 function HL(){try{return JSON.parse(localStorage.getItem("hl1")||"{}")}catch(e){return {}}}
@@ -473,7 +475,7 @@ function bdn(){
    var b=document.getElementById("body");if(!b||document.getElementById("hcpick"))return;
    var cur=HC();var d=document.createElement("div");d.id="hcpick";d.style.cssText="margin:12px 0 6px;padding:12px 14px;border:1px solid #e6dcc8;border-radius:16px;background:#fffdf8";
    var row=[1,2,3,4].map(function(v){var k=HCOL[v];var sel=(v===cur);return '<button type="button" onclick="setHC('+v+');settings()" aria-label="لون '+v+'" style="width:44px;height:44px;border-radius:12px;border:2px solid '+(sel?"#6b1f2a":k.bd)+';background:'+k.bg+';color:'+k.fg+';font-weight:800;font-size:16px;margin-inline-end:8px'+(sel?";box-shadow:0 0 0 3px rgba(107,31,42,.18)":"")+'">'+v+'</button>'}).join("");
-   d.innerHTML='<div style="font-weight:800;color:#6b1f2a;margin-bottom:8px">لون علامة القراءة</div><div style="display:flex;align-items:center">'+row+'</div><div class="sub" style="margin-top:8px;color:#7a6a64;font-size:13px">اللون ده بيتستخدم لما تضغط «علّم» في صفحة القراءة.</div>';
+   d.innerHTML='<div style="font-weight:800;color:#6b1f2a;margin-bottom:8px">لون علامة القراءة</div><div style="display:flex;align-items:center">'+row+'</div><div class="sub" style="margin-top:8px;color:#7a6a64;font-size:13px">اللون ده هو الافتراضي، وتقدر تغيّره من صفحة القراءة نفسها.</div>';
    var h2=b.querySelector("h2");if(h2&&h2.parentNode)h2.parentNode.insertBefore(d,h2.nextSibling);else b.appendChild(d);
   }catch(e){}
  }
