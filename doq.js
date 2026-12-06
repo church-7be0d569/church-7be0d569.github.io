@@ -310,7 +310,7 @@ function doqLeave(){
 function doqBack(){
  if(document.hidden)return;if(S.answered)return;if(!document.getElementById('dfill'))return;if(!T)startTimer();
 }
-function addPts(d){try{var v=(parseInt(localStorage.getItem("wq_pts")||"0",10)||0)+d;localStorage.setItem("wq_pts",String(v))}catch(e){}try{if(window.v44upd)v44upd()}catch(e){}}
+function addPts(d){try{var v=(parseInt(localStorage.getItem("wq_pts")||"0",10)||0)+d;window.__ptq_src="quiz_doq";window.__ptq_rid=S.rid||"";localStorage.setItem("wq_pts",String(v))}catch(e){}window.__ptq_src="";window.__ptq_rid="";try{if(window.v44upd)v44upd()}catch(e){}}
 function frPlay(k){
  var src=frSrc(FRD[k]||FRD.u);if(!src)return;
  try{
@@ -327,7 +327,7 @@ window.doqStart=function(){Q=draw();
   fh+='<div class="dq"><div class="dtx">خلّصت أسئلة المسابقة</div><div class="dinfo" style="margin-top:10px;line-height:1.7">أجبت عن كل أسئلة مسابقة العقيدة. هنضيف أسئلة جديدة مع الوقت.</div></div>';
   fh+='<button type="button" class="dnext" onclick="quizcorner()">ركن المسابقات</button>';
   paint(fh);return}
- S={i:0,score:0,wrong:0,net:0,answered:false,chosen:-1,left:[true,true,true,true],pct:null,friend:"",off:null,res:[]};qscreen()};
+ S={rid:'d'+Date.now().toString(36),i:0,score:0,wrong:0,net:0,answered:false,chosen:-1,left:[true,true,true,true],pct:null,friend:"",off:null,res:[]};qscreen()};
 window.doqSwap=function(){
  if(S.answered||!S.left[3])return;
  var u=used(),inQ={},k;
