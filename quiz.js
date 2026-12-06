@@ -779,7 +779,7 @@ el(`${back("home()","الرئيسية")}<h2>مسابقة الكتاب المقد
 <h3>المستويات</h3>${QLV.map(l=>`<button class="tile" onclick="qStart('${l[0]}')"><b>${l[1]}</b><span>أعلى نتيجة لك: ${AR(qBest(l[0]))}</span></button>`).join("")}
 <h3>تحدي الأسبوع</h3><button class="tile" onclick="qStart('wk')"><b>تحدي هذا الأسبوع</b><span>نفس الأسئلة لكل من يلعب هذا الأسبوع · ${wk[k]!=null?"أفضل نتيجة لك: "+AR(wk[k]):"لم تلعبه بعد"}</span></button>
 <h3>لوحة النتائج (على موبايلك فقط)</h3>${ks.length?`<table class="sch">${ks.map(w=>`<tr><td>أسبوع ${wkLabel(w)}</td><td>${AR(wk[w])}</td></tr>`).join("")}</table>`:`<p class="sub">ستظهر نتائج التحدي هنا.</p>`}<p class="sub">لوحة النتائج محفوظة على هذا الموبايل فقط ولا ترسل لأي مكان.</p>`,"quiz")}
-const QDROP=[40,54,57,70,71,75,78,80,82,88,95,96,97,448];
+const QDROP=[40,54,57,70,71,75,78,80,82,88,95,96,97,448,562,592];
 function qKey(x){return x[0].replace(/\s+/g,"")}
 function qId(x){const s=qKey(x);let h=5381;for(let i=0;i<s.length;i++)h=((h<<5)+h+s.charCodeAt(i))|0;return "q"+(h>>>0).toString(36)}
 function qShuf(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
