@@ -58,10 +58,10 @@ if(b){b.setAttribute("onclick",window.__sunBack);b.textContent="← قراءات
 fix();setTimeout(fix,300);setTimeout(fix,1200);return}
 var lis=["2","3","4","0","1"];
 var h=back("sunList()","قراءات الآحاد")+'<h2>'+o.n+'</h2><div class="note">'+DAYN[dowOf(n)]+' '+copTxt(n)+' — '+gdate(n)+' — قراءات القداس على القطمارس الكاثوليكي</div>';
-h+='<div class="nav" style="flex-wrap:wrap">'+lis.filter(function(li){return o.s[li]}).map(function(li){return '<button onclick="sunJump('+li+')">'+KSL[+li]+'</button>'}).join("")+'</div>';
+h+='<div class="nav" style="flex-wrap:wrap">'+lis.filter(function(li){return o.s[li]&&o.s[li]!=="PH"}).map(function(li){return '<button onclick="sunJump('+li+')">'+KSL[+li]+'</button>'}).join("")+'</div>';
 lis.forEach(function(li){var v=o.s[li];if(!v)return;
-if(v==="PH"){h+='<div id="kr'+li+'_0"><h2>'+KSL[+li]+': «يراجع»</h2><div class="note">مرجع هذه القراءة فيه خطأ في المصدر الكاثوليكي المنشور، والمرجع الصحيح قيد التحقق. «يراجع»</div></div>';return}
-v.forEach(function(x,gi){h+='<div id="kr'+li+'_'+gi+'"><h2>'+KSL[+li]+': '+kRef(x)+'</h2>'+(li==="0"&&x[5]?'<p class="sub">في الترقيم السبعيني: مزمور '+AR(x[5])+'</p>':"")+'<div class="txt">'+kTxt(x)+cendNote(li)+'</div></div>'})});
+if(v==="PH")return;
+v.forEach(function(x,gi){if(x&&x[0]===-1)return;h+='<div id="kr'+li+'_'+gi+'"><h2>'+KSL[+li]+': '+kRef(x)+'</h2>'+(li==="0"&&x[5]?'<p class="sub">في الترقيم السبعيني: مزمور '+AR(x[5])+'</p>':"")+'<div class="txt">'+kTxt(x)+cendNote(li)+'</div></div>'})});
 el(h,"rd");
 if(typeof foc!=="undefined")sunJump(1)};
 window.sunList=function(cy){

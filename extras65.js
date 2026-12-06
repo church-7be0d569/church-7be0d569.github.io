@@ -10,21 +10,21 @@ var n=Math.round(Date.parse(key+"T00:00:00Z")/864e5);
 if(!isKk(n))return;
 var d=KIAHK[String(copDate(n).d)];
 var day=[];
-day.push([0,0,d.e[0]]);day.push([0,1,d.e[1]]);
-day.push([1,0,d.m[0]]);day.push([1,1,d.m[1]]);
-["2","3","4","0","1"].forEach(function(sl){var v=d.l[sl];if(!v)return;day.push([2,parseInt(sl),v==="PH"?PH:v])});
+var CL=function(a){return Array.isArray(a)?a.filter(function(x){return x&&x[0]!==-1}):a};
+[[0,0,d.e[0]],[0,1,d.e[1]],[1,0,d.m[0]],[1,1,d.m[1]]].forEach(function(z){var c=CL(z[2]);if(c&&c.length)day.push([z[0],z[1],c])});
+["2","3","4","0","1"].forEach(function(sl){var v=d.l[sl];if(!v)return;var cv=v==="PH"?null:CL(v);if(cv&&cv.length)day.push([2,parseInt(sl),cv])});
 KAT[key]=day});
 }catch(e){}
 var _r3=window.readings;
 if(typeof _r3==="function")window.readings=function(n){_r3(n);try{
 if(!isKk(n))return;
 setTimeout(function(){try{var h=document.querySelector("#body h2");
-if(h&&!document.querySelector("#body .kiahknote"))h.insertAdjacentHTML("afterend",'<div class="note kiahknote">'+AR(copDate(n).d)+' كيهك — قراءات اليوم كلها (عشية وباكر والقداس) على الدلال الكاثوليكي المنشور، بالنص اليسوعي. المواضع الموسومة «يراجع» فيها خطأ مطبعي في المصدر قيد التحقق (مسودة للمراجعة)</div>')}catch(e){}},0)}catch(e){}};
+if(h&&!document.querySelector("#body .kiahknote"))h.insertAdjacentHTML("afterend",'<div class="note kiahknote">'+AR(copDate(n).d)+' كيهك — قراءات اليوم كلها (عشية وباكر والقداس) على الدلال الكاثوليكي المنشور، بالنص اليسوعي.</div>')}catch(e){}},0)}catch(e){}};
 var _kO3=window.kOpen;
 if(typeof _kO3==="function")window.kOpen=function(n,si,li,gi){
 var r=_kO3(n,si,li,gi);
 try{if(isKk(n)){
-setTimeout(function(){try{document.querySelectorAll("#body .note").forEach(function(t){if(t.textContent.indexOf("فان دايك")>=0)t.textContent="الجدول من دلال القطمارس الكاثوليكي المنشور لشهر كيهك، والنص اليسوعي. (مسودة للمراجعة)"})}catch(e){}},0);var _kt=0,_kiv=setInterval(function(){_kt++;try{document.querySelectorAll("#body [id^='kr']").forEach(function(dv){var hd=dv.querySelector("h2");if(hd&&hd.textContent.indexOf("يراجع")>=0)dv.querySelectorAll(".cend,.note.cend").forEach(function(x){x.remove()})})}catch(e){}if(_kt>20)clearInterval(_kiv)},250)}}catch(e){}
+setTimeout(function(){try{document.querySelectorAll("#body .note").forEach(function(t){if(t.textContent.indexOf("فان دايك")>=0)t.textContent="الجدول من دلال القطمارس الكاثوليكي المنشور لشهر كيهك، والنص اليسوعي."})}catch(e){}},0);var _kt=0,_kiv=setInterval(function(){_kt++;try{document.querySelectorAll("#body [id^='kr']").forEach(function(dv){var hd=dv.querySelector("h2");if(hd&&hd.textContent.indexOf("يراجع")>=0)dv.querySelectorAll(".cend,.note.cend").forEach(function(x){x.remove()})})}catch(e){}if(_kt>20)clearInterval(_kiv)},250)}}catch(e){}
 return r};
 var _r4=window.readings;
 if(typeof _r4==="function")window.readings=function(n){var r=_r4(n);try{if(isKk(n))setTimeout(function(){try{document.querySelectorAll("#body .note").forEach(function(t){if(t.classList&&t.classList.contains("kiahknote"))return;if(t.textContent.indexOf("القطمارس")>=0||t.textContent.indexOf("فان دايك")>=0)t.remove()})}catch(e){}},30)}catch(e){}return r};

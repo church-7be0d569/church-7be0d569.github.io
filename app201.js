@@ -50,7 +50,7 @@ NEWS.forEach((x,i)=>{if(x.t.includes(v))o.push(`<button class="tile" onclick="nw
 PL.forEach((x,i)=>{if(x[0].includes(v))o.push(`<button class="tile" onclick="pd(${i})"><b>${x[0]}</b><span>صلوات عامة</span></button>`)});
 for(const k in SEC)SEC[k].items.forEach((n,j)=>{if(n.includes(v)||SEC[k].t.includes(v))o.push(`<button class="tile" onclick="det('${k}',${j})"><b>${n}</b><span>${SEC[k].t}</span></button>`)});
 b.style.display="none";r.innerHTML=o.length?o.slice(0,30).join(""):'<p class="sub">لا توجد نتائج</p>'}
-function home(){el(`${vodCard()}${schedCards()}${rdTile()}<button class="tile" onclick="books()"><b>الكتاب المقدس</b><span>٦٦ سفرًا، ترجمة فان دايك</span><span class="tag">نص حقيقي كامل</span></button>
+function home(){el(`${vodCard()}${schedCards()}${rdTile()}${bdTile()}<button class="tile" onclick="books()"><b>الكتاب المقدس</b><span>٦٦ سفرًا، ترجمة فان دايك</span><span class="tag">نص حقيقي كامل</span></button>
 <button class="tile" onclick="pr()"><b>صلوات عامة</b><span>تسابيح، مزامير، تطويبات، ونصوص من الرسائل</span><span class="tag">من نص فان دايك</span></button>`+`<button class="tile" onclick="nws()"><b>أخبار الكنيسة</b><span>إعلانات ومواعيد الكنيسة</span></button>`+`<button class="tile" onclick="agl()"><b>الأجبية</b><span>مزامير وإنجيل كل ساعة، من فان دايك</span></button>`+Object.keys(SEC).map(k=>`<button class="tile" onclick="lst('${k}')"><b>${SEC[k].t}</b><span>${SEC[k].d}</span></button>`).join(""),"home",1)}
 let TK=false,VER="vd";try{TK=localStorage.getItem("tk")==="1";VER=localStorage.getItem("ver")==="vd"?"vd":localStorage.getItem("ver")==="on"?"on":"js"}catch(e){}
 function BC(i,c){try{if(TK&&typeof BTK!=="undefined"&&BTK[i]&&BTK[i][c])return BTK[i][c]}catch(e){}try{return(BIBLE[i]&&BIBLE[i].ch[c])||[]}catch(e){return[]}}
@@ -134,7 +134,7 @@ function pd(i){const x=PL[i];el(`${back("pr()","الصلوات")}<h2>${x[0]}</h2
 function basil(k){const sec=k==="lit"?"القداس":"الخولاجي";
 const h=BAS.map(b=>b[0]==="h"?`<h3>${b[1]}</h3>`:b[0]==="t"?"":b[0]==="r"?`<p class="rub">${b[1]}</p>`:`<div class="bp">${b[1]?`<b>${b[1]}</b>`:""}<div>${b[2].join("<br>")}</div></div>`).join("");
 el(`${back(`lst('${k}')`,sec)}<h2>القداس القبطي للقديس باسيليوس الكبير</h2><div class="note">منقول من موقع البطريركية القبطية الكاثوليكية.</div><p class="sub">المصدر: coptcatholic.net/4276 (كنيسة الإسكندرية للأقباط الكاثوليك بمصر).</p><div class="txt basil">${h}</div><p class="sub">${BASFOOT.replace(/^\[1\]\s*/,"* ")}</p>`,k)}
-function agl(){el(`<h2>الأجبية</h2><div class="note">المزامير (فان دايك، ملك عام) والإنجيل لكل ساعة. بدون الصلوات والقطع والتحاليل الأخرى لعدم توفر نص حر مرخص. ترتيب المزامير والإنجيل مأخوذ من copticchurch.net/liturgy/agpeya.</div><p class="sub">أرقام المزامير في الأجبية على الترجمة السبعينية، وهنا تُعرض بترقيم فان دايك (العبري) مع الرقم السبعيني بين قوسين.</p>`+AGH.map((x,i)=>`<button class="tile" onclick="agd(${i})"><b>${x.n}</b><span>${x.ps.length} مزمورًا + إنجيل ${x.gr}</span></button>`).join(""),"ag")}
+function agl(){el(`<h2>الأجبية</h2><div class="note">المزامير (فان دايك، ملك عام) والإنجيل لكل ساعة.</div><p class="sub">أرقام المزامير في الأجبية على الترجمة السبعينية، وهنا تُعرض بترقيم فان دايك (العبري) مع الرقم السبعيني بين قوسين.</p>`+AGH.map((x,i)=>`<button class="tile" onclick="agd(${i})"><b>${x.n}</b><span>${x.ps.length} مزمورًا + إنجيل ${x.gr}</span></button>`).join(""),"ag")}
 function psr(p){const r=p[2]?`${NAMES[18]} ${p[1]}: ${p[2]}-${p[3]}`:`${NAMES[18]} ${p[1]}`;return r}
 function psb(p){const v=BC(18,p[1]-1);const a=p[2]?p[2]:1,z=p[3]?p[3]:v.length;return v.slice(a-1,z).map((t,k)=>`<p><span class="vn">${a+k}</span>${t}</p>`).join("")}
 function agd(i){const x=AGH[i];
@@ -153,7 +153,7 @@ var sx=0,sy=0;v.addEventListener("touchstart",function(e){sx=e.touches[0].client
 v.addEventListener("touchend",function(e){var dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;if(Math.abs(dx)>40&&Math.abs(dx)>Math.abs(dy)){if(dx<0&&cur<A.length-1){cur++;rend()}else if(dx>0&&cur>0){cur--;rend()}}},{passive:true})}
 function nwd(i){const x=NEWS[i];el(`${back("nws()","الأخبار")}<h2>${x.t}</h2><p class="sub">${x.d}</p>${ncol(x,i)}<div class="txt"><p style="white-space:pre-line">${x.b}</p></div><button class="shr" onclick="shn(${i})"><svg viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><path d="M8.6 10.6l6.8-4M8.6 13.4l6.8 4"></path></svg>مشاركة الخبر</button><div class="nav"><button ${i===0?"disabled":""} onclick="nwd(${i-1})">الأحدث</button><button ${i===NEWS.length-1?"disabled":""} onclick="nwd(${i+1})">الأقدم</button></div>`,"news")}
 function lst(k){if(k==="kiahk"){location.assign("tasbeha.html?g=k");return}const s=SEC[k];const o=OUT[k];if(o){el(`<h2>${s.t}</h2><div class="note">${OUTN}</div><p class="sub">${o.n}</p>${o.groups.map(g=>`<h3 class="gh">${g.h}</h3><ul class="list">${g.items.map(x=>`<li class="lk"><div><strong>${x[0]}</strong><small>${x[1]}</small></div></li>`).join("")}</ul>${g.note?`<p class="sub">${g.note}</p>`:""}`).join("")}`,k);return}
-el(`<h2>${s.t}</h2><div class="note">عرض تجريبي: الأقسام والترتيب للتجربة فقط، والنصوص تجريبية وتستبدل بالنص المعتمد من الكنيسة.</div><ul class="list">${s.items.map((x,n)=>`<li class="lk" onclick="det('${k}',${n})"><span class="n">${n+1}</span><div><strong>${x}</strong><small>${PH}</small></div></li>`).join("")}</ul>`,k)}
+el(`<h2>${s.t}</h2><ul class="list">${s.items.map((x,n)=>`<li class="lk" onclick="det('${k}',${n})"><span class="n">${n+1}</span><div><strong>${x}</strong><small>${PH}</small></div></li>`).join("")}</ul>`,k)}
 function det(k,n){if(k==="kiahk"){location.assign("tasbeha.html?g=k");return}if((k==="khu"||k==="lit")&&n===0&&BAS.length)return basil(k);const s=SEC[k],m=s.items.length;
 el(`${back(`lst('${k}')`,s.t)}<h2>${s.items[n]}</h2><p class="sub">${s.t}</p><div class="note">${PH}</div>`+["الكاهن","الشماس","الشعب","ترنيمة"].map(r=>`<div class="step"><b>${r}</b><span>${PH}</span></div>`).join("")+`<div class="nav"><button ${n===0?"disabled":""} onclick="det('${k}',${n-1})">السابق</button><button ${n===m-1?"disabled":""} onclick="det('${k}',${n+1})">التالي</button></div>`,k)}
 const HY=[["تسبحة العذراء (ماجنيفيكات)",41,1,46,55,"لوقا ١: ٤٦-٥٥"],["تسبحة زكريا (بندكتوس)",41,1,68,79,"لوقا ١: ٦٨-٧٩"],["تسبحة سمعان الشيخ",41,2,29,32,"لوقا ٢: ٢٩-٣٢"],["تسبحة الملائكة (المجد لله)",41,2,14,14,"لوقا ٢: ١٤"],["تسبحة موسى",1,15,1,19,"الخروج ١٥: ١-١٩"],["مزمور ٢٣",18,23,1,99,"المزامير ٢٣"],["مزمور ٥١",18,51,1,99,"المزامير ٥١"],["مزمور ١٠٠",18,100,1,99,"المزامير ١٠٠"],["مزمور ١١٧",18,117,1,99,"المزامير ١١٧"],["مزمور ١٥٠",18,150,1,99,"المزامير ١٥٠"]];
@@ -423,3 +423,26 @@ function rdt(){
   el(h,"rd");
 }
 
+/* بداية اليوم ونهايته: مزامير باكر والنوم من الأجبية المخزنة في التطبيق، وقراءات اليوم من قطمارس الرعية. لا نص مكتوب هنا. */
+function bdPs(h){const x=AGH.find(z=>z.k===h);if(!x)return "";return `<div style="margin:6px 0 4px;font-size:13px;color:#7a6a64">${rdAr(x.ps.length)} مزمورًا. اضغط على المزمور لقراءته.</div>`+x.ps.map(p=>`<details style="background:#fff;border:1px solid #e8dfd6;border-radius:14px;padding:10px 12px;margin:8px 0"><summary style="font-weight:700;color:#6b1f2a;cursor:pointer">مزمور ${rdAr(p[1])}${p[2]?` (${rdAr(p[2])}-${rdAr(p[3])})`:""}</summary><div class="txt" style="margin-top:8px">${psb(p)}</div></details>`).join("")+`<details style="background:#fff;border:1px solid #e8dfd6;border-radius:14px;padding:10px 12px;margin:8px 0"><summary style="font-weight:700;color:#6b1f2a;cursor:pointer">الإنجيل: ${x.gr}</summary><div class="txt">${x.g.map(g=>vs(g[0],g[1],g[2],g[3])).join("")}</div></details>`}
+function bdTile(){return `<button class="tile" onclick="bdn()"><b>بداية اليوم ونهايته</b><span>مزامير باكر والنوم وقراءات اليوم</span></button>`}
+function bdn(){
+  const dt=new Date();
+  const cop=(window.rdCoptic?window.rdCoptic(dt):null);
+  const mo=cop?cop[1]:0, dd=cop?cop[2]:0;
+  const dateLine=`${RD_DY[dt.getDay()]} ${rdAr(dt.getDate())} ${RD_GN[dt.getMonth()]} ${rdAr(dt.getFullYear())}`+(cop?` · ${rdAr(dd)} ${RD_MN[mo-1]||""} ${rdAr(cop[0])}`:"");
+  let rec=null;try{rec=(window.RD&&window.RD[String(mo)])?window.RD[String(mo)][String(dd)]:null}catch(e){rec=null}
+  const sec=t=>`<h2 style="margin:22px 0 4px;color:#6b1f2a">${t}</h2>`;
+  let h=`<h2>بداية اليوم ونهايته</h2><div style="font-size:13px;color:#7a6a64;margin-bottom:6px">${dateLine}</div>`;
+  h+=sec("بداية اليوم")+`<h3 style="margin:4px 0">صلاة باكر</h3>`+bdPs("prime");
+  h+=sec("قراءات اليوم");
+  if(rec){
+    if(rec.b)h+=rdCard("البولس",rec.b[0],rec.b[1]);
+    if(rec.k)h+=rdCard("الكاثوليكون",rec.k[0],rec.k[1]);
+    if(rec.a)h+=rdCard("الإبركسيس",rec.a[0],rec.a[1]);
+    if(rec.z){const m=rec.z.match(/^مزمور\s*([^"]*)"(.*)"\s*$/);h+=rdCard("المزمور",m?m[1].trim():"",m?m[2].trim():rec.z)}
+    if(rec.g)h+=rdCard("الإنجيل",rec.g[0],rec.g[1]);
+  }else h+=`<div style="background:#fff8e6;border:1px solid #e6d9bf;border-radius:14px;padding:14px;margin:10px 0;font-size:15px;color:#6b1f2a">القراءات غير متاحة بعد لهذا اليوم</div>`;
+  h+=sec("نهاية اليوم")+`<h3 style="margin:4px 0">صلاة النوم</h3>`+bdPs("compline");
+  el(h,"bd");
+}
