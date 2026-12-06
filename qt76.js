@@ -45,28 +45,23 @@ if(typeof _qShow==="function")window.qShow=function(){
 if(typeof _qAns==="function")window.qAns=function(){
  try{_qAns.apply(this,arguments)}catch(e){}
  stop();
- try{var b=document.getElementById("qnl");if(b){var base=(qz.i+1<qz.n)?"السؤال التالي":"عرض النتيجة";b.textContent=base;var _qs=document.getElementById("qns");if(_qs)_qs.textContent="بعد 5 ثوانٍ"}}catch(e){}
+ try{var b=document.getElementById("qnl");if(b){var base=(qz.i+1<qz.n)?"السؤال التالي":"عرض النتيجة";b.textContent=base}}catch(e){}
 };
-window.qAuto=function(){
- clearInterval(window.__qt);
- var n=5,i0=qz.i,base=(qz.i+1<qz.n)?"السؤال التالي":"عرض النتيجة";
- window.__qt=setInterval(function(){
-  var b=document.getElementById("qnl");
-  if(!b||!qz||qz.i!==i0||!document.getElementById("qr")){clearInterval(window.__qt);return}
-  n--;
-  if(n<=0){clearInterval(window.__qt);try{qNext()}catch(e){}return}
-  b.textContent=base;var _qs=document.getElementById("qns");if(_qs)_qs.textContent=(n>=3?"بعد "+n+" ثوانٍ":(n===2?"بعد ثانيتين":"بعد ثانية"));
- },1000);
-};
+window.qAuto=function(){try{clearInterval(window.__qt)}catch(e){}}; // no auto-advance: the person moves to the next question
 function timeout(i){try{
  if(qz.done===i)return;
- var k=-1;for(var j=0;j<qz.o.length;j++){if(!qz.o[j][1]){k=j;break}}
- if(k<0)return;
- qAns(k);
- try{
-  document.querySelectorAll(".qo button").forEach(function(b){b.classList.remove("bad")});
-  var p=document.querySelector("#qr p");
-  if(p&&p.innerHTML.indexOf("انتهى الوقت")<0)p.innerHTML=p.innerHTML.replace("إجابة خاطئة","انتهى الوقت، إجابة خاطئة");
- }catch(e){}
+ qz.done=i;
+ var x=QZ[qz.a[qz.i]],nv=!x[3],v="";
+ if(!nv){try{var _ar=BC(x[3][0],x[3][1]-1)||[];v=_ar[x[3][2]-1]||""}catch(e){v=""}}
+ try{document.querySelectorAll(".qo button").forEach(function(b,j){b.disabled=true;if(qz.o[j][1])b.classList.add("good")})}catch(e){}
+ var qr=document.getElementById("qr");
+ if(!qr)return;
+ var ref=nv?"":' · <b>الشاهد:</b> '+NAMES[x[3][0]]+' '+x[3][1]+':'+x[3][2];
+ var body=nv?(x[6]||""):NAMES[x[3][0]]+" "+x[3][1]+": "+x[3][2]+"<br>"+v;
+ qr.innerHTML='<p class="qb" style="margin:8px 0">انتهى الوقت</p>'
+  +'<div style="margin:2px 0 6px;font-size:1.02rem"><b style="color:#1f7a3d">الإجابة الصح:</b> '+x[1]+ref+'</div>'
+  +'<div class="note" style="font-size:1.05rem;line-height:1.8;padding:10px 12px;margin:6px 0 8px;max-height:36vh;overflow:auto">'+body+'</div>'
+  +'<div style="height:'+(84+qNb())+'px"></div>'
+  +'<div style="position:fixed;left:0;right:0;bottom:'+qNb()+'px;padding:10px 16px;background:var(--bg);border-top:1px solid var(--line);z-index:50"><button class="tile" style="margin:0;width:100%;max-width:560px;display:block;margin:0 auto" onclick="qNext()"><b>'+((qz.i+1<qz.n)?"السؤال التالي":"عرض النتيجة")+'</b></button></div>';
 }catch(e){}}
 }catch(e){}})();
