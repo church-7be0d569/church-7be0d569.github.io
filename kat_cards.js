@@ -22,9 +22,24 @@ if(fn)b.addEventListener("click",fn);
 return b;
 }
 function icon(t){if(/الأحاد|أحد/.test(t))return"cal";if(/الرسائل|رسائل/.test(t))return"mail";if(/الإنجيل|إنجيل/.test(t))return"book";if(/السنة|شهر/.test(t))return"cal";return"cross"}
+function narrowGrid(el){
+try{var p=el.parentElement;if(!p)return false;var cs=getComputedStyle(p);if(cs.display!=="grid")return false;
+var t=(cs.gridTemplateColumns||"").trim();if(!t)return false;return t.split(/\s+/).length>1}catch(e){return false}
+}
 function convTile(el){
 if(!el||el.dataset.katc)return;
 if((el.className||"").indexOf("kmt")>=0)return;
+if(narrowGrid(el)){
+var t1=(el.querySelector("b")||{}).textContent||"";
+if(/^قراءات السنة القبطية|قراءات ال[أآ]حاد|قطمارس الرسائل|قطمارس الإنجيل/.test(t1.trim())){el.dataset.katc="1";el.style.display="none";return}
+var t0=(el.querySelector("b")||{}).textContent||"",s0=(el.querySelector("span")||{}).textContent||"";
+if(!t0)return;
+var c0=card(t0.trim(),(s0||"").trim(),icon(t0),function(){el.click()});
+var bx=document.getElementById("katx");
+if(!bx){bx=document.createElement("div");bx.id="katx";bx.style.cssText="margin:0 0 4px";
+var g0=document.querySelector("#body .kmg");
+if(g0&&g0.parentNode)g0.parentNode.insertBefore(bx,g0);else el.parentNode.insertBefore(bx,el)}
+bx.appendChild(c0);el.dataset.katc="1";el.style.display="none";return}
 var b=el.querySelector("b"),sp=el.querySelector("span");
 if(!b)return;
 var t=(b.textContent||"").trim(),s=sp?(sp.textContent||"").trim():"";
@@ -33,6 +48,33 @@ el.dataset.katc="1";el.style.display="none";
 el.parentNode.insertBefore(c,el);
 }
 function hideOld(host){try{host.querySelectorAll(".kmg button").forEach(function(b){var x=b.textContent||"";if(/قراءات ال[أآ]حاد|قطمارس الرسائل|قطمارس الإنجيل/.test(x))b.style.display="none"})}catch(e){}}
+var KATH_CSS='.kath{text-align:center;padding:6px 0 2px}'
++'.kath-top{display:flex;direction:rtl;align-items:center;justify-content:center;gap:10px}'
++'.kath-t{font-size:30px;font-weight:800;color:#7a1f2b;margin:0;letter-spacing:0}'
++'html[data-th=dark] .kath-t{color:#e9b9b9}'
++'.kath-sub{color:var(--ink2);font-size:15px;margin-top:8px}'
++'.kath-rule{display:flex;direction:rtl;align-items:center;gap:7px;margin:12px 2px 0}'
++'.kath-rule i{flex:1;height:2px;border-radius:2px;background:linear-gradient(90deg,#e7d3a3,#c9a227)}'+'.kath-rule u{flex:0 0 6px;height:6px;border-radius:50%;background:#c9a227;text-decoration:none}'
++'.kath-hint{color:var(--ink2);font-size:13px;opacity:.85;margin-top:8px}';
+var BOOKSVG='<svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#c9a227" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M12 6.6C10.4 5.2 8.3 4.6 5.4 4.6v12.7c2.9 0 5 .6 6.6 2 1.6-1.4 3.7-2 6.6-2V4.6c-2.9 0-5 .6-6.6 2z"/><path d="M12 6.6v12.7"/></svg>';
+var CROSSSVG='<svg width="20" height="25" viewBox="0 0 17 21" fill="#c9a227"><path d="M7.4 0h2.2v3.1h3.3v2.1H9.6v5.4h3.5l-1 2.2H9.6V21H7.4v-8.2H4.3l-1-2.2h4.1V5.2H4.1V3.1h3.3z"/></svg>';
+function buildHeader(host){
+if(host.querySelector('.kath'))return;
+var st=document.getElementById('kath-css');
+if(!st){st=document.createElement('style');st.id='kath-css';st.textContent=KATH_CSS;document.head.appendChild(st)}
+var h2=null,kids=host.children;
+for(var i=0;i<kids.length;i++){if(kids[i].tagName==='H2'&&/^القطمارس$/.test((kids[i].textContent||'').trim())){h2=kids[i];break}}
+if(!h2)return;
+var d=document.createElement('div');d.className='kath';
+d.innerHTML='<div class="kath-top">'+BOOKSVG+'<h2 class="kath-t">القطمارس</h2></div>'
++'<div class="kath-sub">قراءات السنة القبطية وترتيبها اليومي</div>'
++'<div class="kath-rule"><i></i><u></u>'+CROSSSVG+'<u></u><i></i></div>'
++'<div class="kath-hint">دوس على الشهر تشوف أيامه وقراءاته</div>';
+host.insertBefore(d,h2);
+h2.style.display='none';
+var nx=h2.nextElementSibling;
+if(nx&&(nx.className||'').indexOf('note')>=0)nx.style.display='none';
+}
 function buildTop(host){hideOld(host);
 if(host.querySelector("#kattop"))return;
 var g=host.querySelector(".kmg");if(!g)return;
@@ -64,7 +106,7 @@ function run(){
 var host=document.getElementById("body");if(!host)return;
 var h=host.querySelector("h2"),nm=h?(h.textContent||""):"";
 host.querySelectorAll("button.tile").forEach(convTile);
-if(/^القطمارس$/.test(nm.trim()))buildTop(host);
+if(/^القطمارس$/.test(nm.trim())){buildHeader(host);buildTop(host)}
 var isRd=/^(القطمارس|قراءات|توت|بابة|هاتور|كيهك|طوبة|أمشير|برمهات|برمودة|بشنس|بؤونة|أبيب|مسرى|النسيء)/.test(nm.trim());if(isRd)sectCards(host);
 }
 try{new MutationObserver(function(){clearTimeout(window.__kt);window.__kt=setTimeout(run,150)}).observe(document.body,{childList:true,subtree:true})}catch(e){}
