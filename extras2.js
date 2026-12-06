@@ -28,7 +28,7 @@ const im=`<img loading="lazy" src="mimg/fst/${g[1]}.jpg" style="object-position:
 if(g[3]<150)return `<div class="fband" style="height:${g[3]}px">${im}</div><div class="step"><b>${x.n}</b><span>${d}</span><span class="tag" style="display:block">${t}</span></div>`;
 return `<div class="fstt" style="height:${g[3]}px">${im}<div class="ov"><b>${x.n}</b><i>${d} · ${t}</i></div></div>`}
 function cal(){const l=evts().slice(0,24);
-el(`${back("home()","الرئيسية")}<h2>الأعياد والأصوام</h2><div class="note">التقويم هنا بحسب الكنيسة القبطية الكاثوليكية في مصر كما وجدناه في مصادر الكنيسة. عيد القيامة بالحساب الإسكندري. ما عليه علامة «يراجع» لم نتأكد من موعده، ويراجع كل شيء مع كاهن الرعية.</div>`+
+el(`${back("home()","الرئيسية")}<h2>الأعياد والأصوام</h2><div class="note">التقويم هنا بحسب الكنيسة القبطية الكاثوليكية في مصر كما وجدناه في مصادر الكنيسة. عيد القيامة بالحساب الإسكندري.</div>`+
 l.map(calRow).join(""),"cal")}
 function nextEv(){return evts()[0]}
 
