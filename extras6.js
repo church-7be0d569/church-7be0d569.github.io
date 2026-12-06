@@ -17,7 +17,7 @@ if(window.Native&&Native.shareImage){Native.shareImage(url.split(",")[1],s[2]);r
 cv.toBlob(async bl=>{const f=new File([bl],"saint.png",{type:"image/png"});
 try{if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f]});return}}catch(e){if(e&&e.name==="AbortError")return}
 showImg(url)},"image/png")}
-{const _s=saint;saint=function(){_s();const st=[...document.querySelectorAll("#body .step")].find(e=>e.querySelector("b")&&e.querySelector("p"));if(!st)return;const d=document.createElement("div");d.innerHTML=`<button class="tkb" onclick="saintImg()">شارك قديس اليوم كصورة</button>`;st.after(d.firstChild)}}
+if(typeof saint==="function"){const _s=saint;saint=function(){_s();const st=[...document.querySelectorAll("#body .step")].find(e=>e.querySelector("b")&&e.querySelector("p"));if(!st)return;const d=document.createElement("div");d.innerHTML=`<button class="tkb" onclick="saintImg()">شارك قديس اليوم كصورة</button>`;st.after(d.firstChild)}}
 /* 4. daily kids quiz with stars */
 let dqz=null;
 function dqSet(){const k=QZ.filter(x=>x[5]==="kids"),a=k.map((x,i)=>i),r=rng(TODAY()*31+7);for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a.slice(0,5).map(i=>k[i])}
@@ -43,7 +43,7 @@ el(`${back("home()","الرئيسية")}<h2>إحصائيات قراءتي</h2><d
 
 
 /* home */
-{const _h=home;home=function(){_h();const b=document.getElementById("body");if(!b)return;
+if(typeof home==="function"){const _h=home;home=function(){_h();const b=document.getElementById("body");if(!b)return;
 const d=document.createElement("div");d.innerHTML=`<button class="tile" onclick="dq()"><b>اختبار اليوم للأطفال</b><span>٥ أسئلة كل يوم ونجوم</span></button><button class="tile" onclick="stats()"><b>إحصائيات قراءتي</b><span>أيام متتالية وفصول أنجزتها</span><span class="tag">محفوظة على موبايلك فقط</span></button>`;
 const g=[...b.querySelectorAll(".tile")].find(x=>(x.getAttribute("onclick")||"")==="gloss()");[...d.children].reverse().forEach(c=>g?g.after(c):b.appendChild(c))}}
 /* qs78: remove harakat from quiz question and option text, so the automatic tashkeel pass cannot turn

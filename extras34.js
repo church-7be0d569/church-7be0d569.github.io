@@ -6,7 +6,7 @@ es.forEach(e=>{e[2].forEach((x,gi)=>{h+=`<div id="kr${e[1]}_${gi}"><h2>${KSL[e[1
 el(h,"rd");if(typeof foc==="number")setTimeout(()=>kJump(foc),60)}
 function kJump(li){const t=document.getElementById("kr"+li+"_0");if(t)t.scrollIntoView({behavior:"smooth",block:"start"})}
 kOpen=function(n,si,li,gi){kAll(n,si,li)};
-{const _r=readings;readings=function(n){_r(n);const t0=TODAY();const m=(typeof n==="number")?n:t0;const day=KAT[KD(m)];if(!day)return;
+if(typeof readings==="function"){const _r=readings;readings=function(n){_r(n);const t0=TODAY();const m=(typeof n==="number")?n:t0;const day=KAT[KD(m)];if(!day)return;
 document.querySelectorAll("#body h3").forEach(h=>{const s=KSV.indexOf(h.textContent.trim());if(s<0)return;const ls=day.filter(z=>z[0]===s).sort((a,b)=>KORD.indexOf(a[1])-KORD.indexOf(b[1])).map(z=>KSL[z[1]]);if(ls.length<3)return;const b=document.createElement("button");b.className="tile";b.innerHTML="<b>كل قراءات "+KSV[s]+" في صفحة واحدة</b><span>"+ls.join("، ")+"</span>";b.setAttribute("onclick","kAll("+m+","+s+")");h.after(b)})}}
 
 // Extras 34b: liturgical closing formulas (approved by Peter 2026-12-04). Psalm/Gospel/Paul/Catholicon/Praxis endings per the Catholic Basilian liturgy. Idempotent; works on the stacked page (kr blocks) and the single-reading page.
