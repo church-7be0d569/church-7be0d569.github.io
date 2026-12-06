@@ -88,14 +88,14 @@ const EX=[
 ["القريب",["هل كنت صبورًا ولطيفًا مع أسرتي؟","هل جرحت أحدًا بكلمة أو بصمت؟","هل ساعدت محتاجًا أستطيع مساعدته؟","هل بيني وبين أحد خصام يحتاج إلى مصالحة؟"]],
 ["أنا",["هل كنت صادقًا في كلامي وعملي؟","هل ضيعت وقتي أو استسلمت للكسل؟","هل اعتنيت بما أؤتمنت عليه من عمل ودراسة؟","هل عشت الاعتدال في الطعام والشاشات؟"]]];
 function exm(){const st=SG("ex1",{});
-el(`${back("home()","الرئيسية")}<h2>فحص الضمير</h2><div class="note">أسئلة قصيرة تساعدك على الاستعداد لسر التوبة والاعتراف. اجاباتك تحفظ على موبايلك فقط ولا ترسل لأي مكان. هذه مساعدة للتأمل ولا تغني عن الكاهن. يراجع مع كاهن الرعية.</div>`+
+el(`${back("home()","الرئيسية")}<h2>فحص الضمير</h2><div class="note">أسئلة قصيرة تساعدك على الاستعداد لسر التوبة والاعتراف. اجاباتك تحفظ على موبايلك فقط ولا ترسل لأي مكان. هذه مساعدة للتأمل ولا تغني عن الكاهن.</div>`+
 EX.map((g,a)=>`<h3>${g[0]}</h3>`+g[1].map((q,b)=>{const id=a+"_"+b;return `<div class="step"><b>${q}</b><div class="seg"><button class="${st[id]==="y"?"on":""}" onclick="exS('${id}','y')">نعم</button><button class="${st[id]==="n"?"on":""}" onclick="exS('${id}','n')">لا</button><button class="${st[id]==="t"?"on":""}" onclick="exS('${id}','t')">أحتاج أن أفكر</button></div></div>`}).join("")).join("")+`<button class="tile" id="exr" onclick="exR()"><b>مسح الإجابات</b></button>`,"ex")}
 function exS(id,v){const s=SG("ex1",{});s[id]=s[id]===v?"":v;SW("ex1",s);const y=window.scrollY;exm();window.scrollTo(0,y)}
 let _er=0;function exR(){if(!_er){_er=1;$("#exr").innerHTML="<b>اضغط مرة أخرى للتأكيد</b>";return}_er=0;SW("ex1",{});exm()}
 
 /* ---------- home tiles + header gear ---------- */
 {const _h=home;home=function(){_h();const d=document.createElement("div");
-d.innerHTML=`<button class="tile" onclick="bms()"><b>آياتي المفضلة</b><span>${bmList().length?AR(bmList().length)+" آية محفوظة":"احفظ آياتك المحببة"}</span><span class="tag">محفوظة على موبايلك فقط</span></button><button class="tile" onclick="jr()"><b>مفكرة الصلاة</b><span>اكتب صلواتك وشكرك</span><span class="tag">خاصة بك على موبايلك فقط</span></button><button class="tile" onclick="exm()"><b>فحص الضمير</b><span>استعداد للاعتراف بأسئلة قصيرة</span><span class="tag">خاص · يراجع مع كاهن الرعية</span></button><button class="tile" onclick="settings()"><b>الإعدادات</b><span>الوضع الداكن، حجم الخط، الألوان، التذكيرات</span></button>`;
+d.innerHTML=`<button class="tile" onclick="bms()"><b>آياتي المفضلة</b><span>${bmList().length?AR(bmList().length)+" آية محفوظة":"احفظ آياتك المحببة"}</span><span class="tag">محفوظة على موبايلك فقط</span></button><button class="tile" onclick="jr()"><b>مفكرة الصلاة</b><span>اكتب صلواتك وشكرك</span><span class="tag">خاصة بك على موبايلك فقط</span></button><button class="tile" onclick="exm()"><b>فحص الضمير</b><span>استعداد للاعتراف بأسئلة قصيرة</span><span class="tag">خاص</span></button><button class="tile" onclick="settings()"><b>الإعدادات</b><span>الوضع الداكن، حجم الخط، الألوان، التذكيرات</span></button>`;
 const t=document.querySelector("#body .tile:not(.vod)");[...d.children].forEach(c=>t?t.before(c):document.getElementById("body").appendChild(c))}}
 function remUI(){return `<p class="sub">قريبًا في هذه الصفحة.</p>`}
 TABS.push(["settings","الإعدادات"]);

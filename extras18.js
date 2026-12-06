@@ -10,7 +10,7 @@ var h='<div style="background:var(--bg,#fff);color:inherit;width:100%;max-width:
 if(sp)h+='<div class="tile"><b>شرح الآية</b><p style="margin:6px 0 0;line-height:2.1">'+sp+'</p></div>';
 var cn=window.CHN&&CHN[i]&&CHN[i][c];if(cn)h+='<div class="tile"><b>ما يدور حوله هذا الإصحاح</b><p style="margin:6px 0 0;line-height:2.1">'+cn+' (هذه الآية في الإصحاح '+(c+1)+'، الآية '+(k+1)+'. اقرأ ما قبلها وما بعدها لتفهمها في سياقها.)</p></div>';
 if(!sp&&!cn)h+='<div class="tile"><b>كيف نقرأ هذه الآية</b><p style="margin:6px 0 0;line-height:2.1">هذه الآية جزء من السفر الذي في الأسفل، ونضيف شرح الإصحاحات بالتدريج. لفهمها: اقرأ الآيات التي قبلها وبعدها، وانتبه من يتكلم ولمن، وقارنها بما تعلمه الكنيسة، واسأل كاهن الرعية.</p></div>';
-h+='<div class="tile"><b>عن سفر '+esc(bn)+'</b><p style="margin:6px 0 0;line-height:2.1">'+(B[i]||"")+'</p></div><span class="tag">شرح كتبه التطبيق من منظور الكنيسة الكاثوليكية، يراجع مع كاهن الرعية.</span><button class="tkb" style="margin-top:12px;width:100%" onclick="document.getElementById(\'shrov\').remove()">إغلاق</button></div>';
+h+='<div class="tile"><b>عن سفر '+esc(bn)+'</b><p style="margin:6px 0 0;line-height:2.1">'+(B[i]||"")+'</p></div><span class="tag">شرح كتبه التطبيق من منظور الكنيسة الكاثوليكية</span><button class="tkb" style="margin-top:12px;width:100%" onclick="document.getElementById(\'shrov\').remove()">إغلاق</button></div>';
 o.innerHTML=h;o.onclick=function(e){if(e.target===o)o.remove()};document.body.appendChild(o)};
 var _q=pick;pick=function(i,c,k){_q(i,c,k);var p=document.getElementById("p"+k);if(p&&!p.hidden){p.insertAdjacentHTML("afterbegin",'<button onclick="shr('+i+','+c+','+k+')">شرح</button>')}};
 })();

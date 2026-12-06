@@ -11,7 +11,7 @@ x.fillStyle="#fbf4e0";x.font="bold 70px "+F;x.fillText(s[2],W/2,360);
 let fs=52,lines;const maxW=W-260,maxH=620;
 for(;fs>=28;fs-=2){x.font=fs+"px "+F;lines=[];let c="";for(const w of s[3].split(/\s+/)){const tt=c?c+" "+w:w;if(x.measureText(tt).width>maxW&&c){lines.push(c);c=w}else c=tt}lines.push(c);if(lines.length*fs*1.7<=maxH)break}
 x.fillStyle="#fbf4e0";x.font=fs+"px "+F;const lh=fs*1.7,top=430+(maxH-lines.length*lh)/2+fs;lines.forEach((l,n)=>x.fillText(l,W/2,top+n*lh));
-x.fillStyle="#cdbfb7";x.font="30px "+F;x.fillText("كنيسة مارجرجس للأقباط الكاثوليك بجهينة",W/2,1210);x.font="24px "+F;x.fillText("سيرة مختصرة، يراجع مع كاهن الرعية",W/2,1255);
+x.fillStyle="#cdbfb7";x.font="30px "+F;x.fillText("كنيسة مارجرجس للأقباط الكاثوليك بجهينة",W/2,1210);x.font="24px "+F;x.fillText("سيرة مختصرة",W/2,1255);
 const url=cv.toDataURL("image/png");
 if(window.Native&&Native.shareImage){Native.shareImage(url.split(",")[1],s[2]);return}
 cv.toBlob(async bl=>{const f=new File([bl],"saint.png",{type:"image/png"});
@@ -23,7 +23,7 @@ let dqz=null;
 function dqSet(){const k=QZ.filter(x=>x[5]==="kids"),a=k.map((x,i)=>i),r=rng(TODAY()*31+7);for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a.slice(0,5).map(i=>k[i])}
 const starsTxt=n=>"★".repeat(n)+"☆".repeat(5-n);
 function dq(){const l=SG("dqs",{}),t=TODAY(),tot=Object.values(l).reduce((a,b)=>a+b,0),done=l[t];
-el(`${back("home()","الرئيسية")}<h2>اختبار اليوم للأطفال</h2><div class="note">٥ أسئلة جديدة كل يوم، نجمة لكل إجابة صحيحة. النجوم تحفظ على هذا الموبايل فقط. الأسئلة نموذج أولي، وتراجع مع كاهن الرعية.</div>${done!=null?`<div class="tile"><b style="font-size:30px;letter-spacing:4px">${starsTxt(done)}</b><span>نتيجتك اليوم: ${AR(done)} من ٥</span></div>`:""}<div class="tile"><b>مجموع نجومك: ${AR(tot)} ★</b><span>أيام لعبتها: ${AR(Object.keys(l).length)}</span></div><button class="tile" onclick="dqStart()"><b>${done!=null?"العب مرة أخرى":"ابدأ اختبار اليوم"}</b><span>${done!=null?"تبقى أفضل نتيجة لك اليوم":"٥ أسئلة سهلة"}</span></button>`,"dq")}
+el(`${back("home()","الرئيسية")}<h2>اختبار اليوم للأطفال</h2><div class="note">٥ أسئلة جديدة كل يوم، نجمة لكل إجابة صحيحة. النجوم تحفظ على هذا الموبايل فقط. الأسئلة نموذج أولي</div>${done!=null?`<div class="tile"><b style="font-size:30px;letter-spacing:4px">${starsTxt(done)}</b><span>نتيجتك اليوم: ${AR(done)} من ٥</span></div>`:""}<div class="tile"><b>مجموع نجومك: ${AR(tot)} ★</b><span>أيام لعبتها: ${AR(Object.keys(l).length)}</span></div><button class="tile" onclick="dqStart()"><b>${done!=null?"العب مرة أخرى":"ابدأ اختبار اليوم"}</b><span>${done!=null?"تبقى أفضل نتيجة لك اليوم":"٥ أسئلة سهلة"}</span></button>`,"dq")}
 function dqStart(){dqz={q:dqSet(),i:0,ok:0};dqShow()}
 function dqShow(){const x=dqz.q[dqz.i],o=[[x[1],true],...x[2].map(t=>[t,false])].sort(()=>Math.random()-.5);dqz.o=o;
 el(`<h2>السؤال ${AR(dqz.i+1)} من ٥</h2><p class="sub">${starsTxt(dqz.ok)}</p><p class="qq">${x[0]}</p><div class="qo">${o.map((t,k)=>`<button onclick="dqAns(${k})">${t[0]}</button>`).join("")}</div><div id="qr"></div>`,"dq")}
@@ -44,7 +44,7 @@ el(`${back("home()","الرئيسية")}<h2>إحصائيات قراءتي</h2><d
 
 /* home */
 {const _h=home;home=function(){_h();const b=document.getElementById("body");if(!b)return;
-const d=document.createElement("div");d.innerHTML=`<button class="tile" onclick="dq()"><b>اختبار اليوم للأطفال</b><span>٥ أسئلة كل يوم ونجوم</span><span class="tag">يراجع مع كاهن الرعية</span></button><button class="tile" onclick="stats()"><b>إحصائيات قراءتي</b><span>أيام متتالية وفصول أنجزتها</span><span class="tag">محفوظة على موبايلك فقط</span></button>`;
+const d=document.createElement("div");d.innerHTML=`<button class="tile" onclick="dq()"><b>اختبار اليوم للأطفال</b><span>٥ أسئلة كل يوم ونجوم</span></button><button class="tile" onclick="stats()"><b>إحصائيات قراءتي</b><span>أيام متتالية وفصول أنجزتها</span><span class="tag">محفوظة على موبايلك فقط</span></button>`;
 const g=[...b.querySelectorAll(".tile")].find(x=>(x.getAttribute("onclick")||"")==="gloss()");[...d.children].reverse().forEach(c=>g?g.after(c):b.appendChild(c))}}
 /* qs78: remove harakat from quiz question and option text, so the automatic tashkeel pass cannot turn
    proper names into different words on screen (فيلبس -> فَيَلْبَسُ، بطرس -> بِطِرْسٍ). Options only. */
