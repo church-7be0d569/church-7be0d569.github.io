@@ -13,7 +13,7 @@ Promise.all([a,b]).then(function(rs){
 var base=Array.isArray(rs[0])?rs[0]:[];
 var up=(rs[1]&&rs[1].items)||[];
 var add=[];
-for(var i=0;i<up.length;i++){var x=up[i];if(!x||!x.url)continue;add.push({id:x.id,t:x.t||"حلقة",m:x.url,w:1})}
+for(var i=0;i<up.length;i++){var x=up[i];if(!x||!x.url)continue;add.push({id:x.id,t:x.t||"حلقة",m:x.url,s:x.s||"",w:1})}
 PD=add.concat(base);cb(PD)})}
 window.podId=function(i){try{return PD&&PD[i]?String(PD[i].id):String(i+1)}catch(e){return String(i+1)}};
 window.podMain=function(){lp(function(d){
