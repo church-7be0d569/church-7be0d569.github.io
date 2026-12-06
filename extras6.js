@@ -49,9 +49,9 @@ const g=[...b.querySelectorAll(".tile")].find(x=>(x.getAttribute("onclick")||"")
 /* qs78: remove harakat from quiz question and option text, so the automatic tashkeel pass cannot turn
    proper names into different words on screen (فيلبس -> فَيَلْبَسُ، بطرس -> بِطِرْسٍ). Options only. */
 (function(){var HK=/[\u064B-\u0652\u0670\u0640]/g;
-function strip(e){try{if(!e||e.nodeType!==1)return;HK.lastIndex=0;if(!HK.test(e.textContent))return;HK.lastIndex=0;
+function strip(e){try{if(!e||e.nodeType!==1)return;if(e.closest&&e.closest("#qr,.note"))return;HK.lastIndex=0;if(!HK.test(e.textContent))return;HK.lastIndex=0;
 var w=document.createTreeWalker(e,NodeFilter.SHOW_TEXT),n;while(n=w.nextNode()){HK.lastIndex=0;if(HK.test(n.nodeValue)){HK.lastIndex=0;n.nodeValue=n.nodeValue.replace(HK,"")}}}catch(x){}}
-function scan(root){try{var d=(root&&root.querySelectorAll)?root:document;var q=d.querySelectorAll(".qo button,.qq,.qo,.qopt,.doq button");for(var i=0;i<q.length;i++)strip(q[i])}catch(x){}}
+function scan(root){try{var d=(root&&root.querySelectorAll)?root:document;var q=d.querySelectorAll(".qq,.qo button");for(var i=0;i<q.length;i++)strip(q[i])}catch(x){}}
 function boot(){scan(document);try{new MutationObserver(function(ms){for(var i=0;i<ms.length;i++){var t=ms[i].target;if(t&&t.nodeType===1)scan(t.parentNode||document)}setTimeout(function(){scan(document)},150)}).observe(document.body,{childList:true,subtree:true})}catch(x){}}
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",boot);else boot();
 setTimeout(function(){scan(document)},800);})();
