@@ -94,7 +94,7 @@ var _sec=S.answered?Math.max(0,Math.ceil(left_ms/1000)):10;var _pct=S.answered?M
 h+='<div class="dtm"><div class="dtr"><div class="df" id="dfill" style="width:'+_pct+'%"></div></div><div class="dn" id="dsec">'+ar(_sec)+'</div><div class="dl">ثانية</div></div></div>';
 h+=opts()+llbar()+strip();
 h+='<div class="dinfo">'+(S.answered?(S.chosen===x.a?'صح':'غلط'):'لسه ما جاوبتش')+' · المستوى '+ar(S.i+1)+' من ١٠</div>';
-if(S.answered){h+='<div class="dsrc"><b>الإجابة الصح:</b> '+E(x.o[x.a])+'<br><b>المصدر:</b> '+E(x.s)+'</div>';
+if(S.answered){h+='<div class="dsrc"><b>الإجابة الصح:</b> '+E(x.o[x.a])+'</div>';
  h+='<button type="button" class="dnext" onclick="doqNext()">'+(S.i<9?'السؤال اللي بعده':'خلصت المسابقة')+'</button>'}
 if(S.friend)h+='<div class="dfr"><b>الصديق:</b> '+E(S.friend)+'</div>';
 if(!S.answered)left_ms=10000;

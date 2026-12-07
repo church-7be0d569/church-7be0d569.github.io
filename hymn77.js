@@ -30,7 +30,7 @@ h+=v;
 el(h,"hymn")}
 function pray(i){
 var p=PRAY[i];
-var h=back("hymnHub()","تراتيل وألحان")+'<h2>'+p[0]+'</h2><div class="tile"><b>'+p[0]+'</b><span>'+E(p[1])+'</span></div>'+(p[2]?'<p class="sub" style="font-size:12.5px;margin-top:8px">'+E(p[2])+'</p>':"");
+var h=back("hymnHub()","تراتيل وألحان")+'<h2>'+p[0]+'</h2><div class="tile"><b>'+p[0]+'</b><span>'+E(p[1])+'</span></div>';
 el(h,"hymn")}
 window.hymnHub=hub;window.hymnOne=one;window.hymnPray=pray;
 })();

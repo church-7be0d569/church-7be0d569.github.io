@@ -83,7 +83,7 @@ var lh=size*1.75,blockH=lines.length*lh,y0=350+(640-blockH)/2+size*0.55;
 g.fillStyle="#6b1f2a";for(var k=0;k<lines.length;k++)g.fillText(lines[k],W/2,y0+k*lh);
 g.fillStyle="#6b1f2a";g.font="700 50px "+SQF;g.fillText(q[1],W/2,1042);
 if(q[2]){g.fillStyle="#8a6a2f";g.font="600 34px "+SQF;try{g.direction="ltr"}catch(e){};g.fillText(q[2],W/2,1102);try{g.direction="rtl"}catch(e){}}
-if(q[3]){g.fillStyle="#8a7a72";g.font="400 30px "+SQF;g.fillText(q[3],W/2,1156)}
+
 g.fillStyle="#e3c777";g.fillRect(120,1212,W-240,3);
 g.fillStyle="#8a7a72";g.font="600 30px "+SQF;
 g.fillText("تطبيق كنيسة مارجرجس للأقباط الكاثوليك بجهينة",W/2,1264);

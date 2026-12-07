@@ -99,7 +99,7 @@ h+='<div class="dtm"><div class="dtr"><div class="df" id="dfill" style="width:'+
 h+=opts()+llbar()+strip();
 h+='<div class="dinfo">'+(S.answered?(S.chosen===x.a?'صح':'غلط'):'لسه ما جاوبتش')+' · المستوى '+ar(S.i+1)+' من '+ar(Q.length)+'</div>';
 if(S.answered){h+='<div style="height:190px"></div>';
- h+='<div class="dans"><div class="dsrc"><b>الإجابة الصح:</b> '+E(x.o[x.a])+(x.s?'<br><b>المصدر:</b> '+E(x.s):'')+'</div>';
+ h+='<div class="dans"><div class="dsrc"><b>الإجابة الصح:</b> '+E(x.o[x.a])+'</div>';
  h+='<button type="button" class="dnext" onclick="doqNext()">'+(S.i<Q.length-1?'السؤال اللي بعده':'خلصت المسابقة')+'</button></div>'}
 if(S.friend)h+='<div class="dfr"><b>الصديق:</b> '+E(S.friend)+'</div>';
 if(!S.answered){left_ms=LIM_MS;lastSec=-1;}
