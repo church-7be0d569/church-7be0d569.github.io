@@ -41,7 +41,7 @@ return out}
 function topics(){
 var B=bank(),n=0;B.forEach(function(t){n+=t[1].length});
 var h=back("home()","الرئيسية")+'<h2>تَعْلِيمُ الكَنِيسَة</h2><p class="sub">'+A(n)+' سؤالًا وجوابًا</p>';
-h+='<div class="note">إجابات مختصرة مكتوبة بأسلوب مبسّط، ومع كل جواب رقم الفقرة من «تعليم الكنيسة الكاثوليكية» لمن يريد التوسع.</div>';
+h+='<div class="note">إجابات مختصرة مكتوبة بأسلوب مبسّط.</div>';
 h+=(window.cathCards?cathCards.__v('qa',B.map(function(t,i){return {t:t[0],s:A(t[1].length)+' سؤالًا',on:'tchTopic('+i+')'}})):B.map(function(t,i){return '<button data-katc="1" class="tile" onclick="tchTopic('+i+')"><b>'+t[0]+'</b><span>'+A(t[1].length)+' سؤالًا</span></button>'}).join(""));
 el(h,"tch")}
 function topic(i){
