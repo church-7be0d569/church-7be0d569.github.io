@@ -195,7 +195,7 @@ v.addEventListener("touchend",function(e){var dx=e.changedTouches[0].clientX-sx,
 function nwd(i){const x=NEWS[i];el(`${back("nws()","الأخبار")}<h2>${x.t}</h2><p class="sub">${x.d}</p>${ncol(x,i)}<div class="txt"><p style="white-space:pre-line">${x.b}</p></div><button class="shr" onclick="shn(${i})"><svg viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><path d="M8.6 10.6l6.8-4M8.6 13.4l6.8 4"></path></svg>مشاركة الخبر</button><div class="nav"><button ${i===0?"disabled":""} onclick="nwd(${i-1})">الأحدث</button><button ${i===NEWS.length-1?"disabled":""} onclick="nwd(${i+1})">الأقدم</button></div>`,"news")}
 function lst(k){if(k==="kiahk"){location.assign("tasbeha.html?g=k");return}const s=SEC[k];const o=OUT[k];if(o){el(`<h2>${s.t}</h2><div class="note">${OUTN}</div><p class="sub">${o.n}</p>${o.groups.map(g=>`<h3 class="gh">${g.h}</h3><ul class="list">${g.items.map(x=>`<li class="lk"><div><strong>${x[0]}</strong><small>${x[1]}</small></div></li>`).join("")}</ul>${g.note?`<p class="sub">${g.note}</p>`:""}`).join("")}`,k);return}
 el(`<h2>${s.t}</h2><ul class="list">${s.items.map((x,n)=>`<li class="lk" onclick="det('${k}',${n})"><span class="n">${n+1}</span><div><strong>${x}</strong><small>${PH}</small></div></li>`).join("")}</ul>`,k)}
-function det(k,n){if(k==="kiahk"){location.assign("tasbeha.html?g=k");return}if((k==="khu"||k==="lit")&&n===0&&BAS.length)return basil(k);const s=SEC[k],m=s.items.length;
+function det(k,n){if(k==="kiahk"){location.assign("tasbeha.html?g=k");return}if(k==="lit"&&n===0&&BAS.length)return basil(k);if(k==="rites"&&n===0&&typeof sacrList==="function")return sacrList();const s=SEC[k],m=s.items.length;
 el(`${back(`lst('${k}')`,s.t)}<h2>${s.items[n]}</h2><p class="sub">${s.t}</p><div class="note">${PH}</div>`+["الكاهن","الشماس","الشعب","ترنيمة"].map(r=>`<div class="step"><b>${r}</b><span>${PH}</span></div>`).join("")+`<div class="nav"><button ${n===0?"disabled":""} onclick="det('${k}',${n-1})">السابق</button><button ${n===m-1?"disabled":""} onclick="det('${k}',${n+1})">التالي</button></div>`,k)}
 const HY=[["تسبحة العذراء (ماجنيفيكات)",41,1,46,55,"لوقا ١: ٤٦-٥٥"],["تسبحة زكريا (بندكتوس)",41,1,68,79,"لوقا ١: ٦٨-٧٩"],["تسبحة سمعان الشيخ",41,2,29,32,"لوقا ٢: ٢٩-٣٢"],["تسبحة الملائكة (المجد لله)",41,2,14,14,"لوقا ٢: ١٤"],["تسبحة موسى",1,15,1,19,"الخروج ١٥: ١-١٩"],["مزمور ٢٣",18,23,1,99,"المزامير ٢٣"],["مزمور ٥١",18,51,1,99,"المزامير ٥١"],["مزمور ١٠٠",18,100,1,99,"المزامير ١٠٠"],["مزمور ١١٧",18,117,1,99,"المزامير ١١٧"],["مزمور ١٥٠",18,150,1,99,"المزامير ١٥٠"]];
 const HYN="ترانيم كتابية: نص فان دايك (١٨٦٥)، ملك عام، منسوخ حرفيًا بلا تعديل. لا توجد ألحان. لاختيار ما يرتل. لا توجد هنا كلمات ترانيم حديثة لأن حقوقها محفوظة.";
@@ -476,14 +476,7 @@ function bdn(){
   const sec=t=>`<h2 style="margin:22px 0 4px;color:#6b1f2a">${t}</h2>`;
   let h=`<h2>بداية اليوم ونهايته</h2><div style="font-size:13px;color:#7a6a64;margin-bottom:6px">${dateLine}</div>`;
   h+=sec("بداية اليوم")+`<h3 style="margin:4px 0">صلاة باكر</h3>`+bdPs("prime");
-  h+=sec("قراءات اليوم");
-  if(rec){
-    if(rec.b)h+=rdCard("البولس",rec.b[0],rec.b[1]);
-    if(rec.k)h+=rdCard("الكاثوليكون",rec.k[0],rec.k[1]);
-    if(rec.a)h+=rdCard("الإبركسيس",rec.a[0],rec.a[1]);
-    if(rec.z){const m=rec.z.match(/^مزمور\s*([^"]*)"(.*)"\s*$/);h+=rdCard("المزمور",m?m[1].trim():"",m?m[2].trim():rec.z)}
-    if(rec.g)h+=rdCard("الإنجيل",rec.g[0],rec.g[1]);
-  }else h+=`<div style="background:#fff8e6;border:1px solid #e6d9bf;border-radius:14px;padding:14px;margin:10px 0;font-size:15px;color:#6b1f2a">القراءات غير متاحة بعد لهذا اليوم</div>`;
+  h+=sec("قراءات اليوم")+`<button class="tile" onclick="rdt()"><b>قراءات اليوم</b><span>البولس والكاثوليكون والإبركسيس والمزمور والإنجيل — في صفحة لوحدها</span></button>`;
   h+=sec("نهاية اليوم")+`<h3 style="margin:4px 0">صلاة النوم</h3>`+bdPs("compline");
   el(h,"bd");
 }
