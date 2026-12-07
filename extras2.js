@@ -103,19 +103,19 @@ const STORIES=[
 ["زكا على الشجرة","كان زكا رجلًا قصير القامة، وأراد أن يرى يسوع. صعد على شجرة جميز لأن الجموع كانت كثيرة. رآه يسوع، ونادى عليه ودخل بيته. فرح زكا وصار كريمًا مع الفقراء.","يسوع يحبنا ويريد أن يدخل بيوتنا وقلوبنا.",[41,19,5,6]],
 ["يسوع يطعم الجموع","جاء إلى يسوع جمع كبير جائع. كان مع ولد صغير خمسة أرغفة وسمكتان. أخذها يسوع وشكر الله، ووزعها، فأكل الجميع وشبعوا وزادت اثنتا عشرة قفة.","حين نعطي ما عندنا يبارك الله القليل.",[42,6,9,11]],
 ["يوسف وإخوته","كان يوسف يحب أباه، لكن إخوته غاروا منه وباعوه. وصل يوسف إلى مصر ومرت به سنوات صعبة، لكن الله كان معه. وصار مسؤولًا كبيرًا، ولما جاء إخوته يطلبون القمح سامحهم.","نسامح من أخطأ إلينا، والله يحول الصعب إلى خير.",[0,45,4,5]]];
-function kids(){el(`${back("home()","الرئيسية")}<h2>قِصَصُ الكِتَابِ المُقَدَّسِ لِلأَطْفَال</h2><div class="note">القصص مكتوبة بأسلوب بسيط من عندنا، وتحتها نص الآيات من فان دايك (ملك عام).</div>`+STORIES.map((s,i)=>`<button class="tile" onclick="kid(${i})"><b>${s[0]}</b></button>`).join(""),"kids")}
-function kid(i){const s=STORIES[i];el(`${back("kids()","القصص")}<h2>${s[0]}</h2><div style="margin:12px 0 4px"><audio id="kida" controls preload="none" playsinline src="kids${i+1}.mp3" style="width:100%;height:46px;border-radius:12px"></audio></div><div class="txt"><p>${s[1]}</p></div><div class="step"><b>ماذا نتعلم؟</b><span>${s[2]}</span></div><h3>من الكتاب المقدس</h3><div class="txt">${vs(s[3][0],s[3][1],s[3][2],s[3][3])}</div><p class="sub">${refTxt(s[3][0],s[3][1],s[3][2],s[3][3])} · فان دايك</p><div class="nav"><button ${i===0?"disabled":""} onclick="kid(${i-1})">السابقة</button><button ${i===STORIES.length-1?"disabled":""} onclick="kid(${i+1})">التالية</button></div>`,"kids")}
+function kids(){el(`${back("home()","الرئيسية")}<h2>قِصَصُ الكِتَابِ المُقَدَّسِ لِلأَطْفَال</h2><div class="note">القصص مكتوبة بأسلوب بسيط من عندنا، وتحتها نص الآيات من اليسوعية (ملك عام).</div>`+STORIES.map((s,i)=>`<button class="tile" onclick="kid(${i})"><b>${s[0]}</b></button>`).join(""),"kids")}
+function kid(i){const s=STORIES[i];el(`${back("kids()","القصص")}<h2>${s[0]}</h2><div style="margin:12px 0 4px"><audio id="kida" controls preload="none" playsinline src="kids${i+1}.mp3" style="width:100%;height:46px;border-radius:12px"></audio></div><div class="txt"><p>${s[1]}</p></div><div class="step"><b>ماذا نتعلم؟</b><span>${s[2]}</span></div><h3>من الكتاب المقدس</h3><div class="txt">${vs(s[3][0],s[3][1],s[3][2],s[3][3])}</div><p class="sub">${refTxt(s[3][0],s[3][1],s[3][2],s[3][3])} · اليسوعية</p><div class="nav"><button ${i===0?"disabled":""} onclick="kid(${i-1})">السابقة</button><button ${i===STORIES.length-1?"disabled":""} onclick="kid(${i+1})">التالية</button></div>`,"kids")}
 
 /* prayer guides (steps written for this app; the scripture texts are Van Dyck, public domain) */
-function guide(){el(`${back("home()","الرئيسية")}<h2>كَيْفَ أُصَلِّي؟</h2><div class="note">دليل بسيط للمبتدئين مكتوب لهذا التطبيق. النصوص المقتبسة من الكتاب المقدس (فان دايك، ملك عام).</div>
+function guide(){el(`${back("home()","الرئيسية")}<h2>كَيْفَ أُصَلِّي؟</h2><div class="note">دليل بسيط للمبتدئين مكتوب لهذا التطبيق. النصوص المقتبسة من الكتاب المقدس (اليسوعية، ملك عام).</div>
 <div class="step"><b>١. اختر وقتًا ومكانًا هادئًا</b><span>دقائق قليلة كل يوم تكفي للبداية، في الصباح أو قبل النوم.</span></div>
 <div class="step"><b>٢. ابدأ بعلامة الصليب</b><span>باسم الآب والابن والروح القدس، آمين. ارسم الصليب على نفسك ببطء.</span></div>
 <div class="step"><b>٣. اهدأ واعلم أنك أمام الله</b><span>خذ نفسًا عميقًا واترك الانشغالات قليلًا.</span></div>
 <div class="step"><b>٤. اقرأ مقطعًا قصيرًا من الإنجيل</b><span>ابدأ بآيات قليلة، وتوقف عند كلمة لمستك. (القراءة اليومية في التطبيق تساعدك.)</span></div>
 <div class="step"><b>٥. تكلم مع الله بكلماتك</b><span>اشكره على ثلاثة أشياء، واطلب ما تحتاجه، واطلب من أجل غيرك.</span></div>
-<div class="step"><b>٦. صلِّ صلاة الرب</b><div class="txt">${vs(39,6,9,13)}</div><span>${refTxt(39,6,9,13)} · فان دايك</span></div>
+<div class="step"><b>٦. صلِّ صلاة الرب</b><div class="txt">${vs(39,6,9,13)}</div><span>${refTxt(39,6,9,13)} · اليسوعية</span></div>
 <div class="step"><b>٧. اختم بعلامة الصليب</b><span>وخذ وعدًا صغيرًا لليوم، كأن تكون صبورًا أو تساعد أحدًا.</span></div>
-<h3>مزمور للتأمل</h3><div class="txt">${vs(18,23,1,6)}</div><p class="sub">${refTxt(18,23,1,6)} · فان دايك</p>
+<h3>مزمور للتأمل</h3><div class="txt">${vs(18,23,1,6)}</div><p class="sub">${refTxt(18,23,1,6)} · اليسوعية</p>
 <button class="tile" onclick="kp()"><b>كيف يصلي الأطفال؟</b><span>خطوات سهلة للصغار</span></button>
 <button class="tile" onclick="ros()"><b>المسبحة</b><span>أسرار كل يوم من الأسبوع</span></button>`,"guide")}
 function kp(){el(`${back("guide()","كيف أصلي")}<h2>كَيْفَ يُصَلِّي الأَطْفَال؟</h2><div class="note">للأطفال، بكلمات بسيطة.</div>
@@ -124,7 +124,7 @@ function kp(){el(`${back("guide()","كيف أصلي")}<h2>كَيْفَ يُصَ�
 <div class="step"><b>٣. أقول «شكرًا يا يسوع»</b><span>أحكي له عن شيء جميل حدث اليوم.</span></div>
 <div class="step"><b>٤. أقول «سامحني»</b><span>إن زعلت أحدًا أو لم أسمع الكلام.</span></div>
 <div class="step"><b>٥. أطلب من أجل ناس أحبهم</b><span>ماما وبابا والأصدقاء والمرضى.</span></div>
-<div class="step"><b>٦. أقول «أبانا الذي في السماوات»</b><div class="txt">${vs(39,6,9,13)}</div><span>${refTxt(39,6,9,13)} · فان دايك</span></div>
+<div class="step"><b>٦. أقول «أبانا الذي في السماوات»</b><div class="txt">${vs(39,6,9,13)}</div><span>${refTxt(39,6,9,13)} · اليسوعية</span></div>
 <div class="step"><b>٧. علامة الصليب مرة أخرى</b><span>وأذهب فرحًا إلى يومي.</span></div>`,"guide")}
 
 /* faith Q&A: short answers written for this app; each marked for priest review */
@@ -158,7 +158,7 @@ try{navigator.clipboard.writeText(u);alert("تم نسخ الرابط")}catch(e){
 /* Bible text search added to the existing search */
 if(typeof srch==="function"){const _s=srch;srch=function(v){_s(v);v=v.trim();if(v.length<3)return;const r=$("#res"),o=[];
 outer:for(let b=0;b<BIBLE.length;b++)for(let c=0;c<BIBLE[b].ch.length;c++)for(let k=0;k<BIBLE[b].ch[c].length;k++)if(BIBLE[b].ch[c][k].includes(v)){o.push(`<button class="tile" onclick="rd(${b},${c})"><b>${refTxt(b,c+1,k+1)}</b><span>${BIBLE[b].ch[c][k].slice(0,140)}</span></button>`);if(o.length>=20)break outer}
-if(o.length){if(r.querySelector(".sub"))r.innerHTML="";r.insertAdjacentHTML("beforeend",`<h3>في الكتاب المقدس (فان دايك)</h3>`+o.join(""))}}}
+if(o.length){if(r.querySelector(".sub"))r.innerHTML="";r.insertAdjacentHTML("beforeend",`<h3>في الكتاب المقدس (اليسوعية)</h3>`+o.join(""))}}}
 
 /* update toast + APK update banner */
 function toast(t){const d=document.createElement("div");d.textContent=t;d.style.cssText="position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:999px;z-index:98;font-size:15px";document.body.appendChild(d);setTimeout(()=>d.remove(),3500)}
@@ -258,12 +258,12 @@ m.querySelector(".vmc").onclick=function(){var ok=copyTxt("﴿"+txt+"﴾\n"+ref)
 m.querySelector(".vmi").onclick=function(){closeM();try{window.shareVod(txt,ref)}catch(e){toastM("حصلت مشكلة في عمل الصورة")}};
 document.body.appendChild(m)}
 function vtext(p){var c=p.cloneNode(true);c.querySelectorAll(".vn").forEach(function(x){x.remove()});return c.textContent.replace(/\s+/g," ").trim()}
-document.addEventListener("click",function(e){try{var st=e.target.closest&&e.target.closest(".step");if(!st)return;var tx=st.querySelector(".txt"),sb=st.querySelector(".sub");if(!tx||!sb||!tx.querySelector(".vn")||sb.textContent.indexOf("فان دايك")<0)return;
-var ps=[].slice.call(tx.querySelectorAll("p")).map(vtext).filter(Boolean);if(!ps.length)return;openM(ps.join(" "),sb.textContent.replace(/\s*·\s*فان دايك\s*$/,"").trim()+" · فان دايك")}catch(x){}},false);
+document.addEventListener("click",function(e){try{var st=e.target.closest&&e.target.closest(".step");if(!st)return;var tx=st.querySelector(".txt"),sb=st.querySelector(".sub");if(!tx||!sb||!tx.querySelector(".vn")||sb.textContent.indexOf("اليسوعية")<0)return;
+var ps=[].slice.call(tx.querySelectorAll("p")).map(vtext).filter(Boolean);if(!ps.length)return;openM(ps.join(" "),sb.textContent.replace(/\s*·\s*اليسوعية\s*$/,"").trim()+" · اليسوعية")}catch(x){}},false);
 var tmr=null,sx=0,sy=0,fired=false;
 function vp(e){var t=e.target;return t&&t.closest?t.closest("p"):null}
 function isRd(p){if(!p||!p.querySelector(".vn"))return false;var b=document.getElementById("body");var h=b&&b.querySelector("h2");return !!(h&&p.closest("#body")&&!p.closest(".step"))}
-function startT(e){var p=vp(e);if(!isRd(p))return;var pt=(e.touches&&e.touches[0])||e;sx=pt.clientX;sy=pt.clientY;fired=false;clearTimeout(tmr);tmr=setTimeout(function(){fired=true;var h=document.querySelector("#body h2");var vn=p.querySelector(".vn");var ref=(h?h.textContent.trim():"")+": "+(vn?vn.textContent.trim():"");openM(vtext(p),ref+" · فان دايك")},550)}
+function startT(e){var p=vp(e);if(!isRd(p))return;var pt=(e.touches&&e.touches[0])||e;sx=pt.clientX;sy=pt.clientY;fired=false;clearTimeout(tmr);tmr=setTimeout(function(){fired=true;var h=document.querySelector("#body h2");var vn=p.querySelector(".vn");var ref=(h?h.textContent.trim():"")+": "+(vn?vn.textContent.trim():"");openM(vtext(p),ref+" · اليسوعية")},550)}
 function moveT(e){var pt=(e.touches&&e.touches[0])||e;if(Math.abs(pt.clientX-sx)>10||Math.abs(pt.clientY-sy)>10)clearTimeout(tmr)}
 function endT(){clearTimeout(tmr)}
 document.addEventListener("touchstart",startT,{passive:true});document.addEventListener("touchmove",moveT,{passive:true});document.addEventListener("touchend",endT);document.addEventListener("touchcancel",endT);

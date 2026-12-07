@@ -39,7 +39,7 @@ function bmT(i,c,k){let l=bmList();if(bmHas(i,c,k))l=l.filter(x=>!(x[0]===i&&x[1
 const p=$("#p"+k);if(p){p.hidden=true;p.innerHTML=""}sel=null;mark(i,c)}
 function mark(i,c){document.querySelectorAll(".txt .v").forEach((p,k)=>{const n=p.querySelector(".vn");if(n)n.textContent=(k+1)+(bmHas(i,c,k)?" ★":"")})}
 function bms(){const l=bmList();
-el(`${back("home()","الرئيسية")}<h2>آياتي المفضلة</h2><p class="sub">محفوظة على موبايلك فقط. تفتح الآية بالضغط عليها، والنص من فان دايك (ملك عام).</p>`+
+el(`${back("home()","الرئيسية")}<h2>آياتي المفضلة</h2><p class="sub">محفوظة على موبايلك فقط. تفتح الآية بالضغط عليها، والنص من اليسوعية (ملك عام).</p>`+
 (l.length?l.map((x,n)=>`<div class="step"><b>${refTxt(x[0],x[1]+1,x[2]+1)}</b><p class="vt">${BC(x[0],x[1])[x[2]]}</p><div class="seg"><button onclick="rd(${x[0]},${x[1]})">افتح الإصحاح</button><button onclick="shV(${x[0]},${x[1]},${x[2]})">صورة</button><button id="bd${n}" onclick="bmDel(${n})">حذف</button></div></div>`).join(""):`<div class="note">لا توجد آيات مفضلة بعد. افتح أي إصحاح، اضغط على آية، ثم اختر «إضافة للمفضلة».</div>`),"bm")}
 let _del=-1;function bmDel(n){if(_del!==n){_del=n;const b=$("#bd"+n);b.textContent="اضغط للتأكيد";return}_del=-1;const l=bmList();l.splice(n,1);SW("bm1",l);bms()}
 if(typeof pick==="function"){const _p=pick;pick=function(i,c,k){_p(i,c,k);const p=$("#p"+k);if(p&&!p.hidden){p.innerHTML+=`<button onclick="bmT(${i},${c},${k})">${bmHas(i,c,k)?"إزالة من المفضلة":"إضافة للمفضلة ★"}</button><button onclick="shV(${i},${c},${k})">صورة للمشاركة</button>`}}}
