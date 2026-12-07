@@ -27,7 +27,7 @@ function hub(){
 var h=back("home()","الرئيسية")+'<h2>درب الصليب</h2>';
 h+='<div class="note">درب الصليب أربع عشرة محطة نتتبع فيها طريق الرب من الحكم عليه إلى دفنه، وتُختم بمحطة القيامة. في كل محطة نقول: «'+RESP+'».</div>';
 h+='<div class="tile"><span class="tag">البداية</span><b>كيف نصلي درب الصليب</b><span>نتقدم من محطة إلى محطة (أو نتخيلها)، وفي كل واحدة نقرأ الآية والتأمل والصلاة، ونقول في آخرها: نحن نسجد لك أيها المسيح ونباركك.</span></div>';
-h+='<ul class="list">'+ST.map(function(s,i){return '<li class="lk" onclick="waySt('+i+')"><span class="n">'+A(i+1)+'</span><div><strong>'+s[0]+'</strong><small>'+refTxt(s[1],s[2],s[3],s[4])+(i===14?" · اختيارية":"")+'</small></div></li>'}).join("")+'</ul>';
+h+=(window.cathCards?cathCards(ST.map(function(s,i){return {n:A(i+1),t:s[0],s:(i===14?"اختيارية":"محطة "+A(i+1)),on:'waySt('+i+')'}})):'<ul class="list">'+ST.map(function(s,i){return '<li class="lk" onclick="waySt('+i+')"><span class="n">'+A(i+1)+'</span><div><strong>'+s[0]+'</strong><small>'+refTxt(s[1],s[2],s[3],s[4])+(i===14?" · اختيارية":"")+'</small></div></li>'}).join("")+'</ul>');
 h+='<div class="tile"><b>صلاة الختام</b><span>أيها الرب يسوع المسيح، نسجد لصليبك المقدس ونتبارك بآلامك. اجعلنا نحمل صليبنا كل يوم بفرح، ونتبعك في طريق المحبة والغفران، إلى أن نصل إلى مجد قيامتك. آمين.</span></div>';
 el(h,"way")}
 function st(n){
