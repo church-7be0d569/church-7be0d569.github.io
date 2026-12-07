@@ -60,7 +60,7 @@ if(typeof rd==="function"){const _r=rd;rd=function(i,c){_r(i,c);const h=document
 const rl=()=>SG("plog",[]);
 if(typeof planSet==="function"){const _ps=planSet;planSet=function(n){const i=planI();if(n>i){const l=rl(),d=TODAY();if(!l.includes(d)){l.push(d);SW("plog",l)}const c=SG("pdone",0)+1;SW("pdone",c)}_ps(n)}}
 if(typeof plan==="function"){const _p=plan;plan=function(){_p();const l=rl(),t=TODAY();let s=0,d=l.includes(t)?t:t-1;while(l.includes(d)){s++;d--}const pc=SG("pdone",0);
-const h=`<div class="step"><b>تقدمك</b><span>أنهيت ${AR(pc)} فصلًا في المجموع · عدد أيام القراءة: ${AR(l.length)} · أيام متتالية: ${AR(s)}</span><div style="height:10px;border-radius:6px;background:var(--line);margin-top:8px"><div style="height:10px;border-radius:6px;background:var(--ink);width:${Math.min(100,Math.round(planI()/PLAN.length*100))}%"></div></div><span class="tag" style="display:block">${AR(Math.round(planI()/PLAN.length*100))}٪ من الخطة · محفوظ على موبايلك فقط</span></div>`;
+const h=`<div class="step"><b>تقدمك</b><span>'+(pc?('أنهيت '+AR(pc)+' فصلًا في المجموع'):'لسه ما بدأتش')+' · '+(l.length?('عدد أيام القراءة: '+AR(l.length)):'مفيش أيام مسجّلة')+' · '+(s?('أيام متتالية: '+AR(s)):'مفيش أيام متتالية')+'</span><div style="height:10px;border-radius:6px;background:var(--line);margin-top:8px"><div style="height:10px;border-radius:6px;background:var(--ink);width:${Math.min(100,Math.round(planI()/PLAN.length*100))}%"></div></div><span class="tag" style="display:block">${(Math.round(planI()/PLAN.length*100)||0)}٪ من الخطة · محفوظ على موبايلك فقط</span></div>`;
 const x=document.querySelector("#body h2");if(x)x.insertAdjacentHTML("afterend",h)}}
 
 /* parish.json: announcements + schedule that Peter can have changed without a new app version */
