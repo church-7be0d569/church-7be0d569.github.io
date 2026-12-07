@@ -52,10 +52,10 @@ for(const k in SEC)SEC[k].items.forEach((n,j)=>{if(n.includes(v)||SEC[k].t.inclu
 b.style.display="none";r.innerHTML=o.length?o.slice(0,30).join(""):'<p class="sub">لا توجد نتائج</p>'}
 function home(){el(`${vodCard()}${rdTile()}${bdTile()}<button class="tile" onclick="books()"><b>الكتاب المقدس</b><span>٦٦ سفرًا، ترجمة فان دايك</span><span class="tag">نص حقيقي كامل</span></button>
 <button class="tile" onclick="pr()"><b>صلوات عامة</b><span>تسابيح، مزامير، تطويبات، ونصوص من الرسائل</span><span class="tag">من نص فان دايك</span></button>`+`<button class="tile" onclick="nws()"><b>أخبار الكنيسة</b><span>إعلانات ومواعيد الكنيسة</span></button>`+`<button class="tile" onclick="libList('lib')"><b>مكتبة الكنيسة</b><span>كتب ووثائق كاثوليكية للقراءة</span><span class="tag">جديد</span></button><button class="tile" onclick="agl()"><b>الأجبية</b><span>مزامير وإنجيل كل ساعة، من فان دايك</span></button>`+Object.keys(SEC).map(k=>`<button class="tile" onclick="lst('${k}')"><b>${SEC[k].t}</b><span>${SEC[k].d}</span></button>`).join(""),"home",1)}
-let TK=false,VER="js";try{TK=localStorage.getItem("tk")==="1";VER=localStorage.getItem("ver")==="on"?"on":"js"}catch(e){}
+let TK=false,VER="js";try{TK=localStorage.getItem("tk")==="1";VER=localStorage.getItem("ver")==="vd"?"vd":localStorage.getItem("ver")==="on"?"on":"js"}catch(e){}
 function BCvd(i,c){try{if(TK&&typeof BTK!=="undefined"&&BTK[i]&&BTK[i][c])return BTK[i][c]}catch(e){}try{return(BIBLE[i]&&BIBLE[i].ch[c])||[]}catch(e){return[]}}
 function BC(i,c){const j=jsVerse(i,c);return j?j.v:[]}
-function BR(i,c){if(VER==="on"&&typeof BON!=="undefined")return BON[i][c];const j=jsVerse(i,c);return j?j.v:[]}
+function BR(i,c){if(VER==="vd")return BCvd(i,c);if(VER==="on"&&typeof BON!=="undefined")return BON[i][c];const j=jsVerse(i,c);return j?j.v:[]}
 
 /* النص المعتمد في التطبيق: الترجمة اليسوعية. ملاخي ٤ = ملاخي ٣: ١٩-٢٤ بالترقيم الكاثوليكي */
 const JALIAS={"38:4":"38:3"};
@@ -64,7 +64,7 @@ function SRC(i,c){const j=jsVerse(i,c);return j?j.v:BC(i,c)}
 function SRCALT(i,c){const j=jsVerse(i,c);return !!j&&j.alt}function JHD(i,c){if(VER!=="js"||typeof BJS==="undefined")return null;const x=BJS[i+":"+(c+1)];return(x&&x.h)?x.h:null}
 function hk(i,c,k){return(VER==="on"?"o":VER==="js"?"j":"")+i+":"+c+":"+k}
 const CRED="النسخة المفتوحة الجديدة (Biblica Open New Arabic Version) © ١٩٨٨ ١٩٩٧ ٢٠١٢ Biblica, Inc. مرخصة بترخيص CC BY-SA 4.0. <bdi dir=\"ltr\">The original work by Biblica, Inc. is available for free at www.biblica.com and open.bible</bdi>. يجوز النسخ والمشاركة مع ذكر المصدر، وأي نسخة معدلة تشارك بنفس الترخيص.";
-function vb(cb){const q=cb.replace(/'/g,"\\'");return `<div class="seg"><button class="${VER==="js"?"on":""}" onclick="vsw('js','${q}')">اليسوعية</button><button class="${VER==="on"?"on":""}" onclick="vsw('on','${q}')">الترجمة المفتوحة الجديدة</button></div>`+(VER==="js"?`<p class="sub tkn">النص من الترجمة اليسوعية (1882).</p>`:`<p class="sub tkn">${CRED}</p>`)}
+function vb(cb){const q=cb.replace(/'/g,"\\'");return `<div class="seg"><button class="${VER==="js"?"on":""}" onclick="vsw('js','${q}')">اليسوعية</button><button class="${VER==="vd"?"on":""}" onclick="vsw('vd','${q}')">فان دايك</button><button class="${VER==="on"?"on":""}" onclick="vsw('on','${q}')">الترجمة المفتوحة الجديدة</button></div>`+(VER==="vd"?`<button class="tkb ${tkOn()?"on":""}" onclick="tkt('${q}')">التشكيل: ${tkOn()?"مفعّل":"غير مفعّل"}</button><p class="sub tkn">${tkOn()?"نص فان دايك المشكول من eBible.org (ملك عام)":"اضغط لتفعيل النص المشكول (فان دايك، eBible.org، ملك عام)"}</p>`:VER==="js"?`<p class="sub tkn">النص من الترجمة اليسوعية (1882).</p>`:`<p class="sub tkn">${CRED}</p>`)}
 function lds(pre,N,cb,msg,ok,fail){const m=document.createElement("div");m.className="note";m.style.cssText="position:fixed;bottom:14px;left:12px;right:12px;z-index:50;box-shadow:0 2px 10px #0003";m.textContent=msg;document.getElementById("app").prepend(m);let k=0;const ld=()=>{if(k===N){ok();return}const sc=document.createElement("script");sc.src=pre+k+".js?v=8";k++;sc.onload=ld;sc.onerror=()=>{m.textContent="تعذر التحميل. تأكد من الاتصال بالإنترنت وحاول مرة أخرى."};document.head.appendChild(sc)};ld()}
 const tkOn=()=>TK&&typeof BTK!=="undefined";
 function tkt(cb){const want=!tkOn();const done=()=>{TK=want;try{localStorage.setItem("tk",TK?"1":"0")}catch(e){}eval(cb)};
