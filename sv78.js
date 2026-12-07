@@ -38,7 +38,8 @@ window.saint=function(){
     return '<div class="svcard" onclick="saintOne('+k+')"><div class="svpic"><img src="'+pic(x)+'" alt=""></div>'
      +'<div class="svnm">'+x[2]+'</div><div class="svdt">'+sDate(x)+(k===ti?' · اليوم':'')+'</div>'
      +(x[3]?'<div class="svcp">'+x[3]+'</div>':'')+'</div>'}).join("")
-  +'</div>';
+  +'</div>'
+  +'<p class="svnote78">الصور من ويكيميديا كومنز: أغلبها ملكية عامة، وقليل منها برخص حرة مع ذكر المصوّر في صفحة القديس.</p>';
  el(h,"saint");
 };
 })();
