@@ -104,7 +104,7 @@
 })();
 
 /* home tile */
-(function(){function add(){if(document.getElementById("vs50tile"))return;var y=document.getElementById("body");if(!y)return;
+(function(){function add(){if(typeof cur!=="undefined"&&cur!=="home")return;if(document.getElementById("vs50tile"))return;var y=document.getElementById("body");if(!y)return;
 var b=document.createElement("button");b.id="vs50tile";b.className="tile";b.type="button";
 b.innerHTML="<b>بحث في الآيات</b><span>دوّر على أي آية في الكتاب المقدس من غير إنترنت</span>";
 b.onclick=function(){window.vs50()};

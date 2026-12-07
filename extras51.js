@@ -142,7 +142,7 @@ function openCard(i){
 window.feastCards=openList;
 window.feastCard=openCard;
 /* home tile */
-(function(){function add(){if(document.getElementById("fc51tile"))return;var y=document.getElementById("body");if(!y)return;
+(function(){function add(){if(typeof cur!=="undefined"&&cur!=="home")return;if(document.getElementById("fc51tile"))return;var y=document.getElementById("body");if(!y)return;
 var b=document.createElement("button");b.id="fc51tile";b.className="tile";b.type="button";
 b.innerHTML="<b>بطاقات الأعياد</b><span>بطاقة معايدة جاهزة للمشاركة، بالتاريخ الغربي والشرقي</span>";
 b.onclick=function(){openList()};

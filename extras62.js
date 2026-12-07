@@ -183,7 +183,7 @@
   function tabIdx(c){c=String(c||"");if(c==="home")return 0;if(c==="bible"||c==="nt"||c==="ot"||c==="books"||c==="chs"||c==="rd")return 1;if(c==="church"||c==="meet")return 2;if(c==="news")return 3;return -1}
   function ensure(){try{var body=document.getElementById("body");if(!body)return;var c=(typeof cur!=="undefined"?cur:"home");
     var hh=document.getElementById("h61");var on=c==="home"&&(!!hh||(want61&&!body.querySelector(".back")));if(!on&&hh===null)want61=false;body.classList.toggle("h61",on);document.body.classList.toggle("h61on",on);hdr();hideAll(body,on);
-    var h=document.getElementById("h61");if(on&&!h){build(body);want61=false}if(!on&&h)h.remove();
+    var h=document.getElementById("h61");if(on&&!h){build(body);want61=false}if(!on&&h)h.remove();if(!on){["fc51tile","vs50tile"].forEach(function(id){var e=document.getElementById(id);if(e&&e.parentNode===body)e.remove()})}
     var n=document.getElementById("nav61");if(n){var ti=tabIdx(c);for(var q=0;q<n.children.length;q++){var cn=q===ti?"on":"";if(n.children[q].className!==cn)n.children[q].className=cn}}}catch(e){window.__e61=String(e&&e.stack||e)}}
   try{var qp=new URLSearchParams(location.search).get("tab");if(qp){setTimeout(function(){try{if(qp==="bible")bib();else if(qp==="meet")tileGo("المواعيد");else if(qp==="news")go("news");else if(qp==="faith")go("faith");history.replaceState(null,"",location.pathname)}catch(e){}},900)}}catch(e){}
   window.addEventListener("popstate",function(){setTimeout(function(){try{if(typeof cur!=="undefined"&&cur==="home")want61=true;ensure()}catch(e){}},0)});nav();drawer();ensure();ping61();setInterval(ensure,400);setInterval(paintRel,20000);
