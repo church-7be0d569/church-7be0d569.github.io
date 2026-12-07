@@ -49,9 +49,9 @@ h+='<button data-katc="1" class="tile" onclick="sqAll()"><b>كل الأقوال<
 el(h,"sq")}
 function rand(){var i=Math.floor(Math.random()*Q.length);var h=back("sqToday()","قول قديس")+card(i)+'<div class="nav"><button onclick="sqRand()">قول تاني</button><button onclick="sqAll()">كل الأقوال</button></div>';el(h,"sq")}
 function all(){
-var h=back("sqToday()","قول قديس")+'<h2>كل الأقوال</h2><p class="sub">'+A(Q.length)+' قولًا</p><ul class="list">';
-h+=Q.map(function(q,i){return '<li class="lk" onclick="sqOne('+i+')"><span class="n">'+A(i+1)+'</span><div><strong>'+E(q[1])+'</strong><small>'+E(q[0].slice(0,60))+(q[0].length>60?'…':'')+'</small></div></li>'}).join("");
-h+='</ul>';el(h,"sq")}
+var h=back("sqToday()","قول قديس")+'<h2>كل الأقوال</h2><p class="sub">'+A(Q.length)+' قولًا</p>';
+h+=(window.cathCards?cathCards(Q.map(function(q,i){return {n:A(i+1),t:E(q[1]),s:E(q[0].slice(0,42))+(q[0].length>42?'…':''),on:'sqOne('+i+')'}})):'<ul class="list">'+Q.map(function(q,i){return '<li class="lk" onclick="sqOne('+i+')"><span class="n">'+A(i+1)+'</span><div><strong>'+E(q[1])+'</strong><small>'+E(q[0].slice(0,60))+(q[0].length>60?'…':'')+'</small></div></li>'}).join("")+'</ul>');
+el(h,"sq")}
 function one(i){
 var h=back("sqAll()","كل الأقوال")+card(i)+'<div class="nav"><button '+(i===0?"disabled":"")+' onclick="sqOne('+(i-1)+')">السابق</button><button '+(i===Q.length-1?"disabled":"")+' onclick="sqOne('+(i+1)+')">التالي</button></div>';
 el(h,"sq")}
