@@ -90,11 +90,11 @@ g.fillText("تطبيق كنيسة مارجرجس للأقباط الكاثولي
 return c}
 function sqBtn(t,bg,fg){return '<button style="background:'+bg+';color:'+fg+';border:0;border-radius:999px;padding:13px 22px;font-size:16px;font-weight:700;font-family:inherit">'+t+'</button>'}
 function sqPreview(i){
-var c=sqCardCanvas(i),url=c.toDataURL("image/png");
+var c=sqCardCanvas(i),url=sqBlobURL(i);
 var old=document.getElementById("sqPrev");if(old){try{old.remove()}catch(e){}}
 var d=document.createElement("div");d.id="sqPrev";
 d.style.cssText="position:fixed;inset:0;z-index:1200;background:rgba(24,14,10,.86);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:16px;direction:rtl";
-d.innerHTML='<img src="'+url+'" style="max-width:100%;max-height:64vh;border-radius:14px;box-shadow:0 12px 34px rgba(0,0,0,.5)">'+
+d.innerHTML='<img id="sqImg" src="'+url+'" style="max-width:100%;max-height:64vh;border-radius:14px;box-shadow:0 12px 34px rgba(0,0,0,.5);-webkit-touch-callout:default">'+
 '<div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center">'+
 sqBtn("مشاركة الصورة","#e3c777","#4a2118")+sqBtn("حفظ الصورة","#fff8e6","#6b1f2a")+sqBtn("إغلاق","#6b1f2a","#fff8e6")+'</div>'+
 '<div style="color:#f6ead2;font-size:13px;font-family:inherit;max-width:520px;text-align:center;line-height:1.7">لو جهازك مش بيدعم مشاركة الصور، اضغط «حفظ الصورة» وهتلاقيها في الاستوديو.</div>';
@@ -104,23 +104,43 @@ b[0].onclick=function(){sqShareImg(i)};
 b[1].onclick=function(){sqSaveImg(i)};
 b[2].onclick=function(){try{d.remove()}catch(e){}};
 return d}
+function sqBlob(i){
+var d=sqCardCanvas(i).toDataURL("image/png").split(",")[1],bin=atob(d),arr=new Uint8Array(bin.length);
+for(var k=0;k<bin.length;k++)arr[k]=bin.charCodeAt(k);
+return new Blob([arr],{type:"image/png"})}
+function sqBlobURL(i){try{return URL.createObjectURL(sqBlob(i))}catch(e){return sqCardCanvas(i).toDataURL("image/png")}}
+function sqSaveHelp(){
+var d=document.getElementById("sqPrev");if(!d)return;
+var n=document.getElementById("sqHelp");if(n){try{n.remove()}catch(e){}}
+var h=document.createElement("div");h.id="sqHelp";
+h.style.cssText="position:fixed;left:12px;right:12px;bottom:14px;z-index:1300;background:#fff8e6;color:#4a2118;border-radius:16px;padding:14px 16px;font-family:inherit;font-size:14px;line-height:1.8;direction:rtl;box-shadow:0 8px 26px rgba(0,0,0,.4)";
+h.innerHTML='<b>لو الصورة مش في الاستوديو:</b> اضغط مطوّل بإصبعك على الصورة فوق، واختار «تنزيل الصورة» أو «حفظ الصورة».<br><button id="sqHelpOk" style="margin-top:8px;background:#6b1f2a;color:#fff8e6;border:0;border-radius:999px;padding:9px 18px;font-size:14px;font-weight:700;font-family:inherit">تمام</button>';
+document.body.appendChild(h);
+document.getElementById("sqHelpOk").onclick=function(){try{h.remove()}catch(e){}}}
 function sqSaveImg(i){
-var c=sqCardCanvas(i);
-try{var a=document.createElement("a");a.download="saint-quote.png";a.href=c.toDataURL("image/png");document.body.appendChild(a);a.click();a.remove();sqNote("الصورة اتحفظت في التنزيلات/الاستوديو")}
-catch(e){sqNote("مش قادر أحفظ الصورة على الجهاز ده")}}
+var N=window.Native,tried=false;
+if(N){try{if(typeof N.saveImage==="function"){N.saveImage(sqCardCanvas(i).toDataURL("image/png"));tried=true}
+else if(typeof N.savePhoto==="function"){N.savePhoto(sqCardCanvas(i).toDataURL("image/png"));tried=true}}catch(e){}}
+try{
+var url=sqBlobURL(i),a=document.createElement("a");
+a.href=url;a.download="saint-quote.png";a.rel="noopener";a.style.cssText="position:fixed;left:-9999px";
+document.body.appendChild(a);
+try{a.click()}catch(e){}
+setTimeout(function(){try{a.remove()}catch(e){}},6000);
+if(!tried)sqNote("الصورة اتنزّلت — لو مش لاقيها في الاستوديو اتبع التعليمات");
+sqSaveHelp()
+}catch(e){sqSaveHelp()}}
 function sqShareImg(i){
 var c=sqCardCanvas(i),txt=sqQuoteText(i),N=window.Native;
 if(N&&typeof N.shareImage==="function"){try{N.shareImage(c.toDataURL("image/png"),txt);return}catch(e){}}
 function fallback(){sqSaveImg(i);sqCopy(txt);sqNote("جهازك مش بيدعم مشاركة الصور — الصورة اتحفظت والكلام اتنسخ")}
 try{
-c.toBlob(function(b){
-if(!b){fallback();return}
-var f=null;
+var b=sqBlob(i),f=null;
 try{f=new File([b],"saint-quote.png",{type:"image/png"})}catch(e){f=null}
 if(f&&navigator.canShare&&navigator.share){
 var ok=false;try{ok=navigator.canShare({files:[f]})}catch(e){ok=false}
 if(ok){navigator.share({files:[f],text:txt}).catch(function(){});return}}
-fallback()},"image/png")}
+fallback()}
 catch(e){fallback()}}
 function sqShare(i){sqPreview(i)}
 window.sqRaw=sqRaw;window.sqShare=sqShare;window.sqQuoteText=sqQuoteText;window.sqPreview=sqPreview;window.sqCardCanvas=sqCardCanvas;window.sqShareImg=sqShareImg;window.sqSaveImg=sqSaveImg;
