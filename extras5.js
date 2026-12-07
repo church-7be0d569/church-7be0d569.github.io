@@ -6,7 +6,7 @@ function copDate(n){let C=new Date(n*864e5).getUTCFullYear()-283;if(n<tout1(C))C
 function copTxt(n){const c=copDate(n);return AR(c.d)+" "+CM[c.m]+" "+AR(c.y)}
 function dowOf(n){return new Date(n*864e5).getUTCDay()}
 /* reading viewer */
-function rdOpen(b,c,bk){const v=BC(b,c-1);el(`${back(bk,"رجوع")}<h2>${NAMES[b]} ${AR(c)}</h2><div class="note">النص من ترجمة فان دايك (ملك عام).</div><div class="txt">${v.map((t,k)=>`<p><span class="vn">${AR(k+1)}</span>${t}</p>`).join("")}</div>`,"rd")}
+function rdOpen(b,c,bk){const v=BC(b,c-1);el(`${back(bk,"رجوع")}<h2>${NAMES[b]} ${AR(c)}</h2><div class="note">النص من الترجمة اليسوعية (1882).</div><div class="txt">${v.map((t,k)=>`<p><span class="vn">${AR(k+1)}</span>${t}</p>`).join("")}</div>`,"rd")}
 function rdTile(l,b,c,bk){return `<button class="tile" onclick="rdOpen(${b},${c},'${bk}')"><b>${l}</b><span>${NAMES[b]} ${AR(c)}</span></button>`}
 function dayRd(n){return{g:PLAN[((n%PLAN.length)+PLAN.length)%PLAN.length],p:((n%150)+150)%150+1}}
 function sunRd(n){const w=Math.floor((n-3)/7);return{g:PLAN[((w*3)%PLAN.length+PLAN.length)%PLAN.length],p:((w*7)%150+150)%150+1}}
