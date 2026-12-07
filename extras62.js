@@ -164,7 +164,7 @@
      ["الطقوس والمواسم",[["الطقوس","cross",A("rites")],["شهر كيهك","hy",A("kiahk")],["السنة والأعياد","cal",A("year")]]],
      ["الكتاب والقراءة",[["مكتبة الكنيسة","book",function(){try{libList("lib")}catch(e){}}],["الكتاب المقدس","book",bib],["القراءة اليومية","list",A("plan")],["الترانيم","hy",A("hym")]]],
      ["التعلم",[["اكتشف إيمانك","compass",A("faith")],["افهم القداس","cap",A("mass")],["أكاديمية الإيمان","cap",A("acad")]]],
-     ["الكنيسة",[["سير القديسين","ppl",A("saint")],["أخبار الكنيسة","news",A("news")],["مواعيد الاجتماعات","cal",T("المواعيد")],["مدارس الأحد","ppl",A("sund")]]],
+     ["الكنيسة",[["سير القديسين","ppl",A("saint")],["مدارس الأحد","ppl",A("sund")]]],
      ["",[["الخولاجي","cross",khol],["عجلة الآية","star",wheel],["بحث في الآيات","srch",srch],["بطاقات الأعياد","news",T("بطاقات الأعياد")],["قصص الأطفال","book",T("قصص الأطفال")],["آياتي المفضلة","star",T("آياتي المفضلة")],["خدمة الكنيسة","ppl",null,"soon"],["المزيد","more",A("more")]]],
      ["الحساب",[["الإعدادات","gear",A("settings")],["عن التطبيق والمصادر","list",null,"soon"],["تسجيل الخروج","out",function(){if(window.Signup&&Signup.logout)Signup.logout()},"lo"]]]];
     var h='<div class="sh"></div><div class="pn"><div class="pf"><button class="x" style="border:0;background:none;font-size:26px;color:#3b2a26;line-height:1">×</button><div class="av">'+I.cross+'</div><div class="tx"><div class="nm"></div><div class="gr">مرحباً بك</div><button type="button" class="ed">تعديل الملف الشخصي</button></div></div>';
