@@ -1,6 +1,6 @@
 // Extras 34: stacked liturgy readings on one page (preview). Order from KORD: Paul, Catholic epistle, Acts, Psalm, Gospel.
 function kAll(n,si,foc){const day=KAT[KD(n)];if(!day)return;const es=day.filter(z=>z[0]===si).sort((a,b)=>KORD.indexOf(a[1])-KORD.indexOf(b[1]));
-let h=`${back("readings("+n+")","القراءات")}<h2>${KSV[si]}</h2><div class="note">${DAYN[dowOf(n)]} ${copTxt(n)}.<br>الجدول من القطمارس القبطي، والنص من ترجمة فان دايك (ملك عام).</div>`;
+let h=`${back("readings("+n+")","القراءات")}<h2>${KSV[si]}</h2><div class="note">${DAYN[dowOf(n)]} ${copTxt(n)}.<br>الجدول من القطمارس القبطي، والنص من الترجمة اليسوعية (1882).</div>`;
 h+=`<div class="nav" style="flex-wrap:wrap">`+es.map(e=>`<button onclick="kJump(${e[1]})">${KSL[e[1]]}</button>`).join("")+`</div>`;
 es.forEach(e=>{e[2].forEach((x,gi)=>{h+=`<div id="kr${e[1]}_${gi}"><h2>${KSL[e[1]]}: ${kRef(x)}</h2>${e[1]===0&&x[5]?`<p class="sub">في الترقيم السبعيني: مزمور ${AR(x[5])}</p>`:""}<div class="txt">${kTxt(x)}</div></div>`})});
 el(h,"rd");if(typeof foc==="number")setTimeout(()=>kJump(foc),60)}
