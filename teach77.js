@@ -35,14 +35,14 @@ var NEW=[
 ];
 function bank(){
 var out=[];
-try{ var _W=(typeof WHY!=="undefined"&&WHY&&WHY.length)?WHY:(window.WHY||null); if(_W&&_W.length){ for(var i=0;i<_W.length;i++){ var t=_W[i]; if(!t||!t[1]||!t[1].length)continue; var found=null; for(var j=0;j<out.length;j++) if(out[j][0]===t[0]) found=out[j]; if(!found){found=[t[0],[]];out.push(found)} for(var k=0;k<t[1].length;k++) found[1].push(t[1][k]) } } }catch(e){}
+
 for(var a=0;a<NEW.length;a++){var nt=NEW[a];for(var b=0;b<out.length;b++){if(out[b][0]===nt[0]){nt[1].forEach(function(x){out[b][1].push(x)});nt=null;break}}if(nt)out.push(nt)}
 return out}
 function topics(){
 var B=bank(),n=0;B.forEach(function(t){n+=t[1].length});
 var h=back("home()","الرئيسية")+'<h2>تعليم الكنيسة</h2><p class="sub">'+A(n)+' سؤالًا وجوابًا من تعليم الكنيسة الكاثوليكية</p>';
 h+='<div class="note">إجابات مختصرة مكتوبة بأسلوب مبسّط، ومع كل جواب رقم الفقرة من «تعليم الكنيسة الكاثوليكية» لمن يريد التوسع.</div>';
-h+=B.map(function(t,i){return '<button data-katc="1" class="tile" onclick="tchTopic('+i+')"><b>'+t[0]+'</b><span>'+A(t[1].length)+' سؤالًا</span></button>'}).join("");
+h+=(window.cathCards?cathCards(B.map(function(t,i){return {t:t[0],s:A(t[1].length)+' سؤالًا',on:'tchTopic('+i+')'}})):B.map(function(t,i){return '<button data-katc="1" class="tile" onclick="tchTopic('+i+')"><b>'+t[0]+'</b><span>'+A(t[1].length)+' سؤالًا</span></button>'}).join(""));
 el(h,"tch")}
 function topic(i){
 var B=bank(),t=B[i];
