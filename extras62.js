@@ -143,7 +143,7 @@
     var ok=false;try{var ta=document.createElement("textarea");ta.value=t;ta.style.cssText="position:fixed;top:0;left:0;opacity:0";document.body.appendChild(ta);ta.focus();ta.select();ok=document.execCommand("copy");ta.remove()}catch(e){}
     if(!ok&&navigator.clipboard){try{navigator.clipboard.writeText(t);ok=true}catch(e){}}
     toast61(ok?"الآية اتنسخت، الصقها في واتساب":"مقدرتش أشارك الآية")}
-  function grid(){return [["الكتاب المقدس","book",bib],["الصلوات","pray",A("prayers")],["مكتبة","book",function(){try{libList("lib")}catch(e){}}],["المسابقة","trophy",A("quiz")],["اكتشف","compass",A("faith")],["مواعيد الاجتماعات","cal",T("المواعيد")]]}
+  function grid(){return [["الكتاب المقدس","book",bib],["الصلوات","pray",A("prayers")],["مكتبة","book",function(){try{libList("lib")}catch(e){}}],["المسابقة","trophy",A("quiz")],["اكتشف","compass",A("faith")]]}
   function build(body){
     var h=document.createElement("div");h.id="h61";
     var v=verse();
