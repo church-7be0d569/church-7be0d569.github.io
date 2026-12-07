@@ -53,9 +53,9 @@ var h=back("home()","الرئيسية")+'<h2>المسبحة الوردية</h2>'
 h+='<div class="note">المسبحة هي الصلاة التي نتأمل فيها في حياة المسيح مع أمه، ونكرر فيها تحية الملاك. كل سر فيه: أبانا، ثم عشر «السلام عليك يا مريم»، ثم «المجد».</div>';
 h+='<div class="tile"><span class="tag">أسرار اليوم</span><b>'+m.t+'</b><span>'+m.d+'</span></div>';
 var acts=[{t:'ابدأ أسرار اليوم',s:'خمسة أسرار مع التأمل',on:'rosSet('+si+')'},{t:'كيف أصلي المسبحة',s:'الخطوات بالترتيب',on:'rosHow()'},{t:'الصلوات كاملة',s:'كل صلوات المسبحة',on:'rosPray()'},{t:'عداد المسبحة',s:'اضغط مع كل تحية',on:'rosCount()'}];
-h+=(window.cathCards?cathCards(acts):acts.map(function(x){return '<button data-katc="1" class="tile" onclick="'+x.on+'"><b>'+x.t+'</b><span>'+x.s+'</span></button>'}).join(""));
+h+=(window.cathCards?cathCards.__v('ros',acts):acts.map(function(x){return '<button data-katc="1" class="tile" onclick="'+x.on+'"><b>'+x.t+'</b><span>'+x.s+'</span></button>'}).join(""));
 h+='<h3>الأسرار الأربعة</h3>';
-h+=(window.cathCards?cathCards(MYS.map(function(x,i){return {n:A(i+1),t:x.t,s:x.d,on:'rosSet('+i+')'}})):MYS.map(function(x,i){return '<button data-katc="1" class="tile" onclick="rosSet('+i+')"><b>'+x.t+'</b><span>'+x.d+'</span></button>'}).join(""));
+h+=(window.cathCards?cathCards.__v('ros',MYS.map(function(x,i){return {n:A(i+1),t:x.t,s:x.d,on:'rosSet('+i+')'}})):MYS.map(function(x,i){return '<button data-katc="1" class="tile" onclick="rosSet('+i+')"><b>'+x.t+'</b><span>'+x.d+'</span></button>'}).join(""));
 el(h,"ros")}
 function set(i){
 var x=MYS[i];
@@ -81,7 +81,7 @@ h+='<div class="tile"><b>٥. المجد للآب</b><span>'+P.glory+'</span></di
 h+='<div class="tile"><span class="tag">الأسرار</span><b>٦. أعلن السر الأول</b><span>ثم أبانا، ثم عشر «السلام عليك يا مريم» مع التأمل في السر، ثم «المجد»، ثم صلاة فاطمة. وهكذا في الأسرار الخمسة.</span></div>';
 h+='<div class="tile"><span class="tag">الختام</span><b>٧. السلام أيتها الملكة</b><span>'+P.salve+'</span></div>';
 h+='<div class="tile"><b>٨. صلاة الختام</b><span>'+P.closing+'</span></div>';
-h+='<h3>أسرار كل يوم</h3>'+(window.cathCards?cathCards(days.map(function(d,i){return {n:A(i+1),t:d,s:MYS[WD[i]].t,on:'rosSet('+WD[i]+')'}})):'<ul class="list">'+days.map(function(d,i){return '<li class="lk" onclick="rosSet('+WD[i]+')"><div><strong>'+d+'</strong><small>'+MYS[WD[i]].t+'</small></div></li>'}).join("")+'</ul>');
+h+='<h3>أسرار كل يوم</h3>'+(window.cathCards?cathCards.__v('ros',days.map(function(d,i){return {n:A(i+1),t:d,s:MYS[WD[i]].t,on:'rosSet('+WD[i]+')'}})):'<ul class="list">'+days.map(function(d,i){return '<li class="lk" onclick="rosSet('+WD[i]+')"><div><strong>'+d+'</strong><small>'+MYS[WD[i]].t+'</small></div></li>'}).join("")+'</ul>');
 el(h,"ros")}
 function pray(){
 var box=function(t,x){return '<div class="tile"><b>'+t+'</b><span>'+x+'</span></div>'};
