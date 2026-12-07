@@ -125,7 +125,7 @@ window.doqLL=function(n){if(S.answered||!S.left[n])return;
  var lean=Math.random()<0.65?Q[S.i].a:[0,1,2,3].filter(function(k){return k!==Q[S.i].a})[Math.floor(Math.random()*3)];
  S.friend='أنا ميال ناحية ('+LET[lean]+'). شوف انت بقه.';S.left[2]=false;qscreen()};
 window.quizcorner=function(){
- var h='<div id="corner"><button class="back" onclick="go(\'home\')">← الرئيسية</button><h2>ركن المسابقات</h2><p class="sub">اختار المسابقة اللي عايزها. كل واحدة لوحدها.</p>';
+ var h='<div id="corner"><button class="back" onclick="go(\'home\')">← الرئيسية</button><h2>رُكْنُ المُسَابَقَات</h2><p class="sub">اختار المسابقة اللي عايزها. كل واحدة لوحدها.</p>';
  h+='<button class="ct" onclick="quiz()"><div class="ic" style="background:linear-gradient(180deg,#c9a227,#9d7d1c)">🏆</div><div><b>مسابقة الكتاب المقدس</b><small>أسئلة من الكتاب المقدس بمستويات</small></div></button>';
  h+='<button class="ct" onclick="doqStart()"><div class="ic" style="background:linear-gradient(180deg,#2f57a8,#16306b);font-size:17px">✦</div><div><b>مسابقة العقيدة</b><small>أسئلة من تعليم الكنيسة الكاثوليكية</small></div></button>';
  h+='<div class="sub" style="margin-top:6px;background:#fff8e6;border:1px dashed #e0c98a;border-radius:14px;padding:12px;color:#7a5f22">كل سؤال في مسابقة العقيدة بيظهر معاه الإجابة الصح والمصدر، حتى لو الإجابة غلط.</div></div>';

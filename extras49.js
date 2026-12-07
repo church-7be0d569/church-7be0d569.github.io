@@ -17,7 +17,7 @@ function ld(){try{return JSON.parse(localStorage.getItem("lm_a")||"{}")}catch(e)
 function sv(k,v){var a=ld();if(v&&v.trim())a[k]=v;else delete a[k];try{localStorage.setItem("lm_a",JSON.stringify(a))}catch(e){}}
 function cnt(pre,n){var a=ld(),c=0;for(var i=0;i<n;i++)if(a[pre+"_"+i])c++;return c}
 window.lmMain=function(){
-var a=ld(),h='<button class="back" onclick="more43all()">← المزيد</button><h2>خريطة الحياة</h2>'+
+var a=ld(),h='<button class="back" onclick="more43all()">← المزيد</button><h2>خَرِيطَةُ الحَيَاة</h2>'+
 '<div class="note"><b>القرار لك وحدك مع الله.</b> هذه الأسئلة تساعدك أن تفكر وتصلي في دعوتك: الزواج أو الكهنوت أو الرهبنة. التطبيق لا يعطيك نتيجة ولا درجات ولا يقرر عنك. إجاباتك تبقى على هاتفك فقط. ننصحك أن تتحدث مع كاهن الرعية أو أب اعتراف.</div>'+TAG;
 LM.forEach(function(s,i){var n=s.q?s.q.length:0;h+='<button class="tile" onclick="lmSec('+i+')"><b>'+(i+1)+". "+s.t+'</b><span>'+(s.sub?"الزواج · الكهنوت · الرهبنة":"اكتب إجاباتك إن أردت، ولا يلزم الإجابة عن كل سؤال")+'</span></button>'});
 h+='<button class="tile" onclick="lmMine()"><b>ما كتبته</b><span>اقرأ إجاباتك في مكان واحد</span></button>';
@@ -27,7 +27,7 @@ window.lmSave=function(k,v){sv(k,v)};
 window.lmSec=function(i){var s=LM[i];if(s.sub){var h='<button class="back" onclick="lmMain()">← خريطة الحياة</button><h2>'+s.t+'</h2><p class="sub">لا تختر الآن. فقط تأمل في كل طريق بهدوء.</p>';s.sub.forEach(function(x,j){h+='<button class="tile" onclick="lmSub('+j+')"><b>'+x.t+'</b></button>'});el(h,"more");window.scrollTo(0,0);return}
 el('<button class="back" onclick="lmMain()">← خريطة الحياة</button><h2>'+s.t+'</h2>'+qs("s"+i,s.q)+'<div class="note">خذ وقتك. لا يوجد جواب صحيح أو خاطئ هنا.</div>',"more");window.scrollTo(0,0)};
 window.lmSub=function(j){var x=LM[3].sub[j];el('<button class="back" onclick="lmSec(3)">← ثلاثة طرق</button><h2>'+x.t+'</h2>'+qs("w"+j,x.q)+'<div class="note">لا تحتاج أن تعرف الآن. اطلب النور، وتحدث مع من يرافقك روحيًا.</div>',"more");window.scrollTo(0,0)};
-window.lmMine=function(){var a=ld(),h='<button class="back" onclick="lmMain()">← خريطة الحياة</button><h2>ما كتبته</h2>',any=0;
+window.lmMine=function(){var a=ld(),h='<button class="back" onclick="lmMain()">← خريطة الحياة</button><h2>مَا كَتَبْتُه</h2>',any=0;
 function add(t,pre,q){q.forEach(function(x,j){var v=a[pre+"_"+j];if(v){any=1;h+='<div class="sd-card" style="margin-bottom:12px"><div style="font-size:14px;color:var(--ink2)">'+E(t)+'</div><div style="font-weight:700;margin:4px 0">'+E(x)+'</div><div>'+E(v).replace(/\n/g,"<br>")+'</div></div>'}})}
 LM.forEach(function(s,i){if(s.sub)s.sub.forEach(function(x,j){add(x.t,"w"+j,x.q)});else add(s.t,"s"+i,s.q)});
 if(!any)h+='<p class="sub">لم تكتب شيئًا بعد.</p>';else h+='<button class="tile" onclick="lmClear()"><b>مسح كل ما كتبته</b><span>يحذف الإجابات من هذا الهاتف</span></button>';
@@ -37,7 +37,7 @@ window.lmClear=function(){if(confirm("مسح كل إجاباتك من هذا ا�
 var PD=null;
 function lp(cb){if(PD)return cb(PD);fetch("pod.json",{cache:"no-cache"}).then(function(r){return r.json()}).then(function(d){PD=d;cb(d)}).catch(function(){cb([])})}
 window.podMain=function(){lp(function(d){
-var h='<button class="back" onclick="more43all()">← المزيد</button><h2>تأمل اليوم</h2><p class="sub">تأمل قصير بصوت هادئ، نحو ثلاث دقائق.</p>'+TAG;
+var h='<button class="back" onclick="more43all()">← المزيد</button><h2>تَأَمُّلُ اليَوْم</h2><p class="sub">تأمل قصير بصوت هادئ، نحو ثلاث دقائق.</p>'+TAG;
 if(!d.length){h+='<p class="sub">لا توجد تأملات بعد.</p>'}else{
 var dt=new Date(),n=Math.floor(Date.UTC(dt.getFullYear(),dt.getMonth(),dt.getDate())/864e5)%d.length;
 h+='<button class="tile" onclick="podOpen('+n+')"><b>تأمل اليوم: '+E(d[n].t)+'</b><span>'+E(d[n].v)+'</span></button>';

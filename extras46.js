@@ -27,7 +27,7 @@ h+='<div class="sv-cnt">حاضر '+y+' من '+db.team.length+'</div><button clas
 function team(){var o=["خادم","شماس","مرتل","أمين خدمة","مدارس أحد"].map(function(r){return '<option>'+r+'</option>'}).join("");
 return '<div class="sv-bar"><input id="svm" placeholder="اسم المتطوع"><select id="svo">'+o+'</select><button class="sv-b" onclick="svAddM()">ضيف</button></div><div class="sv-card"><h3>فريق الخدمة</h3>'+(db.team.length?db.team.map(function(m){return '<div class="sv-row"><span class="sv-nm">'+esc(m.name)+'</span><span class="sv-tag">'+esc(m.role)+'</span>'+del("mem",m.id)+'</div>'}).join(""):'<p class="sv-hint">مفيش أعضاء لسه.</p>')+'</div>'}
 window.svc=function(){var b=tab==1?sched():tab==2?attv():team();
-el('<h2>تنظيم الخدمة</h2><div class="sv-tabs">'+[[1,"جدول الخدمة"],[2,"الحضور"],[3,"الفريق"]].map(function(t){return '<button class="'+(tab==t[0]?"on":"")+'" onclick="svTab('+t[0]+')">'+t[1]+'</button>'}).join("")+'</div>'+b+'<p class="sv-hint">🔒 كل البيانات بتتحفظ على جهازك بس. مفيش إنترنت ولا حسابات ولا أرقام تليفونات.</p>',"svc")};
+el('<h2>تَنْظِيمُ الخِدْمَة</h2><div class="sv-tabs">'+[[1,"جدول الخدمة"],[2,"الحضور"],[3,"الفريق"]].map(function(t){return '<button class="'+(tab==t[0]?"on":"")+'" onclick="svTab('+t[0]+')">'+t[1]+'</button>'}).join("")+'</div>'+b+'<p class="sv-hint">🔒 كل البيانات بتتحفظ على جهازك بس. مفيش إنترنت ولا حسابات ولا أرقام تليفونات.</p>',"svc")};
 window.svTab=function(n){tab=n;pend=null;svc()};
 window.svAsk=function(k,a,b){pend=k+":"+a+":"+(b===undefined?"":b);svc()};
 window.svNo=function(){pend=null;svc()};

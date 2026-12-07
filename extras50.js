@@ -82,7 +82,7 @@
   }
 
   window.vs50=function(){
-    var h=back("home()","الرئيسية")+"<h2>بحث في الآيات</h2>"+
+    var h=back("home()","الرئيسية")+"<h2>بَحْثٌ فِي الآيَات</h2>"+
       "<div class=\"note\">البحث شغّال من غير إنترنت. اكتب كلمة أو أكتر، وهيدور في كل آيات الكتاب المقدس.</div>"+
       "<input id=\"s50q\" class=\"a30in\" placeholder=\"مثال: النعمة والحق\" oninput=\"vs50in()\" style=\"width:100%;font-size:18px;padding:10px;border-radius:12px;border:1px solid #c9ced6\">"+
       "<div id=\"s50r\" style=\"margin-top:10px\"><div class=\"note\">اكتب كلمة أو أكتر للبحث في كل آيات الكتاب المقدس.</div></div>";

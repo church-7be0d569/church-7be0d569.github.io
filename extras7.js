@@ -11,7 +11,7 @@ function kOpen(n,si,li,gi){const day=KAT[KD(n)],e=day.find(z=>z[0]===si&&z[1]===
 el(`${back("readings("+n+")","القراءات")}<h2>${KSL[li]}: ${kRef(x)}</h2><div class="note">${KSV[si]} · ${DAYN[dowOf(n)]} ${copTxt(n)}.<br>الجدول من القطمارس القبطي، والنص من ترجمة فان دايك (ملك عام).</div>${li===0&&x[5]?`<p class="sub">في الترقيم السبعيني: مزمور ${AR(x[5])}</p>`:""}<div class="txt">${kTxt(x)}</div>`,"rd")}
 function readings(n){const t0=TODAY();n=(typeof n==="number")?n:t0;const day=KAT[KD(n)];
 const nav=`<div class="nav"><button onclick="readings(${n-1})">اليوم السابق</button><button onclick="readings(${n+1})">اليوم التالي</button></div>`;
-let h=`${back("home()","الرئيسية")}<h2>قراءات اليوم</h2><div class="note">هذا الجدول يعرض إشارات القراءات فقط، والنص من فان دايك (ملك عام).</div>
+let h=`${back("home()","الرئيسية")}<h2>قِرَاءَاتُ اليَوْم</h2><div class="note">هذا الجدول يعرض إشارات القراءات فقط، والنص من فان دايك (ملك عام).</div>
 <h3>${DAYN[dowOf(n)]} ${FD(n)}${n===t0?" · اليوم":""}</h3><p class="sub">${copTxt(n)}</p>`;
 if(!day){h+=`<div class="note">جدول القراءات متاح من ١ يناير ٢٠٢٦ إلى ٣١ ديسمبر ٢٠٢٨ فقط.</div>`+nav;el(h,"rd");return}
 for(let s=0;s<3;s++){const es=day.filter(z=>z[0]===s).sort((a,b)=>KORD.indexOf(a[1])-KORD.indexOf(b[1]));if(!es.length)continue;

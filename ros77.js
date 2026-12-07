@@ -71,7 +71,7 @@ h+='<div class="nav"><button '+(k===0?"disabled":"")+' onclick="rosOne('+i+','+(
 el(h,"ros")}
 function how(){
 var days=["الأحد","الاثنين","الثلاثاء","الأربعاء","الخميس","الجمعة","السبت"];
-var h=back("ros()","المسبحة")+'<h2>كيف أصلي المسبحة</h2>';
+var h=back("ros()","المسبحة")+'<h2>كَيْفَ أُصَلِّي المَسْبَحَة</h2>';
 h+='<div class="note">المسبحة تُصلّى في أي وقت، والأفضل في هدوء. تحتاج مسبحة (خيط فيه خمس عشرات) أو عدّاد المسبحة في التطبيق.</div>';
 h+='<div class="tile"><span class="tag">البداية</span><b>١. علامة الصليب</b><span>'+P.sign+'</span></div>';
 h+='<div class="tile"><b>٢. قانون الإيمان</b><span>'+P.creed+'</span></div>';

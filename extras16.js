@@ -26,7 +26,7 @@ var S=[
 ];
 function tl(t,s,a){return '<button class="tile" onclick="'+a+'"><b>'+t+'</b><span>'+s+'</span></button>'}
 function note(){return '<div class="note">نص كتبه التطبيق من معلومات تاريخية عامة التواريخ التقليدية تقريبية.</div>'}
-window.hist=function(){el(back("faith()","اكتشف إيمانك")+'<h2>رحلة الكنيسة عبر التاريخ</h2><p class="sub">أهم المحطات</p>'+H.map(function(x,i){return tl(x[1],x[0],"histi("+i+")")}).join("")+tl("الكنيسة القبطية الكاثوليكية","أسئلة وأجوبة عن كنيستنا","hist2()")+note(),"faith")};
+window.hist=function(){el(back("faith()","اكتشف إيمانك")+'<h2>رِحْلَةُ الكَنِيسَةِ عَبْرَ التَّارِيخ</h2><p class="sub">أهم المحطات</p>'+H.map(function(x,i){return tl(x[1],x[0],"histi("+i+")")}).join("")+tl("الكنيسة القبطية الكاثوليكية","أسئلة وأجوبة عن كنيستنا","hist2()")+note(),"faith")};
 window.histi=function(i){var x=H[i];el(back("hist()","رحلة الكنيسة عبر التاريخ")+'<h2>'+x[1]+'</h2><p class="sub">'+x[0]+'</p><div class="tile"><p style="margin:0;line-height:2.1">'+x[2]+'</p></div>'+(i<H.length-1?tl("المحطة التالية",H[i+1][1],"histi("+(i+1)+")"):"")+note(),"faith")};
 window.hist2=function(){el(back("hist()","رحلة الكنيسة عبر التاريخ")+'<h2>الكنيسة القبطية الكاثوليكية</h2>'+S.map(function(x){return '<div class="tile"><b style="font-size:17px">'+x[0]+'</b><p style="margin:6px 0 0;line-height:2.1">'+x[1]+'</p></div>'}).join("")+note(),"faith")};
 var _h=window.faith;window.faith=function(){_h();var b=document.getElementById("body"),h2=b&&b.querySelector("h2");if(!h2)return;var d=document.createElement("div");d.innerHTML=tl("رحلة الكنيسة عبر التاريخ","المجامع والمحطات الكبرى وكنيستنا","hist()");var t=d.firstChild;var sub=h2.nextElementSibling;(sub||h2).after(t)};

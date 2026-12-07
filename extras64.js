@@ -67,7 +67,7 @@ if(typeof foc!=="undefined")sunJump(1)};
 window.sunList=function(cy){
 if(!cy)cy=copDate(TODAY()).y;
 var cur=curSun();
-var h=back('kmGrid()','القطمارس')+'<h2>قراءات الآحاد</h2>'+'<div class="note">آحاد السنة القبطية '+AR(cy)+' — قراءات القداس على القطمارس الكاثوليكي حيثما نشرها المصدر الكاثوليكي، وما لم ينشر فيه فمعروض من الجدول الآخر. أحد هذا الأسبوع موسوم بإطار ذهبي.</div>';
+var h=back('kmGrid()','القطمارس')+'<h2>قِرَاءَاتُ الآحَاد</h2>'+'<div class="note">آحاد السنة القبطية '+AR(cy)+' — قراءات القداس على القطمارس الكاثوليكي حيثما نشرها المصدر الكاثوليكي، وما لم ينشر فيه فمعروض من الجدول الآخر. أحد هذا الأسبوع موسوم بإطار ذهبي.</div>';
 if(KAT[KD(cur)]&&copDate(cur).y===cy){var cm0=copDate(cur).m,cidx=Math.round((cur-firstSun(cy,cm0))/7)+1;
 h+='<button class="tile sunt2 suntcur" onclick="window.__sunBack=this.dataset.b;sunRd('+cur+')" data-b="sunList('+cy+')"><b>أحد هذا الأسبوع: '+sunName(cur,cidx,cm0)+'</b><span>'+gdate(cur)+' — اضغط للدخول مباشرة</span></button>'}
 for(var m=0;m<13;m++){

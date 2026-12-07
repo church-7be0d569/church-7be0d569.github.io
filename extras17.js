@@ -33,6 +33,6 @@ var G=[
 function tl(t,s,a){return '<button class="tile" onclick="'+a+'"><b>'+t+'</b><span>'+s+'</span></button>'}
 function note(){return '<div class="note">نص كتبه التطبيق من التعليم الكاثوليكي العام التواريخ تتبع التقويم القبطي ويحددها الكاهن.</div>'}
 window.lyear=function(){el(back("faith()","اكتشف إيمانك")+'<h2>السنة الليتورجية</h2><p class="sub">أعياد وأزمنة الكنيسة</p>'+Y.map(function(x){return '<div class="tile"><b style="font-size:17px">'+x[0]+'</b><p style="margin:6px 0 0;line-height:2.1">'+x[1]+'</p></div>'}).join("")+note(),"faith")};
-window.fgloss=function(){el(back("faith()","اكتشف إيمانك")+'<h2>قاموس الإيمان</h2><p class="sub">كلمات نسمعها في الكنيسة</p>'+G.map(function(x){return '<div class="tile"><b style="font-size:17px">'+x[0]+'</b><p style="margin:6px 0 0;line-height:2.1">'+x[1]+'</p></div>'}).join("")+note(),"faith")};
+window.fgloss=function(){el(back("faith()","اكتشف إيمانك")+'<h2>قَامُوسُ الإِيمَان</h2><p class="sub">كلمات نسمعها في الكنيسة</p>'+G.map(function(x){return '<div class="tile"><b style="font-size:17px">'+x[0]+'</b><p style="margin:6px 0 0;line-height:2.1">'+x[1]+'</p></div>'}).join("")+note(),"faith")};
 var _y=window.faith;window.faith=function(){_y();var b=document.getElementById("body"),h2=b&&b.querySelector("h2");if(!h2)return;var d=document.createElement("div");d.innerHTML=tl("السنة الليتورجية","أعياد وأزمنة الكنيسة","lyear()")+tl("قاموس الإيمان","معاني الكلمات الكنسية","fgloss()");var s=h2.nextElementSibling||h2;while(d.lastChild){s.after(d.lastChild)}};
 })();

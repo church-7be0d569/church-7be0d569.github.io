@@ -76,7 +76,7 @@ o.innerHTML=`<img src="${u}" style="max-width:100%;max-height:72vh;border-radius
 const jrL=()=>SG("jr1",[]);
 function fmtD(t){const d=new Date(t);return AR(d.getDate())+" "+MN[d.getMonth()]+" "+AR(d.getFullYear())}
 function jr(){const l=jrL();
-el(`${back("home()","الرئيسية")}<h2>مفكرة الصلاة</h2><div class="note">كل ما تكتبه هنا يبقى على موبايلك فقط، ولا يرسل لأي مكان. إذا مسحت بيانات التطبيق أو حذفته تضيع الكتابات.</div>
+el(`${back("home()","الرئيسية")}<h2>مُفَكِّرَةُ الصَّلَاة</h2><div class="note">كل ما تكتبه هنا يبقى على موبايلك فقط، ولا يرسل لأي مكان. إذا مسحت بيانات التطبيق أو حذفته تضيع الكتابات.</div>
 <textarea id="jt" class="q" rows="4" placeholder="اكتب صلاتك أو شكرك أو طلبتك"></textarea><button class="tile" onclick="jrAdd()"><b>حفظ</b></button>`+
 l.map((e,n)=>`<div class="step"><span>${fmtD(e.t)}</span><p style="white-space:pre-wrap;margin:6px 0">${ESC(e.x)}</p><div class="seg"><button id="jd${n}" onclick="jrDel(${n})">حذف</button></div></div>`).join(""),"jr")}
 function jrAdd(){const v=$("#jt").value.trim();if(!v)return;const l=jrL();l.unshift({t:Date.now(),x:v});SW("jr1",l);jr()}
@@ -88,7 +88,7 @@ const EX=[
 ["القريب",["هل كنت صبورًا ولطيفًا مع أسرتي؟","هل جرحت أحدًا بكلمة أو بصمت؟","هل ساعدت محتاجًا أستطيع مساعدته؟","هل بيني وبين أحد خصام يحتاج إلى مصالحة؟"]],
 ["أنا",["هل كنت صادقًا في كلامي وعملي؟","هل ضيعت وقتي أو استسلمت للكسل؟","هل اعتنيت بما أؤتمنت عليه من عمل ودراسة؟","هل عشت الاعتدال في الطعام والشاشات؟"]]];
 function exm(){const st=SG("ex1",{});
-el(`${back("home()","الرئيسية")}<h2>فحص الضمير</h2><div class="note">أسئلة قصيرة تساعدك على الاستعداد لسر التوبة والاعتراف. اجاباتك تحفظ على موبايلك فقط ولا ترسل لأي مكان. هذه مساعدة للتأمل ولا تغني عن الكاهن.</div>`+
+el(`${back("home()","الرئيسية")}<h2>فَحْصُ الضَّمِير</h2><div class="note">أسئلة قصيرة تساعدك على الاستعداد لسر التوبة والاعتراف. اجاباتك تحفظ على موبايلك فقط ولا ترسل لأي مكان. هذه مساعدة للتأمل ولا تغني عن الكاهن.</div>`+
 EX.map((g,a)=>`<h3>${g[0]}</h3>`+g[1].map((q,b)=>{const id=a+"_"+b;return `<div class="step"><b>${q}</b><div class="seg"><button class="${st[id]==="y"?"on":""}" onclick="exS('${id}','y')">نعم</button><button class="${st[id]==="n"?"on":""}" onclick="exS('${id}','n')">لا</button><button class="${st[id]==="t"?"on":""}" onclick="exS('${id}','t')">أحتاج أن أفكر</button></div></div>`}).join("")).join("")+`<button class="tile" id="exr" onclick="exR()"><b>مسح الإجابات</b></button>`,"ex")}
 function exS(id,v){const s=SG("ex1",{});s[id]=s[id]===v?"":v;SW("ex1",s);const y=window.scrollY;exm();window.scrollTo(0,y)}
 let _er=0;function exR(){if(!_er){_er=1;$("#exr").innerHTML="<b>اضغط مرة أخرى للتأكيد</b>";return}_er=0;SW("ex1",{});exm()}

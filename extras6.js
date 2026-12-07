@@ -32,7 +32,7 @@ document.querySelectorAll(".qo button").forEach((b,j)=>{b.disabled=true;if(o[j][
 const v=BC(x[3][0],x[3][1]-1)[x[3][2]-1];
 document.getElementById("qr").innerHTML=`<p class="${r?"qg":"qb"}">${r?"أحسنت! ★":"الإجابة الصحيحة: "+x[1]}</p><div class="note">${NAMES[x[3][0]]} ${AR(x[3][1])}: ${AR(x[3][2])}<br>${v}</div><button class="tile" onclick="dqNext()"><b>${dqz.i<4?"السؤال التالي":"عرض النجوم"}</b></button>`}
 function dqNext(){dqz.i++;if(dqz.i<5)return dqShow();const l=SG("dqs",{}),t=TODAY();l[t]=Math.max(l[t]==null?0:l[t],dqz.ok);SW("dqs",l);
-el(`<h2>النتيجة</h2><p class="qq" style="letter-spacing:4px">${starsTxt(dqz.ok)}</p><p class="sub">${AR(dqz.ok)} إجابات صحيحة من ٥</p><button class="tile" onclick="dq()"><b>نجومي</b></button><button class="tile" onclick="home()"><b>الرئيسية</b></button>`,"dq")}
+el(`<h2>النَّتِيجَة</h2><p class="qq" style="letter-spacing:4px">${starsTxt(dqz.ok)}</p><p class="sub">${AR(dqz.ok)} إجابات صحيحة من ٥</p><button class="tile" onclick="dq()"><b>نجومي</b></button><button class="tile" onclick="home()"><b>الرئيسية</b></button>`,"dq")}
 /* 5. reading stats */
 function longStreak(){const l=[...new Set(sDays())].sort((a,b)=>a-b);let m=0,c=0,p=null;l.forEach(d=>{c=p!=null&&d===p+1?c+1:1;if(c>m)m=c;p=d});return m}
 function ypChapters(){const s=SG("yp",null);if(!s||!s.d)return[0,0];let c=0,n=0;Object.keys(s.d).forEach(k=>{if(s.d[k]&&+k>=0&&+k<365){const r=ypRange(+k);c+=r[1]-r[0];n++}});return[c,n]}

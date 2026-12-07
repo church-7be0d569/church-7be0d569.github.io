@@ -33,7 +33,7 @@ h+="<div class=\"a30s\">هذه ليست فتوى ولا بديلًا عن الك
 function cons(){return SG("cont30",[])}
 function vtxt(){try{var vi=dayN()%VOD.length,x=VOD[vi];return _nz((window.VODTK&&VODTK[vi])||BC(x[0],x[1]-1)[x[2]-1])+". "+NAMES[x[0]]+" "+x[1]+" "+x[2]}catch(e){return ""}}
 function save(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
-window.elder30=function(){var on=SG("eld30",false),ph=(INFO&&INFO.phone)||"",c=cons();var h=back("home()","الرئيسية")+"<h2>رفيق كبار السن</h2>"+
+window.elder30=function(){var on=SG("eld30",false),ph=(INFO&&INFO.phone)||"",c=cons();var h=back("home()","الرئيسية")+"<h2>رَفِيقُ كِبَارِ السِّنّ</h2>"+
 "<div id=\"e30m\"></div><button class=\"e30b r\" onclick=\"eldV30()\">اسمع آية اليوم</button>"+"<h3>اسمع صلاة (صوت مسجّل)</h3>"+EP.map(function(x){return "<button class=\"e30b r\" onclick=\"eldP30('"+x[0]+"')\">▶ "+x[1]+"</button>"}).join("")+"<button class=\"e30b\" onclick=\"eldS30()\">⏹ إيقاف الصوت</button>"+
 "<button class=\"e30b\" onclick=\"pry29()\">صلّي معايا (صلوات بالصوت)</button>"+
 "<button class=\"e30b\" onclick=\"asst30()\">اسأل المساعد</button>"+
