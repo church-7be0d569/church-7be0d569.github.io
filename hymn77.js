@@ -17,7 +17,7 @@ h+='</ul>';}
 h+='<h3>تراتيل التقليد</h3>';
 h+=(window.cathCards?cathCards.__v('hymn',PRAY.map(function(p,i){return {n:A(i+1),t:p[0],s:p[1].slice(0,38)+'…',on:'hymnPray('+i+')'}})):'<ul class="list">'+PRAY.map(function(p,i){return '<li class="lk" onclick="hymnPray('+i+')"><div><strong>'+p[0]+'</strong><small>'+p[1].slice(0,50)+'…</small></div></li>'}).join("")+'</ul>');
 h+='<h3>ألحان الكنيسة</h3>';
-var EN=[{t:'تسبحة كيهك',s:'كل أيام كيهك وألحانها',on:"go(\'kiahk\')"},{t:'البصخة المقدسة',s:'ألحان أسبوع الآلام',on:"location.href=\'bascha.html\'"},{t:'الخولاجي',s:'صلوات الكنيسة وألحانها',on:"location.href=\'kholagy.html\'"}];
+var EN=[{t:'تسبحة كيهك',s:'كل أيام كيهك وألحانها',on:"go(\'kiahk\')"},{t:'البصخة المقدسة',s:'ألحان أسبوع الآلام',on:"location.href=\'bascha.html\'"},{t:'الخولاجي',s:'قداس القديس باسيليوس كامل، ٤٦ جزءًا',on:"khuList()"}];
 h+=(window.cathCards?cathCards.__v('hymn',EN):EN.map(function(x){return '<button data-katc="1" class="tile" onclick="'+x.on+'"><b>'+x.t+'</b><span>'+x.s+'</span></button>'}).join(""));
 h+='<div class="note">كلمات الترانيم الحديثة محفوظة الحقوق، فلا نضعها هنا إلا بإذن. الموجود هنا نصوص كتابية وتسجيلات وتراتيل تقليدية.</div>';
 el(h,"hymn")}

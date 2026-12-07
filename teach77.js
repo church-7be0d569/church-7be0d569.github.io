@@ -47,14 +47,13 @@ el(h,"tch")}
 function topic(i){
 var B=bank(),t=B[i];
 var h=back("tchTopics()","تعليم الكنيسة")+'<h2>'+t[0]+'</h2><ul class="list">';
-h+=t[1].map(function(q,j){return '<li class="lk" onclick="tchQ('+i+','+j+')"><span class="n">'+A(j+1)+'</span><div><strong>'+E(q[0])+'</strong><small>'+E(String(q[2]||""))+'</small></div></li>'}).join("");
+h+=t[1].map(function(q,j){return '<li class="lk" onclick="tchQ('+i+','+j+')"><span class="n">'+A(j+1)+'</span><div><strong>'+E(q[0])+'</strong></div></li>'}).join("");
 h+='</ul>';el(h,"tch")}
 function q(i,j){
 var B=bank(),t=B[i],x=t[1][j];
 var h=back("tchTopic("+i+")",t[0])+'<h2>'+E(x[0])+'</h2>';
 h+='<div class="tile"><b>الجواب</b><span>'+E(x[1])+'</span></div>';
 if(x[3])h+='<div class="tile"><span class="tag">بالتفصيل</span><b></b><span>'+E(x[3])+'</span></div>';
-h+='<div class="tile"><b>المرجع</b><span>تعليم الكنيسة الكاثوليكية، '+E(String(x[2]||""))+'</span></div>';
 h+='<div class="nav"><button '+(j===0?"disabled":"")+' onclick="tchQ('+i+','+(j-1)+')">السؤال السابق</button><button '+(j===t[1].length-1?"disabled":"")+' onclick="tchQ('+i+','+(j+1)+')">السؤال التالي</button></div>';
 el(h,"tch")}
 window.tchTopics=topics;window.tchTopic=topic;window.tchQ=q;
