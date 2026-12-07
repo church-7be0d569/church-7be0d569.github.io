@@ -1,0 +1,23 @@
+<!doctype html><html dir="rtl"><head><meta charset="utf-8">
+<script>
+window.__log=[];window.__off=0;
+window.Native={rdOff:function(){window.__off=1;window.__log.push('rdOff-called')}};
+window.fetch=function(u,o){window.__log.push('POST '+u+' :: '+((o&&o.body)||''));return Promise.resolve({ok:true,json:function(){return Promise.resolve({ok:true,pt:9,add:2})}})};
+try{localStorage.setItem('sg_acct_v1','01000000001')}catch(e){}
+var NAMES=['متى','مرقس','لوقا','يوحنا'];
+window.rd=function(i,c){};window.go=function(s){};
+</script>
+<script src="readcd6.js?v=7"></script>
+</head><body><div id="body"></div>
+<script>
+setTimeout(function(){
+  var real=Date.now;
+  window.__rdSess('متى',5);                      // the daily-reading screen starts the clock
+  Date.now=function(){return real()+65000};      // 65 seconds later
+  window.__rdEnd();                              // leaving the screen flushes it
+  Date.now=real;
+  var d=document.createElement('div');d.id='__res';
+  d.textContent='R2['+JSON.stringify({off:window.__off,log:window.__log,mark:localStorage.getItem('rd_'+new Date().toISOString().slice(0,10))})+']';
+  document.body.appendChild(d);
+},300);
+</script></body></html>
