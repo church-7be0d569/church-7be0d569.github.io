@@ -1,16 +1,14 @@
 {
- "apk": 66,
- "url": "church-app-v66.apk",
+ "apk": 68,
+ "url": "church-app-v68.apk",
  "notes_ar": [
-  "شكل الإشعار الكبير: العنوان بقى «قراءات النهاردة» والأرقام إنجليزي",
-  "اسم الكنيسة واسم التطبيق بيظهروا مع مشاركة فيديو البودكاست",
-  "شاشة قراءات النهاردة من الكتاب المقدس",
-  "رقم النسخة بقى واضح في الإعدادات"
+  "كارت العد التنازلي ما بيظهرش قبل ٧ مساءً ولا بعد نص الليل، وبيقف عند صفر بدل الأرقام السالبة",
+  "الكارت بيتشال لوحده عند نص الليل، وكمان لما تفتح التطبيق",
+  "إشعار آية اليوم بيظهر فيه نص الآية بدل «افتح التطبيق لقراءة آية اليوم»"
  ],
  "notes_en": [
-  "Big reminder card: title is now the readings header, digits in Latin form",
-  "Church name and app name travel with a shared podcast video",
-  "Today's readings screen from the app's own Bible text",
-  "The installed version number is now unmistakable in settings"
+  "The countdown card only appears between 7 PM and midnight and stops at zero instead of going negative",
+  "The card clears by itself at midnight, and when the app is opened",
+  "The daily-verse notification now carries the verse text instead of asking the reader to open the app"
  ]
 }
