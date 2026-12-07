@@ -64,7 +64,65 @@ function sqRaw(t){var N=window.Native;if(N&&typeof N.shareText!=="undefined"){tr
 if(navigator.share){try{navigator.share({text:t}).catch(function(){});return}catch(e){}}
 sqCopy(t)}
 function sqQuoteText(i){var q=Q[i]||Q[0];return "«"+q[0]+"»\n"+q[1]+(q[2]?" · "+q[2]:"")+"\nكنيسة مارجرجس للأقباط الكاثوليك بجهينة\nhttps://church-7be0d569.github.io/"}
-function sqShare(i){sqRaw(sqQuoteText(i))}
-window.sqRaw=sqRaw;window.sqShare=sqShare;window.sqQuoteText=sqQuoteText;
+var SQF='system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif';
+function sqWrap(g,t,maxW){var w=String(t).split(" "),out=[],cur="";for(var i=0;i<w.length;i++){var test=cur?cur+" "+w[i]:w[i];if(g.measureText(test).width>maxW&&cur){out.push(cur);cur=w[i]}else cur=test}if(cur)out.push(cur);return out}
+function sqCardCanvas(i){
+var q=Q[i]||Q[0],W=1080,H=1350,c=document.createElement("canvas");c.width=W;c.height=H;
+var g=c.getContext("2d");
+g.fillStyle="#FFF8E6";g.fillRect(0,0,W,H);
+g.fillStyle="#6b1f2a";g.fillRect(0,0,W,160);
+g.fillStyle="#e3c777";g.fillRect(0,160,W,7);
+g.textAlign="center";g.textBaseline="middle";try{g.direction="rtl"}catch(e){}
+g.fillStyle="#FFFFFF";g.font="700 40px "+SQF;
+g.fillText("كنيسة مارجرجس للأقباط الكاثوليك بجهينة",W/2,80);
+g.fillStyle="#8a6a2f";g.font="600 34px "+SQF;
+g.fillText("قَوْلُ قِدِّيسِ اليَوْم",W/2,258);
+var txt="«"+q[0]+"»",size=66,lines=[];
+while(size>=34){g.font="700 "+size+"px "+SQF;lines=sqWrap(g,txt,W-150);if(lines.length*size*1.75<=640)break;size-=4}
+var lh=size*1.75,blockH=lines.length*lh,y0=350+(640-blockH)/2+size*0.55;
+g.fillStyle="#6b1f2a";for(var k=0;k<lines.length;k++)g.fillText(lines[k],W/2,y0+k*lh);
+g.fillStyle="#6b1f2a";g.font="700 50px "+SQF;g.fillText(q[1],W/2,1042);
+if(q[2]){g.fillStyle="#8a6a2f";g.font="600 34px "+SQF;g.fillText(q[2],W/2,1102)}
+if(q[3]){g.fillStyle="#8a7a72";g.font="400 30px "+SQF;g.fillText(q[3],W/2,1156)}
+g.fillStyle="#e3c777";g.fillRect(120,1212,W-240,3);
+g.fillStyle="#8a7a72";g.font="600 30px "+SQF;
+g.fillText("تطبيق كنيسة مارجرجس للأقباط الكاثوليك بجهينة",W/2,1264);
+return c}
+function sqBtn(t,bg,fg){return '<button style="background:'+bg+';color:'+fg+';border:0;border-radius:999px;padding:13px 22px;font-size:16px;font-weight:700;font-family:inherit">'+t+'</button>'}
+function sqPreview(i){
+var c=sqCardCanvas(i),url=c.toDataURL("image/png");
+var old=document.getElementById("sqPrev");if(old){try{old.remove()}catch(e){}}
+var d=document.createElement("div");d.id="sqPrev";
+d.style.cssText="position:fixed;inset:0;z-index:1200;background:rgba(24,14,10,.86);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:16px;direction:rtl";
+d.innerHTML='<img src="'+url+'" style="max-width:100%;max-height:64vh;border-radius:14px;box-shadow:0 12px 34px rgba(0,0,0,.5)">'+
+'<div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center">'+
+sqBtn("مشاركة الصورة","#e3c777","#4a2118")+sqBtn("حفظ الصورة","#fff8e6","#6b1f2a")+sqBtn("إغلاق","#6b1f2a","#fff8e6")+'</div>'+
+'<div style="color:#f6ead2;font-size:13px;font-family:inherit;max-width:520px;text-align:center;line-height:1.7">لو جهازك مش بيدعم مشاركة الصور، اضغط «حفظ الصورة» وهتلاقيها في الاستوديو.</div>';
+document.body.appendChild(d);
+var b=d.getElementsByTagName("button");
+b[0].onclick=function(){sqShareImg(i)};
+b[1].onclick=function(){sqSaveImg(i)};
+b[2].onclick=function(){try{d.remove()}catch(e){}};
+return d}
+function sqSaveImg(i){
+var c=sqCardCanvas(i);
+try{var a=document.createElement("a");a.download="saint-quote.png";a.href=c.toDataURL("image/png");document.body.appendChild(a);a.click();a.remove();sqNote("الصورة اتحفظت في التنزيلات/الاستوديو")}
+catch(e){sqNote("مش قادر أحفظ الصورة على الجهاز ده")}}
+function sqShareImg(i){
+var c=sqCardCanvas(i),txt=sqQuoteText(i),N=window.Native;
+if(N&&typeof N.shareImage==="function"){try{N.shareImage(c.toDataURL("image/png"),txt);return}catch(e){}}
+function fallback(){sqSaveImg(i);sqCopy(txt);sqNote("جهازك مش بيدعم مشاركة الصور — الصورة اتحفظت والكلام اتنسخ")}
+try{
+c.toBlob(function(b){
+if(!b){fallback();return}
+var f=null;
+try{f=new File([b],"saint-quote.png",{type:"image/png"})}catch(e){f=null}
+if(f&&navigator.canShare&&navigator.share){
+var ok=false;try{ok=navigator.canShare({files:[f]})}catch(e){ok=false}
+if(ok){navigator.share({files:[f],text:txt}).catch(function(){});return}}
+fallback()},"image/png")}
+catch(e){fallback()}}
+function sqShare(i){sqPreview(i)}
+window.sqRaw=sqRaw;window.sqShare=sqShare;window.sqQuoteText=sqQuoteText;window.sqPreview=sqPreview;window.sqCardCanvas=sqCardCanvas;window.sqShareImg=sqShareImg;window.sqSaveImg=sqSaveImg;
 window.sqToday=today;window.sqAll=all;window.sqOne=one;window.sqRand=rand;
 })();
