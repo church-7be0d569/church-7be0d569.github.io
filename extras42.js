@@ -14,7 +14,7 @@ var CATS=[
 function tile(b,s,on){return '<button class="tile" onclick="'+on+'"><b>'+b+'</b><span>'+s+'</span></button>'}
 /* رفّ الكتب: أغلفة صور من إنتاجنا (covers/01..18.jpg) */
 var COV=[];for(var _i=1;_i<=18;_i++)COV.push("covers/"+(_i<10?"0":"")+_i+".jpg");
-var LIB6=[[0,"مش آسف على الإزعاج","الأنبا بطرس فهيم",1],[1,"توجيه رعويّ: الحقّ يحرّركم","البطريرك إبراهيم إسحق",2],[2,"الرّجاء نور في اللّيل","قداسة البابا فرنسيس",3],[3,"النبيّ والنبوءة والعرافة","الأب فادي فاروق",4],[4,"في الرُّوح والعروس","قداسة البابا فرنسيس",5],[5,"دليل الخادم","بطريركية الأقباط الكاثوليك",6]];
+var LIB6=[[2,"الرّجاء نور في اللّيل","قداسة البابا فرنسيس",3],[4,"في الرُّوح والعروس","قداسة البابا فرنسيس",5],[0,"مش آسف على الإزعاج","الأنبا بطرس فهيم",1],[1,"توجيه رعويّ: الحقّ يحرّركم","البطريرك إبراهيم إسحق",2],[3,"النبيّ والنبوءة والعرافة","الأب فادي فاروق",4],[5,"دليل الخادم","بطريركية الأقباط الكاثوليك",6]];
 var PRAY3=[[6,"كتاب الجنانيز","نصوص الجناز",7],[7,"النصوص المنقّحة لرتبة سر الزواج","رسالة البطريركية — فبراير ١٩٩٤",8],[8,"كتاب طقوس سرّي المعمودية والميرون","النصوص المنقّحة",9]];
 function cov(s,img,on){return '<button class="bk" onclick="'+on+'"><img class="cvi" src="'+img+'" alt="" loading="lazy"><small>'+s+'</small></button>'}
 (function(){var st=document.createElement("style");st.textContent='.g2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:6px 0 4px}.bk{display:flex;flex-direction:column;gap:6px;background:none;border:0;padding:0;font:inherit;text-align:right;cursor:pointer}.bk .cvi{width:100%;height:auto;display:block;border-radius:6px}.bk small{font-size:11.5px;color:#8a7b73;line-height:1.35;min-height:2.7em}';document.head.appendChild(st)})();
