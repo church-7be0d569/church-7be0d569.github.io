@@ -57,7 +57,7 @@ var S=[
 function list(){
 var h=back("home()","الرئيسية")+'<h2>الأسرار السبعة</h2>';
 h+='<div class="note">الأسرار علامات حسية أسسها المسيح لتمنحنا النعمة. ثلاثة أسرار للتنشئة المسيحية (المعمودية والميرون والإفخارستيا)، وسران للشفاء (التوبة ومسحة المرضى)، وسران للخدمة (الكهنوت والزواج).</div>';
-h+='<ul class="list">'+S.map(function(s,i){return '<li class="lk" onclick="sacrOne('+i+')"><span class="n">'+A(i+1)+'</span><div><strong>'+s[0]+'</strong><small>'+s[1]+'</small></div></li>'}).join("")+'</ul>';
+h+=(window.cathCards?cathCards(S.map(function(s,i){return {n:A(i+1),t:s[0],s:s[1],on:'sacrOne('+i+')'}})):'<ul class="list">'+S.map(function(s,i){return '<li class="lk" onclick="sacrOne('+i+')"><span class="n">'+A(i+1)+'</span><div><strong>'+s[0]+'</strong><small>'+s[1]+'</small></div></li>'}).join("")+'</ul>');
 el(h,"sacr")}
 function one(i){
 var s=S[i],v;
