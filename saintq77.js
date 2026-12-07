@@ -39,7 +39,7 @@ var Q=[
 ];
 function idx(){var d=Math.floor((Date.now()-new Date(new Date().getFullYear(),0,0))/864e5);return d%Q.length}
 function card(i){
-return '<div class="tile" style="background:#fff8e6;border-color:#e3c777"><span class="tag">قول قديس اليوم</span><p style="margin:6px 0 4px;font-size:18px;line-height:1.9;color:#6b1f2a;font-weight:700">«'+E(Q[i][0])+'»</p><span>'+E(Q[i][1])+' · <bdi dir="ltr">'+Q[i][2]+'</bdi></span><span style="font-size:12.5px;color:#8a7a72">'+E(Q[i][3])+'</span><div style="margin-top:10px"><button class="tkb" onclick="sqShare('+i+')">مشاركة القول</button></div></div>'}
+return '<div class="tile" style="background:#fff8e6;border-color:#e3c777"><span class="tag">قول قديس اليوم</span><p style="margin:6px 0 4px;font-size:18px;line-height:1.9;color:#6b1f2a;font-weight:700">«'+E(Q[i][0])+'»</p><span>'+E(Q[i][1])+' · <bdi dir="ltr">'+Q[i][2]+'</bdi></span><div style="margin-top:10px"><button class="tkb" onclick="sqShare('+i+')">مشاركة القول</button></div></div>'}
 function today(){
 var i=idx();
 var h=back("home()","الرئيسية")+'<h2>قَوْلُ قِدِّيسٍ كُلَّ يَوْمٍ</h2>'+card(i);
