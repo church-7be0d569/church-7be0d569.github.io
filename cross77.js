@@ -23,21 +23,51 @@ var ST=[
 ["القيامة",39,28,5,6,"القبر فارغ والملاك يقول: «ليس هو ههنا». درب الصليب لا ينتهي عند القبر، بل عند الصباح.","يا يسوع القائم من بين الأموات، أعطني إيمانًا يرى الفجر قبل أن تطلع الشمس."]
 ];
 function verse(s){try{return '<div class="txt">'+vs(s[1],s[2],s[3],s[4])+'</div><p class="sub">'+refTxt(s[1],s[2],s[3],s[4])+'</p>'}catch(e){return ''}}
-function hub(){
+function wayImg(i){return "mimg/way/"+("0"+(i+1)).slice(-2)+".jpg"}
+function wayPos(){try{var v=parseInt(localStorage.getItem("way_pos"),10);return (v>=0&&v<ST.length)?v:0}catch(e){return 0}}
+function waySet(n){try{localStorage.setItem("way_pos",String(n))}catch(e){}}
+function wcss(){if(document.getElementById("cross77css"))return;var st=document.createElement("style");st.id="cross77css";
+st.textContent=".ccgrid.v-way.has-img{gap:14px}"
++".ccgrid.v-way.has-img .ccard{flex-direction:column;align-items:stretch;gap:0;padding:0;overflow:hidden;background:#fffdf8;border:1px solid rgba(120,60,50,.14);border-inline-start:0;border-radius:16px;box-shadow:0 1px 5px rgba(60,30,25,.08)}"
++".ccgrid.v-way.has-img .cimg{display:block;width:100%;height:190px;overflow:hidden;background:#efe7d6;line-height:0}"
++".ccgrid.v-way.has-img .cimg img{width:100%;height:100%;object-fit:cover;display:block}"
++".ccgrid.v-way.has-img .cin{display:flex;align-items:center;gap:10px;width:100%;padding:11px 14px 12px;text-align:right}"
++".ccgrid.v-way.has-img .ci{width:30px;height:30px;font-size:13px}"
++".ccgrid.v-way.has-img .ctxt{display:block;min-width:0}"
++".ccgrid.v-way.has-img .ccard b{font-size:17px;line-height:1.4;display:block}"
++".ccgrid.v-way.has-img .ccard small{font-size:13px;color:#8a6a60;margin-top:2px;min-height:0;display:block}"
++".ccgrid.v-way.has-img .ccard.here{border-color:#5a3b6b;box-shadow:0 0 0 2px rgba(90,59,107,.22)}"
++".ccgrid.v-way.has-img .cher{display:block;padding:0 14px 11px;font-size:12.5px;font-weight:700;color:#5a3b6b}"
++".whero{margin:-14px -16px 12px;overflow:hidden;background:#1d1714;line-height:0}"
++".whero img{display:block;width:100%;height:auto;border:0}"
++".wjump{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 0}"
++".wjump button{flex:0 0 auto;min-width:42px;height:42px;padding:0 6px;border-radius:12px;border:1px solid rgba(120,60,50,.2);background:#fff;font:inherit;font-weight:700;font-size:15px;color:var(--ink,#3b2a26);cursor:pointer}"
++".wjump button.on{background:#5a3b6b;color:#fff;border-color:#5a3b6b}"
++".wjump p{margin:0 0 6px}";
+document.head.appendChild(st)}
+
+function hub(){wcss();
+var p=wayPos();
 var h=back("home()","الرئيسية")+'<h2>دَرْبُ الصَّلِيب</h2>';
 h+='<div class="note">درب الصليب أربع عشرة محطة نتتبع فيها طريق الرب من الحكم عليه إلى دفنه، وتُختم بمحطة القيامة. في كل محطة نقول: «'+RESP+'».</div>';
 h+='<div class="tile"><span class="tag">البداية</span><b>كيف نصلي درب الصليب</b><span>نتقدم من محطة إلى محطة (أو نتخيلها)، وفي كل واحدة نقرأ الآية والتأمل والصلاة، ونقول في آخرها: نحن نسجد لك أيها المسيح ونباركك.</span></div>';
 h+='<button class="tile" onclick="wayL()"><b>درب الصليب الطويل</b><span>النص الكامل: أربع عشرة محطة بتأمل وصلاة، وترنيمة ختامية</span></button>';
-h+=(window.cathCards?cathCards.__v('way',ST.map(function(s,i){return {n:A(i+1),t:s[0],s:(i===14?"اختيارية":"محطة "+A(i+1)),on:'waySt('+i+')'}})):'<ul class="list">'+ST.map(function(s,i){return '<li class="lk" onclick="waySt('+i+')"><span class="n">'+A(i+1)+'</span><div><strong>'+s[0]+'</strong><small>'+refTxt(s[1],s[2],s[3],s[4])+(i===14?" · اختيارية":"")+'</small></div></li>'}).join("")+'</ul>');
+h+=cathCards.__v('way',ST.map(function(s,i){return {n:A(i+1),t:s[0],s:(i===14?"اختيارية":"محطة "+A(i+1))+" · "+refTxt(s[1],s[2],s[3],s[4]),img:wayImg(i),on:'waySt('+i+')',here:(i===p)}}));
 h+='<div class="tile"><b>صلاة الختام</b><span>أيها الرب يسوع المسيح، نسجد لصليبك المقدس ونتبارك بآلامك. اجعلنا نحمل صليبنا كل يوم بفرح، ونتبعك في طريق المحبة والغفران، إلى أن نصل إلى مجد قيامتك. آمين.</span></div>';
-el(h,"way")}
-function st(n){
+el(h,"way");
+setTimeout(function(){var c=document.querySelector(".ccard.here");if(c&&c.scrollIntoView){try{c.scrollIntoView({block:"center"})}catch(e){}}},90)}
+
+function st(n){wcss();waySet(n);
 var s=ST[n];
-var h=back("way()","درب الصليب")+'<h2>المحطة '+A(n+1)+': '+s[0]+'</h2>';
+var h=back("way()","درب الصليب");
+h+='<div class="whero"><img src="'+wayImg(n)+'" alt=""></div>';
+h+='<h2>المحطة '+A(n+1)+': '+s[0]+'</h2>';
 h+='<div class="note">'+RESP+'</div>'+verse(s);
 h+='<div class="tile"><b>تأمل</b><span>'+E(s[5])+'</span></div>';
 h+='<div class="tile"><b>صلاة</b><span>'+E(s[6])+'</span></div>';
 h+='<div class="nav"><button '+(n===0?"disabled":"")+' onclick="waySt('+(n-1)+')">المحطة السابقة</button><button '+(n===ST.length-1?"disabled":"")+' onclick="waySt('+(n+1)+')">المحطة التالية</button></div>';
+h+='<div class="wjump"><p class="sub">اختار محطة</p>'+ST.map(function(_,k){return '<button class="'+(k===n?'on':'')+'" onclick="waySt('+k+')">'+A(k+1)+'</button>'}).join("")+'</div>';
 el(h,"way")}
+
 window.way=hub;window.waySt=st;
 })();

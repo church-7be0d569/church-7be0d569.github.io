@@ -41,7 +41,8 @@ h+='<div class="cathgrid">';
 h+=SECS.map(function(s){return '<button class="cathcard hub-'+s[4]+'" data-katc="1" onclick="'+s[2]+'"><span class="cviw"><img class="cvi" src="'+IMG[s[4]]+'" alt="" loading="lazy"><b>'+s[0]+'</b></span><small>'+s[1]+'</small></button>'}).join("");
 h+='</div>';
 el(h,"cath")}
-window.cathCards=function(items,v){css();return '<div class="ccgrid'+(v?' v-'+v:'')+'">'+items.map(function(x){return '<button class="ccard" data-katc="1" onclick="'+x.on+'">'+(x.n?'<span class="ci">'+x.n+'</span>':'')+'<b>'+x.t+'</b>'+(x.s?'<small>'+x.s+'</small>':'')+'</button>'}).join('')+'</div>'};
+window.cathCards=function(items,v){css();var hi=false;for(var i=0;i<items.length;i++){if(items[i].img)hi=true}
+return '<div class="ccgrid'+(v?' v-'+v:'')+(hi?' has-img':'')+'">'+items.map(function(x){if(x.img){return '<button class="ccard'+(x.here?' here':'')+'" data-katc="1" onclick="'+x.on+'"><span class="cimg"><img loading="lazy" src="'+x.img+'" alt=""></span><span class="cin">'+(x.n?'<span class="ci">'+x.n+'</span>':'')+'<span class="ctxt"><b>'+x.t+'</b>'+(x.s?'<small>'+x.s+'</small>':'')+'</span></span>'+(x.here?'<span class="cher">أنت هنا</span>':'')+'</button>'}return '<button class="ccard" data-katc="1" onclick="'+x.on+'">'+(x.n?'<span class="ci">'+x.n+'</span>':'')+'<b>'+x.t+'</b>'+(x.s?'<small>'+x.s+'</small>':'')+'</button>'}).join('')+'</div>'};
 window.cathHub=hub;
 window.cathCards.__v=function(v,items){return window.cathCards(items,v)};
 
