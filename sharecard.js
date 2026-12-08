@@ -10,8 +10,15 @@
     return window.NEWS || [];
   }
   function nativeBridge() {
-    try { if (typeof Native !== 'undefined' && Native) return Native; } catch (e) {}
-    return window.Native || null;
+    var c = [], i, b;
+    try { if (typeof Native !== 'undefined' && Native) c.push(Native); } catch (e) {}
+    try { if (typeof NativePh !== 'undefined' && NativePh) c.push(NativePh); } catch (e) {}
+    if (window.Native) c.push(window.Native);
+    if (window.NativePh) c.push(window.NativePh);
+    for (i = 0; i < c.length; i++) {
+      try { b = c[i]; if (b && typeof b.shareImage === 'function') return b; } catch (e) {}
+    }
+    return null;
   }
   function unesc(s) {
     return String(s == null ? '' : s)
@@ -128,7 +135,6 @@
       g.fillStyle = BODY_C; g.font = chosen;
       for (k = 0; k < bl.length; k++) { g.fillText(bl[k], cx, y); y += lh; }
       if (parts.cite) { y += 6; g.fillStyle = CITE_C; g.font = fC; g.fillText(parts.cite, cx, y); }
-      window.__lastCard = { title: title, bodyLen: parts.body.length, cite: parts.cite, tl: tl.length, bl: bl.length, chosen: chosen, imgOk: !!img, pw: pw, ph: ph, band: band };
       return { canvas: c, w: c.width, h: c.height };
     });
   }
@@ -147,7 +153,6 @@
   }
   window.__shareCard = function (i) { return compose(i); };
   window.shn = function (i) {
-    var x = newsList()[i] || {};
     var fonts = [];
     try {
       fonts.push(document.fonts.load('700 40px CairoApp'));
@@ -157,7 +162,7 @@
       return toBlob(r.canvas).then(function (bl) {
         if (!bl) { note('تعذر تجهيز الصورة'); return; }
         var N = nativeBridge();
-        if (N && typeof N.shareImage === 'function') {
+        if (N) {
           return b64(bl).then(function (s) { try { N.shareImage(s, 'news.jpg'); } catch (e) { note('المشاركة مش متاحة هنا'); } });
         }
         var f = null;
