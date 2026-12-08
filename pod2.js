@@ -13,7 +13,7 @@ Promise.all([a,b]).then(function(rs){
 var base=Array.isArray(rs[0])?rs[0]:[];
 var up=(rs[1]&&rs[1].items)||[];
 var add=[];
-for(var i=0;i<up.length;i++){var x=up[i];if(!x||!x.url)continue;add.push({id:x.id,t:x.t||"حلقة",m:x.url,s:x.s||"",w:1})}
+for(var i=0;i<up.length;i++){var x=up[i];if(!x||!x.url)continue;add.push({id:x.id,t:x.t||"حلقة",m:x.url,s:x.s||("podsh/"+x.id+".mp4"),w:1})}
 PD=add.concat(base);cb(PD)})}
 window.podId=function(i){try{return PD&&PD[i]?String(PD[i].id):String(i+1)}catch(e){return String(i+1)}};
 window.podMain=function(){lp(function(d){
@@ -33,7 +33,7 @@ function done(){if(b){b.disabled=false;if(lb)lb.textContent=old}}
 var fb=(f0!==x.m&&x.m)?x.m:null;function grab(u){return fetch(u).then(function(r){if(!r.ok)throw 0;return r.blob()})}var P=grab(f0);if(fb)P=P.catch(function(){return grab(fb)});P.then(function(bl){
 if(window.NativePh&&NativePh.shareVideo){return new Promise(function(ok,no){var fr=new FileReader();fr.onload=function(){try{NativePh.shareVideo(String(fr.result).split(",")[1]);ok()}catch(e){no(e)}};fr.onerror=no;fr.readAsDataURL(bl)})}
 var f=new File([bl],"podcast.mp4",{type:"video/mp4"});if(!navigator.canShare({files:[f]}))throw 0;
-return navigator.share(f0!==x.m?{files:[f],title:SHN}:{files:[f],title:SHN,text:SHN+"\n"+SHS}).catch(function(e){if(e&&e.name==="AbortError")return;throw e})
+return navigator.share({files:[f]}).catch(function(e){if(e&&e.name==="AbortError")return;throw e})
 }).then(function(){podMsg("")}).catch(function(){podMsg("المشاركة غير متاحة الآن. تأكد من الاتصال وحاول مرة أخرى.")}).then(done)})};
 window.podOpen=function(i){lp(function(d){var x=d[i];if(!x)return;
 var med=x.m?'<video id="podA" controls playsinline preload="metadata" style="width:100%;border-radius:12px;background:#000" src="'+E(x.m)+'"></video>':'<audio id="podA" controls preload="none" style="width:100%" src="'+E(x.f)+'"></audio>';
