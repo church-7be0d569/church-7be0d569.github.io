@@ -185,10 +185,35 @@ if(o.length){if(r.querySelector(".sub"))r.innerHTML="";r.insertAdjacentHTML("bef
 /* update toast + APK update banner */
 function toast(t){const d=document.createElement("div");d.textContent=t;d.style.cssText="position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:999px;z-index:98;font-size:15px";document.body.appendChild(d);setTimeout(()=>d.remove(),3500)}
 try{localStorage.removeItem("updd")}catch(e){}
-window.__dg={a:"-",l:"-",r:"لم يبدأ",t:""};function apkCheck(){if(!(window.Native&&Native.version)){window.__dg.r="لا يوجد جسر التطبيق (نسخة قديمة أو متصفح)";return}try{window.__dg.a=Native.version()}catch(e){window.__dg.r="خطأ في قراءة النسخة"}fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.json()).then(j=>{window.__dg.l=j.apk;window.__dg.r=j.apk>Native.version()?"يوجد تحديث":"لا يوجد تحديث";window.__dg.t=new Date().toLocaleTimeString("ar-EG");if(j.apk>Native.version()){var fst=!window.__apkNew;window.__apkNew=j;if(fst&&cur==="home")home();if(fst)try{apkPopup()}catch(e){}}}).catch(e=>{window.__dg.r="فشل الفحص: "+(e&&e.message||e)})}
+window.__dg={a:"-",l:"-",r:"لم يبدأ",t:""};function apkCheck(){if(!(window.Native&&Native.version)){window.__dg.r="لا يوجد جسر التطبيق (نسخة قديمة أو متصفح)";return}try{window.__dg.a=Native.version()}catch(e){window.__dg.r="خطأ في قراءة النسخة"}fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.json()).then(j=>{window.__dg.l=j.apk;window.__dg.r=j.apk>Native.version()?"يوجد تحديث":"لا يوجد تحديث";window.__dg.t=new Date().toLocaleTimeString("ar-EG");if(j.apk>Native.version()){var fst=!window.__apkNew;window.__apkNew=j;if(fst&&cur==="home")home();if(fst)try{apkAuto(j)}catch(e){}}}).catch(e=>{window.__dg.r="فشل الفحص: "+(e&&e.message||e)})}
+/* التحديث بيتنزّل لوحده أول ما يتلاقى، والشريط الصغير ده هو كل اللي بيبان. مفيش مودال ومفيش ضغطة غير التثبيت */
+function ANd(x){return String(x).replace(/\d/g,function(d){return "٠١٢٣٤٥٦٧٨٩"[d]})}
+function apkStrip(txt,retry){
+ var d=document.getElementById("updStrip");
+ if(!d){d=document.createElement("div");d.id="updStrip";d.style.cssText="position:fixed;left:0;right:0;bottom:76px;z-index:2147482000;background:#fff8e6;border-top:1px solid #e3c777;color:#6b1f2a;font:700 14px/1.5 system-ui,Tahoma,sans-serif;padding:10px 14px;text-align:center;direction:rtl;box-shadow:0 -2px 10px rgba(0,0,0,.06)";document.body.appendChild(d)}
+ d.textContent=txt;
+ if(retry){d.style.cursor="pointer";d.onclick=function(){try{sessionStorage.removeItem("updAuto"+retry)}catch(e){}d.remove();apkCheck()}}
+ else{d.style.cursor="default";d.onclick=null}
+}
+function apkAuto(j){
+ try{
+  if(!(window.Native&&Native.version&&Native.download))return;
+  var k="updAuto"+j.apk;
+  try{if(sessionStorage.getItem(k)==="1")return;sessionStorage.setItem(k,"1")}catch(e){}
+  apkStrip("بيتجهّز تحديث جديد للتطبيق…");
+  try{Native.download(j.url)}catch(e){apkStrip("تعذر تجهيز التحديث. اضغط هنا للمحاولة تاني.",j.apk)}
+ }catch(e){}
+}
+(function(){var o=window.onUpd;window.onUpd=function(k,p){try{o&&o(k,p)}catch(e){}try{
+ if(k==="prog")apkStrip("بيتجهّز تحديث جديد… "+ANd(p)+"٪");
+ else if(k==="start")apkStrip("بيتجهّز تحديث جديد للتطبيق…");
+ else if(k==="done")apkStrip("التحديث جاهز. اضغط «تثبيت» في الشاشة اللي ظهرت");
+ else if(k==="perm")apkStrip("اسمح للتطبيق بتثبيت التحديث من الإعدادات، وبعدين ارجع واضغط هنا",window.__apkNew&&window.__apkNew.apk);
+ else if(k==="err")apkStrip("تعذر تجهيز التحديث. اضغط هنا للمحاولة تاني.",window.__apkNew&&window.__apkNew.apk);
+}catch(e){}}})();
 apkCheck();
 document.addEventListener("visibilitychange",function(){if(!document.hidden)apkCheck()});window.addEventListener("focus",apkCheck);
-function apkBanner(){return window.__apkNew?`<button class="tile" style="border-color:#c0687b" onclick="Native.download('${window.__apkNew.url}')"><b>يتوفر تحديث، اضغط للتحديث</b><span>هيتثبّت فوق النسخة الحالية من غير ما تمسح حاجة</span></button>`:""}
+function apkBanner(){return window.__apkNew?`<button class="tile" style="border-color:#c0687b" onclick="Native.download('${window.__apkNew.url}')"><b>يتوفر تحديث جديد، بيتجهّز لوحده</b><span>لو شاشة التثبيت مظهرتش، اضغط هنا</span></button>`:""}
 
 
 /* update popup: full dialog in front of the app, Arabic first then English */
