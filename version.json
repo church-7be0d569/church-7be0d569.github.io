@@ -1,6 +1,6 @@
 {
- "apk": 82,
- "url": "church-app-v82.apk",
+ "apk": 83,
+ "url": "church-app-v83.apk",
  "notes_ar": [
   "كارت «قراءات النهاردة» بقى يظهر ككارت كبير بعد ما تفتح التطبيق، والدوس عليه بيفتح التطبيق",
   "الكارت بيظهر من ٧ مساءً لنص الليل بس، وبيقف عند صفر، وبيتشال لوحده لما تسجل قراءة اليوم",
@@ -11,5 +11,6 @@
   "The card only appears between 7 PM and midnight, stops at zero, and clears by itself once the day's reading is recorded",
   "The reading reminder now shows the countdown card only, with no extra text notification"
  ],
- "size": 4511518
+ "size": 4671262,
+ "sha256": "3872ef1946e5e5279b8746e430b27ca9e98b0fd217e257daa4af5219153ba055"
 }
