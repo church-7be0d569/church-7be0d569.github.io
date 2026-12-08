@@ -143,3 +143,21 @@ html[data-th=dark] #dr61 .x{color:var(--ink)!important}
 .kh-spk{display:inline-block;font-size:12px;font-weight:700;color:#8a3a3a;background:#f6ece6;border-radius:6px;padding:1px 7px;margin-left:6px;vertical-align:middle}
 html[data-th=dark] .kh-copt{background:#332a20;border-right-color:#c9a24a;color:#e0c48a}
 html[data-th=dark] .kh-spk{background:#3a2326;color:#e6b3b7}
+
+/* درب الصليب الطويل */
+.wl p{margin:0 0 10px;font-size:18px;line-height:1.95}
+.wl .wlr{color:#8a5a12;font-weight:700}
+.wl .wln{color:var(--ink2);font-size:15px}
+.wlcard{border:1px solid var(--line);background:#fffdf8;border-radius:18px;padding:14px 14px 4px;margin:0 0 14px}
+html[data-th=dark] .wl .wlr{color:#e0bd6d}
+html[data-th=dark] .wlcard{background:#241d1a;border-color:#3d322c}
+
+.wlh{border:1px solid #e6cdd2;background:#fdf7f8;border-radius:18px;padding:14px 14px 6px;margin:0 0 14px}
+.wlh .wlht{display:block;color:#8a2d3b;font-weight:700;font-size:14px;margin:0 0 8px}
+.wlh p{margin:0 0 8px;font-size:17px;line-height:1.95;color:#5a2b33}
+html[data-th=dark] .wlh{background:#2a2022;border-color:#3d322c}
+html[data-th=dark] .wlh p{color:#e7cfd3}
+html[data-th=dark] .wlh .wlht{color:#e2a2ad}
+
+.wlhv{margin:0 0 14px}
+.wlhv:last-child{margin-bottom:4px}
