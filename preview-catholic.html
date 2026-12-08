@@ -20,7 +20,8 @@ header.pvh p{margin:2px 0 0;font-size:13px;color:var(--ink2)}
   <div class="pvwrap">
     <div class="pvbar">دي معاينة بس. البارات الباهتة هي تابات التطبيق الحالية، والبار الغامق هو التاب الجديد.</div>
     <div class="seg" id="modes">
-      <button onclick="mode('tab')" id="m-tab" class="on">تاب مستقل</button>
+      <button onclick="mode('faith')" id="m-faith" class="on">جوّه «اكتشف إيمانك»</button>
+      <button onclick="mode('tab')" id="m-tab">تاب مستقل</button>
       <button onclick="mode('rites')" id="m-rites">جوّه «الطقوس»</button>
       <button onclick="mode('home')" id="m-home">كارت في الرئيسية</button>
     </div>
@@ -84,7 +85,7 @@ function patr(){
  app.innerHTML=out;
 }
 let MODE="tab";
-function mode(m){MODE=m;["tab","rites","home"].forEach(x=>{document.getElementById("m-"+x).className=(x===m?"on":"")});if(m==="home"){homePrev()}else if(m==="rites"){ritesPrev()}else{faith()}}
+function mode(m){MODE=m;["faith","tab","rites","home"].forEach(x=>{document.getElementById("m-"+x).className=(x===m?"on":"")});if(m==="home"){homePrev()}else if(m==="rites"){ritesPrev()}else if(m==="faith"){faithPage()}else{faith()}}
 function homePrev(){
   bar();
   app.innerHTML=`<h2>الرَّئِيسِيَّة</h2>
@@ -118,6 +119,24 @@ function ritesPrev(){
     <li class="lk" onclick="patr()"><span class="n">▸</span><div><strong>القديسون والشفعاء</strong><small>جديد</small></div></li>
   </ul>`;
 }
-mode("tab");
+function faithPage(){
+  bar();
+  app.innerHTML=`<h2>اكتشف إيمانك</h2><p class="sub">موسوعة مبسطة للإيمان الكاثوليكي</p>
+  <ul class="list">
+    <li class="lk" onclick="sacr()"><span class="n">جديد</span><div><strong>الأسرار السبعة (صفحات كاملة)</strong><small>كل سرّ له صفحة فيها معناه وعلامته وما يمنحه</small></div></li>
+    <li class="lk" onclick="doct()"><span class="n">جديد</span><div><strong>التعليم المسيحي</strong><small>قانون الإيمان، الوصايا، التطويبات، أعمال الرحمة، الصلاة الربية، الفضائل</small></div></li>
+    <li class="lk" onclick="patr()"><span class="n">جديد</span><div><strong>القديسون والشفعاء</strong><small>شفعاء المهن والخدمات وشفعاء الاحتياجات — ٤١ مدخلًا</small></div></li>
+  </ul>
+  <h3 class="gh">موجود بالفعل في القسم</h3>
+  <ul class="list">
+    <li class="lk"><span class="n">▸</span><div><strong>القديسون</strong><small>٦ قصص قديسين</small></div></li>
+    <li class="lk"><span class="n">▸</span><div><strong>الأسرار السبعة</strong><small>٧ عناصر مختصرة</small></div></li>
+    <li class="lk"><span class="n">▸</span><div><strong>القداس الإلهي</strong><small>عنصران</small></div></li>
+    <li class="lk"><span class="n">▸</span><div><strong>تاريخ الكنيسة</strong><small>٦ عناصر</small></div></li>
+    <li class="lk"><span class="n">▸</span><div><strong>الطقوس والتقاليد</strong><small>٥ عناصر</small></div></li>
+    <li class="lk"><span class="n">▸</span><div><strong>ملخّص التعليم المسيحي</strong><small>موجود داخل القسم</small></div></li>
+  </ul>`;
+}
+mode("faith");
 </script>
 </body></html>
