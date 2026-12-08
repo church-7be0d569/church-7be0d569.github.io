@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<title>معاينة: قسم الإيمان</title>
+<title>معاينة: الدمج جوّه «اكتشف إيمانك»</title>
 <link rel="stylesheet" href="style.css">
 <style>
 body{background:#fdfbf9}
@@ -12,131 +12,62 @@ header.pvh{padding:14px 16px 8px;border-bottom:1px solid var(--line);display:blo
 header.pvh h1{font-size:20px;margin:0}
 header.pvh p{margin:2px 0 0;font-size:13px;color:var(--ink2)}
 .pvwrap{padding:12px 16px 40px}
-.tabs{padding-bottom:2px}
-.tabs button.old{opacity:.55}
+.tabs button.old{opacity:.5}
 </style></head><body>
 <div class="pv">
-  <header class="pvh"><h1>كنيسة مارجرجس للأقباط الكاثوليك بجهينة</h1><p>معاينة قسم «الإيمان» — مش منشور في التطبيق</p></header>
+  <header class="pvh"><h1>كنيسة مارجرجس للأقباط الكاثوليك بجهينة</h1><p>معاينة الدمج جوّه «اكتشف إيمانك» — مش منشور</p></header>
   <div class="pvwrap">
-    <div class="pvbar">دي معاينة بس. البارات الباهتة هي تابات التطبيق الحالية، والبار الغامق هو التاب الجديد.</div>
-    <div class="seg" id="modes">
-      <button onclick="mode('faith')" id="m-faith" class="on">جوّه «اكتشف إيمانك»</button>
-      <button onclick="mode('tab')" id="m-tab">تاب مستقل</button>
-      <button onclick="mode('rites')" id="m-rites">جوّه «الطقوس»</button>
-      <button onclick="mode('home')" id="m-home">كارت في الرئيسية</button>
-    </div>
+    <div class="pvbar">معاينة بس. البارات الباهتة تابات التطبيق الحالية. الشاشات اللي تحت هي اللي هتظهر في «اكتشف إيمانك» بعد الدمج.</div>
     <nav class="tabs" id="tabs"></nav>
+    <div class="seg" id="modes"></div>
     <div id="body"></div>
   </div>
 </div>
 <script src="cathsec.js"></script>
 <script>
 const OLD=["الرئيسية","الكتاب المقدس","الخولاجي","القداس","الطقوس","كيهك","ترانيم","القراءة اليومية","المسبحة","درب الصليب","أخبار الكنيسة","الأجبية","السنة والأعياد","مكتبة"];
-const app=document.getElementById("body"),tabsEl=document.getElementById("tabs");
-let cur="faith";
-function bar(){
-  tabsEl.innerHTML=OLD.map(t=>`<button class="old">${t}</button>`).join("")+`<button class="on">الإيمان</button>`;
-}
-function go(k){cur=k;({faith:faith,sacr:sacr,doct:doct,patr:patr})[k]();}
-function faith(){
-  bar();
-  app.innerHTML=`<h2>الإِيمَان</h2>
-  <div class="note">كل ما تحتاجه لتعرف إيمانك وتعيشه: الأسرار السبعة، أساسيات التعليم المسيحي، والقديسون والشفعاء.</div>
+const app=document.getElementById("body"),tabsEl=document.getElementById("tabs"),modesEl=document.getElementById("modes");
+const VIEWS=[["root","قائمة «اكتشف إيمانك»"],["sacrd","صفحة سرّ كاملة"],["ccs","ملخّص التعليم"],["patr","القديسون والشفعاء"]];
+function bar(){tabsEl.innerHTML=OLD.map(t=>`<button class="old">${t}</button>`).join("")+`<button class="on">اكتشف</button>`}
+function modes(cur){modesEl.innerHTML=VIEWS.map(v=>`<button class="${v[0]===cur?"on":""}" onclick="show('${v[0]}')">${v[1]}</button>`).join("")}
+function show(k){({root:root,sacrd:sacrd,ccs:ccs,patr:patr})[k]()}
+function root(){
+  bar();modes("root");
+  app.innerHTML=`<button class="back">← الرئيسية</button><h2>اكتشف إيمانك</h2><p class="sub">موسوعة مبسطة للإيمان الكاثوليكي</p>
   <ul class="list">
-    <li class="lk" onclick="sacr()"><span class="n">١</span><div><strong>الأَسْرَار السَّبْعَة</strong><small>المعمودية، التثبيت، القربان، التوبة، مسحة المرضى، الكهنوت، الزواج — لكل سرّ صفحة.</small></div></li>
-    <li class="lk" onclick="doct()"><span class="n">٢</span><div><strong>التَّعْلِيم المَسِيحِيّ</strong><small>قانون الإيمان، الوصايا العشر، التطويبات، أعمال الرحمة، الصلاة الربية، الفضائل.</small></div></li>
-    <li class="lk" onclick="patr()"><span class="n">٣</span><div><strong>القِدِّيسُون والشُّفَعَاء</strong><small>شفعاء المهن والخدمات وشفعاء الاحتياجات، تعرف مين تشفع بيه في حاجتك.</small></div></li>
+    <li class="lk" onclick="show('sacrd')"><span class="n">▸</span><div><strong>الأسرار السبعة</strong><small>صفحة كاملة لكل سرّ — ٧ صفحات</small></div></li>
+    <li class="lk" onclick="show('ccs')"><span class="n">▸</span><div><strong>ملخّص التعليم المسيحي</strong><small>أجزاء التعليم المسيحي + المواضيع الستة كاملة</small></div></li>
+    <li class="lk" onclick="show('patr')"><span class="n">▸</span><div><strong>القديسون والشفعاء</strong><small>شفعاء المهن والخدمات وشفعاء الاحتياجات — ٤١ مدخلًا</small></div></li>
+    <li class="lk"><span class="n">▸</span><div><strong>القديسون</strong><small>قصص قصيرة — موجود بالفعل</small></div></li>
+    <li class="lk"><span class="n">▸</span><div><strong>القداس الإلهي</strong><small>موجود بالفعل</small></div></li>
+    <li class="lk"><span class="n">▸</span><div><strong>تاريخ الكنيسة</strong><small>موجود بالفعل</small></div></li>
+    <li class="lk"><span class="n">▸</span><div><strong>الطقوس والتقاليد</strong><small>موجود بالفعل</small></div></li>
   </ul>`;
 }
-function back2(){return `<button class="back" onclick="faith()">← الإيمان</button>`}
-function sacr(){
- bar();
- app.innerHTML=back2()+`<h2>الأَسْرَار السَّبْعَة</h2>
- <div class="note">الأسرار السبعة هي طرق المسيح ليعطي نعمته للكنيسة. كل سرّ له علامة ظاهرة وكلمات، وبه يعمل الله في المؤمن.</div>
- <ul class="list">${SACR.map((s,n)=>`<li class="lk" onclick="sacrd(${n})"><span class="n">${n+1}</span><div><strong>${s[0]}</strong><small>${s[1]}</small></div></li>`).join("")}</ul>`;
+function sacrd(){
+  bar();modes("sacrd");
+  const s=SACR[0];
+  app.innerHTML=`<button class="back" onclick="show('root')">← الأسرار السبعة</button><h2>${s[0]}</h2><p class="sub">${s[1]}</p>
+  <div class="txt">${s[2].split("\n\n").map(p=>`<p>${p}</p>`).join("")}</div>
+  <div class="seg"><button disabled>السابق</button><button>التالي: التثبيت</button></div>`;
 }
-function sacrd(n){
- const s=SACR[n];
- app.innerHTML=`<button class="back" onclick="sacr()">← الأسرار السبعة</button><h2>${s[0]}</h2><p class="sub">${s[1]}</p>
- <div class="txt">${s[2].split("\n\n").map(p=>`<p>${p}</p>`).join("")}</div>
- <div class="nav"><button ${n===0?"disabled":""} onclick="sacrd(${n-1})">السابق</button><button ${n===SACR.length-1?"disabled":""} onclick="sacrd(${n+1})">التالي</button></div>`;
-}
-function doct(){
- bar();
- app.innerHTML=back2()+`<h2>التَّعْلِيم المَسِيحِيّ</h2>
- <div class="note">أساسيات الإيمان الذي تسلّمته الكنيسة: قانون الإيمان، الوصايا، التطويبات، أعمال الرحمة، الصلاة الربية، والفضائل.</div>
- <ul class="list">${DOCT.map((s,n)=>`<li class="lk" onclick="doctd(${n})"><span class="n">${n+1}</span><div><strong>${s[0]}</strong><small>${s[1]}</small></div></li>`).join("")}</ul>`;
-}
-function doctd(n){
- const s=DOCT[n];
- app.innerHTML=`<button class="back" onclick="doct()">← التعليم المسيحي</button><h2>${s[0]}</h2><p class="sub">${s[1]}</p>
- <div class="txt">${s[2].split("\n\n").map(p=>`<p>${p}</p>`).join("")}</div>
- <div class="nav"><button ${n===0?"disabled":""} onclick="doctd(${n-1})">السابق</button><button ${n===DOCT.length-1?"disabled":""} onclick="doctd(${n+1})">التالي</button></div>`;
+function ccs(){
+  bar();modes("ccs");
+  app.innerHTML=`<button class="back" onclick="show('root')">← ملخّص التعليم المسيحي</button><h2>مُلَخَّصُ التَّعْلِيمِ المَسِيحِيّ</h2><p class="sub">الجزء الأول: الإيمان</p>
+  <ul class="list">${DOCT.map(d=>`<li class="lk"><span class="n">▸</span><div><strong>${d[0]}</strong><small>${d[1]}</small></div></li>`).join("")}</ul>
+  <div class="note">الستة دول جداد جوه الملخّص، ومعاهم فصول «الجزء الأول: الإيمان» الموجودة أصلًا.</div>`;
 }
 function patr(){
- bar();
- let out=back2()+`<h2>القِدِّيسُون والشُّفَعَاء</h2><div class="note">القديسون شركاؤنا في الصلاة. هنا شفعاء المهن والخدمات وشفعاء الاحتياجات، تختار اللي يخصّك وتقرأ سيرته من قسم سِيَر القديسين.</div>`;
- let open=false;
- PATR.forEach(g=>{
-   if(g[1]===""){ if(open) out+="</ul>"; out+=`<h3 class="gh">${g[0]}</h3><ul class="list">`; open=true; }
-   else out+=`<li><span class="n">•</span><div><strong>${g[0]}</strong><small>${g[1]}</small></div></li>`;
- });
- if(open) out+="</ul>";
- app.innerHTML=out;
+  bar();modes("patr");
+  let out=`<button class="back" onclick="show('root')">← القديسون والشفعاء</button><h2>القِدِّيسُون والشُّفَعَاء</h2>`;
+  let open=false;
+  PATR.forEach(g=>{
+    if(g[1]===""){ if(open) out+="</ul>"; out+=`<h3 class="gh">${g[0]}</h3><ul class="list">`; open=true; }
+    else out+=`<li><span class="n">•</span><div><strong>${g[0]}</strong><small>${g[1]}</small></div></li>`;
+  });
+  if(open) out+="</ul>";
+  app.innerHTML=out;
 }
-let MODE="tab";
-function mode(m){MODE=m;["faith","tab","rites","home"].forEach(x=>{document.getElementById("m-"+x).className=(x===m?"on":"")});if(m==="home"){homePrev()}else if(m==="rites"){ritesPrev()}else if(m==="faith"){faithPage()}else{faith()}}
-function homePrev(){
-  bar();
-  app.innerHTML=`<h2>الرَّئِيسِيَّة</h2>
-  <div class="note">شكل الكارت في الرئيسية. بيفتح صفحة «تعلّم إيمانك» اللي فيها التلات أقسام.</div>
-  <ul class="list">
-    <li class="lk" onclick="learn()"><span class="n">★</span><div><strong>تعلّم إيمانك</strong><small>الأسرار السبعة · التعليم المسيحي · القديسون والشفعاء</small></div></li>
-    <li class="lk"><span class="n">▸</span><div><strong>آية اليوم</strong><small>مثال لكارت موجود بالفعل في الرئيسية</small></div></li>
-    <li class="lk"><span class="n">▸</span><div><strong>القراءات اليومية</strong><small>مثال لكارت موجود بالفعل في الرئيسية</small></div></li>
-  </ul>`;
-}
-function learn(){
-  bar();
-  app.innerHTML=`<button class="back" onclick="homePrev()">← الرئيسية</button><h2>تَعَلَّم إِيمَانَك</h2>
-  <div class="note">ثلاثة أبواب تدخل منها لما تحتاج: الأسرار، أساسيات التعليم، والقديسون والشفعاء.</div>
-  <ul class="list">
-    <li class="lk" onclick="sacr()"><span class="n">١</span><div><strong>الأَسْرَار السَّبْعَة</strong><small>المعمودية، التثبيت، القربان، التوبة، مسحة المرضى، الكهنوت، الزواج.</small></div></li>
-    <li class="lk" onclick="doct()"><span class="n">٢</span><div><strong>التَّعْلِيم المَسِيحِيّ</strong><small>قانون الإيمان، الوصايا، التطويبات، أعمال الرحمة، الصلاة الربية، الفضائل.</small></div></li>
-    <li class="lk" onclick="patr()"><span class="n">٣</span><div><strong>القِدِّيسُون والشُّفَعَاء</strong><small>شفعاء المهن والخدمات وشفعاء الاحتياجات.</small></div></li>
-  </ul>`;
-}
-function ritesPrev(){
-  bar();
-  app.innerHTML=`<h2>الطَّقُوس</h2>
-  <div class="note">ده شكل قسم «الطقوس» الموجود، وفيه التلات أقسام الجديدة كأقسام جواه.</div>
-  <ul class="list">
-    <li class="lk"><span class="n">▸</span><div><strong>القداس الإلهي</strong><small>موجود بالفعل</small></div></li>
-    <li class="lk"><span class="n">▸</span><div><strong>سرّ المعمودية والميرون</strong><small>موجود بالفعل</small></div></li>
-    <li class="lk"><span class="n">▸</span><div><strong>سرّ الزواج</strong><small>موجود بالفعل</small></div></li>
-    <li class="lk" onclick="sacr()"><span class="n">▸</span><div><strong>الأسرار السبعة</strong><small>جديد</small></div></li>
-    <li class="lk" onclick="doct()"><span class="n">▸</span><div><strong>التعليم المسيحي</strong><small>جديد</small></div></li>
-    <li class="lk" onclick="patr()"><span class="n">▸</span><div><strong>القديسون والشفعاء</strong><small>جديد</small></div></li>
-  </ul>`;
-}
-function faithPage(){
-  bar();
-  app.innerHTML=`<h2>اكتشف إيمانك</h2><p class="sub">موسوعة مبسطة للإيمان الكاثوليكي</p>
-  <ul class="list">
-    <li class="lk" onclick="sacr()"><span class="n">جديد</span><div><strong>الأسرار السبعة (صفحات كاملة)</strong><small>كل سرّ له صفحة فيها معناه وعلامته وما يمنحه</small></div></li>
-    <li class="lk" onclick="doct()"><span class="n">جديد</span><div><strong>التعليم المسيحي</strong><small>قانون الإيمان، الوصايا، التطويبات، أعمال الرحمة، الصلاة الربية، الفضائل</small></div></li>
-    <li class="lk" onclick="patr()"><span class="n">جديد</span><div><strong>القديسون والشفعاء</strong><small>شفعاء المهن والخدمات وشفعاء الاحتياجات — ٤١ مدخلًا</small></div></li>
-  </ul>
-  <h3 class="gh">موجود بالفعل في القسم</h3>
-  <ul class="list">
-    <li class="lk"><span class="n">▸</span><div><strong>القديسون</strong><small>٦ قصص قديسين</small></div></li>
-    <li class="lk"><span class="n">▸</span><div><strong>الأسرار السبعة</strong><small>٧ عناصر مختصرة</small></div></li>
-    <li class="lk"><span class="n">▸</span><div><strong>القداس الإلهي</strong><small>عنصران</small></div></li>
-    <li class="lk"><span class="n">▸</span><div><strong>تاريخ الكنيسة</strong><small>٦ عناصر</small></div></li>
-    <li class="lk"><span class="n">▸</span><div><strong>الطقوس والتقاليد</strong><small>٥ عناصر</small></div></li>
-    <li class="lk"><span class="n">▸</span><div><strong>ملخّص التعليم المسيحي</strong><small>موجود داخل القسم</small></div></li>
-  </ul>`;
-}
-mode("faith");
+show("root");
 </script>
 </body></html>
