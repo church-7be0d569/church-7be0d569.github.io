@@ -19,6 +19,11 @@ header.pvh p{margin:2px 0 0;font-size:13px;color:var(--ink2)}
   <header class="pvh"><h1>كنيسة مارجرجس للأقباط الكاثوليك بجهينة</h1><p>معاينة قسم «الإيمان» — مش منشور في التطبيق</p></header>
   <div class="pvwrap">
     <div class="pvbar">دي معاينة بس. البارات الباهتة هي تابات التطبيق الحالية، والبار الغامق هو التاب الجديد.</div>
+    <div class="seg" id="modes">
+      <button onclick="mode('tab')" id="m-tab" class="on">تاب مستقل</button>
+      <button onclick="mode('rites')" id="m-rites">جوّه «الطقوس»</button>
+      <button onclick="mode('home')" id="m-home">كارت في الرئيسية</button>
+    </div>
     <nav class="tabs" id="tabs"></nav>
     <div id="body"></div>
   </div>
@@ -78,6 +83,41 @@ function patr(){
  if(open) out+="</ul>";
  app.innerHTML=out;
 }
-go("faith");
+let MODE="tab";
+function mode(m){MODE=m;["tab","rites","home"].forEach(x=>{document.getElementById("m-"+x).className=(x===m?"on":"")});if(m==="home"){homePrev()}else if(m==="rites"){ritesPrev()}else{faith()}}
+function homePrev(){
+  bar();
+  app.innerHTML=`<h2>الرَّئِيسِيَّة</h2>
+  <div class="note">شكل الكارت في الرئيسية. بيفتح صفحة «تعلّم إيمانك» اللي فيها التلات أقسام.</div>
+  <ul class="list">
+    <li class="lk" onclick="learn()"><span class="n">★</span><div><strong>تعلّم إيمانك</strong><small>الأسرار السبعة · التعليم المسيحي · القديسون والشفعاء</small></div></li>
+    <li class="lk"><span class="n">▸</span><div><strong>آية اليوم</strong><small>مثال لكارت موجود بالفعل في الرئيسية</small></div></li>
+    <li class="lk"><span class="n">▸</span><div><strong>القراءات اليومية</strong><small>مثال لكارت موجود بالفعل في الرئيسية</small></div></li>
+  </ul>`;
+}
+function learn(){
+  bar();
+  app.innerHTML=`<button class="back" onclick="homePrev()">← الرئيسية</button><h2>تَعَلَّم إِيمَانَك</h2>
+  <div class="note">ثلاثة أبواب تدخل منها لما تحتاج: الأسرار، أساسيات التعليم، والقديسون والشفعاء.</div>
+  <ul class="list">
+    <li class="lk" onclick="sacr()"><span class="n">١</span><div><strong>الأَسْرَار السَّبْعَة</strong><small>المعمودية، التثبيت، القربان، التوبة، مسحة المرضى، الكهنوت، الزواج.</small></div></li>
+    <li class="lk" onclick="doct()"><span class="n">٢</span><div><strong>التَّعْلِيم المَسِيحِيّ</strong><small>قانون الإيمان، الوصايا، التطويبات، أعمال الرحمة، الصلاة الربية، الفضائل.</small></div></li>
+    <li class="lk" onclick="patr()"><span class="n">٣</span><div><strong>القِدِّيسُون والشُّفَعَاء</strong><small>شفعاء المهن والخدمات وشفعاء الاحتياجات.</small></div></li>
+  </ul>`;
+}
+function ritesPrev(){
+  bar();
+  app.innerHTML=`<h2>الطَّقُوس</h2>
+  <div class="note">ده شكل قسم «الطقوس» الموجود، وفيه التلات أقسام الجديدة كأقسام جواه.</div>
+  <ul class="list">
+    <li class="lk"><span class="n">▸</span><div><strong>القداس الإلهي</strong><small>موجود بالفعل</small></div></li>
+    <li class="lk"><span class="n">▸</span><div><strong>سرّ المعمودية والميرون</strong><small>موجود بالفعل</small></div></li>
+    <li class="lk"><span class="n">▸</span><div><strong>سرّ الزواج</strong><small>موجود بالفعل</small></div></li>
+    <li class="lk" onclick="sacr()"><span class="n">▸</span><div><strong>الأسرار السبعة</strong><small>جديد</small></div></li>
+    <li class="lk" onclick="doct()"><span class="n">▸</span><div><strong>التعليم المسيحي</strong><small>جديد</small></div></li>
+    <li class="lk" onclick="patr()"><span class="n">▸</span><div><strong>القديسون والشفعاء</strong><small>جديد</small></div></li>
+  </ul>`;
+}
+mode("tab");
 </script>
 </body></html>
