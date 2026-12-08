@@ -235,7 +235,7 @@ function AN(x){return String(x).replace(/\d/g,function(c){return "٠١٢٣٤٥٦
 /* مدة القراءة المطلوبة: ٢.٥ كلمة في الثانية (١٥٠ كلمة في الدقيقة)، وبين ٢٠ و١٢٠ ثانية */
 function rdWords(t){try{return String(t||"").replace(/\s+/g," ").trim().split(" ").filter(function(w){return w.length>0}).length}catch(e){return 0}}
 function rdReqFromWords(n){if(!n)return 120;var s=Math.round(n/2.5);if(!(s>0))return 120;return Math.max(20,Math.min(120,s))}
-function rdReqBible(b,c){try{var v=SRC(b,c-1);if(!v||!v.length)return 120;return rdReqFromWords(rdWords(v.join(" ")))}catch(e){return 120}}
+function rdReqBible(b,c){try{var v=SRC(b,c-1);if(!v||!v.length)v=BR(b,c-1)||[];if(!v||!v.length)return 120;return rdReqFromWords(rdWords(v.join(" ")))}catch(e){return 120}}
 window.RDREQNAME=function(nm,ch){try{var i=NAMES.indexOf(nm);if(i<0)return 120;return rdReqBible(i,parseInt(ch,10)||1)}catch(e){return 120}};
 window.RDREQ=function(b,c){return rdReqBible(b,c)};
 function planN(){return (window.P365&&window.P365.length)?window.P365.length:PLAN.length}
