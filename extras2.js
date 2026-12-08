@@ -201,16 +201,24 @@ function apkAuto(j){
   var k="updAuto"+j.apk;
   try{if(sessionStorage.getItem(k)==="1")return;sessionStorage.setItem(k,"1")}catch(e){}
   apkStrip("بيتجهّز تحديث جديد للتطبيق…");
+  apkHookUpd();
   try{Native.download(j.url)}catch(e){apkStrip("تعذر تجهيز التحديث. اضغط هنا للمحاولة تاني.",j.apk)}
  }catch(e){}
 }
-(function(){var o=window.onUpd;window.onUpd=function(k,p){try{o&&o(k,p)}catch(e){}try{
- if(k==="prog")apkStrip("بيتجهّز تحديث جديد… "+ANd(p)+"٪");
- else if(k==="start")apkStrip("بيتجهّز تحديث جديد للتطبيق…");
- else if(k==="done")apkStrip("التحديث جاهز. اضغط «تثبيت» في الشاشة اللي ظهرت");
- else if(k==="perm")apkStrip("اسمح للتطبيق بتثبيت التحديث من الإعدادات، وبعدين ارجع واضغط هنا",window.__apkNew&&window.__apkNew.apk);
- else if(k==="err")apkStrip("تعذر تجهيز التحديث. اضغط هنا للمحاولة تاني.",window.__apkNew&&window.__apkNew.apk);
-}catch(e){}}})();
+function apkHookUpd(){
+ try{
+  var o=window.onUpd;
+  if(o&&o.__auto)return;
+  var w=function(k,p){try{o&&o(k,p)}catch(e){}try{
+   if(k==="prog")apkStrip("بيتجهّز تحديث جديد… "+ANd(p)+"٪");
+   else if(k==="start")apkStrip("بيتجهّز تحديث جديد للتطبيق…");
+   else if(k==="done")apkStrip("التحديث جاهز. اضغط «تثبيت» في الشاشة اللي ظهرت");
+   else if(k==="perm")apkStrip("اسمح للتطبيق بتثبيت التحديث من الإعدادات، وبعدين ارجع واضغط هنا",window.__apkNew&&window.__apkNew.apk);
+   else if(k==="err")apkStrip("تعذر تجهيز التحديث. اضغط هنا للمحاولة تاني.",window.__apkNew&&window.__apkNew.apk);
+  }catch(e){}};
+  w.__auto=1;window.onUpd=w;
+ }catch(e){}
+}
 apkCheck();
 document.addEventListener("visibilitychange",function(){if(!document.hidden)apkCheck()});window.addEventListener("focus",apkCheck);
 function apkBanner(){return window.__apkNew?`<button class="tile" style="border-color:#c0687b" onclick="Native.download('${window.__apkNew.url}')"><b>يتوفر تحديث جديد، بيتجهّز لوحده</b><span>لو شاشة التثبيت مظهرتش، اضغط هنا</span></button>`:""}
