@@ -672,7 +672,7 @@
   function b64of(blob) { return new Promise(function (res, rej) { var r = new FileReader(); r.onload = function () { res(String(r.result).split(',')[1]); }; r.onerror = rej; r.readAsDataURL(blob); }); }
   function shareVideoCard(fallback) {
     if (recBusy) return;
-    var nativeOk = !!(window.NativePh && NativePh.shareVideo);
+    var nativeOk = !!(window.NativePh && (NativePh.shareVideoWithText || NativePh.shareVideo));
     var webOk = !!(navigator.share && navigator.canShare);
     if (!mp4Mime() || (!nativeOk && !webOk)) return fallback();
     recBusy = true; var btn = $('bdShare'); var old = btn.textContent; btn.disabled = true; btn.textContent = 'بجهز الفيديو… ثواني';
@@ -680,7 +680,7 @@
     var key = vKey();
     var p = (vidBlob && vidKey === key) ? Promise.resolve(vidBlob) : recordGood().then(function (b) { vidBlob = b; vidKey = key; return b; });
     p.then(function (b) {
-      if (nativeOk) return b64of(b).then(function (s) { NativePh.shareVideo(s); });
+      if (nativeOk) return b64of(b).then(function (s) { (NativePh.shareVideoWithText?NativePh.shareVideoWithText(s,"كنيسة مارجرجس للأقباط الكاثوليك بجهينة\nتطبيق الكنيسة\nhttps://church-7be0d569.github.io/"):NativePh.shareVideo(s)); });
       var file = new File([b], 'birthday.mp4', { type: 'video/mp4' });
       if (!navigator.canShare({ files: [file] })) throw new Error('nofile');
       return navigator.share({ files: [file], title: 'عيد ميلاد' }).catch(function (err) { if (err && err.name === 'AbortError') return; throw err; });
