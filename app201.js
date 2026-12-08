@@ -214,10 +214,22 @@ function refTxt(b,c,v1,v2){return NAMES[b]+" \u2066"+c+": "+v1+(v2&&v2!==v1?"-"+
 function vodCard(){const vi=dayN()%VOD.length,x=VOD[vi];const jx=jsVerse(x[0],x[1]-1);const vt=(jx&&jx.v[x[2]-1])||"";const nt=vt?"":`<p class="sub tkn">هذا الإصحاح غير موجود في الترجمة اليسوعية.</p>`;return `<div class="tile vod"><span class="tag">آية اليوم</span><p class="vt">${vt}</p><span>${refTxt(x[0],x[1],x[2])}</span>${nt}</div>`}
 /* قراءة الأناجيل: فصل كل يوم بالترتيب (متى ثم مرقس ثم لوقا ثم يوحنا) */
 const PLAN=[];[[39,28],[40,16],[41,24],[42,21]].forEach(a=>{for(let c=1;c<=a[1];c++)PLAN.push([a[0],c])});
-function planI(){let n=0;try{n=parseInt(localStorage.getItem("plan")||"0")}catch(e){}return(n%PLAN.length+PLAN.length)%PLAN.length}
+function planI(){let n=0;try{n=parseInt(localStorage.getItem("plan")||"0")}catch(e){}const L=planN();return(n%L+L)%L}
 function planSet(n){try{localStorage.setItem("plan",String(n))}catch(e){}plan()}
-function plan(){const i=planI(),p=PLAN[i],v=SRC(p[0],p[1]-1);setTimeout(function(){try{window.__rdSess&&window.__rdSess(NAMES[p[0]],p[1])}catch(e){}},0);
-el(`<h2>القِرَاءَةُ اليَوْمِيَّة</h2><div class="note">خطة بسيطة بترتيب من وضعنا: فصل واحد كل يوم من الأناجيل الأربعة بالترتيب (${PLAN.length} فصلًا ثم تعاد). النص من اليسوعية (ملك عام). إن أرادت الكنيسة ترتيب قراءات آخر.</div><div class="rdh"><span class="rdh-k">اليوم ${i+1} من ${PLAN.length}</span><b>${NAMES[p[0]]} ${p[1]}</b></div><div class="txt rdcard">${v.map((t,k)=>`<p><span class="vn">${k+1}</span>${t}</p>`).join("")}</div><div class="nav"><button ${i===0?"disabled":""} onclick="planSet(${i-1})">السابق</button><button onclick="planSet(${i+1})">تمت القراءة، التالي</button></div><p class="sub">يحفظ التطبيق مكانك في هذا الجهاز فقط.</p>`,"plan")}
+function AN(x){return String(x).replace(/\d/g,function(c){return "٠١٢٣٤٥٦٧٨٩"[c]})}
+function planN(){return (window.P365&&window.P365.length)?window.P365.length:PLAN.length}
+function planToday(){try{var s=localStorage.getItem("plan_start");if(!s){var d=new Date();s=d.getFullYear()+"-"+("0"+(d.getMonth()+1)).slice(-2)+"-"+("0"+d.getDate()).slice(-2);localStorage.setItem("plan_start",s)}var p=s.split("-"),st=new Date(+p[0],+p[1]-1,+p[2]),t=new Date(),a=new Date(t.getFullYear(),t.getMonth(),t.getDate());return Math.max(0,Math.round((a-st)/86400000))}catch(e){return 0}}
+function planOldNote(){try{if(localStorage.getItem("plan_old_note"))return "";localStorage.setItem("plan_old_note","1");return '<p class="sub">آخر قراءة قبل الخطة: متى ١</p>'}catch(e){return ""}}
+function plan(){const i=planI();
+if(window.P365&&window.P365.length){const d=P365[i];let body="",label=[];
+d.forEach(function(r){var nm=NAMES[r[0]];label.push(r[1]===r[2]?nm+" "+AN(r[1]):nm+" "+AN(r[1])+"–"+AN(r[2]));
+for(var c=r[1];c<=r[2];c++){var v=SRC(r[0],c-1);body+='<h3 class="gh">'+nm+" "+AN(c)+'</h3><div class="txt rdcard">'+v.map(function(t,k){return '<p><span class="vn">'+(k+1)+'</span>'+t+'</p>'}).join("")+"</div>"}});
+setTimeout(function(){try{window.__rdSess&&window.__rdSess(NAMES[d[0][0]],d[0][1])}catch(e){}},0);
+var today=planToday(),cu="";
+if(today>i){cu='<div class="tile"><b>النهارده يوم '+(today+1)+'</b><span>أنت ورا الخطة بـ '+((today-i)===1?'يوم واحد':((today-i)===2?'يومين':AN(today-i)+' أيام'))+'. تقدر تكمل من هنا أو تروح للنهارده.</span><div style="margin-top:8px"><button class="tkb" onclick="planSet('+today+')">روح لليوم '+(today+1)+'</button></div></div>'}
+el(`<h2>القِرَاءَةُ اليَوْمِيَّة</h2><div class="note">خطة سنة كاملة: الكتاب المقدس كله بالترتيب من التكوين للرؤيا، ٣ أو ٤ إصحاحات كل يوم، ${AN(planN())} يومًا. النص من اليسوعية (ملك عام).</div><div class="rdh"><span class="rdh-k">اليوم ${AN(i+1)} من ${AN(planN())}</span><b>${label.join(" · ")}</b></div>${planOldNote()}${body}${cu}<div class="nav"><button ${i===0?"disabled":""} onclick="planSet(${i-1})">السابق</button><button ${i===planN()-1?"disabled":""} onclick="planSet(${i+1})">تمت القراءة، التالي</button></div><p class="sub">يحفظ التطبيق مكانك في هذا الجهاز فقط.</p>`,"plan");return}
+const p=PLAN[i],v=SRC(p[0],p[1]-1);setTimeout(function(){try{window.__rdSess&&window.__rdSess(NAMES[p[0]],p[1])}catch(e){}},0);
+el(`<h2>القِرَاءَةُ اليَوْمِيَّة</h2><div class="note">خطة بسيطة بترتيب من وضعنا: فصل واحد كل يوم من الأناجيل الأربعة بالترتيب (${PLAN.length} فصلًا ثم تعاد). النص من اليسوعية (ملك عام).</div><div class="rdh"><span class="rdh-k">اليوم ${i+1} من ${PLAN.length}</span><b>${NAMES[p[0]]} ${p[1]}</b></div><div class="txt rdcard">${v.map((t,k)=>`<p><span class="vn">${k+1}</span>${t}</p>`).join("")}</div><div class="nav"><button ${i===0?"disabled":""} onclick="planSet(${i-1})">السابق</button><button onclick="planSet(${i+1})">تمت القراءة، التالي</button></div><p class="sub">يحفظ التطبيق مكانك في هذا الجهاز فقط.</p>`,"plan")}
 /* المسبحة: الأسماء والترتيب فقط، والنصوص من الإنجيل (اليسوعية) */
 const ROS=[
 {t:"أسرار الفرح",d:"الاثنين والسبت",m:[["البشارة",41,1,38,38],["الزيارة",41,1,41,41],["الميلاد",41,2,7,7],["التقدمة في الهيكل",41,2,22,22],["العثور على يسوع في الهيكل",41,2,46,46]]},
