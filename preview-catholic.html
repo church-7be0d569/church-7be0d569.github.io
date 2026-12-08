@@ -27,7 +27,7 @@ header.pvh p{margin:2px 0 0;font-size:13px;color:var(--ink2)}
 <script>
 const OLD=["الرئيسية","الكتاب المقدس","الخولاجي","القداس","الطقوس","كيهك","ترانيم","القراءة اليومية","المسبحة","درب الصليب","أخبار الكنيسة","الأجبية","السنة والأعياد","مكتبة"];
 const app=document.getElementById("body"),tabsEl=document.getElementById("tabs"),modesEl=document.getElementById("modes");
-const VIEWS=[["root","قائمة «اكتشف إيمانك»"],["sacrd","صفحة سرّ كاملة"],["ccs","ملخّص التعليم"],["patr","القديسون والشفعاء"]];
+const VIEWS=[["root","قائمة «اكتشف إيمانك»"],["sacrd","صفحة سرّ كاملة"],["ccs","ملخّص التعليم"],["patr","شفعاء المهن والاحتياجات"]];
 function bar(){tabsEl.innerHTML=OLD.map(t=>`<button class="old">${t}</button>`).join("")+`<button class="on">اكتشف</button>`}
 function modes(cur){modesEl.innerHTML=VIEWS.map(v=>`<button class="${v[0]===cur?"on":""}" onclick="show('${v[0]}')">${v[1]}</button>`).join("")}
 function show(k){({root:root,sacrd:sacrd,ccs:ccs,patr:patr})[k]()}
@@ -37,7 +37,7 @@ function root(){
   <ul class="list">
     <li class="lk" onclick="show('sacrd')"><span class="n">▸</span><div><strong>الأسرار السبعة</strong><small>صفحة كاملة لكل سرّ — ٧ صفحات</small></div></li>
     <li class="lk" onclick="show('ccs')"><span class="n">▸</span><div><strong>ملخّص التعليم المسيحي</strong><small>أجزاء التعليم المسيحي + المواضيع الستة كاملة</small></div></li>
-    <li class="lk" onclick="show('patr')"><span class="n">▸</span><div><strong>القديسون والشفعاء</strong><small>شفعاء المهن والخدمات وشفعاء الاحتياجات — ٤١ مدخلًا</small></div></li>
+    <li class="lk" onclick="show('patr')"><span class="n">▸</span><div><strong>شفعاء المهن والاحتياجات</strong><small>شفعاء المهن والخدمات وشفعاء الاحتياجات — ٤١ مدخلًا</small></div></li>
     <li class="lk"><span class="n">▸</span><div><strong>القديسون</strong><small>قصص قصيرة — موجود بالفعل</small></div></li>
     <li class="lk"><span class="n">▸</span><div><strong>القداس الإلهي</strong><small>موجود بالفعل</small></div></li>
     <li class="lk"><span class="n">▸</span><div><strong>تاريخ الكنيسة</strong><small>موجود بالفعل</small></div></li>
@@ -59,7 +59,7 @@ function ccs(){
 }
 function patr(){
   bar();modes("patr");
-  let out=`<button class="back" onclick="show('root')">← القديسون والشفعاء</button><h2>القِدِّيسُون والشُّفَعَاء</h2>`;
+  let out=`<button class="back" onclick="show('root')">← شفعاء المهن والاحتياجات</button><h2>القِدِّيسُون والشُّفَعَاء</h2>`;
   let open=false;
   PATR.forEach(g=>{
     if(g[1]===""){ if(open) out+="</ul>"; out+=`<h3 class="gh">${g[0]}</h3><ul class="list">`; open=true; }
