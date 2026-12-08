@@ -161,3 +161,13 @@ html[data-th=dark] .wlh .wlht{color:#e2a2ad}
 
 .wlhv{margin:0 0 14px}
 .wlhv:last-child{margin-bottom:4px}
+
+/* سطح القراءة الجديد */
+.rdh{display:flex;flex-direction:column;gap:3px;border:1px solid #e3cf9a;background:#fff8e6;border-radius:16px;padding:13px 16px;margin:2px 0 12px;border-inline-start:5px solid #c8a24a}
+.rdh-k{font-size:13px;font-weight:600;color:var(--ink2)}
+.rdh b{font-size:21px;line-height:1.35}
+.txt.rdcard{border:1px solid var(--line);background:#fffdf8;border-radius:18px;padding:14px 14px 2px;margin:0 0 14px}
+.txt.rdcard p{position:relative;margin:0 0 14px;padding-inline-start:36px;font-size:18.5px;line-height:2.05}
+.txt.rdcard .vn{position:absolute;inset-inline-start:0;top:5px;display:inline-flex;align-items:center;justify-content:center;min-width:26px;height:26px;padding:0 7px;border-radius:999px;background:#f3e6c8;color:#8a5a12;font-size:13px;font-weight:700;font-variant-numeric:tabular-nums;margin:0;vertical-align:baseline}
+html[data-th=dark] .rdh{background:#2b221f;border-color:#5a4a3c;border-inline-start-color:#c8a24a}
+html[data-th=dark] .txt.rdcard{background:#241d1a;border-color:#3d322c}
