@@ -1,14 +1,14 @@
 {
- "apk": 68,
- "url": "church-app-v68.apk",
+ "apk": 82,
+ "url": "church-app-v82.apk",
  "notes_ar": [
-  "كارت العد التنازلي ما بيظهرش قبل ٧ مساءً ولا بعد نص الليل، وبيقف عند صفر بدل الأرقام السالبة",
-  "الكارت بيتشال لوحده عند نص الليل، وكمان لما تفتح التطبيق",
-  "إشعار آية اليوم بيظهر فيه نص الآية بدل «افتح التطبيق لقراءة آية اليوم»"
+  "كارت «قراءات النهاردة» بقى يظهر ككارت كبير بعد ما تفتح التطبيق، والدوس عليه بيفتح التطبيق",
+  "الكارت بيظهر من ٧ مساءً لنص الليل بس، وبيقف عند صفر، وبيتشال لوحده لما تسجل قراءة اليوم",
+  "إشعار تذكير القراءة بقى كارت العدّاد بس، من غير نص زيادة"
  ],
  "notes_en": [
-  "The countdown card only appears between 7 PM and midnight and stops at zero instead of going negative",
-  "The card clears by itself at midnight, and when the app is opened",
-  "The daily-verse notification now carries the verse text instead of asking the reader to open the app"
+  "The reading countdown card now shows as the full card after you open the app, and tapping it opens the app",
+  "The card only appears between 7 PM and midnight, stops at zero, and clears by itself once the day's reading is recorded",
+  "The reading reminder now shows the countdown card only, with no extra text notification"
  ]
 }
