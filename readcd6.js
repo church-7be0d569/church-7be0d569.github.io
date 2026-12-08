@@ -38,6 +38,7 @@ function flush(e,keep){if(!SESS)return;var s=SESS;if(!keep)SESS=null;e=e||Date.n
  if(!keep){try{var a=accGet();a[accKey(s)]={t:tot,s:p.first};localStorage.setItem('rd_acc_v1',JSON.stringify(a));localStorage.removeItem('rd_sess_v1')}catch(_){}}
  if(tot<3)return;
  if(tot>=60&&s.day===KEY().slice(3)){try{localStorage.setItem(KEY(),'1')}catch(_){}try{armed=1;nat('rdOff')}catch(_){}tick()}
+ if(tot<120)return; /* النقط والقراءة مابتتبعتش للسيرفر قبل ١٢٠ ثانية على القراءة */
  var pr=send({k:'read',b:s.b||'',c:s.c||0,s:p.first,e:new Date(e).toISOString(),d:tot},s.day);
  if(pr&&pr.then){pr.then(function(r){return r.json()}).then(function(j){if(!j||!j.ok)return;var cur=parseInt(localStorage.getItem('wq_pts'),10)||0;if(typeof j.pt==='number'&&j.pt>cur){try{window.__ptc={n:'قراءة',t:Date.now()}}catch(e){}try{window.__ptq_off=1;localStorage.setItem('wq_pts',String(j.pt))}catch(e){}window.__ptq_off=0}if(j.add)show('تمت إضافة نقاط لإتمام القراءة (+'+ar(j.add)+')')}).catch(function(){})}}
 // an open chapter left over from a closed app: end it at the last moment the app was seen
