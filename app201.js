@@ -220,11 +220,18 @@ function AN(x){return String(x).replace(/\d/g,function(c){return "٠١٢٣٤٥٦
 function planN(){return (window.P365&&window.P365.length)?window.P365.length:PLAN.length}
 function planToday(){try{var s=localStorage.getItem("plan_start");if(!s){var d=new Date();s=d.getFullYear()+"-"+("0"+(d.getMonth()+1)).slice(-2)+"-"+("0"+d.getDate()).slice(-2);localStorage.setItem("plan_start",s)}var p=s.split("-"),st=new Date(+p[0],+p[1]-1,+p[2]),t=new Date(),a=new Date(t.getFullYear(),t.getMonth(),t.getDate());return Math.max(0,Math.round((a-st)/86400000))}catch(e){return 0}}
 function planOldNote(){try{if(localStorage.getItem("plan_old_note"))return "";localStorage.setItem("plan_old_note","1");return '<p class="sub">آخر قراءة قبل الخطة: متى ١</p>'}catch(e){return ""}}
+function planCh(b,c){var i=planI(),d=(window.P365&&P365[i])||[],list=[];
+d.forEach(function(r){for(var x=r[1];x<=r[2];x++)list.push([r[0],x])});
+var k=-1;for(var z=0;z<list.length;z++){if(list[z][0]===b&&list[z][1]===c){k=z;break}}
+var v=SRC(b,c-1),nm=NAMES[b];
+var pv=(k>0)?'<button onclick="planCh('+list[k-1][0]+','+list[k-1][1]+')">الإصحاح السابق</button>':'<button disabled>الإصحاح السابق</button>';
+var nx=(k>=0&&k<list.length-1)?'<button onclick="planCh('+list[k+1][0]+','+list[k+1][1]+')">الإصحاح التالي</button>':'<button disabled>الإصحاح التالي</button>';
+el(back("plan()","القراءة اليومية")+'<h2>'+nm+" "+AN(c)+'</h2><p class="sub">اليوم '+AN(i+1)+' من '+AN(planN())+'</p><div class="txt rdcard">'+v.map(function(t,j){return '<p><span class="vn">'+(j+1)+'</span>'+t+'</p>'}).join("")+'</div><div class="nav">'+pv+nx+'</div>',"plan")}
 function plan(){const i=planI();
 if(window.P365&&window.P365.length){const d=P365[i];let body="",label=[];
 var nch=0,nvs=0;
 d.forEach(function(r){var nm=NAMES[r[0]];label.push(r[1]===r[2]?nm+" "+AN(r[1]):nm+" "+AN(r[1])+"–"+AN(r[2]));
-for(var c=r[1];c<=r[2];c++){var v=SRC(r[0],c-1);nch++;nvs+=v.length;body+='<h3 class="gh">'+nm+" "+AN(c)+'</h3><div class="txt rdcard">'+v.map(function(t,k){return '<p><span class="vn">'+(k+1)+'</span>'+t+'</p>'}).join("")+"</div>"}});
+for(var c=r[1];c<=r[2];c++){var v=SRC(r[0],c-1);nch++;nvs+=v.length;body+='<button class="tile" onclick="planCh('+r[0]+','+c+')"><b>'+nm+' '+AN(c)+'</b><span>'+AN(v.length)+' '+(v.length<11?'آيات':'آية')+'</span></button>'}});
 var amt='النهارده: '+AN(nch)+' إصحاحات · '+AN(nvs)+' '+(nvs<11?'آيات':'آية');
 setTimeout(function(){try{window.__rdSess&&window.__rdSess(NAMES[d[0][0]],d[0][1])}catch(e){}},0);
 var today=planToday(),cu="";
