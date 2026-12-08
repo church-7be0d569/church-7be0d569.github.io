@@ -171,3 +171,5 @@ html[data-th=dark] .wlh .wlht{color:#e2a2ad}
 .txt.rdcard .vn{position:absolute;inset-inline-start:0;top:5px;display:inline-flex;align-items:center;justify-content:center;min-width:26px;height:26px;padding:0 7px;border-radius:999px;background:#f3e6c8;color:#8a5a12;font-size:13px;font-weight:700;font-variant-numeric:tabular-nums;margin:0;vertical-align:baseline}
 html[data-th=dark] .rdh{background:#2b221f;border-color:#5a4a3c;border-inline-start-color:#c8a24a}
 html[data-th=dark] .txt.rdcard{background:#241d1a;border-color:#3d322c}
+.rdh-a{display:block;font-size:13.5px;color:var(--ink2);margin-top:3px;font-weight:600}
+html[data-th=dark] .rdh-a{color:#c9b9a4}
