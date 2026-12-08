@@ -24,6 +24,8 @@ function post(o){try{var ph=PH();if(/^01\d{9}$/.test(ph)){o.ph=ph;o.day=KEY().sl
 function mark(){post({})}
 function show(m){try{var b=document.getElementById('body');if(!b)return;var d=document.getElementById('rdcok');if(d&&d.parentNode)d.parentNode.removeChild(d);d=document.createElement('div');d.id='rdcok';d.style.cssText='margin:10px 0 4px;padding:11px 14px;border-radius:16px;background:#eaf6ec;border:1px solid #b9dfc2;color:#1f5a33;font:700 14px/1.5 inherit;text-align:center';d.textContent=m;b.insertBefore(d,b.firstChild);setTimeout(function(){if(d.parentNode)d.parentNode.removeChild(d)},7000)}catch(e){}}
 var SESS=null;
+/* المدة المطلوبة للقراءة الحالية: من طول نصها (٢٠ لـ١٢٠ ثانية)، ولو مش معروف ترجع ١٢٠ */
+function REQ(s){try{if(window.RDREQNAME&&s&&s.b){var r=window.RDREQNAME(s.b,s.c);if(r)return r}}catch(e){}return 120}
 function dayOf(t){var d=new Date(t);return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2)}
 function send(o,day){try{var ph=PH();if(!/^01\d{9}$/.test(ph))return null;o.ph=ph;o.day=day||KEY().slice(3);
  var body=JSON.stringify(o),url='https://church-push.parish-7be0d569.workers.dev/rd';
@@ -34,11 +36,11 @@ function accKey(s){return s.day+'|'+s.b+'|'+s.c}
 function sessSave(){try{if(SESS){SESS.seen=Date.now();localStorage.setItem('rd_sess_v1',JSON.stringify(SESS))}else localStorage.removeItem('rd_sess_v1')}catch(e){}}
 function snap(s,e){var a=accGet(),r=a[accKey(s)]||{t:0,s:new Date(s.t).toISOString()};return {tot:Math.round((r.t||0)+Math.max(0,(e-s.t)/1000)),first:r.s}}
 // ends the open chapter at time e (ms). The clock ran from s.t to e, in the app or away from it.
-function flush(e,keep){if(!SESS)return;var s=SESS;if(!keep)SESS=null;e=e||Date.now();var p=snap(s,e),tot=p.tot;
+function flush(e,keep){if(!SESS)return;var s=SESS;if(!keep)SESS=null;e=e||Date.now();var p=snap(s,e),tot=p.tot,req=REQ(s);
  if(!keep){try{var a=accGet();a[accKey(s)]={t:tot,s:p.first};localStorage.setItem('rd_acc_v1',JSON.stringify(a));localStorage.removeItem('rd_sess_v1')}catch(_){}}
  if(tot<3)return;
- if(tot>=120&&s.day===KEY().slice(3)){try{localStorage.setItem(KEY(),'1')}catch(_){}try{armed=1;nat('rdOff')}catch(_){}tick()}
- if(tot<120)return; /* النقط والقراءة مابتتبعتش للسيرفر قبل ١٢٠ ثانية على القراءة */
+ if(tot>=req&&s.day===KEY().slice(3)){try{localStorage.setItem(KEY(),'1')}catch(_){}try{armed=1;nat('rdOff')}catch(_){}tick()}
+ if(tot<req)return; /* النقط والقراءة مابتتبعتش للسيرفر قبل ١٢٠ ثانية على القراءة */
  var pr=send({k:'read',b:s.b||'',c:s.c||0,s:p.first,e:new Date(e).toISOString(),d:tot},s.day);
  if(pr&&pr.then){pr.then(function(r){return r.json()}).then(function(j){if(!j||!j.ok)return;var cur=parseInt(localStorage.getItem('wq_pts'),10)||0;if(typeof j.pt==='number'&&j.pt>cur){try{window.__ptc={n:'قراءة',t:Date.now()}}catch(e){}try{window.__ptq_off=1;localStorage.setItem('wq_pts',String(j.pt))}catch(e){}window.__ptq_off=0}if(j.add)show('تمت إضافة نقاط لإتمام القراءة (+'+ar(j.add)+')')}).catch(function(){})}}
 // an open chapter left over from a closed app: end it at the last moment the app was seen

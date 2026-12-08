@@ -136,7 +136,7 @@ if(!bIsRead(i,c))bSetRead(i,c);
 var t=document.getElementById("brmark");
 if(t)t.outerHTML='<p class="sub" id="brmark">✓ الإصحاح ده اتقرأ</p>';
 __bRC="";
-}catch(e){}},120000)}
+}catch(e){}},rdReqBible(i,c+1)*1000)}
 function rdDots(i,c){var cur=chColor(i,c);return [1,2,3,4].map(function(v){var k=HCOL[v];var on=(cur===v);return '<button type="button" onclick="markCh('+i+','+c+','+v+')" aria-label="لون '+v+'" style="width:44px;height:44px;border-radius:50%;border:3px solid '+(on?"#6b1f2a":k.bd)+';background:'+k.bg+';color:'+k.fg+';font-weight:900;font-size:18px;line-height:1;display:flex;align-items:center;justify-content:center;padding:0;box-shadow:'+(on?"0 0 0 3px rgba(107,31,42,.16)":"none")+'">'+(on?"✓":"")+'</button>'}).join("")+'<button type="button" onclick="clearCh('+i+','+c+')" aria-label="بدون لون" style="width:44px;height:44px;border-radius:50%;border:3px dashed '+(cur?"#b9a98c":"#6b1f2a")+';background:#fff;color:#7a6a64;font-weight:900;font-size:11px;line-height:1.1;display:flex;align-items:center;justify-content:center;padding:0">بدون</button>'}
 function mkInner(i,c){var d=chDone(i,c);var t=d?"الإصحاح "+AN(c+1)+" معلّم. اختار لون تاني تغيّره، أو شيل العلامة.":"دوس على لون تعلّم الإصحاح "+AN(c+1)+" بيه.";
 return '<div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><div style="font-weight:800;color:#6b1f2a;font-size:15px;margin-inline-end:auto">علامة القراءة</div><div style="display:flex;gap:12px">'+rdDots(i,c)+'</div></div><div style="display:flex;align-items:center;gap:10px;margin-top:10px"><div id="rdmkn" style="margin:0;color:#7a6a64;font-size:13px;flex:1;line-height:1.5">'+t+'</div>'+(d?'<button type="button" onclick="clearCh('+i+','+c+')" style="border:1px solid #c98b8b;background:#fff2f2;color:#8b1f1f;font-weight:800;font-size:13px;border-radius:12px;padding:9px 12px;white-space:nowrap">شيل العلامة</button>':'')+'</div>'}
@@ -232,6 +232,12 @@ const PLAN=[];[[39,28],[40,16],[41,24],[42,21]].forEach(a=>{for(let c=1;c<=a[1];
 function planI(){let n=0;try{n=parseInt(localStorage.getItem("plan")||"0")}catch(e){}const L=planN();return(n%L+L)%L}
 function planSet(n){try{localStorage.setItem("plan",String(n))}catch(e){}plan()}
 function AN(x){return String(x).replace(/\d/g,function(c){return "٠١٢٣٤٥٦٧٨٩"[c]})}
+/* مدة القراءة المطلوبة: ٢.٥ كلمة في الثانية (١٥٠ كلمة في الدقيقة)، وبين ٢٠ و١٢٠ ثانية */
+function rdWords(t){try{return String(t||"").replace(/\s+/g," ").trim().split(" ").filter(function(w){return w.length>0}).length}catch(e){return 0}}
+function rdReqFromWords(n){if(!n)return 120;var s=Math.round(n/2.5);if(!(s>0))return 120;return Math.max(20,Math.min(120,s))}
+function rdReqBible(b,c){try{var v=SRC(b,c-1);if(!v||!v.length)return 120;return rdReqFromWords(rdWords(v.join(" ")))}catch(e){return 120}}
+window.RDREQNAME=function(nm,ch){try{var i=NAMES.indexOf(nm);if(i<0)return 120;return rdReqBible(i,parseInt(ch,10)||1)}catch(e){return 120}};
+window.RDREQ=function(b,c){return rdReqBible(b,c)};
 function planN(){return (window.P365&&window.P365.length)?window.P365.length:PLAN.length}
 function planToday(){try{var s=localStorage.getItem("plan_start");if(!s){var d=new Date();s=d.getFullYear()+"-"+("0"+(d.getMonth()+1)).slice(-2)+"-"+("0"+d.getDate()).slice(-2);localStorage.setItem("plan_start",s)}var p=s.split("-"),st=new Date(+p[0],+p[1]-1,+p[2]),t=new Date(),a=new Date(t.getFullYear(),t.getMonth(),t.getDate());return Math.max(0,Math.round((a-st)/86400000))}catch(e){return 0}}
 function planOldNote(){try{if(localStorage.getItem("plan_old_note"))return "";localStorage.setItem("plan_old_note","1");return '<p class="sub">آخر قراءة قبل الخطة: متى ١</p>'}catch(e){return ""}}
@@ -248,7 +254,7 @@ function chk(){
 if(__prC!==o)return;
 var t=document.getElementById("pcTxt");
 if(!t||t.getAttribute("data-pc")!==(b+":"+c)){prStop();return}
-if(!o.done&&(Date.now()-o.t0)>=120000){o.done=true;prMark(b,c);prStop()}}
+if(!o.done&&(Date.now()-o.t0)>=rdReqBible(b,c)*1000){o.done=true;prMark(b,c);prStop()}}
 o.timer=setInterval(chk,3000)}
 function planDayList(i){var d=(window.P365&&P365[i])||[],out=[];d.forEach(function(r){for(var c=r[1];c<=r[2];c++)out.push([r[0],c])});return out}
 function planCh(b,c){var i=planI(),list=planDayList(i),k=-1;
