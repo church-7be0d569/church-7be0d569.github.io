@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<title>معاينة: الأقسام الكاثوليكية</title>
+<title>معاينة: قسم الإيمان</title>
 <link rel="stylesheet" href="style.css">
 <style>
 body{background:#fdfbf9}
@@ -12,25 +12,40 @@ header.pvh{padding:14px 16px 8px;border-bottom:1px solid var(--line);display:blo
 header.pvh h1{font-size:20px;margin:0}
 header.pvh p{margin:2px 0 0;font-size:13px;color:var(--ink2)}
 .pvwrap{padding:12px 16px 40px}
+.tabs{padding-bottom:2px}
+.tabs button.old{opacity:.55}
 </style></head><body>
 <div class="pv">
-  <header class="pvh"><h1>كنيسة مارجرجس للأقباط الكاثوليك بجهينة</h1><p>معاينة الأقسام الجديدة — مش منشورة في التطبيق</p></header>
+  <header class="pvh"><h1>كنيسة مارجرجس للأقباط الكاثوليك بجهينة</h1><p>معاينة قسم «الإيمان» — مش منشور في التطبيق</p></header>
   <div class="pvwrap">
-    <div class="pvbar">دي معاينة بس. الشكل والكلام هنا هو اللي هيظهر في التطبيق لو وافقت.</div>
+    <div class="pvbar">دي معاينة بس. البارات الباهتة هي تابات التطبيق الحالية، والبار الغامق هو التاب الجديد.</div>
     <nav class="tabs" id="tabs"></nav>
     <div id="body"></div>
   </div>
 </div>
 <script src="cathsec.js"></script>
 <script>
-const TABS=[["sacr","الأسرار السبعة"],["doct","التعليم المسيحي"],["patr","القديسون والشفعاء"]];
+const OLD=["الرئيسية","الكتاب المقدس","الخولاجي","القداس","الطقوس","كيهك","ترانيم","القراءة اليومية","المسبحة","درب الصليب","أخبار الكنيسة","الأجبية","السنة والأعياد","مكتبة"];
 const app=document.getElementById("body"),tabsEl=document.getElementById("tabs");
-let cur="sacr";
-function bar(){tabsEl.innerHTML=TABS.map(t=>`<button class="${cur===t[0]?"on":""}" onclick="go('${t[0]}')">${t[1]}</button>`).join("")}
-function go(k){cur=k;({sacr:sacr,doct:doct,patr:patr})[k]();}
+let cur="faith";
+function bar(){
+  tabsEl.innerHTML=OLD.map(t=>`<button class="old">${t}</button>`).join("")+`<button class="on">الإيمان</button>`;
+}
+function go(k){cur=k;({faith:faith,sacr:sacr,doct:doct,patr:patr})[k]();}
+function faith(){
+  bar();
+  app.innerHTML=`<h2>الإِيمَان</h2>
+  <div class="note">كل ما تحتاجه لتعرف إيمانك وتعيشه: الأسرار السبعة، أساسيات التعليم المسيحي، والقديسون والشفعاء.</div>
+  <ul class="list">
+    <li class="lk" onclick="sacr()"><span class="n">١</span><div><strong>الأَسْرَار السَّبْعَة</strong><small>المعمودية، التثبيت، القربان، التوبة، مسحة المرضى، الكهنوت، الزواج — لكل سرّ صفحة.</small></div></li>
+    <li class="lk" onclick="doct()"><span class="n">٢</span><div><strong>التَّعْلِيم المَسِيحِيّ</strong><small>قانون الإيمان، الوصايا العشر، التطويبات، أعمال الرحمة، الصلاة الربية، الفضائل.</small></div></li>
+    <li class="lk" onclick="patr()"><span class="n">٣</span><div><strong>القِدِّيسُون والشُّفَعَاء</strong><small>شفعاء المهن والخدمات وشفعاء الاحتياجات، تعرف مين تشفع بيه في حاجتك.</small></div></li>
+  </ul>`;
+}
+function back2(){return `<button class="back" onclick="faith()">← الإيمان</button>`}
 function sacr(){
  bar();
- app.innerHTML=`<h2>الأَسْرَار السَّبْعَة</h2>
+ app.innerHTML=back2()+`<h2>الأَسْرَار السَّبْعَة</h2>
  <div class="note">الأسرار السبعة هي طرق المسيح ليعطي نعمته للكنيسة. كل سرّ له علامة ظاهرة وكلمات، وبه يعمل الله في المؤمن.</div>
  <ul class="list">${SACR.map((s,n)=>`<li class="lk" onclick="sacrd(${n})"><span class="n">${n+1}</span><div><strong>${s[0]}</strong><small>${s[1]}</small></div></li>`).join("")}</ul>`;
 }
@@ -42,7 +57,7 @@ function sacrd(n){
 }
 function doct(){
  bar();
- app.innerHTML=`<h2>التَّعْلِيم المَسِيحِيّ</h2>
+ app.innerHTML=back2()+`<h2>التَّعْلِيم المَسِيحِيّ</h2>
  <div class="note">أساسيات الإيمان الذي تسلّمته الكنيسة: قانون الإيمان، الوصايا، التطويبات، أعمال الرحمة، الصلاة الربية، والفضائل.</div>
  <ul class="list">${DOCT.map((s,n)=>`<li class="lk" onclick="doctd(${n})"><span class="n">${n+1}</span><div><strong>${s[0]}</strong><small>${s[1]}</small></div></li>`).join("")}</ul>`;
 }
@@ -54,7 +69,7 @@ function doctd(n){
 }
 function patr(){
  bar();
- let out=`<h2>القِدِّيسُون والشُّفَعَاء</h2><div class="note">القديسون شركاؤنا في الصلاة. هنا شفعاء المهن والخدمات وشفعاء الاحتياجات، تختار اللي يخصّك وتقرأ سيرته من قسم سِيَر القديسين.</div>`;
+ let out=back2()+`<h2>القِدِّيسُون والشُّفَعَاء</h2><div class="note">القديسون شركاؤنا في الصلاة. هنا شفعاء المهن والخدمات وشفعاء الاحتياجات، تختار اللي يخصّك وتقرأ سيرته من قسم سِيَر القديسين.</div>`;
  let open=false;
  PATR.forEach(g=>{
    if(g[1]===""){ if(open) out+="</ul>"; out+=`<h3 class="gh">${g[0]}</h3><ul class="list">`; open=true; }
@@ -63,6 +78,6 @@ function patr(){
  if(open) out+="</ul>";
  app.innerHTML=out;
 }
-go("sacr");
+go("faith");
 </script>
 </body></html>
