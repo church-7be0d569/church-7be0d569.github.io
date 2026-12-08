@@ -223,15 +223,27 @@ function planOldNote(){try{if(localStorage.getItem("plan_old_note"))return "";lo
 function prGet(){try{var o=JSON.parse(localStorage.getItem("plan_read")||"{}");return (o&&typeof o==="object")?o:{}}catch(e){return {}}}
 function prMark(b,c){try{var o=prGet();o[b+":"+c]=1;localStorage.setItem("plan_read",JSON.stringify(o))}catch(e){}}
 function prDone(b,c){try{return !!prGet()[b+":"+c]}catch(e){return false}}
+/* الإصحاح ميتحسبش مقروء غير بعد ١٢٠ ثانية على الإصحاح المفتوح. الفتح لوحده مش كفاية، والخروج قبل الدقيقتين مش بيحسب */
+var __prC=null;
+function prStop(){try{if(__prC){if(__prC.timer)clearInterval(__prC.timer);__prC=null}}catch(e){}}
+function prStart(b,c){prStop();
+var o={b:b,c:c,t0:Date.now(),done:false};
+__prC=o;
+function chk(){
+if(__prC!==o)return;
+var t=document.getElementById("pcTxt");
+if(!t||t.getAttribute("data-pc")!==(b+":"+c)){prStop();return}
+if(!o.done&&(Date.now()-o.t0)>=120000){o.done=true;prMark(b,c);prStop()}}
+o.timer=setInterval(chk,3000)}
 function planDayList(i){var d=(window.P365&&P365[i])||[],out=[];d.forEach(function(r){for(var c=r[1];c<=r[2];c++)out.push([r[0],c])});return out}
 function planCh(b,c){var i=planI(),list=planDayList(i),k=-1;
 for(var z=0;z<list.length;z++){if(list[z][0]===b&&list[z][1]===c){k=z;break}}
-prMark(b,c);
+prStart(b,c);
 var v=SRC(b,c-1),nm=NAMES[b];
 var pv=(k>0)?'<button onclick="planCh('+list[k-1][0]+','+list[k-1][1]+')">الإصحاح السابق</button>':'<button disabled>الإصحاح السابق</button>';
 var nx=(k>=0&&k<list.length-1)?'<button onclick="planCh('+list[k+1][0]+','+list[k+1][1]+')">الإصحاح التالي</button>':'<button disabled>الإصحاح التالي</button>';
-el(back("plan()","القراءة اليومية")+'<h2>'+nm+" "+AN(c)+'</h2><p class="sub">اليوم '+AN(i+1)+' من '+AN(planN())+'</p><div class="txt rdcard">'+v.map(function(t,j){return '<p><span class="vn">'+(j+1)+'</span>'+t+'</p>'}).join("")+'</div><div class="nav">'+pv+nx+'</div><div class="nav"><button onclick="plan()">رجوع لليوم</button></div>',"plan")}
-function plan(){const i=planI();
+el(back("plan()","القراءة اليومية")+'<h2>'+nm+" "+AN(c)+'</h2><p class="sub">اليوم '+AN(i+1)+' من '+AN(planN())+'</p><div class="txt rdcard" id="pcTxt" data-pc="'+b+':'+c+'">'+v.map(function(t,j){return '<p><span class="vn">'+(j+1)+'</span>'+t+'</p>'}).join("")+'</div><div class="nav">'+pv+nx+'</div><div class="nav"><button onclick="plan()">رجوع لليوم</button></div>',"plan")}
+function plan(){prStop();const i=planI();
 if(window.P365&&window.P365.length){const d=P365[i];let label=[],body="",nch=0,nvs=0;
 d.forEach(function(r){var nm=NAMES[r[0]];label.push(r[1]===r[2]?nm+" "+AN(r[1]):nm+" "+AN(r[1])+"–"+AN(r[2]));
 for(var c=r[1];c<=r[2];c++){var v=SRC(r[0],c-1);nch++;nvs+=v.length;var dn=prDone(r[0],c);
