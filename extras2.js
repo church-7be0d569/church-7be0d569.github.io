@@ -214,9 +214,34 @@ function apkStrip(txt,opts){
  for(var i=0;i<bs.length;i++)bx.appendChild(apkBtn(bs[i][0],bs[i][1]));
  bx.style.display=bs.length?"flex":"none";
 }
-function apkRetry(){var j=window.__apkNew;if(!j)return;updReport("retry");apkStrip("بيتجهّز تحديث جديد للتطبيق…");apkHookUpd();try{Native.download(j.url)}catch(e){apkFail()}}
+/* ملف التحديث: نتأكد من السيرفر قبل التحميل إنه 200 وAPK وبالحجم المكتوب في version.json */
+function apkHead(url,cb){
+ var done=0;function fin(ok,info){if(done)return;done=1;try{cb(ok,info||{})}catch(e){}}
+ var t=setTimeout(function(){fin(true,{to:1})},8000);
+ try{
+  fetch(url,{method:"HEAD",cache:"no-store"}).then(function(r){
+   clearTimeout(t);
+   var cl=parseInt(r.headers.get("content-length")||"0",10)||0;
+   var ct=String(r.headers.get("content-type")||"");
+   var want=parseInt((window.__apkNew&&window.__apkNew.size)||0,10)||0;
+   var ok=(r.status===200)&&(/package-archive|octet-stream/.test(ct))&&(!want||cl===want);
+   fin(ok,{s:r.status,cl:cl,want:want,ct:ct});
+  }).catch(function(){clearTimeout(t);fin(true,{neterr:1})});
+ }catch(e){clearTimeout(t);fin(true,{})}
+}
+function apkGo(j){
+ if(!j)return;
+ apkStrip("بيتأكد من ملف التحديث…");
+ apkHead(j.url,function(ok,info){
+  if(!ok){updReport("badfile");apkFail("badfile","ملف التحديث اللي على السيرفر مش كامل دلوقتي. جرّب تاني، أو نزّله من المتصفح.");return}
+  apkStrip("بيتجهّز تحديث جديد للتطبيق…");
+  apkHookUpd();
+  try{Native.download(j.url)}catch(e){apkFail("fail")}
+ });
+}
+function apkRetry(){var j=window.__apkNew;if(!j)return;updReport("retry");apkGo(j)}
 function apkBrowser(){updReport("browser");try{if(window.Native&&Native.download){Native.download("install.html");return}}catch(e){}try{window.open("https://church-7be0d569.github.io/install.html","_blank")}catch(e){}}
-function apkFail(tag){updReport(tag||"fail");apkStrip("التحديث ماتثبتش. جرّب تاني، ولو فضل بيفشل نزّله من المتصفح.",{buttons:[["حاول تاني",apkRetry],["نزّل من المتصفح",apkBrowser]]})}
+function apkFail(tag,msg){updReport(tag||"fail");apkStrip(msg||"التحديث ماتثبتش. جرّب تاني، ولو فضل بيفشل نزّله من المتصفح.",{buttons:[["حاول تاني",apkRetry],["نزّل من المتصفح",apkBrowser]]})}
 function apkAuto(j){
  try{
   if(!(window.Native&&Native.version&&Native.download))return;
@@ -225,10 +250,8 @@ function apkAuto(j){
   var n=0;try{n=parseInt(sessionStorage.getItem(tk),10)||0}catch(e){}
   if(n>=2)return;
   try{sessionStorage.setItem(tk,String(n+1))}catch(e){}
-  apkStrip("بيتجهّز تحديث جديد للتطبيق…");
-  apkHookUpd();
   updReport("auto");
-  try{Native.download(j.url)}catch(e){apkFail()}
+  apkGo(j);
  }catch(e){}
 }
 function apkHookUpd(){
@@ -240,7 +263,7 @@ function apkHookUpd(){
    else if(k==="start")apkStrip("بيتجهّز تحديث جديد للتطبيق…");
    else if(k==="done"){UPD.doneAt=Date.now();try{sessionStorage.setItem("updDone"+((window.__apkNew||{}).apk||""),"1")}catch(e){}updReport("done");apkStrip("التحديث جاهز. اضغط «تثبيت» في الشاشة اللي ظهرت",{buttons:[["الشاشة ماظهرتش",apkRetry]]})}
    else if(k==="perm"){try{sessionStorage.removeItem("updTry"+((window.__apkNew||{}).apk||""))}catch(e){}updReport("perm");apkStrip("اسمح للتطبيق بتثبيت التحديث من الإعدادات، وبعدين ارجع واضغط «حاول تاني».",{buttons:[["حاول تاني",apkRetry],["نزّل من المتصفح",apkBrowser]]})}
-   else if(k==="err"){try{sessionStorage.removeItem("updTry"+((window.__apkNew||{}).apk||""))}catch(e){}apkFail()}
+   else if(k==="err"){try{sessionStorage.removeItem("updTry"+((window.__apkNew||{}).apk||""))}catch(e){}apkFail("err","التحميل قطع قبل ما يخلص. جرّب تاني، ولو فضل بيفشل نزّله من المتصفح.")}
   }catch(e){}};
   w.__auto=1;window.onUpd=w;
  }catch(e){}
