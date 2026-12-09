@@ -51,3 +51,27 @@ if(typeof bar==="function"){var _b=bar;bar=function(){var s=_b.apply(this,argume
     });
   };
 })();
+
+/* المكتبة: أغلفة الكتب زي الأصل + تثبيت كتابي البابا فرنسيس في الأول */
+(function(){
+  var orig=(typeof libList==="function")?libList:null;
+  function esc(s){try{return window.libEsc?window.libEsc(s):String(s)}catch(e){return String(s)}}
+  function card(i,d,cv){
+    var on="libOpen("+i+",'lib')";
+    if(cv)return '<button class="bk" onclick="'+on+'"><img class="cvi" src="'+cv+'" alt="" loading="lazy"><small>'+esc(d.t)+'</small></button>';
+    return '<button class="bk" onclick="'+on+'"><span class="bkn"><i>'+esc(d.a||'')+'</i></span><small>'+esc(d.t)+'</small></button>';
+  }
+  window.libList=function(sec){
+    sec=(sec==="pray")?"pray":"lib";
+    if(sec==="pray"){return orig?orig("pray"):null}
+    libLoad(function(){
+      var L=window.LIB||[],seen={},cards=[],COVS=window.COV||[];
+      var PIN=[2,4];
+      PIN.forEach(function(ix){(window.LIB6||[]).forEach(function(x){if(x[0]!==ix||seen[ix])return;var d=L[ix];if(!d)return;seen[ix]=1;cards.push(card(ix,d,COVS[x[3]-1]))})});
+      L.forEach(function(d,i){if(d.id==="lib16"&&!seen[i]){seen[i]=1;cards.push(card(i,d,null))}});
+      (window.LIB6||[]).forEach(function(x){if(seen[x[0]])return;var d=L[x[0]];if(!d)return;seen[x[0]]=1;cards.push(card(x[0],d,COVS[x[3]-1]))});
+      L.forEach(function(d,i){if(seen[i])return;if((d.s||"lib")!=="lib")return;cards.push(card(i,d,null))});
+      el('<style>.bkn{display:flex;align-items:center;justify-content:center;aspect-ratio:3/4;border-radius:6px;background:linear-gradient(160deg,#f4ebe2,#e7d7c7);border:1px solid #d9c6b4;box-shadow:inset 0 0 0 5px #fbf6f0;padding:12px}.bkn i{font-style:normal;font-size:14px;font-weight:700;color:#5c4033;text-align:center;line-height:1.6}</style><h2>مَكْتَبَةُ الكَنِيسَة</h2><p class="sub">كتب ووثائق كاثوليكية للقراءة داخل التطبيق.</p><div class="g2">'+cards.join("")+'</div>',"lib");
+    });
+  };
+})();
