@@ -60,7 +60,7 @@ if(typeof bar==="function"){var _b=bar;bar=function(){var s=_b.apply(this,argume
   function esc(s){try{return window.libEsc?window.libEsc(s):String(s)}catch(e){return String(s)}}
   function card(i,d){
     var on="libOpen("+i+",'lib')";
-    var n=CV[d.id],cv=n?((window.COV||[])[n-1]):null;
+    var n=CV[d.id],cv=n?("covers/"+(n<10?"0":"")+n+".jpg"):null;
     if(cv)return '<button class="bk" onclick="'+on+'"><img class="cvi" src="'+cv+'" alt="" loading="lazy"><small>'+esc(d.t)+'</small></button>';
     return '<button class="bk" onclick="'+on+'"><span class="bkn"><i>'+esc(d.a||'')+'</i></span><small>'+esc(d.t)+'</small></button>';
   }
