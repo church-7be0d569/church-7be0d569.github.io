@@ -33,23 +33,21 @@ var DR=["khu","rites","ag","ros","way","hym","pascha","kiahk"];
 if(typeof bar==="function"){var _b=bar;bar=function(){var s=_b.apply(this,arguments),f=0;DR.forEach(function(k){var re=new RegExp('<button class="di[^"]*" onclick="dgo\\(\''+k+'\'\\)">[^<]*</button>');if(re.test(s)){s=s.replace(re,f?"":'<button class="di'+(cur=="prayers"?" on":"")+'" onclick="dgo(\'prayers\')">الصلوات</button>');f=1}});return s}}
 })();
 
-/* مكتبة: اعرض كل الكتب الموجودة في library.js، مش قائمة ثابتة */
+/* مكتبة: قالب واحد لكل الكتب — نفس الكارت ونفس الفهرس ونفس صفحة القراءة */
 (function(){
   var orig=(typeof libList==="function")?libList:null;
   function esc(s){try{return window.libEsc?window.libEsc(s):String(s)}catch(e){return String(s)}}
-  function card(i,d,cv){
+  function card(i,d){
     var on="libOpen("+i+",'lib')";
-    if(cv)return '<button class="bk" onclick="'+on+'"><img class="cvi" src="'+cv+'" alt="" loading="lazy"><small>'+esc(d.t)+'</small></button>';
-    return '<button class="bk" onclick="'+on+'"><span class="bkn"><i>'+esc(d.a||"")+'</i></span><small>'+esc(d.t)+'</small></button>';
+    return '<button class="bk" onclick="'+on+'"><span class="bkn"><b>'+esc(d.t)+'</b><i>'+esc(d.a||'')+'</i></span></button>';
   }
   window.libList=function(sec){
     sec=(sec==="pray")?"pray":"lib";
     if(sec==="pray"){return orig?orig("pray"):null}
     libLoad(function(){
-      var L=window.LIB||[],seen={},cards=[];
-      (window.LIB6||[]).forEach(function(x){var d=L[x[0]];if(!d)return;seen[x[0]]=1;cards.push(card(x[0],d,(window.COV||[])[x[3]-1]))});
-      L.forEach(function(d,i){if(seen[i])return;if((d.s||"lib")!=="lib")return;cards.push(card(i,d,null))});
-      el('<style>.bkn{display:flex;align-items:center;justify-content:center;aspect-ratio:3/4;border-radius:6px;background:linear-gradient(160deg,#f4ebe2,#e7d7c7);border:1px solid #d9c6b4;box-shadow:inset 0 0 0 5px #fbf6f0;padding:12px}.bkn i{font-style:normal;font-size:14px;font-weight:700;color:#5c4033;text-align:center;line-height:1.6}</style><h2>مَكْتَبَةُ الكَنِيسَة</h2><p class="sub">كتب ووثائق كاثوليكية للقراءة داخل التطبيق.</p><div class="g2">'+cards.join("")+'</div>',"lib");
+      var L=window.LIB||[],cards=[];
+      L.forEach(function(d,i){if((d.s||"lib")!=="lib")return;cards.push(card(i,d))});
+      el('<style>.bkn{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;aspect-ratio:3/4;border-radius:6px;background:linear-gradient(160deg,#f4ebe2,#e7d7c7);border:1px solid #d9c6b4;box-shadow:inset 0 0 0 5px #fbf6f0;padding:14px}.bkn b{font-size:16px;font-weight:700;color:#3b2a26;text-align:center;line-height:1.55}.bkn i{font-style:normal;font-size:12.5px;color:#6b5245;text-align:center;line-height:1.5}</style><h2>مَكْتَبَةُ الكَنِيسَة</h2><p class="sub">كتب ووثائق كاثوليكية للقراءة داخل التطبيق.</p><div class="g2">'+cards.join("")+'</div>',"lib");
     });
   };
 })();
