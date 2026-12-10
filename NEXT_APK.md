@@ -31,15 +31,28 @@ What the APK build needs: the verse notification shows the text the app already 
 «افتح التطبيق» line only when there is genuinely no text.
 
 ## 3. مشاركة صورة الإعلان من داخل الأبك
-Peter, 2026-12-10 (relayed by main): pressing «مشاركة الصورة» on a news item shows
-«المشاركة مش متاحة هنا، اتحملت الصورة على الجهاز تقدر تبعتها من هناك» and downloads the image instead of opening the share sheet.
+Peter, 2026-12-10: pressing «مشاركة الصورة» on a news item either downloads the image or shares it
+without the app name.
 
-State today: the web side (app201.js, shni) now builds the image with a footer bar
-(«كنيسة مارجرجس للأقباط الكاثوليك بجهينة» / «تطبيق الكنيسة») and tries
-`navigator.share({files:[f],text:...})` first. In the app's WebView navigator.share is not available, so it falls to
-`Native.shareImage(base64, "news.png")`, which takes no caption and currently downloads.
+State today (live since sw v696): plus.js builds the final image itself. It draws the poster at its own size,
+adds a 48px strip at the bottom in the poster's own bottom colour, writes
+«تطبيق كنيسة مارجرجس للأقباط الكاثوليك بجهينة» in the middle of that strip, and sends **those bytes** to
+`Native.shareImage(base64, "news.png")`. No URL is passed to the bridge, so blob:/data: URLs change nothing.
+In a browser it uses `navigator.share({files:[f],text:...})` first; inside the WebView that is unavailable, so the
+native branch is what runs.
 
-What the APK build needs: a bridge method like `shareImageWithText(base64, filename, caption)` that does
-ACTION_SEND with type image/png, EXTRA_TEXT = caption, and the image as a FileProvider content URI (the same
-route shareVideoWithText already uses). Until then the in-app button downloads the image (now with the footer) and
-copies the caption, with a neutral message.
+So if the shared image still has no name, one of two things is true:
+1. The WebView is still running an older plus.js. Fix without a build: force a reload - plus.js is now
+   requested as `plus.js?v=124` (bumped in extras48.js, itself bumped in index.html, sw v696), so a full
+   app restart fetches the new file. Test: open the app, share a news item, check the shared image.
+2. The bridge ignores the bytes it is given (or the share button is handled natively without calling
+   `window.shni`). That needs a new build.
+
+What the APK build needs:
+- `shareImage(base64, filename)` must decode the base64 to a file, expose it through the existing FileProvider,
+  and fire ACTION_SEND with type image/png and EXTRA_STREAM = that content URI (the same route
+  shareVideoWithText already uses). It must NOT download the file or fall back to the image URL.
+- Optional but wanted: a third argument `caption` (EXTRA_TEXT) so the share sheet also carries
+  the news title and the link. Guard it so the current two-argument call still works.
+- The share button in the news card must call the page's `shni(i)` (window.shni in plus.js), not a native
+  shortcut, so the page decides what to share.
