@@ -55,7 +55,7 @@ if(typeof bar==="function"){var _b=bar;bar=function(){var s=_b.apply(this,argume
 /* المكتبة: أغلفة زي الأصل + ترتيب بيتر: الرجاء، في الروح، التعليم المسيحي، ثم الباقي */
 (function(){
   var orig=(typeof libList==="function")?libList:null;
-  var CV={lib3:3,lib5:5,lib1:1,lib2:2,lib4:4,lib6:6,lib12:19,lib13:20,lib16:21,lib14:22,lib15:23,lib17:24,lib18:25,lib19:26,lib20:27,lib21:28,lib22:29,lib23:30,lib24:31,lib25:32,lib26:33,lib27:34,lib28:35,lib29:36,lib30:37,lib31:38,lib32:39,lib33:40,lib34:41};
+  var CV={lib3:3,lib5:5,lib1:1,lib2:2,lib4:4,lib6:6,lib12:19,lib13:20,lib16:21,lib14:22,lib15:23,lib17:24,lib18:25,lib19:26,lib20:27,lib21:28,lib22:29,lib23:30,lib24:31,lib25:32,lib26:33,lib27:34,lib28:35,lib29:36,lib30:37,lib31:38,lib32:39,lib33:40,lib34:41,lib35:42};
   var FIRST=["lib3","lib5","lib16"];
   function esc(s){try{return window.libEsc?window.libEsc(s):String(s)}catch(e){return String(s)}}
   function card(i,d){
