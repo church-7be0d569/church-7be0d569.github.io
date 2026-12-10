@@ -35,40 +35,5 @@ function openLink(){var m=/[#&]n=([0-9a-z]+)/.exec(location.hash||"");if(!m||typ
 setTimeout(openLink,80);
 /* share: the app own shn (church name + title + text + link) is used, so it is not overridden here */
 /* share image: iPhone/web sends image + title + link together; the Android app cannot attach a caption, so the link is printed under the image and the caption is copied */
-window.shni=function(i){var x=NEWS[i]||{},u=link(x),cap=(x.t||"")+"\n"+u,N=window.Native;
-if(!x.img){window.shn(i);return}
-if(N&&typeof N.shareImage!=="undefined"){
-var CH="";try{CH=String(document.title||"").replace(/\s+/g," ").trim()}catch(e){}
-var im=new Image();im.onload=function(){try{
-var w=im.naturalWidth,h=im.naturalHeight;
-var pad=Math.round(w*.06),lf=Math.round(w*.026),cf=Math.round(w*.036),nf=Math.round(w*.026),uf=Math.round(w*.021);
-var llh=Math.round(lf*1.5),clh=Math.round(cf*1.62),nlh=Math.round(nf*1.55),ulh=Math.round(uf*1.5);
-var dv=Math.round(pad*.5),dlh=dv*2;
-var txt=String(x.b||"").replace(/\s+/g," ").trim();
-var c=document.createElement("canvas"),g=c.getContext("2d");
-g.font=cf+"px sans-serif";
-var maxw=w-pad*2,words=txt?txt.split(" "):[],lines=[],cur="";
-for(var q=0;q<words.length;q++){var tt=cur?cur+" "+words[q]:words[q];if(g.measureText(tt).width>maxw&&cur){lines.push(cur);cur=words[q]}else cur=tt}
-if(cur)lines.push(cur);
-if(lines.length>6){lines=lines.slice(0,6);lines[5]=lines[5].replace(/\s+\S*$/,"")+" …"}
-var band=pad+llh+Math.round(pad*.25)+(lines.length?clh*lines.length:0)+dlh+nlh+Math.round(pad*.55);
-c.width=w;c.height=h+band;
-g=c.getContext("2d");
-g.drawImage(im,0,0);
-g.fillStyle="#ffffff";g.fillRect(0,h,w,band);
-g.textAlign="center";g.textBaseline="middle";g.direction="rtl";
-var y=h+pad;
-g.fillStyle="#8a6d1f";g.font=lf+"px sans-serif";g.fillText("تطبيق الكنيسة",w/2,y+llh/2);
-y+=llh+Math.round(pad*.25);
-if(lines.length){g.fillStyle="#2a1a12";g.font=cf+"px sans-serif";for(var k3=0;k3<lines.length;k3++){g.fillText(lines[k3],w/2,y+clh/2);y+=clh}}
-g.strokeStyle="#d9c48a";g.lineWidth=Math.max(2,Math.round(w*.0025));g.beginPath();g.moveTo(Math.round(w*.18),y+dv);g.lineTo(Math.round(w*.82),y+dv);g.stroke();
-y+=dlh;
-if(CH){g.fillStyle="#6b1f2a";g.font=nf+"px sans-serif";g.fillText(CH,w/2,y+nlh/2);y+=nlh}
-N.shareImage(c.toDataURL("image/png").split(",")[1],"news.png")
-}catch(e){note("المشاركة: "+((e&&e.message)||e))}};im.onerror=function(){note("تعذر تحميل الصورة")};im.crossOrigin="anonymous";im.src=x.img+(String(x.img).indexOf("?")<0?"?cors=1":"");return}
-if(navigator.share){var go=function(b){var f=null;try{if(b)f=new File([b],"news.jpg",{type:b.type||"image/jpeg"})}catch(e){}
-try{if(f&&navigator.canShare&&navigator.canShare({files:[f]})){navigator.share({files:[f],title:x.t||"",text:cap}).catch(function(){});return}}catch(e){}
-try{navigator.share({title:x.t||"",text:x.t||"",url:u}).catch(function(){})}catch(e){copy(cap);note("اللينك اتنسخ")}};
-var b=NB[x.img];if(b&&b.size)go(b);else fetch(x.img).then(function(r){return r.blob()}).then(go).catch(function(){go(null)});return}
-copy(cap);note("الكابشن واللينك اتنسخوا")};
+window.shni=function(i){var x=NEWS[i]||{},u=link(x),cap=(x.t||"")+"\n"+u,N=window.Native;if(!x.img){window.shn(i);return}var CH="";try{CH=String(document.title||"").replace(/\s+/g," ").trim()}catch(e){}if(!CH)CH="كنيسة مارجرجس للأقباط الكاثوليك بجهينة";function mark(im,type,cb){try{var w=im.naturalWidth||840,h=im.naturalHeight||1200;var ext=Math.round(48*w/840);var c=document.createElement("canvas");c.width=w;c.height=h+ext;var g=c.getContext("2d");g.drawImage(im,0,0,w,h);var base=[240,220,185],last=[240,220,185],ink="rgb(140,128,106)";try{var bh=Math.max(12,Math.round(h*0.10)),by=h-bh;var d=g.getImageData(0,by,w,bh).data;var rows=[],x,y,i4;for(y=0;y<bh;y++){var sr=0,sg=0,sb=0;for(x=0;x<w;x++){i4=((y*w)+x)*4;sr+=d[i4];sg+=d[i4+1];sb+=d[i4+2]}rows.push([sr/w,sg/w,sb/w])}var lastIdx=bh-1,lim=Math.max(1,Math.round(bh*0.12));while(lastIdx>0&&(bh-1-lastIdx)<lim&&(rows[lastIdx][0]+rows[lastIdx][1]+rows[lastIdx][2])<560)lastIdx--;last=rows[lastIdx];var edgeRows=bh-1-lastIdx;if(edgeRows>0&&(rows[lastIdx][0]+rows[lastIdx][1]+rows[lastIdx][2])<600)edgeRows=0;var a0=[],a1=[],a2=[];for(y=0;y<=lastIdx;y++){var r=rows[y];if((r[0]+r[1]+r[2])>=420){a0.push(r[0]);a1.push(r[1]);a2.push(r[2])}}if(a0.length){a0.sort(function(p,q){return p-q});a1.sort(function(p,q){return p-q});a2.sort(function(p,q){return p-q});var mi=Math.floor(a0.length/2);base=[Math.round(a0[mi]),Math.round(a1[mi]),Math.round(a2[mi])]}var ih=Math.max(8,Math.round(h*0.035)),iy=h-ih;var d2=g.getImageData(0,iy,w,ih).data;var cand=[];for(y=0;y<ih;y++){for(x=0;x<w;x+=2){i4=((y*w)+x)*4;var L=d2[i4]+d2[i4+1]+d2[i4+2];if(L>200&&L<560)cand.push([L,d2[i4],d2[i4+1],d2[i4+2]])}}if(cand.length){cand.sort(function(p,q){return p[0]-q[0]});var k=Math.max(1,Math.round(cand.length*0.02)),cr=0,cg=0,cb2=0;for(i4=0;i4<k;i4++){cr+=cand[i4][1];cg+=cand[i4][2];cb2+=cand[i4][3]}ink="rgb("+Math.round(cr/k)+","+Math.round(cg/k)+","+Math.round(cb2/k)+")"}}catch(e){}var bc="rgb("+base[0]+","+base[1]+","+base[2]+")";g.fillStyle=bc;g.fillRect(0,h,w,ext);if(edgeRows>0){g.fillRect(0,h-edgeRows,w,edgeRows)}else{var fade=Math.max(4,Math.round(ext/6));var gr=g.createLinearGradient(0,h,0,h+fade);gr.addColorStop(0,"rgb("+Math.round(last[0])+","+Math.round(last[1])+","+Math.round(last[2])+")");gr.addColorStop(1,bc);g.fillStyle=gr;g.fillRect(0,h,w,fade)}var F='system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif';var fs=Math.max(12,Math.round(20*w/840));g.textAlign="center";g.textBaseline="middle";try{g.direction="rtl"}catch(e){}g.font="600 "+fs+"px "+F;g.fillStyle=ink;g.fillText("تطبيق كنيسة مارجرجس للأقباط الكاثوليك بجهينة",w/2,h+ext/2);if(c.toBlob){c.toBlob(function(bl){cb(bl)},type,0.92);return}cb(null)}catch(e){cb(null)}}if(N&&typeof N.shareImage!=="undefined"){var im=new Image();im.onload=function(){mark(im,"image/png",function(bl){try{if(bl&&window.FileReader){var fr=new FileReader();fr.onload=function(){try{N.shareImage(String(fr.result).split(",")[1],"news.png")}catch(e){note("مش قادر أشارك الصورة")}};fr.onerror=function(){note("مش قادر أشارك الصورة")};fr.readAsDataURL(bl);return}}catch(e){}try{var c2=document.createElement("canvas");c2.width=im.naturalWidth;c2.height=im.naturalHeight;c2.getContext("2d").drawImage(im,0,0);N.shareImage(c2.toDataURL("image/png").split(",")[1],"news.png")}catch(e){note("مش قادر أشارك الصورة")}}) };im.onerror=function(){note("تعذر تحميل الصورة")};im.crossOrigin="anonymous";im.src=x.img+(String(x.img).indexOf("?")<0?"?cors=1":"");return}if(navigator.share){var go=function(b){var sendF=function(bb){var f=null;try{if(bb)f=new File([bb],"news.jpg",{type:bb.type||"image/jpeg"})}catch(e){}try{if(f&&navigator.canShare&&navigator.canShare({files:[f]})){navigator.share({files:[f],title:x.t||"",text:cap}).catch(function(){});return}}catch(e){}try{navigator.share({title:x.t||"",text:x.t||"",url:u}).catch(function(){})}catch(e){copy(cap);note("اللينك اتنسخ")}};if(!b){sendF(null);return}var uu=URL.createObjectURL(b),im2=new Image();im2.onload=function(){mark(im2,"image/jpeg",function(bl){try{URL.revokeObjectURL(uu)}catch(e){}sendF(bl||b)})};im2.onerror=function(){try{URL.revokeObjectURL(uu)}catch(e){}sendF(b)};im2.src=uu};var b=NB[x.img];if(b&&b.size)go(b);else fetch(x.img).then(function(r){return r.blob()}).then(go).catch(function(){go(null)});return}copy(cap);note("الكابشن واللينك اتنسخوا")};
 })();

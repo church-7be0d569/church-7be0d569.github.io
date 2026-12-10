@@ -29,3 +29,17 @@ the verse in data.body (title «آية اليوم», body = verse), so the serve
 
 What the APK build needs: the verse notification shows the text the app already fetches, and the
 «افتح التطبيق» line only when there is genuinely no text.
+
+## 3. مشاركة صورة الإعلان من داخل الأبك
+Peter, 2026-12-10 (relayed by main): pressing «مشاركة الصورة» on a news item shows
+«المشاركة مش متاحة هنا، اتحملت الصورة على الجهاز تقدر تبعتها من هناك» and downloads the image instead of opening the share sheet.
+
+State today: the web side (app201.js, shni) now builds the image with a footer bar
+(«كنيسة مارجرجس للأقباط الكاثوليك بجهينة» / «تطبيق الكنيسة») and tries
+`navigator.share({files:[f],text:...})` first. In the app's WebView navigator.share is not available, so it falls to
+`Native.shareImage(base64, "news.png")`, which takes no caption and currently downloads.
+
+What the APK build needs: a bridge method like `shareImageWithText(base64, filename, caption)` that does
+ACTION_SEND with type image/png, EXTRA_TEXT = caption, and the image as a FileProvider content URI (the same
+route shareVideoWithText already uses). Until then the in-app button downloads the image (now with the footer) and
+copies the caption, with a neutral message.
