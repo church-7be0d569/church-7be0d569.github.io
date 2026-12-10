@@ -19,4 +19,4 @@ if(typeof TABS!=="undefined")for(var j=TABS.length-1;j>=0;j--)if(TABS[j][0]==="s
 var _b=(typeof bar!=="undefined"&&bar)?bar:function(){return ""};bar=function(){return _b.apply(this,arguments).replace(/<button class="di[^"]*" onclick="dgo\('svc'\)">تنظيم الخدمة<\/button>/,"").replace(/<button class="di" onclick="dr\(0\);mo43\(2\);scrollTo\(0,0\)">للأطفال<\/button>/,"")};
 })();
 
-;(function(){try{var s=document.createElement("script");s.src="plus.js?v=125";document.body.appendChild(s)}catch(x){}})();
+;(function(){try{var s=document.createElement("script");s.src="plus.js?v=126";document.body.appendChild(s)}catch(x){}})();
