@@ -181,3 +181,11 @@ html[data-th=dark] .rdh-a{color:#c9b9a4}
 html[data-th=dark] .tile.prdone{background:#22301f;border-color:#3f5c3c}
 html[data-th=dark] .tile.prdone b{color:#a8d3a6}
 html[data-th=dark] .rdh.prall{background:#22301f;border-color:#3f5c3c;border-inline-start-color:#5aa05c}
+
+/* جدول الملحق */
+.apx{display:grid;grid-template-columns:3.4em minmax(0,1fr) minmax(0,1.15fr);gap:.4em;align-items:baseline;padding:7px 6px;border-bottom:1px solid rgba(0,0,0,.08);font-size:16px;line-height:1.9;cursor:pointer;text-align:right;box-sizing:border-box;max-width:100%}
+.apx .r{color:#8a6a3a;font-variant-numeric:tabular-nums;font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.apx>*{min-width:0;overflow-wrap:anywhere}
+.apx .h{font-weight:600;direction:rtl}
+.apx .a{direction:rtl}
+.apxh{font-weight:700;font-size:17px;margin:18px 0 6px;padding:6px;border-bottom:2px solid rgba(0,0,0,.16);color:#6b4a1f}
