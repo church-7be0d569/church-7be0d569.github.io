@@ -1,16 +1,14 @@
 {
- "apk": 83,
- "url": "church-app-v83.apk",
+ "apk": 84,
+ "url": "church-app-v84-offline.apk",
  "notes_ar": [
-  "كارت «قراءات النهاردة» بقى يظهر ككارت كبير بعد ما تفتح التطبيق، والدوس عليه بيفتح التطبيق",
-  "الكارت بيظهر من ٧ مساءً لنص الليل بس، وبيقف عند صفر، وبيتشال لوحده لما تسجل قراءة اليوم",
-  "إشعار تذكير القراءة بقى كارت العدّاد بس، من غير نص زيادة"
+  "التطبيق بقى بيفتح ويشتغل من غير إنترنت: المكتبة وكتبها والكتاب المقدس (النص) والصلوات جوّه التطبيق نفسه",
+  "الصوت والأخبار والإشعارات لسه محتاجين إنترنت زي ما كانوا"
  ],
  "notes_en": [
-  "The reading countdown card now shows as the full card after you open the app, and tapping it opens the app",
-  "The card only appears between 7 PM and midnight, stops at zero, and clears by itself once the day's reading is recorded",
-  "The reading reminder now shows the countdown card only, with no extra text notification"
+  "The app now opens and works without internet: the library and its books, the Bible text and the prayers are inside the app itself",
+  "Audio, news and notifications still need internet, as before"
  ],
- "size": 4671262,
- "sha256": "3872ef1946e5e5279b8746e430b27ca9e98b0fd217e257daa4af5219153ba055"
+ "size": 51092567,
+ "sha256": "3bed533ab9c7df75ac65efc3881a359d2876c5d1b5cf354114021848bbe10619"
 }
