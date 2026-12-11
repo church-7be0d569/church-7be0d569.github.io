@@ -71,13 +71,8 @@ function go(k){
   if(r.g==='f'){cal();return}
  }catch(e){}
 }
-function btn(){
- if(document.getElementById('gsb'))return;
- var b=document.createElement('button');b.id='gsb';b.type='button';b.setAttribute('aria-label','بحث');
- b.innerHTML='<svg viewBox="0 0 24 24" width="22" height="22"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M15.6 15.6 21 21" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>';
- b.onclick=open;document.body.appendChild(b)}
 var css=document.createElement('style');
-css.textContent='#gsb{position:fixed;left:12px;bottom:74px;z-index:60;width:44px;height:44px;border-radius:50%;border:0;background:#14532d;color:#fff;box-shadow:0 2px 8px #0003;display:flex;align-items:center;justify-content:center}'
+css.textContent='.gs-hb{position:absolute!important;top:14px!important;left:76px!important;right:auto!important;width:46px!important;height:46px!important;border-radius:14px;border:1px solid #e9dfd3;background:#fff!important;box-shadow:0 1px 4px rgba(0,0,0,.06);display:flex;align-items:center;justify-content:center;padding:0;color:#b3192b;font-size:0!important}'
 +'#gs{display:none;position:fixed;inset:0;z-index:9999;background:#fff}'
 +'#gs .gsw{height:100%;display:flex;flex-direction:column}'
 +'#gs .gsb{display:flex;gap:8px;padding:10px;border-bottom:1px solid #e5e5e5;background:#14532d}'
@@ -91,5 +86,5 @@ css.textContent='#gsb{position:fixed;left:12px;bottom:74px;z-index:60;width:44px
 +'#gs .gsh{padding:24px 6px;color:#777;text-align:center;font-size:14px}';
 document.head.appendChild(css);
 window.gsOpen=go;window.gsClose=close;window.gsearch=open;
-if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',btn);else btn();
+
 })();
