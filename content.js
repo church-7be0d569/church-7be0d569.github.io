@@ -58,3 +58,37 @@ const INFO={name:"كنيسة مارجرجس للأقباط الكاثوليك ب
 
 // عنوان الـ Worker للتنبيهات وعدّاد الزيارات (يُملأ بعد النشر)
 const PUSH_URL="https://church-push.parish-7be0d569.workers.dev";
+
+
+/* ==== تحديث قائمة المكتبة من غير نسخة جديدة (صامت تمامًا) ====
+   بيقرا نسخة محدّثة من library.js لو النت متاح، بيتحقق من بصمتها، بيخزنها محليًا،
+   وبعد كده بيقرا منها دايمًا. لو أي خطوة فشلت، التطبيق بيفضل على اللي جوّه نفسه. */
+(function(){try{
+ var K='libboot1', KP='libboot1p';
+ function hex(b){var s='';for(var i=0;i<b.length;i++){s+=('0'+b[i].toString(16)).slice(-2)}return s}
+ function good(a){if(!Array.isArray(a)||a.length<10)return false;for(var i=0;i<a.length;i++){if(!a[i]||!a[i].id||!a[i].t)return false}return true}
+ function apply(t){var before=window.LIB;try{new Function(t)()}catch(e){window.LIB=before;return false}if(!good(window.LIB)){window.LIB=before;return false}return true}
+ function start(){
+  var st=null;try{st=JSON.parse(localStorage.getItem(K)||'null')}catch(e){}
+  if(st&&st.t){if(!apply(st.t)){try{localStorage.removeItem(K)}catch(e){};st=null}}
+  if(navigator.onLine===false)return;
+  var ctl=null;try{ctl=new AbortController();setTimeout(function(){ctl.abort()},6000)}catch(e){}
+  fetch('c/lib.json?t='+Date.now(),{cache:'no-store',signal:ctl&&ctl.signal}).then(function(r){return r&&r.ok?r.json():null}).then(function(m){
+   if(!m||!m.lib||!m.lib.u)return null;
+   if(st&&st.v===m.v&&st.t)return null;
+   return fetch(m.lib.u,{cache:'no-store',signal:ctl&&ctl.signal}).then(function(r){if(!r||!r.ok)throw 0;return r.arrayBuffer()}).then(function(buf){
+    if(m.lib.s&&buf.byteLength!==m.lib.s)throw 0;
+    if(!(window.crypto&&crypto.subtle&&crypto.subtle.digest))throw 0;
+    return crypto.subtle.digest('SHA-256',buf).then(function(d){
+     if(m.lib.h&&hex(new Uint8Array(d))!==m.lib.h)throw 0;
+     var t=new TextDecoder().decode(buf);
+     if(!apply(t))throw 0;
+     try{localStorage.setItem(KP,localStorage.getItem(K)||'')}catch(e){}
+     try{localStorage.setItem(K,JSON.stringify({v:m.v,h:m.lib.h,t:t}))}catch(e){}
+    });
+   });
+  }).catch(function(){});
+ }
+ if(document.readyState==='complete')setTimeout(start,1500);
+ else window.addEventListener('load',function(){setTimeout(start,1500)});
+}catch(e){}})();
