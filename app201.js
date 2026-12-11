@@ -238,9 +238,12 @@ function planSet(n){try{localStorage.setItem("plan",String(n))}catch(e){}plan()}
 function AN(x){return String(x).replace(/\d/g,function(c){return "٠١٢٣٤٥٦٧٨٩"[c]})}
 /* مدة القراءة المطلوبة: ٢.٥ كلمة في الثانية (١٥٠ كلمة في الدقيقة)، وبين ٢٠ و١٢٠ ثانية */
 function rdWords(t){try{return String(t||"").replace(/\s+/g," ").trim().split(" ").filter(function(w){return w.length>0}).length}catch(e){return 0}}
-var RD_RATE=3,RD_CAP=Infinity;
+var RD_RATE=3,RD_CAP=Infinity,RD_GRACE=180;/* سماحية +٣ دقايق فوق الوقت الطبيعي (كلمات÷٣ ثانية) */
 function rdReqFromWords(n){if(!n)return 120;var s=Math.ceil(n/RD_RATE);if(!(s>0))return 20;return Math.max(20,Math.min(RD_CAP,s))}
-function rdReqBible(b,c){try{var v=SRC(b,c-1);if(!v||!v.length)v=BR(b,c-1)||[];if(!v||!v.length)return 120;return rdReqFromWords(rdWords(v.join(" ")))}catch(e){return 120}}
+function rdVerText(b,c0){try{if(VER==="vd")return BCvd(b,c0);if(VER==="on"&&typeof BON!=="undefined"&&BON[b])return BON[b][c0];var j=jsVerse(b,c0);if(j&&j.v&&j.v.length)return j.v;return BC(b,c0)||BR(b,c0)||[]}catch(e){return null}}
+function rdNormBible(b,c){try{var c0=(parseInt(c,10)||1)-1;var v=rdVerText(b,c0);if(!v||!v.length)v=SRC(b,c0);if(!v||!v.length)v=BR(b,c0)||[];if(!v||!v.length)return 120;return rdReqFromWords(rdWords(v.join(" ")))}catch(e){return 120}}
+function rdReqBible(b,c){return rdNormBible(b,c)}/* الوقت الطبيعي = الحد الأدنى */
+window.RDGRACE=RD_GRACE;
 window.RDREQNAME=function(nm,ch){try{var i=NAMES.indexOf(nm);if(i<0)return 120;return rdReqBible(i,parseInt(ch,10)||1)}catch(e){return 120}};
 window.RDREQ=function(b,c){return rdReqBible(b,c)};
 function planN(){return (window.P365&&window.P365.length)?window.P365.length:PLAN.length}
