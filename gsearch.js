@@ -86,5 +86,22 @@ css.textContent='.gs-hb{position:absolute!important;top:14px!important;left:76px
 +'#gs .gsh{padding:24px 6px;color:#777;text-align:center;font-size:14px}';
 document.head.appendChild(css);
 window.gsOpen=go;window.gsClose=close;window.gsearch=open;
+function mount(n){
+ n=n||0;
+ try{
+  if(document.querySelector('.gs-hb'))return;
+  var bell=document.querySelector('header .nt-bell')||document.querySelector('header button');
+  if(!bell){if(n<25)setTimeout(function(){mount(n+1)},600);return}
+  var b=document.createElement('button');
+  b.className='gs-hb';b.type='button';b.tabIndex=-1;b.setAttribute('aria-label','بحث');
+  b.setAttribute('style','position:absolute!important;top:14px!important;left:76px!important;right:auto!important;width:46px!important;height:46px!important;border-radius:14px;border:1px solid #e9dfd3;background:#fff!important;box-shadow:0 1px 4px rgba(0,0,0,.06);display:flex;align-items:center;justify-content:center;padding:0;color:#b3192b;font-size:0!important;z-index:5');
+  b.innerHTML='<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"></circle><path d="M15.6 15.6 21 21"></path></svg>';
+  b.onclick=open;
+  bell.parentNode.insertBefore(b,bell.nextSibling);
+ }catch(e){}
+}
+var _mt=0;function tick(){mount(0);if(++_mt<25)setTimeout(tick,800)}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',tick);else tick();
+
 
 })();
