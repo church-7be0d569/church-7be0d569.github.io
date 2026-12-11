@@ -600,30 +600,5 @@ function libPartLoad(d,x,cb){cb=cb||function(){};if(!x)return cb(0);if(d.p&&d.p[
 /* بحث شامل: زرار جنب الجرس + تحميل شاشة البحث عند الطلب */
 (function(){
 if(window.__gsBtn)return;window.__gsBtn=1;
-var CSS='position:absolute!important;top:14px!important;left:76px!important;right:auto!important;width:46px!important;height:46px!important;border-radius:14px;border:1px solid #e9dfd3;background:#fff!important;box-shadow:0 1px 4px rgba(0,0,0,.06);display:flex;align-items:center;justify-content:center;padding:0;color:#b3192b;font-size:0!important;z-index:6';
-var SVG='<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"></circle><path d="M15.6 15.6 21 21"></path></svg>';
-function openSearch(){
-  if(window.gsearch){try{window.gsearch()}catch(e){}return}
-  var s=document.createElement('script');
-  s.src='gsearch.js?v=6';
-  s.onload=function(){try{window.gsearch()}catch(e){}};
-  s.onerror=function(){try{alert('مش قادر أحمّل البحث')}catch(e){}};
-  document.head.appendChild(s);
-}
-function gsMount(){
-  try{
-    var bells=[].slice.call(document.querySelectorAll('.nt-bell')),bell=null,i;
-    for(i=0;i<bells.length;i++){if(bells[i].offsetParent!==null){bell=bells[i];break}}
-    if(!bell)return;
-    if(bell.parentNode&&bell.parentNode.querySelector('.gs-hb'))return;
-    var b=document.createElement('button');
-    b.className='gs-hb';b.type='button';b.tabIndex=-1;b.setAttribute('aria-label','بحث');
-    b.setAttribute('style',CSS);b.innerHTML=SVG;b.onclick=openSearch;
-    bell.parentNode.insertBefore(b,bell.nextSibling);
-  }catch(e){}
-}
-window.gsMount=gsMount;
-try{var mo=new MutationObserver(function(){gsMount()});mo.observe(document.body,{childList:true,subtree:true});}catch(e){}
-var n=0;function tick(){gsMount();if(++n<40)setTimeout(tick,700)}
-if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',tick);else tick();
+
 })();
