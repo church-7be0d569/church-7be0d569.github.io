@@ -1,14 +1,16 @@
 {
- "apk": 84,
- "url": "church-app-v84-offline.apk",
+ "apk": 85,
+ "url": "church-app-v85-offline.apk",
  "notes_ar": [
-  "التطبيق بقى بيفتح ويشتغل من غير إنترنت: المكتبة وكتبها والكتاب المقدس (النص) والصلوات جوّه التطبيق نفسه",
-  "الصوت والأخبار والإشعارات لسه محتاجين إنترنت زي ما كانوا"
+  "تصحيح حساب وقت القراءة: الوقت الطبيعي بقى محسوب من كلمات الإصحاح نفسه (كلمة كل ثلث ثانية)",
+  "القراءة بتتحسب لو مدتها بين الطبيعي ناقص ٣٠ ثانية والطبيعي زائد ٣ دقايق. الأقصر أو الأطول من كده ما بتاخدش نقاط",
+  "لو نص الإصحاح ما حمّلش، التطبيق بيبعت القراءة من غير الوقت الطبيعي والسيرفر بيحسبه بنفسه"
  ],
  "notes_en": [
-  "The app now opens and works without internet: the library and its books, the Bible text and the prayers are inside the app itself",
-  "Audio, news and notifications still need internet, as before"
+  "Reading time is now measured from the chapter's own word count (one word per third of a second)",
+  "A reading counts when its duration is between the natural time minus 30s and plus 3 minutes; shorter or longer earns no points",
+  "If the chapter text failed to load, the app sends the reading without the natural time and the server computes it"
  ],
  "size": 51092567,
- "sha256": "3bed533ab9c7df75ac65efc3881a359d2876c5d1b5cf354114021848bbe10619"
+ "sha256": "ed5982651a5675c394134881d68f6e1a06f67eed5bc91de14f402e2032c6e36a"
 }
