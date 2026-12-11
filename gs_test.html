@@ -1,0 +1,19 @@
+<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>harness</title>
+<style>body{font-family:Tahoma,Arial,sans-serif;margin:0;padding:16px;background:#fafafa}
+.card{background:#fff;border:1px solid #eee;border-radius:12px;padding:12px;margin-bottom:10px}</style>
+<body>
+<div class="card">شاشة تجريبية — الزر الأخضر أسفل الشمال هو زر البحث.</div>
+<div class="card" id="log">جاهز</div>
+<script>
+window.LIB=[{id:"lib45",t:"ربِّ، علّمنا أن نصلي",a:"بندكتوس"}];
+window.chs=function(i){document.getElementById('log').textContent='chs('+i+')'};
+window.libLoad=function(cb){cb()};
+window.libOpen=function(i,s){document.getElementById('log').textContent='libOpen('+i+','+s+')'};
+window.saintOne=function(i){document.getElementById('log').textContent='saintOne('+i+')'};
+window.cal=function(){document.getElementById('log').textContent='cal()'};
+</script>
+<script src="search_idx.js?v=1"></script>
+<script src="gsearch.js?v=1"></script>
+</body></html>

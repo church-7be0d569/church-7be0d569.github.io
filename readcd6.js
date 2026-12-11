@@ -43,6 +43,9 @@ function flush(e,keep){if(!SESS)return;var s=SESS;if(!keep)SESS=null;e=e||Date.n
  if(tot<3)return;
  /* قاعدة بيتر (١١ ديسمبر): الطبيعي = كلمات÷٣ (الحد الأدنى).
     أقل من الطبيعي بـ٣٠ ثانية: متحسبش. أطول من الطبيعي: تتحسب وتاخد نقاط، والسلسلة ما تتكسرش. */
+ var allow=req+180;
+ /* لو الطبيعي صفر أو مش معروف (req = 0) شرط التأخير ما يتطبّقش — القراءة تتحسب. */
+ if(req>0&&tot>allow){try{send2({k:'over',u:tot,r:req,b:s.b||'',c:s.c||0},s.day)}catch(_){}return;}
  if(req>0&&tot<req-30){try{send2({k:'short',u:tot,r:req,b:s.b||'',c:s.c||0},s.day)}catch(_){}return;}
  if(s.day===KEY().slice(3)){try{localStorage.setItem(KEY(),'1')}catch(_){}try{armed=1;nat('rdOff')}catch(_){}tick()}
  var pr=send({k:'read',b:s.b||'',c:s.c||0,s:p.first,e:new Date(e).toISOString(),d:tot,r:req},s.day);
