@@ -6,8 +6,8 @@ var pl=null,tok=0;
 var JMAX=28;/*متى: تسجيل يسوعي بصوت رجل، الإصحاحات ١-٢٨ فقط*/
 function isJS(){try{return typeof VER!=="undefined"&&VER==="js"}catch(e){return false}}
 function jhas(k){return /^mat_[0-9][0-9]$/.test(k||"")&&parseInt(k.slice(4),10)>=1&&parseInt(k.slice(4),10)<=JMAX}
-function jsrc(k){return "audio/bible/js/m/"+k+".mp3"}
-function src33(k,v){return isJS()?jsrc(k):"audio/bible/"+v+"/"+k+".mp3"}
+function jsrc(k){return "https://church-7be0d569.github.io/church-media/audio/bible/js/m/"+k+".mp3"}
+function src33(k,v){return isJS()?jsrc(k):"https://church-7be0d569.github.io/church-media/audio/bible/"+v+"/"+k+".mp3"}
 function key(i,c){var id=IDS[i];if(!id)return null;var p=String(c+1);while(p.length<(id==="ps"?3:2))p="0"+p;return id+"_"+p}
 function vo(){var v=SG("bv33","m");return v==="f"&&Object.keys(window.BAUD.f||{}).length?"f":"m"}
 function msg(t){var m=document.getElementById("bm33");if(m)m.innerHTML=t?"<div class=\"note\">"+t+"</div>":""}

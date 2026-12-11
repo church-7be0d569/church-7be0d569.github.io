@@ -2,25 +2,25 @@
  {
   "id": 1,
   "t": "الصمت والحضور",
-  "m": "pod-ep1.mp4",
-  "s": "pod-s1.mp4?v=2"
+  "m": "https://church-7be0d569.github.io/church-media/pod-ep1.mp4",
+  "s": "https://church-7be0d569.github.io/church-media/pod-s1.mp4?v=2"
  },
  {
   "id": 2,
   "t": "الرب راعيّ",
-  "m": "pod-ep2.mp4",
-  "s": "pod-s2.mp4?v=3"
+  "m": "https://church-7be0d569.github.io/church-media/pod-ep2.mp4",
+  "s": "https://church-7be0d569.github.io/church-media/pod-s2.mp4?v=3"
  },
  {
   "id": 3,
   "t": "تعالوا إليّ",
-  "m": "pod-ep3.mp4",
-  "s": "pod-s3.mp4?v=2"
+  "m": "https://church-7be0d569.github.io/church-media/pod-ep3.mp4",
+  "s": "https://church-7be0d569.github.io/church-media/pod-s3.mp4?v=2"
  },
  {
   "id": 4,
   "t": "ليه بحس إني مش كفاية؟",
-  "m": "pod-ep4.mp4",
-  "s": "pod-s4.mp4?v=2"
+  "m": "https://church-7be0d569.github.io/church-media/pod-ep4.mp4",
+  "s": "https://church-7be0d569.github.io/church-media/pod-s4.mp4?v=2"
  }
 ]

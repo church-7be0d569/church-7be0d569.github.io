@@ -2,7 +2,7 @@
    and only on the first open of each calendar day (phone local time).
    Nothing plays on a fresh install before the details screen. */
 (function () {
-  var SRC = "audio/welcome.ogg";
+  var SRC = "https://church-7be0d569.github.io/church-media/audio/welcome.ogg";
   var EV = ["touchstart", "touchend", "pointerdown", "pointerup", "mousedown", "mouseup", "click", "keydown"];
   var KA = "sg_acct_v1";
   var KD = "w63_day";
