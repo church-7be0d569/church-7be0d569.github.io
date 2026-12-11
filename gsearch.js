@@ -90,7 +90,7 @@ function mount(n){
  n=n||0;
  try{
   if(document.querySelector('.gs-hb'))return;
-  var bell=document.querySelector('header .nt-bell')||document.querySelector('header button');
+  var bell=document.querySelector('body>header .nt-bell')||document.querySelector('body>header button');
   if(!bell){if(n<25)setTimeout(function(){mount(n+1)},600);return}
   var b=document.createElement('button');
   b.className='gs-hb';b.type='button';b.tabIndex=-1;b.setAttribute('aria-label','بحث');
