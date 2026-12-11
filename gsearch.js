@@ -90,7 +90,9 @@ function mount(n){
  n=n||0;
  try{
   if(document.querySelector('.gs-hb'))return;
-  var bell=document.querySelector('body>header .nt-bell')||document.querySelector('body>header button');
+  var bells=[].slice.call(document.querySelectorAll('.nt-bell'));var bell=null;
+  for(var i=0;i<bells.length;i++){if(bells[i].offsetParent!==null){bell=bells[i];break}}
+  if(!bell)bell=bells[0]||document.querySelector('body>header button');
   if(!bell){if(n<25)setTimeout(function(){mount(n+1)},600);return}
   var b=document.createElement('button');
   b.className='gs-hb';b.type='button';b.tabIndex=-1;b.setAttribute('aria-label','بحث');
@@ -103,7 +105,7 @@ function mount(n){
 var _mt=0;function tick(){mount(0);if(++_mt<25)setTimeout(tick,800)}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',tick);else tick();
 try{var _mo=new MutationObserver(function(){if(!document.querySelector('.gs-hb'))mount(0)});
-function _ob(){if(document.body){_mo.observe(document.body,{childList:true,subtree:true});mount(0)}else setTimeout(_ob,500)}
+function _ob(){if(document.body){_mo.observe(document.body,{childList:true,subtree:true});var ap=document.getElementById('app');if(ap){try{_mo.observe(ap,{childList:true,subtree:true})}catch(e){}}mount(0)}else setTimeout(_ob,500)}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',_ob);else _ob();}catch(e){}
 
 
