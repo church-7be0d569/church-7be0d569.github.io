@@ -42,7 +42,7 @@ const $=s=>document.querySelector(s);
 const TABS=[["home","الرئيسية"],["bible","الكتاب المقدس"],["khu","الخولاجي"],["lit","القداس"],["rites","الطقوس"],["kiahk","كيهك"],["hym","ترانيم"],["plan","القراءة اليومية"],["ros","المسبحة"],["way","درب الصليب"],["news","أخبار الكنيسة"],["ag","الأجبية"],["year","السنة والأعياد"],["lib","مكتبة"]];
 function bar(){return `<nav class="tabs">${TABS.map(t=>`<button class="${cur===t[0]?"on":""}" onclick="go('${t[0]}')">${t[1]}</button>`).join("")}</nav><input id="q" class="q" placeholder="ابحث عن سفر أو صلاة أو طقس" oninput="srch(this.value)"><div id="res"></div>`}
 function go(k){if(k==="lib"){libList("lib");return}if(k==="kiahk"){location.assign("tasbeha.html?g=k");return}k==="rd"?rdt():k==="plan"?plan():k==="ros"?ros():k==="way"?way():k==="info"?info():k==="hym"?hyl():k==="home"?home():k==="bible"?books():k==="ag"?agl():k==="news"?nws():lst(k)}
-const _nz=x=>(x||"").replace(/[\u064B-\u0652\u0670\u0640]/g,"").replace(/\s+/g," ").trim();const _sc={};const el=(h,k,bare)=>{const y=window.scrollY,t=_nz((app.querySelector("#body h2")||{}).textContent);if(t)_sc[t]=y;if(k)cur=k;app.innerHTML=(bare?"":bar())+`<div id="body">${h}</div>`;try{if(k==="home"&&app.innerHTML.length>200)localStorage.setItem("home_html_v1",app.innerHTML)}catch(e){}const t2=_nz((app.querySelector("#body h2")||{}).textContent);const ty=(t2&&_sc[t2]!=null)?_sc[t2]:0;window.scrollTo(0,ty);try{requestAnimationFrame(function(){window.scrollTo(0,ty)})}catch(e){}};
+const _nz=x=>(x||"").replace(/[\u064B-\u0652\u0670\u0640]/g,"").replace(/\s+/g," ").trim();const _sc={};const el=(h,k,bare)=>{const y=window.scrollY,t=_nz((app.querySelector("#body h2")||{}).textContent);if(t)_sc[t]=y;if(k)cur=k;app.innerHTML=(bare?"":bar())+`<div id="body">${h}</div>`;try{if(k==="home"&&app.innerHTML.length>200)localStorage.setItem("home_html_v1",app.innerHTML);try{window.gsMount&&window.gsMount()}catch(e){}}catch(e){}const t2=_nz((app.querySelector("#body h2")||{}).textContent);const ty=(t2&&_sc[t2]!=null)?_sc[t2]:0;window.scrollTo(0,ty);try{requestAnimationFrame(function(){window.scrollTo(0,ty)})}catch(e){}};
 const back=(a,l)=>`<button class="back" onclick="${a}">← ${l}</button>`;
 function srch(v){v=v.trim();const r=$("#res"),b=$("#body");if(!v){r.innerHTML="";b.style.display="";return}
 let o=[];BIBLE.forEach((x,i)=>{if(NAMES[i].includes(v))o.push(`<button class="tile" onclick="chs(${i})"><b>${NAMES[i]}</b><span>سفر</span></button>`)});
@@ -596,3 +596,34 @@ function libNormT(t){return String(t||"").replace(/[\s\u00a0\u0640]+/g," ").repl
 function libBookLoad(d,cb){cb=cb||function(){};if(!d)return cb(0);if(d.p&&d.p.length)return cb(1);if(window.LIBDATA&&window.LIBDATA.id===d.id&&window.LIBDATA.p){d.p=window.LIBDATA.p;window.LIBDATA=null;return cb(1)}if(d.__q){d.__q.push(cb);return}d.__q=[cb];var sc=document.createElement("script");sc.async=true;sc.src=d.src||("libdata/"+d.id+".js?v=1");function fin(ok){var q=d.__q||[];d.__q=null;if(ok&&window.LIBDATA&&window.LIBDATA.id===d.id&&window.LIBDATA.p){d.p=window.LIBDATA.p;window.LIBDATA=null}for(var z=0;z<q.length;z++){try{q[z](ok&&d.p?1:0)}catch(e){}}}sc.onload=function(){fin(1)};sc.onerror=function(){fin(0)};document.head.appendChild(sc)}
 function libOpen(i,sec){sec=(sec==="pray")?"pray":"lib";libLoad(function(){var d=(window.LIB||[])[i];if(!d)return;if(!(d.p&&d.p.length)&&d.src)libBookLoad(d,function(){});var bk=back(sec==="pray"?"prayers()":"libList('lib')",sec==="pray"?"الصلوات":"مكتبة الكنيسة");var head=`${bk}<h2>${libEsc(d.t)}</h2><p class="sub">${libEsc(d.a)}</p><p class="sub" style="margin-top:-4px">اضغط على فقرة لتلوينها</p>`;var _ps=libParts(d);if(_ps&&_ps.length){var it=_ps.map(function(x,k){return `<li class="lk" onclick="libPart(${i},${k})"><span class="n">${k+1}</span><div><strong>${libEsc(x.t)}</strong></div></li>`}).join("");el(head+`<ul class="list">${it}</ul>`,sec);return}if(!(d.p&&d.p.length)){el(head+`<p class="sub" style="margin-top:-6px">${libEsc(d.sub)}</p><div></div>`,sec);libBookLoad(d,function(ok){if(ok)libOpen(i,sec);else el(head+`<p class="sub" style="margin-top:-6px">مش قادر أحمّل النص. افتح النت مرة واحدة وهيشتغل بعدها من غير نت.</p>`,sec)});return}el(head+`<p class="sub" style="margin-top:-6px">${libEsc(d.sub)}</p><div>${libBody(d,0,d.p.length-1)}</div>`,sec)})}
 function libPartLoad(d,x,cb){cb=cb||function(){};if(!x)return cb(0);if(d.p&&d.p[x.a])return cb(1);if(d.__pl&&d.__pl[x.src]){d.__pl[x.src].push(cb);return}d.__pl=d.__pl||{};d.__pl[x.src]=[cb];var sc=document.createElement("script");sc.async=true;sc.src=x.src;function done(ok){var q=d.__pl[x.src]||[];d.__pl[x.src]=null;for(var z=0;z<q.length;z++){try{q[z](ok&&d.p&&d.p[x.a]?1:0)}catch(e){}}}sc.onload=function(){var L=window.LIBDATA;if(L&&L.id===d.id&&L.p&&L.o===x.a){d.p=d.p||[];for(var z=0;z<L.p.length;z++)d.p[L.o+z]=L.p[z];window.LIBDATA=null;done(1);return}if(L&&L.id===d.id&&L.p){d.p=d.p||[];for(var z2=0;z2<L.p.length;z2++)d.p[L.o+z2]=L.p[z2];window.LIBDATA=null}done(1)};sc.onerror=function(){done(0)};document.head.appendChild(sc)}function libPart(i,k){if(!window.LIB){libLoad(function(){libPart(i,k)});return}var d=(window.LIB||[])[i];if(!d)return;var _pp=libParts(d);if(!_pp[k])return;var sc=(d.s==="pray")?"pray":"lib";var x=_pp[k];var bk=back("libOpen("+i+",'"+sc+"')",libEsc(d.t));var hd=`${bk}<h2>${libEsc(x.t)}</h2><p class="sub">اضغط على فقرة لتلوينها</p>`;function draw(){el(hd+`<div>${libBody(d,x.a,x.b)}</div>`,sc)}if(d.p&&d.p[x.a]){draw();return}el(hd+`<div id="lpb"></div>`,sc);var _tm=setTimeout(function(){var v=document.getElementById("lpb");if(v&&!v.getAttribute("data-d"))v.innerHTML=`<p class="sub" style="text-align:center">بيتحمّل…</p>`},250);function _cl(){clearTimeout(_tm);var v=document.getElementById("lpb");if(v)v.setAttribute("data-d","1")}if(x.src){libPartLoad(d,x,function(ok){_cl();if(ok){draw()}else{el(hd+`<p class="sub">مش قادر أحمّل النص. افتح النت مرة واحدة وهيشتغل بعدها من غير نت.</p>`,sc)}});return}libBookLoad(d,function(ok){_cl();if(ok&&d.p&&d.p.length){draw()}else{el(hd+`<p class="sub">مش قادر أحمّل النص. افتح النت مرة واحدة وهيشتغل بعدها من غير نت.</p>`,sc)}})}
+
+/* بحث شامل: زرار جنب الجرس + تحميل شاشة البحث عند الطلب */
+(function(){
+if(window.__gsBtn)return;window.__gsBtn=1;
+var CSS='position:absolute!important;top:14px!important;left:76px!important;right:auto!important;width:46px!important;height:46px!important;border-radius:14px;border:1px solid #e9dfd3;background:#fff!important;box-shadow:0 1px 4px rgba(0,0,0,.06);display:flex;align-items:center;justify-content:center;padding:0;color:#b3192b;font-size:0!important;z-index:6';
+var SVG='<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"></circle><path d="M15.6 15.6 21 21"></path></svg>';
+function openSearch(){
+  if(window.gsearch){try{window.gsearch()}catch(e){}return}
+  var s=document.createElement('script');
+  s.src='gsearch.js?v=6';
+  s.onload=function(){try{window.gsearch()}catch(e){}};
+  s.onerror=function(){try{alert('مش قادر أحمّل البحث')}catch(e){}};
+  document.head.appendChild(s);
+}
+function gsMount(){
+  try{
+    var bells=[].slice.call(document.querySelectorAll('.nt-bell')),bell=null,i;
+    for(i=0;i<bells.length;i++){if(bells[i].offsetParent!==null){bell=bells[i];break}}
+    if(!bell)return;
+    if(bell.parentNode&&bell.parentNode.querySelector('.gs-hb'))return;
+    var b=document.createElement('button');
+    b.className='gs-hb';b.type='button';b.tabIndex=-1;b.setAttribute('aria-label','بحث');
+    b.setAttribute('style',CSS);b.innerHTML=SVG;b.onclick=openSearch;
+    bell.parentNode.insertBefore(b,bell.nextSibling);
+  }catch(e){}
+}
+window.gsMount=gsMount;
+try{var mo=new MutationObserver(function(){gsMount()});mo.observe(document.body,{childList:true,subtree:true});}catch(e){}
+var n=0;function tick(){gsMount();if(++n<40)setTimeout(tick,700)}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',tick);else tick();
+})();
