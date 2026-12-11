@@ -102,6 +102,9 @@ function mount(n){
 }
 var _mt=0;function tick(){mount(0);if(++_mt<25)setTimeout(tick,800)}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',tick);else tick();
+try{var _mo=new MutationObserver(function(){if(!document.querySelector('.gs-hb'))mount(0)});
+function _ob(){if(document.body){_mo.observe(document.body,{childList:true,subtree:true});mount(0)}else setTimeout(_ob,500)}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',_ob);else _ob();}catch(e){}
 
 
 })();
