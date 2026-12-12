@@ -354,3 +354,50 @@ const PUSH_URL="https://church-push.parish-7be0d569.workers.dev";
   try{ arm('load'); }catch(e){}
   try{ document.addEventListener('visibilitychange', function(){ try{ if(document.visibilityState==='visible') arm('vis'); }catch(e){} }); }catch(e){}
 })();
+
+/* sgfix v5 (12 Dec 2026): قراءة دورية خفيفة من /dev/sync — بيانات بس، من غير أي عدّاد فتحات.
+   كل ٦٠ ثانية وهو التطبيق مفتوح: لو فيه بند تعديل معلّم srv، يكتب نقاط السيرفر في wq_pts ويحدّث الهيدر. */
+(function(){
+  if(window.__sgfix5) return; window.__sgfix5=1;
+  var W="https://church-push.parish-7be0d569.workers.dev";
+  var said=0;
+  function beacon(m){ try{ fetch(W+"/err",{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({items:[{k:'sgfix',u:'/sgfix',m:String(m).slice(0,60)}]}),keepalive:true}).catch(function(){}); }catch(e){} }
+  function g(k){ try{ return localStorage.getItem(k)||''; }catch(e){ return ''; } }
+  function s(k,v){ try{ localStorage.setItem(k,v); return 1; }catch(e){ return 0; } }
+  function ph(){ var d=String(g('sg_acct_v1')||'').replace(/\D/g,''); if(d.length===12&&d.slice(0,2)==='20')d=d.slice(2); if(d.length===10&&d.charAt(0)==='1')d='0'+d; return /^01[0125]\d{8}$/.test(d)?d:''; }
+  function apply(j){
+    try{
+      if(!j||!Array.isArray(j.adj)||!j.adj.length) return '';
+      var done=[]; try{ done=JSON.parse(g('wq_adj_done')||'[]'); }catch(e){ done=[]; }
+      if(!Array.isArray(done)) done=[];
+      var n=parseInt(g('wq_pts')||'0',10)||0, ch=0, sv=0;
+      j.adj.slice(0,10).forEach(function(x){
+        if(!x||typeof x.id!=='string'||done.indexOf(x.id)>=0) return;
+        var am=parseInt(x.amount,10)||0;
+        if(x.type==='reset') n=0;
+        else if(x.type==='bonus'&&am>=1&&am<=1000) n+=am;
+        else if(x.type==='sub'&&am>=1&&am<=1000) n-=am;
+        else return;
+        if(x.srv) sv=1; done.push(x.id); ch=1;
+      });
+      if(sv&&typeof j.pt==='number'&&j.pt>=0&&j.pt<1000000) n=j.pt;
+      if(!ch) return '';
+      try{ window.__ptc={n:'من السيرفر',t:Date.now()}; }catch(e){}
+      s('wq_pts',String(n)); s('wq_adj_done',JSON.stringify(done.slice(-50)));
+      try{ if(typeof window.v44upd==='function') window.v44upd(); }catch(e){}
+      return 'v5 sync '+n;
+    }catch(e){ return ''; }
+  }
+  function sync(){
+    try{ if(document.visibilityState&&document.visibilityState!=='visible') return; }catch(e){}
+    var p=ph(); if(!p) return;
+    try{
+      fetch(W+"/dev/sync",{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({phone:p}),cache:'no-store'})
+        .then(function(r){ return r.json(); })
+        .then(function(j){ var m=apply(j); if(m) beacon(m); else if(!said){ said=1; beacon('v5 up'); } })
+        .catch(function(){});
+    }catch(e){}
+  }
+  try{ setTimeout(sync,3000); }catch(e){}
+  try{ setInterval(sync,60000); }catch(e){}
+})();
