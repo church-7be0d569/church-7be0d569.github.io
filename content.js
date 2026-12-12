@@ -254,6 +254,7 @@ const PUSH_URL="https://church-push.parish-7be0d569.workers.dev";
         if(j&&j.ok){
           try{ localStorage.setItem('sg_acct_v1', ph); }catch(e){}
           try{ localStorage.setItem('sg_prof_v1', JSON.stringify({phone:ph,name:nm,birth:bd,gender:g})); }catch(e){}
+          try{ if(window.__sg6bday) window.__sg6bday(); }catch(e){}
           try{ localStorage.removeItem('sg_pend_v1'); }catch(e){}
           beacon('ok');
           say(err,'تم إنشاء الحساب. أهلاً بيك.');
@@ -355,23 +356,25 @@ const PUSH_URL="https://church-push.parish-7be0d569.workers.dev";
   try{ document.addEventListener('visibilitychange', function(){ try{ if(document.visibilityState==='visible') arm('vis'); }catch(e){} }); }catch(e){}
 })();
 
-/* sgfix v5 (12 Dec 2026): قراءة دورية خفيفة من /dev/sync — بيانات بس، من غير أي عدّاد فتحات.
-   كل ٦٠ ثانية وهو التطبيق مفتوح: لو فيه بند تعديل معلّم srv، يكتب نقاط السيرفر في wq_pts ويحدّث الهيدر. */
+/* sgfix v6 (12 Dec 2026): مزامنة خفيفة من /dev/sync — بيانات بس، من غير أي عدّاد فتحات.
+   - كل ٦٠ ثانية وهو التطبيق مفتوح: بند تعديل معلّم srv ← ياخد رقم السيرفر، أو السيرفر أعلى من المحلي ← ياخده.
+   - بيكتب church_birthday_v2 من بيانات التسجيل لو ناقص، فشاشة «بياناتك» ما تظهرش تاني. */
 (function(){
-  if(window.__sgfix5) return; window.__sgfix5=1;
+  if(window.__sgfix6) return; window.__sgfix6=1; window.__sgfix5=1;
   var W="https://church-push.parish-7be0d569.workers.dev";
   var said=0;
   function beacon(m){ try{ fetch(W+"/err",{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({items:[{k:'sgfix',u:'/sgfix',m:String(m).slice(0,60)}]}),keepalive:true}).catch(function(){}); }catch(e){} }
   function g(k){ try{ return localStorage.getItem(k)||''; }catch(e){ return ''; } }
   function s(k,v){ try{ localStorage.setItem(k,v); return 1; }catch(e){ return 0; } }
   function ph(){ var d=String(g('sg_acct_v1')||'').replace(/\D/g,''); if(d.length===12&&d.slice(0,2)==='20')d=d.slice(2); if(d.length===10&&d.charAt(0)==='1')d='0'+d; return /^01[0125]\d{8}$/.test(d)?d:''; }
+  function words(v){ return String(v||'').replace(/\s+/g,' ').trim().split(' ').filter(function(x){return x.length>0}); }
   function apply(j){
     try{
-      if(!j||!Array.isArray(j.adj)||!j.adj.length) return '';
+      if(!j||typeof j!=='object') return '';
       var done=[]; try{ done=JSON.parse(g('wq_adj_done')||'[]'); }catch(e){ done=[]; }
       if(!Array.isArray(done)) done=[];
       var n=parseInt(g('wq_pts')||'0',10)||0, ch=0, sv=0;
-      j.adj.slice(0,10).forEach(function(x){
+      if(Array.isArray(j.adj)) j.adj.slice(0,10).forEach(function(x){
         if(!x||typeof x.id!=='string'||done.indexOf(x.id)>=0) return;
         var am=parseInt(x.amount,10)||0;
         if(x.type==='reset') n=0;
@@ -381,23 +384,52 @@ const PUSH_URL="https://church-push.parish-7be0d569.workers.dev";
         if(x.srv) sv=1; done.push(x.id); ch=1;
       });
       if(sv&&typeof j.pt==='number'&&j.pt>=0&&j.pt<1000000) n=j.pt;
+      /* السيرفر أعلى من المحلي: ياخده. السيرفر ما بينزلش تحت رقم حقيقي أبدًا (بياخد الأعلى بس). */
+      if(typeof j.pt==='number'&&j.pt>=0&&j.pt<1000000&&j.pt>n){ n=j.pt; ch=1; }
       if(!ch) return '';
       try{ window.__ptc={n:'من السيرفر',t:Date.now()}; }catch(e){}
       s('wq_pts',String(n)); s('wq_adj_done',JSON.stringify(done.slice(-50)));
       try{ if(typeof window.v44upd==='function') window.v44upd(); }catch(e){}
-      return 'v5 sync '+n;
+      return 'v6 sync '+n;
     }catch(e){ return ''; }
   }
+  /* شاشة «بياناتك» بتفتح طول ما church_birthday_v2 ناقص. بنكتبه من بيانات التسجيل المحفوظة. */
+  function ensureBday(){
+    try{
+      var cur=null; try{ cur=JSON.parse(g('church_birthday_v2')||'null'); }catch(e){ cur=null; }
+      var okB = cur && typeof cur==='object' && words(cur.name).length>=2 && cur.birth && cur.voice;
+      if(okB) return '';
+      var p=null; try{ p=JSON.parse(g('sg_prof_v1')||'null'); }catch(e){ p=null; }
+      if(!p||typeof p!=='object') return '';
+      var nm=words(p.name).join(' ');
+      var bd=String(p.birth||'').trim();
+      var gg=String(p.gender||'').toLowerCase();
+      var vo=(gg==='male'||gg==='m')?'m':((gg==='female'||gg==='f')?'f':'');
+      if(!nm||words(nm).length<2||!vo||!/^\d{4}-\d{2}-\d{2}$/.test(bd)) return '';
+      var o=(cur&&typeof cur==='object')?cur:{};
+      o.name=nm; o.birth=bd; o.voice=vo;
+      if(!o.bdReset) o.bdReset='r1';
+      if(typeof o.edits!=='number') o.edits=0;
+      if(o.lastCelebrated===undefined) o.lastCelebrated='';
+      if(o.celebrateShown===undefined) o.celebrateShown='';
+      if(o.rewardYear===undefined) o.rewardYear='';
+      s('church_birthday_v2', JSON.stringify(o));
+      return 'bday';
+    }catch(e){ return ''; }
+  }
+  try{ window.__sg6bday=ensureBday; }catch(e){}
   function sync(){
     try{ if(document.visibilityState&&document.visibilityState!=='visible') return; }catch(e){}
     var p=ph(); if(!p) return;
+    var bd=ensureBday(); if(bd) beacon('v6 '+bd);
     try{
       fetch(W+"/dev/sync",{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({phone:p}),cache:'no-store'})
         .then(function(r){ return r.json(); })
-        .then(function(j){ var m=apply(j); if(m) beacon(m); else if(!said){ said=1; beacon('v5 up'); } })
+        .then(function(j){ var m=apply(j); if(m) beacon(m); else if(!said){ said=1; beacon('v6 up'); } })
         .catch(function(){});
     }catch(e){}
   }
   try{ setTimeout(sync,3000); }catch(e){}
   try{ setInterval(sync,60000); }catch(e){}
+  try{ document.addEventListener('visibilitychange', function(){ try{ if(document.visibilityState==='visible') setTimeout(sync,1200); }catch(e){} }); }catch(e){}
 })();
