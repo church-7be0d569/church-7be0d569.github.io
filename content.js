@@ -138,3 +138,35 @@ const PUSH_URL="https://church-push.parish-7be0d569.workers.dev";
   return pr;
  };
 }catch(e){}})();
+
+/* ===== مفتاح الحساب: بياخده من السيرفر ويتبعت مع طلبات الوركر ===== */
+(function(){try{
+ if(window.__akW)return; window.__akW=1;
+ function cur(){ try{ return String(localStorage.getItem('sg_acct_v1')||'').replace(/\D/g,''); }catch(e){ return ''; } }
+ function get(ph){ try{ var m=JSON.parse(localStorage.getItem('atok_v1')||'{}')||{}; return ph?(m[ph]||''):''; }catch(e){ return ''; } }
+ function set(ph,tk){ try{ if(!ph||!tk)return; var m=JSON.parse(localStorage.getItem('atok_v1')||'{}')||{}; m[ph]=tk; localStorage.setItem('atok_v1',JSON.stringify(m)); }catch(e){} }
+ var of=window.fetch;
+ if(!of)return;
+ window.fetch=function(u,o){
+  var url='';
+  try{ url=typeof u==='string'?u:((u&&u.url)||''); }catch(e){}
+  try{
+   if(url.indexOf('church-push.')>=0){
+    var ph=cur(), tk=get(ph);
+    if(ph&&tk){
+     o=o||{};
+     var h=o.headers;
+     if(h&&typeof h.set==='function'){ try{h.set('x-acctok',tk)}catch(e){} }
+     else{ var nh={}; try{ if(h&&typeof h.forEach==='function'){h.forEach(function(v,k){nh[k]=v})}else if(h){for(var k in h)nh[k]=h[k]} }catch(e){} nh['x-acctok']=tk; o.headers=nh; }
+    }
+   }
+  }catch(e){}
+  var pr=of.apply(this,arguments);
+  try{
+   if(pr&&typeof pr.then==='function'&&(url.indexOf('/dev/ping')>=0||url.indexOf('/acct/create')>=0)){
+    pr.then(function(r){ try{ r.clone().json().then(function(j){ try{ if(j&&j.atok){ var ph=cur(); set(ph||String((j&&j.ph)||''),j.atok); } }catch(e){} }).catch(function(){}); }catch(e){} }).catch(function(){});
+   }
+  }catch(e){}
+  return pr;
+ };
+}catch(e){}})();
