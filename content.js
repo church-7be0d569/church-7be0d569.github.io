@@ -92,3 +92,19 @@ const PUSH_URL="https://church-push.parish-7be0d569.workers.dev";
  if(document.readyState==='complete')setTimeout(start,1500);
  else window.addEventListener('load',function(){setTimeout(start,1500)});
 }catch(e){}})();
+
+/* ===== اسم الهيدر في الوضع الداكن: أبيض عشان يبان (تعديل لون واحد بس) ===== */
+(function(){try{
+ var ID='hndk1';
+ function put(){
+  try{
+   if(document.getElementById(ID))return;
+   var st=document.createElement('style'); st.id=ID;
+   st.textContent='html[data-th=dark] #sk-hg73 #sk-hnm10{color:#ffffff !important}';
+   (document.head||document.documentElement).appendChild(st);
+  }catch(e){}
+ }
+ put();
+ try{new MutationObserver(put).observe(document.documentElement,{attributes:true,attributeFilter:['data-th'],childList:false,subtree:false})}catch(e){}
+ try{setInterval(put,2000)}catch(e){}
+}catch(e){}})();
