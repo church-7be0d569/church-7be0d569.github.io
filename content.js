@@ -442,3 +442,102 @@ const PUSH_URL="https://church-push.parish-7be0d569.workers.dev";
   try{ setInterval(sync,60000); }catch(e){}
   try{ document.addEventListener('visibilitychange', function(){ try{ if(vis()==='visible') setTimeout(sync,1200); }catch(e){} }); }catch(e){}
 })();
+
+/* sgdiag v1 (12 Dec 2026): قياس فقط — بيكن لكل خطوة، على مسار /diag المنفصل (مش /err، فما بيعملش إشعار ولا بيدخل جدول الأخطاء).
+   ما بيغيّرش أي سلوك: بيغلّف fetch/XHR ويرجّع نفس النتيجة زي ما هي، وبيجرّب قياسات مستقلة. */
+(function(){
+  try{
+    if(window.__sgdiag1) return; window.__sgdiag1=1;
+    var W="https://church-push.parish-7be0d569.workers.dev";
+    var T0=Date.now();
+    function ms(){ return Date.now()-T0; }
+    function ph(){ try{ return String(localStorage.getItem('sg_acct_v1')||'').replace(/[^\d]/g,''); }catch(e){ return ''; } }
+    function lv(){ try{ var n=window.Native; if(n&&typeof n.version==='function'){ var v=parseInt(n.version(),10); if(v>0) return v; } }catch(e){} return ''; }
+    function dev(){ try{ return String(localStorage.getItem('sg_dev_v1')||'').slice(0,40); }catch(e){ return ''; } }
+    function D(m){
+      try{
+        var q=W+"/diag?m="+encodeURIComponent(String(m).slice(0,110))+"&ph="+ph()+"&v="+lv()+"&dev="+dev()+"&ua="+encodeURIComponent(String(navigator.userAgent||'').slice(0,90))+"&t="+ms()+"&r="+Math.random().toString(36).slice(2,7);
+        var im=new Image(); im.onerror=function(){}; im.onload=function(){}; im.src=q;
+      }catch(e){}
+      try{ fetch(W+"/diag",{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({m:String(m).slice(0,110),ph:ph(),v:String(lv()),dev:dev(),ua:String(navigator.userAgent||'').slice(0,90)}),keepalive:true}).catch(function(){}); }catch(e){}
+    }
+    window.__sgD=D;
+    /* ١) غلاف لـfetch: يسجّل كل طلب على /dev/ping و/rd و/rd2 من غير أي تغيير في النتيجة */
+    try{
+      var of=window.fetch;
+      if(of&&!of.__sgd){
+        var wf=function(u,o){
+          var url=''; try{ url=(typeof u==='string')?u:((u&&u.url)||''); }catch(e){}
+          var tag=null;
+          try{ if(url.indexOf('/dev/ping')>=0) tag='ping'; else if(url.indexOf('/rd2')>=0) tag='rd2'; else if(url.indexOf('/rd')>=0) tag='rd'; }catch(e){}
+          if(tag) D(tag+' seen t='+ms());
+          var pr=of.apply(this,arguments);
+          if(tag&&pr&&typeof pr.then==='function'){
+            var done=0;
+            try{
+              pr.then(function(r){ done=1; try{ D(tag+' ok '+r.status+' '+(ms())+'ms'); }catch(e){} return r; },function(e){ done=1; try{ D(tag+' fail '+String((e&&e.message)||e).slice(0,60)); }catch(e){} return Promise.reject(e); });
+            }catch(e){}
+            try{ setTimeout(function(){ if(!done){ try{ D(tag+' timeout 8s'); }catch(e){} } },8000); }catch(e){}
+          }
+          return pr;
+        };
+        wf.__sgd=1; window.fetch=wf;
+      }
+    }catch(e){}
+    /* ٢) غلاف لـXHR: نفس الفكرة */
+    try{
+      var OX=window.XMLHttpRequest;
+      if(OX&&OX.prototype&&!OX.prototype.__sgd){
+        var osend=OX.prototype.send, oopen=OX.prototype.open;
+        OX.prototype.open=function(m,u){ try{ this.__sgu=String(u||''); }catch(e){}; return oopen.apply(this,arguments); };
+        OX.prototype.send=function(){
+          var tag=null; try{ var u=this.__sgu||''; if(u.indexOf('/dev/ping')>=0) tag='xhr ping'; else if(u.indexOf('/rd')>=0) tag='xhr rd'; }catch(e){}
+          if(tag){ try{ D(tag+' seen'); var x=this; setTimeout(function(){ try{ if(!x.__sgd2){ D(tag+' timeout'); } }catch(e){} },8000); this.addEventListener('load',function(){ try{ x.__sgd2=1; D(tag+' ok '+x.status); }catch(e){} }); this.addEventListener('error',function(){ try{ x.__sgd2=1; D(tag+' fail net'); }catch(e){} }); }catch(e){} }
+          return osend.apply(this,arguments);
+        };
+        OX.prototype.__sgd=1;
+      }
+    }catch(e){}
+    /* ٣) هل الهوكس بتاعة القراءة اتعرّفت؟ */
+    [1500,4000,9000,15000].forEach(function(t){
+      setTimeout(function(){ try{ D('hooks '+t+'ms rd='+(typeof window.rd)+' go='+(typeof window.go)+' sess='+(typeof window.__rdSess)); }catch(e){} },t);
+    });
+    /* ٤) قياس userAgentData.getHighEntropyValues */
+    setTimeout(function(){
+      try{
+        var uad=navigator.userAgentData;
+        if(!uad||typeof uad.getHighEntropyValues!=='function'){ D('ua none'); return; }
+        D('ua start');
+        var done=0;
+        try{ setTimeout(function(){ if(!done){ D('ua timeout 3s'); } },3000); }catch(e){}
+        try{
+          uad.getHighEntropyValues(['model','platformVersion']).then(function(h){ done=1; D('ua ok '+(h&&h.model?'model='+String(h.model).slice(0,20):'nomodel')); },function(e){ done=1; D('ua reject '+String((e&&e.message)||e).slice(0,50)); });
+        }catch(e){ done=1; D('ua throw '+String((e&&e.message)||e).slice(0,50)); }
+      }catch(e){}
+    },1200);
+    /* ٥) قياس النقل: GET صورة، POST fetch مع قراءة الرد، وXHR */
+    setTimeout(function(){
+      D('net probe start');
+      var t1=Date.now(), d1=0;
+      try{ setTimeout(function(){ if(!d1) D('net post timeout 6s'); },6000); }catch(e){}
+      try{
+        fetch(W+"/diag",{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({m:'net post probe',ph:ph()}),keepalive:true})
+          .then(function(r){ d1=1; return r.text().then(function(t){ D('net post ok '+r.status+' '+(Date.now()-t1)+'ms len='+String(t||'').length); }); })
+          .catch(function(e){ d1=1; D('net post fail '+String((e&&e.message)||e).slice(0,60)); });
+      }catch(e){ D('net post throw '+String((e&&e.message)||e).slice(0,50)); }
+      setTimeout(function(){
+        try{
+          var t2=Date.now(), d2=0;
+          setTimeout(function(){ if(!d2) D('net xhr timeout 6s'); },6000);
+          var x=new XMLHttpRequest();
+          x.open('POST',W+"/diag",true);
+          x.setRequestHeader('content-type','application/json');
+          x.onload=function(){ d2=1; D('net xhr ok '+x.status+' '+(Date.now()-t2)+'ms'); };
+          x.onerror=function(){ d2=1; D('net xhr fail net'); };
+          x.send(JSON.stringify({m:'net xhr probe',ph:ph()}));
+        }catch(e){ D('net xhr throw '+String((e&&e.message)||e).slice(0,50)); }
+      },1500);
+    },2500);
+    D('diag loaded t=0');
+  }catch(e){}
+})();
