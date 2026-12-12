@@ -254,7 +254,7 @@ const PUSH_URL="https://church-push.parish-7be0d569.workers.dev";
         if(j&&j.ok){
           try{ localStorage.setItem('sg_acct_v1', ph); }catch(e){}
           try{ localStorage.setItem('sg_prof_v1', JSON.stringify({phone:ph,name:nm,birth:bd,gender:g})); }catch(e){}
-          try{ if(window.__sg6bday) window.__sg6bday(); }catch(e){}
+          try{ if(window.__sg7bday) window.__sg7bday(); else if(window.__sg6bday) window.__sg6bday(); }catch(e){}
           try{ localStorage.removeItem('sg_pend_v1'); }catch(e){}
           beacon('ok');
           say(err,'تم إنشاء الحساب. أهلاً بيك.');
@@ -356,17 +356,25 @@ const PUSH_URL="https://church-push.parish-7be0d569.workers.dev";
   try{ document.addEventListener('visibilitychange', function(){ try{ if(document.visibilityState==='visible') arm('vis'); }catch(e){} }); }catch(e){}
 })();
 
-/* sgfix v6 (12 Dec 2026): مزامنة خفيفة من /dev/sync — بيانات بس، من غير أي عدّاد فتحات.
-   - كل ٦٠ ثانية وهو التطبيق مفتوح: بند تعديل معلّم srv ← ياخد رقم السيرفر، أو السيرفر أعلى من المحلي ← ياخده.
-   - بيكتب church_birthday_v2 من بيانات التسجيل لو ناقص، فشاشة «بياناتك» ما تظهرش تاني. */
+/* sgfix v7 (12 Dec 2026): مزامنة خفيفة من /dev/sync — بيانات بس، من غير أي عدّاد فتحات.
+   - بند تعديل معلّم srv ← ياخد رقم السيرفر، أو السيرفر أعلى من المحلي ← ياخده.
+   - بيكتب church_birthday_v2 من بيانات التسجيل لو ناقص، فشاشة «بياناتك» ما تظهرش تاني.
+   - بيكن تشخيصي أول كل دورة: حالة الظهور والرقم موجود ولا لأ. */
 (function(){
-  if(window.__sgfix6) return; window.__sgfix6=1; window.__sgfix5=1;
+  if(window.__sgfix7) return; window.__sgfix7=1; window.__sgfix6=1; window.__sgfix5=1;
   var W="https://church-push.parish-7be0d569.workers.dev";
   var said=0;
   function beacon(m){ try{ fetch(W+"/err",{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({items:[{k:'sgfix',u:'/sgfix',m:String(m).slice(0,60)}]}),keepalive:true}).catch(function(){}); }catch(e){} }
   function g(k){ try{ return localStorage.getItem(k)||''; }catch(e){ return ''; } }
   function s(k,v){ try{ localStorage.setItem(k,v); return 1; }catch(e){ return 0; } }
-  function ph(){ var d=String(g('sg_acct_v1')||'').replace(/\D/g,''); if(d.length===12&&d.slice(0,2)==='20')d=d.slice(2); if(d.length===10&&d.charAt(0)==='1')d='0'+d; return /^01[0125]\d{8}$/.test(d)?d:''; }
+  function ph(){
+    var d=String(g('sg_acct_v1')||'').replace(/[^\d]/g,'');
+    if(d.indexOf('0020')===0) d=d.slice(4);
+    else if(d.length===12&&d.slice(0,2)==='20') d=d.slice(2);
+    if(d.length===10&&d.charAt(0)==='1') d='0'+d;
+    return /^01[0125]\d{8}$/.test(d)?d:'';
+  }
+  function vis(){ try{ return String(document.visibilityState||'?'); }catch(e){ return '?'; } }
   function words(v){ return String(v||'').replace(/\s+/g,' ').trim().split(' ').filter(function(x){return x.length>0}); }
   function apply(j){
     try{
@@ -384,16 +392,14 @@ const PUSH_URL="https://church-push.parish-7be0d569.workers.dev";
         if(x.srv) sv=1; done.push(x.id); ch=1;
       });
       if(sv&&typeof j.pt==='number'&&j.pt>=0&&j.pt<1000000) n=j.pt;
-      /* السيرفر أعلى من المحلي: ياخده. السيرفر ما بينزلش تحت رقم حقيقي أبدًا (بياخد الأعلى بس). */
       if(typeof j.pt==='number'&&j.pt>=0&&j.pt<1000000&&j.pt>n){ n=j.pt; ch=1; }
       if(!ch) return '';
       try{ window.__ptc={n:'من السيرفر',t:Date.now()}; }catch(e){}
       s('wq_pts',String(n)); s('wq_adj_done',JSON.stringify(done.slice(-50)));
       try{ if(typeof window.v44upd==='function') window.v44upd(); }catch(e){}
-      return 'v6 sync '+n;
+      return 'v7 sync '+n;
     }catch(e){ return ''; }
   }
-  /* شاشة «بياناتك» بتفتح طول ما church_birthday_v2 ناقص. بنكتبه من بيانات التسجيل المحفوظة. */
   function ensureBday(){
     try{
       var cur=null; try{ cur=JSON.parse(g('church_birthday_v2')||'null'); }catch(e){ cur=null; }
@@ -417,19 +423,22 @@ const PUSH_URL="https://church-push.parish-7be0d569.workers.dev";
       return 'bday';
     }catch(e){ return ''; }
   }
-  try{ window.__sg6bday=ensureBday; }catch(e){}
+  try{ window.__sg7bday=ensureBday; }catch(e){}
   function sync(){
-    try{ if(document.visibilityState&&document.visibilityState!=='visible') return; }catch(e){}
-    var p=ph(); if(!p) return;
-    var bd=ensureBday(); if(bd) beacon('v6 '+bd);
+    var v=vis(), p=ph();
+    beacon('v7 sync vis='+v+' ph='+(p?1:0)+' key='+(g('sg_acct_v1')?1:0));
+    if(v==='hidden') return;
+    var bd=ensureBday(); if(bd) beacon('v7 '+bd);
+    if(!p) return;
     try{
       fetch(W+"/dev/sync",{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({phone:p}),cache:'no-store'})
         .then(function(r){ return r.json(); })
-        .then(function(j){ var m=apply(j); if(m) beacon(m); else if(!said){ said=1; beacon('v6 up'); } })
-        .catch(function(){});
+        .then(function(j){ var m=apply(j); if(m) beacon(m); else if(!said){ said=1; beacon('v7 up'); } })
+        .catch(function(){ beacon('v7 netfail'); });
     }catch(e){}
   }
-  try{ setTimeout(sync,3000); }catch(e){}
+  try{ setTimeout(function(){ var b=ensureBday(); if(b) beacon('v7 load '+b); },2500); }catch(e){}
+  try{ setTimeout(sync,1500); }catch(e){}
   try{ setInterval(sync,60000); }catch(e){}
-  try{ document.addEventListener('visibilitychange', function(){ try{ if(document.visibilityState==='visible') setTimeout(sync,1200); }catch(e){} }); }catch(e){}
+  try{ document.addEventListener('visibilitychange', function(){ try{ if(vis()==='visible') setTimeout(sync,1200); }catch(e){} }); }catch(e){}
 })();
