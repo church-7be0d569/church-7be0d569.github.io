@@ -1,16 +1,18 @@
 {
- "apk": 85,
- "url": "church-app-v85-offline.apk",
+ "apk": 88,
+ "url": "church-app-v88-offline.apk",
  "notes_ar": [
-  "تصحيح حساب وقت القراءة: الوقت الطبيعي بقى محسوب من كلمات الإصحاح نفسه (كلمة كل ثلث ثانية)",
-  "القراءة بتتحسب لو مدتها بين الطبيعي ناقص ٣٠ ثانية والطبيعي زائد ٣ دقايق. الأقصر أو الأطول من كده ما بتاخدش نقاط",
-  "لو نص الإصحاح ما حمّلش، التطبيق بيبعت القراءة من غير الوقت الطبيعي والسيرفر بيحسبه بنفسه"
+  "شاشة افتتاح بلون التطبيق وعليها اللوجو: مفيش شاشة بيضا بين اللوجو والرئيسية",
+  "التطبيق بيفتح أسرع: الصفحات الداخلية بتتحمّل في الخلفية بعد ما الرئيسية تظهر",
+  "شروح الآيات بتظهر في لحظتها",
+  "تصحيح حساب وقت القراءة زي النسخة اللي قبلها"
  ],
  "notes_en": [
-  "Reading time is now measured from the chapter's own word count (one word per third of a second)",
-  "A reading counts when its duration is between the natural time minus 30s and plus 3 minutes; shorter or longer earns no points",
-  "If the chapter text failed to load, the app sends the reading without the natural time and the server computes it"
+  "Opening screen in the app colour with the logo: no white screen between the logo and the home page",
+  "Faster start: inner pages load in the background after the home page appears",
+  "Verse explanations appear instantly",
+  "Same reading-time fix as the previous version"
  ],
- "size": 51092567,
- "sha256": "ed5982651a5675c394134881d68f6e1a06f67eed5bc91de14f402e2032c6e36a"
+ "size": 51993589,
+ "sha256": "f75c71079e7d6c99400d15145a2463ec23238c4bf2167c31d8d6776ff6cebf0e"
 }
