@@ -171,14 +171,40 @@ const PUSH_URL="https://church-push.parish-7be0d569.workers.dev";
  };
 }catch(e){}})();
 
-/* sgfix (12 Dec 2026): يصلّح زرار «إنشاء الحساب» — يمسك الزرار ويبعت الطلب بنفسه.
-   السبب: الطلب ما كانش بيخرج من شاشة التسجيل في النسخ المثبتة. الشيم ده بيتخطى الكود القديم بالكامل. */
+/* sgfix v2 (12 Dec 2026): يصلّح زرار «إنشاء الحساب» — يمسك الزرار ويبعت الطلب بنفسه.
+   v2: الطلب بـkeepalive زي نبضة التطبيق اللي بتنجح، وXMLHttpRequest كاحتياطي، والبلاغات بنفس الطريقة. */
 (function(){
-  if (window.__sgfix) return; window.__sgfix = 1;
+  if (window.__sgfix2) return; window.__sgfix2 = 1; window.__sgfix = 1;
   var EP = "https://church-push.parish-7be0d569.workers.dev/acct/create";
   var BE = "https://church-push.parish-7be0d569.workers.dev/err";
   var _bsent = {};
-  function beacon(m){ try{ if(_bsent[m]) return; _bsent[m]=1; fetch(BE,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({items:[{k:'sgfix',u:'/sgfix',m:String(m).slice(0,60)}]})}); }catch(e){} }
+  function post(url, body, cb){
+    var done = false;
+    function fin(ok, st, tx){ if(done) return; done = true; try{ cb(ok, st, tx); }catch(e){} }
+    function xhr(){
+      try{
+        var x = new XMLHttpRequest();
+        x.open('POST', url, true);
+        x.setRequestHeader('content-type','application/json');
+        x.timeout = 20000;
+        x.onload = function(){ fin(true, x.status, x.responseText); };
+        x.onerror = function(){ fin(false, 0, ''); };
+        x.ontimeout = function(){ fin(false, 0, ''); };
+        x.send(body);
+      }catch(e){ fin(false, 0, ''); }
+    }
+    try{
+      fetch(url, {method:'POST', headers:{'content-type':'application/json'}, body:body, keepalive:true})
+        .then(function(r){ return r.text().then(function(t){ fin(true, r.status, t); }); })
+        .catch(function(){ xhr(); });
+    }catch(e){ xhr(); }
+  }
+  function beacon(m){
+    try{
+      if(_bsent[m]) return; _bsent[m]=1;
+      post(BE, JSON.stringify({items:[{k:'sgfix',u:'/sgfix',m:String(m).slice(0,60)}]}), function(){});
+    }catch(e){}
+  }
   function say(el,m){ try{ if(el) el.textContent = m; }catch(e){} }
   function norm(v){
     var d=String(v||'').replace(/[^\d]/g,'');
@@ -206,15 +232,20 @@ const PUSH_URL="https://church-push.parish-7be0d569.workers.dev";
       if(!g) return say(err,'اختر النوع.');
       var body={phone:ph,name:nm,birth:bd,gender:g};
       try{ var d=window.__devinfo&&window.__devinfo(); if(d) for(var k in d) body[k]=d[k]; }catch(e){}
-      btn.disabled=true; say(err,'بنحفظ…');
-      var target = window.__sgfixEP || EP;
-      fetch(target,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body)})
-      .then(function(r){return r.text().then(function(t){var j=null;try{j=JSON.parse(t)}catch(e){} return {s:r.status,j:j};});})
-      .then(function(o){
-        if(o.j&&o.j.ok){
+      btn.disabled=true; say(err,'بنحفظ…'); beacon('try');
+      post(EP, JSON.stringify(body), function(ok, st, tx){
+        if(!ok){
+          btn.disabled=false;
+          say(err,'مفيش اتصال بالسيرفر. اتأكد من النت وجرّب تاني.');
+          beacon('netfail');
+          return;
+        }
+        var j=null; try{ j=JSON.parse(tx); }catch(e){}
+        if(j&&j.ok){
           try{ localStorage.setItem('sg_acct_v1', ph); }catch(e){}
           try{ localStorage.setItem('sg_prof_v1', JSON.stringify({phone:ph,name:nm,birth:bd,gender:g})); }catch(e){}
           try{ localStorage.removeItem('sg_pend_v1'); }catch(e){}
+          beacon('ok');
           say(err,'تم إنشاء الحساب. أهلاً بيك.');
           try{ var o2=document.getElementById('sg-ov'); if(o2){ o2.style.transition='opacity .35s'; o2.style.opacity='0'; setTimeout(function(){ try{o2.remove()}catch(e){} },400); } }catch(e){}
           try{ document.documentElement.style.overflow=''; document.body.style.overflow=''; }catch(e){}
@@ -222,20 +253,19 @@ const PUSH_URL="https://church-push.parish-7be0d569.workers.dev";
           return;
         }
         btn.disabled=false;
-        var code=(o.j&&o.j.error)||('http '+o.s);
-        if(o.j&&o.j.rl){ say(err,'حاول تاني بعد '+Math.max(1,Math.round((Number(o.j.retry)||3600)/60))+' دقيقة'); }
+        var code=(j&&j.error)||('http '+st);
+        beacon('status '+st+' '+code);
+        if(j&&j.rl){ say(err,'حاول تاني بعد '+Math.max(1,Math.round((Number(j.retry)||3600)/60))+' دقيقة'); }
         else if(code==='blocked'){ say(err,'الرقم ده موقوف ومينفعش يدخل التطبيق. لو شايف إن ده غلط كلّم كاهن الرعية.'); }
         else if(code==='phone'){ say(err,'الرقم مش مقبول. اكتبه 11 رقم يبدأ بـ 010 أو 011 أو 012 أو 015.'); }
         else if(code==='name'){ say(err,'الاسم مش مقبول (من 3 لـ60 حرف).'); }
         else if(code==='birth'){ say(err,'تاريخ الميلاد مش مقبول.'); }
         else if(code==='gender'){ say(err,'النوع مطلوب (ذكر أو أنثى).'); }
-        else { say(err,'مفيش اتصال بالسيرفر ('+code+'). جرّب تاني.'); }
-        try{ fetch('https://church-push.parish-7be0d569.workers.dev/err',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({items:[{k:'http',u:'/acct/create',m:'status '+o.s+' '+code}]})}); }catch(e){}
-      })
-      .catch(function(){ btn.disabled=false; say(err,'مفيش اتصال بالسيرفر. اتأكد من النت وجرّب تاني.'); beacon('netfail'); });
+        else { say(err,'السيرفر رد بكود '+st+'. جرّب تاني.'); }
+      });
     };
   }
   setInterval(wire,800);
   try{ new MutationObserver(wire).observe(document.documentElement,{childList:true,subtree:true}); }catch(e){}
-  beacon('loaded');
+  beacon('loaded2');
 })();
