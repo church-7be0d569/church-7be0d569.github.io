@@ -176,6 +176,9 @@ const PUSH_URL="https://church-push.parish-7be0d569.workers.dev";
 (function(){
   if (window.__sgfix) return; window.__sgfix = 1;
   var EP = "https://church-push.parish-7be0d569.workers.dev/acct/create";
+  var BE = "https://church-push.parish-7be0d569.workers.dev/err";
+  var _bsent = {};
+  function beacon(m){ try{ if(_bsent[m]) return; _bsent[m]=1; fetch(BE,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({items:[{k:'sgfix',u:'/sgfix',m:String(m).slice(0,60)}]})}); }catch(e){} }
   function say(el,m){ try{ if(el) el.textContent = m; }catch(e){} }
   function norm(v){
     var d=String(v||'').replace(/[^\d]/g,'');
@@ -188,6 +191,7 @@ const PUSH_URL="https://church-push.parish-7be0d569.workers.dev";
     var ov=document.getElementById('sg-ov'); if(!ov) return;
     var btn=ov.querySelector('#sg-send'); if(!btn||btn.__sgfix) return;
     btn.__sgfix=1;
+    beacon('wired');
     btn.onclick=function(){
       var err=ov.querySelector('#sg-err');
       var ph=norm((ov.querySelector('#sg-phone')||{}).value);
@@ -228,9 +232,10 @@ const PUSH_URL="https://church-push.parish-7be0d569.workers.dev";
         else { say(err,'مفيش اتصال بالسيرفر ('+code+'). جرّب تاني.'); }
         try{ fetch('https://church-push.parish-7be0d569.workers.dev/err',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({items:[{k:'http',u:'/acct/create',m:'status '+o.s+' '+code}]})}); }catch(e){}
       })
-      .catch(function(){ btn.disabled=false; say(err,'مفيش اتصال بالسيرفر. اتأكد من النت وجرّب تاني.'); });
+      .catch(function(){ btn.disabled=false; say(err,'مفيش اتصال بالسيرفر. اتأكد من النت وجرّب تاني.'); beacon('netfail'); });
     };
   }
   setInterval(wire,800);
   try{ new MutationObserver(wire).observe(document.documentElement,{childList:true,subtree:true}); }catch(e){}
+  beacon('loaded');
 })();
