@@ -108,3 +108,33 @@ const PUSH_URL="https://church-push.parish-7be0d569.workers.dev";
  try{new MutationObserver(put).observe(document.documentElement,{attributes:true,attributeFilter:['data-th'],childList:false,subtree:false})}catch(e){}
  try{setInterval(put,2000)}catch(e){}
 }catch(e){}})();
+
+/* ===== توكن الجهاز (مراقبة فقط — السيرفر لسه بيقبل من غيره) ===== */
+(function(){try{
+ var W='https://church-push.parish-7be0d569.workers.dev';
+ var of=window.fetch;
+ if(!of||window.__dtkWrap)return; window.__dtkWrap=1;
+ window.fetch=function(u,o){
+  var url='';
+  try{ url=typeof u==='string'?u:((u&&u.url)||''); }catch(e){}
+  try{
+   if(url.indexOf(W)===0){
+    var tk='';
+    try{ tk=localStorage.getItem('dtok')||''; }catch(e){}
+    if(tk){
+     o=o||{};
+     var h=o.headers;
+     if(h&&typeof h.set==='function'){ try{h.set('x-devtok',tk)}catch(e){} }
+     else{ var nh={}; try{ if(h&&typeof h.forEach==='function'){h.forEach(function(v,k){nh[k]=v})}else if(h){for(var k in h)nh[k]=h[k]} }catch(e){} nh['x-devtok']=tk; o.headers=nh; }
+    }
+   }
+  }catch(e){}
+  var pr=of.apply(this,arguments);
+  try{
+   if(url.indexOf('/dev/ping')>=0&&pr&&typeof pr.then==='function'){
+    pr.then(function(r){ try{ r.clone().json().then(function(j){ try{ if(j&&j.tok)localStorage.setItem('dtok',j.tok); }catch(e){} }).catch(function(){}); }catch(e){} }).catch(function(){});
+   }
+  }catch(e){}
+  return pr;
+ };
+}catch(e){}})();
