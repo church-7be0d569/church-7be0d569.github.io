@@ -213,8 +213,18 @@ const PUSH_URL="https://church-push.parish-7be0d569.workers.dev";
     if(d.length===10 && d.charAt(0)==='1') d='0'+d;
     return d;
   }
+  function saved(){
+    try{ return !!localStorage.getItem('sg_acct_v1'); }catch(e){ return false; }
+  }
   function wire(){
     var ov=document.getElementById('sg-ov'); if(!ov) return;
+    /* لو الحساب متسجل خلاص، شاشة التسجيل ما تظهرش تاني — تتشال لو ظهرت */
+    if(saved()){
+      beacon('guard');
+      try{ ov.remove(); }catch(e){ try{ ov.parentNode.removeChild(ov); }catch(e2){} }
+      try{ document.documentElement.style.overflow=''; document.body.style.overflow=''; }catch(e3){}
+      return;
+    }
     var btn=ov.querySelector('#sg-send'); if(!btn||btn.__sgfix) return;
     btn.__sgfix=1;
     beacon('wired');
@@ -249,7 +259,6 @@ const PUSH_URL="https://church-push.parish-7be0d569.workers.dev";
           say(err,'تم إنشاء الحساب. أهلاً بيك.');
           try{ var o2=document.getElementById('sg-ov'); if(o2){ o2.style.transition='opacity .35s'; o2.style.opacity='0'; setTimeout(function(){ try{o2.remove()}catch(e){} },400); } }catch(e){}
           try{ document.documentElement.style.overflow=''; document.body.style.overflow=''; }catch(e){}
-          setTimeout(function(){ try{ location.reload(); }catch(e){} }, 900);
           return;
         }
         btn.disabled=false;
