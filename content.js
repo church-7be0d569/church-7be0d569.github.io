@@ -546,17 +546,55 @@ const PUSH_URL="https://church-push.parish-7be0d569.workers.dev";
    أول فتح بالنت: نزّل نصوص كل الكتب وخلّيها على الموبايل.
    بعد كده الكتاب بيفتح من غير نت خالص، والنص مش مربوط بنسخة التطبيق.
    صامت تماماً: مفيش شاشة انتظار، مفيش رسالة خطأ، ولو التنزيل اتقطع
-   يكمّل لوحده أول ما النت يرجع. اللي اتخزن قبل كده ما بيتنزّلش تاني. */
+   يكمّل لوحده أول ما النت يرجع. اللي اتخزن قبل كده ما بيتنزّلش تاني.
+   التخزين بقى في IndexedDB (١٣ ديسمبر ٢٠٢٦): الـservice worker بيمسح كاشات
+   التطبيق أول ما يتفعّل، فالمخزن القديم كان بيتمسح مع كل تحديث. IndexedDB
+   مش بيتلمس، والكاش القديم باقي كاحتياطي وبيتنقل منه بدل ما يتنزّل تاني. */
 (function(){try{
   if(window.__lbst1) return; window.__lbst1=1;
   var CN='church-lib-v1';
+  var DBN='church-lib-idb', ST='txt';
   var KEY='https://church-7be0d569.github.io/';
   var SRC=['https://raw.githubusercontent.com/church-7be0d569/church-7be0d569.github.io/main/',
            'https://cdn.jsdelivr.net/gh/church-7be0d569/church-7be0d569.github.io@main/'];
-  var run=0, patched=0;
+  var run=0, patched=0, dbP=null, dbOK=0;
   function D(m){ try{ if(window.__sgD) window.__sgD('lbst '+String(m).slice(0,90)); }catch(e){} }
   function P(u){ return String(u||'').replace(/^https?:\/\/[^\/]+\//,'').split('?')[0].replace(/^\/+/,''); }
   function C(){ try{ return window.caches?caches.open(CN):null; }catch(e){ return null; } }
+
+  /* --- IndexedDB: مخزن النصوص. لو مش متاح، كل حاجة ترجع للكاش زي الأول --- */
+  function db(){
+    if(dbP) return dbP;
+    dbP=new Promise(function(ok){
+      var fin=0; function done(v){ if(!fin){ fin=1; dbOK=v?1:0; ok(v); } }
+      try{
+        if(!window.indexedDB) return done(null);
+        var r=indexedDB.open(DBN,1);
+        r.onupgradeneeded=function(){ try{ if(!r.result.objectStoreNames.contains(ST)) r.result.createObjectStore(ST); }catch(e){} };
+        r.onsuccess=function(){ done(r.result) };
+        r.onerror=function(){ done(null) };
+        r.onblocked=function(){ done(null) };
+        setTimeout(function(){ done(null); },4000);
+      }catch(e){ done(null); }
+    });
+    return dbP;
+  }
+  function iGet(k){
+    return db().then(function(d){ if(!d) return null; return new Promise(function(ok){
+      try{ var t=d.transaction(ST,'readonly').objectStore(ST).get(String(k));
+        t.onsuccess=function(){ ok(t.result==null?null:String(t.result)) };
+        t.onerror=function(){ ok(null) };
+      }catch(e){ ok(null) }
+    }) }).catch(function(){ return null });
+  }
+  function iPut(k,v){
+    return db().then(function(d){ if(!d) return 0; return new Promise(function(ok){
+      try{ var t=d.transaction(ST,'readwrite'); t.objectStore(ST).put(String(v),String(k));
+        t.oncomplete=function(){ ok(1) }; t.onerror=function(){ ok(0) }; t.onabort=function(){ ok(0) };
+      }catch(e){ ok(0) }
+    }) }).catch(function(){ return 0 });
+  }
+
   function gt(url,ms){
     return new Promise(function(ok){
       var fin=0, tm=setTimeout(function(){ if(!fin){fin=1; ok(null);} },ms||30000);
@@ -576,6 +614,24 @@ const PUSH_URL="https://church-push.parish-7be0d569.workers.dev";
   }
   function getTxt(k,c){ return c.match(KEY+k).then(function(r){ return r?r.text():null; }).catch(function(){ return null; }); }
   function putTxt(k,t,c){ return c.put(KEY+k, new Response(t,{headers:{'content-type':'application/javascript; charset=utf-8'}})); }
+
+  /* قراءة من أي مخزن: IndexedDB الأول، وبعده الكاش القديم */
+  function readSrc(k){
+    return iGet(k).then(function(t){
+      if(t) return {t:t, from:'idb'};
+      var c=C(); if(!c) return null;
+      return c.then(function(cx){ return getTxt(k,cx).then(function(x){ return x?{t:x, from:'cache'}:null; }); });
+    }).catch(function(){ return null });
+  }
+  /* كتابة: IndexedDB، ولو فشل نرجع للكاش زي الأول */
+  function writeSrc(k,t){
+    return iPut(k,t).then(function(ok1){
+      if(ok1) return 1;
+      var c=C(); if(!c) return 0;
+      return c.then(function(cx){ return putTxt(k,t,cx).then(function(){ return 1; }).catch(function(){ return 0; }); }).catch(function(){ return 0; });
+    }).catch(function(){ return 0 });
+  }
+
   function inject(t,ok,no){
     var u=null, done=0;
     function once(f){ return function(){ if(done) return; done=1; try{ if(u)URL.revokeObjectURL(u) }catch(e){} f(); }; }
@@ -596,7 +652,8 @@ const PUSH_URL="https://church-push.parish-7be0d569.workers.dev";
     var oBook=window.libBookLoad, oPart=window.libPartLoad;
     function finBook(d,ok){ var q=d.__q||[]; d.__q=null;
       if(ok&&window.LIBDATA&&window.LIBDATA.id===d.id&&window.LIBDATA.p){ d.p=window.LIBDATA.p; window.LIBDATA=null; }
-      for(var z=0;z<q.length;z++){ try{ q[z](ok&&d.p?1:0); }catch(e){} } }
+      for(var z=0;z<q.length;z++){ try{ q[z](ok&&d.p?1:0); }catch(e){} }
+    }
     window.libBookLoad=function(d,cb){
       cb=cb||function(){};
       if(!d) return cb(0);
@@ -605,11 +662,9 @@ const PUSH_URL="https://church-push.parish-7be0d569.workers.dev";
       if(d.__q){ d.__q.push(cb); return; }
       d.__q=[cb];
       var src=d.src||('libdata/'+d.id+'.js?v=1');
-      var c=C();
-      if(!c){ return oBook(d,function(){}); }
-      c.then(function(k){ return getTxt(src,k); }).then(function(t){
-        if(!t) return oBook(d,function(){});
-        inject(t,function(){ finBook(d,1); }, function(){ oBook(d,function(){}); });
+      readSrc(src).then(function(r){
+        if(!r||!r.t) return oBook(d,function(){});
+        inject(r.t,function(){ finBook(d,1); }, function(){ oBook(d,function(){}); });
       }).catch(function(){ oBook(d,function(){}); });
     };
     window.libBookLoad.__lbst=1;
@@ -621,11 +676,9 @@ const PUSH_URL="https://church-push.parish-7be0d569.workers.dev";
       d.__pl=d.__pl||{}; d.__pl[x.src]=[cb];
       function done(ok){ var q=d.__pl[x.src]||[]; d.__pl[x.src]=null;
         for(var z=0;z<q.length;z++){ try{ q[z](ok&&d.p&&d.p[x.a]?1:0); }catch(e){} } }
-      var c=C();
-      if(!c){ return oPart(d,x,cb); }
-      c.then(function(k){ return getTxt(x.src,k); }).then(function(t){
-        if(!t) return oPart(d,x,function(){});
-        inject(t,function(){
+      readSrc(x.src).then(function(r){
+        if(!r||!r.t) return oPart(d,x,function(){});
+        inject(r.t,function(){
           var L=window.LIBDATA;
           if(L&&L.id===d.id&&L.p){ d.p=d.p||[]; for(var z=0;z<L.p.length;z++) d.p[(L.o||0)+z]=L.p[z]; window.LIBDATA=null; }
           done(1);
@@ -654,25 +707,30 @@ const PUSH_URL="https://church-push.parish-7be0d569.workers.dev";
   }
   function sync(){
     if(run) return; if(!navigator.onLine) return;
-    var c0=C(); if(!c0) return;
     run=1;
-    c0.then(function(c){
+    db().then(function(d){
+      if(!d) run=0;                       /* مفيش IndexedDB: التنزيل مش هيفيد، نسيب الكاش زي ما هو */
       return manifest().then(function(list){
         if(!list||!list.length){ run=0; return; }
-        var i=0, got=0, bad=0;
+        var i=0, got=0, bad=0, mig=0;
         D('start '+list.length);
         function next(){
-          if(i>=list.length){ D('done got '+got+' bad '+bad); run=0; return; }
-          if(got||bad) return setTimeout(step2,150);
+          if(i>=list.length){ D('done got '+got+' bad '+bad+' mig '+mig); run=0; return; }
+          if(got||bad||mig) return setTimeout(step2,150);
           step2();
         }
         function step2(){
           var src=list[i++];
-          getTxt(src,c).then(function(has){
-            if(has){ return next(); }
+          readSrc(src).then(function(r){
+            if(r&&r.t){
+              if(r.from==='cache'){       /* موجود في الكاش القديم: انقله للـIDB بدل ما يتنزّل تاني */
+                return iPut(src,r.t).then(function(ok1){ if(ok1) mig++; next(); });
+              }
+              return next();
+            }
             return net(P(src)).then(function(t){
               if(!t||t.length<40){ bad++; return next(); }
-              return putTxt(src,t,c).then(function(){ got++; next(); }).catch(function(){ bad++; next(); });
+              return writeSrc(src,t).then(function(okw){ okw?got++:bad++; next(); });
             });
           }).catch(function(){ bad++; next(); });
         }
