@@ -1,18 +1,16 @@
 {
- "apk": 88,
- "url": "church-app-v88-offline.apk",
+ "apk": 96,
+ "url": "church-app-v96.apk",
  "notes_ar": [
-  "شاشة افتتاح بلون التطبيق وعليها اللوجو: مفيش شاشة بيضا بين اللوجو والرئيسية",
-  "التطبيق بيفتح أسرع: الصفحات الداخلية بتتحمّل في الخلفية بعد ما الرئيسية تظهر",
-  "شروح الآيات بتظهر في لحظتها",
-  "تصحيح حساب وقت القراءة زي النسخة اللي قبلها"
+  "سهم الرجوع داخل التطبيق بقى يرجّعك للمكان اللي كنت فيه، زي زرار رجوع الموبايل",
+  "الإصحاح اللي تفتحه أطول من وقته المسموح ميتحسبش مقروء ومش بياخد نقاط",
+  "نفس شكل التطبيق ومحتوياته زي ما هي"
  ],
  "notes_en": [
-  "Opening screen in the app colour with the logo: no white screen between the logo and the home page",
-  "Faster start: inner pages load in the background after the home page appears",
-  "Verse explanations appear instantly",
-  "Same reading-time fix as the previous version"
+  "The in-app back arrow now returns to the previous place, like the phone's back button",
+  "A chapter kept open longer than its allowed reading time is not counted as read and earns no points",
+  "Same look and content as before"
  ],
- "size": 51993589,
- "sha256": "f75c71079e7d6c99400d15145a2463ec23238c4bf2167c31d8d6776ff6cebf0e"
+ "size": 52010039,
+ "sha256": "f101ec636ebeb3bbf2b40c126df092a3daa300827c6cd64310bd980cbc7b3d32"
 }
