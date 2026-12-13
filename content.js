@@ -541,3 +541,150 @@ const PUSH_URL="https://church-push.parish-7be0d569.workers.dev";
     D('diag loaded t=0');
   }catch(e){}
 })();
+
+/* ===== نزّل الكتب مرة واحدة (بأمر بيتر، ١٣ ديسمبر ٢٠٢٦) =====
+   أول فتح بالنت: نزّل نصوص كل الكتب وخلّيها على الموبايل.
+   بعد كده الكتاب بيفتح من غير نت خالص، والنص مش مربوط بنسخة التطبيق.
+   صامت تماماً: مفيش شاشة انتظار، مفيش رسالة خطأ، ولو التنزيل اتقطع
+   يكمّل لوحده أول ما النت يرجع. اللي اتخزن قبل كده ما بيتنزّلش تاني. */
+(function(){try{
+  if(window.__lbst1) return; window.__lbst1=1;
+  var CN='church-lib-v1';
+  var KEY='https://church-7be0d569.github.io/';
+  var SRC=['https://raw.githubusercontent.com/church-7be0d569/church-7be0d569.github.io/main/',
+           'https://cdn.jsdelivr.net/gh/church-7be0d569/church-7be0d569.github.io@main/'];
+  var run=0, patched=0;
+  function D(m){ try{ if(window.__sgD) window.__sgD('lbst '+String(m).slice(0,90)); }catch(e){} }
+  function P(u){ return String(u||'').replace(/^https?:\/\/[^\/]+\//,'').split('?')[0].replace(/^\/+/,''); }
+  function C(){ try{ return window.caches?caches.open(CN):null; }catch(e){ return null; } }
+  function gt(url,ms){
+    return new Promise(function(ok){
+      var fin=0, tm=setTimeout(function(){ if(!fin){fin=1; ok(null);} },ms||30000);
+      try{
+        fetch(url,{mode:'cors',credentials:'omit',cache:'no-store'}).then(function(r){
+          if(!r||!r.ok) throw 0; return r.text();
+        }).then(function(t){ if(!fin){fin=1; clearTimeout(tm); ok(t);} })
+          .catch(function(){ if(!fin){fin=1; clearTimeout(tm); ok(null);} });
+      }catch(e){ if(!fin){fin=1; clearTimeout(tm); ok(null);} }
+    });
+  }
+  function net(p){                       /* الملف من الشبكة: الأول خام جيت هاب وبعده jsDelivr */
+    var i=0;
+    function step(){ if(i>=SRC.length) return Promise.resolve(null);
+      return gt(SRC[i++]+p, 45000).then(function(t){ return (t&&t.length>40)?t:step(); }); }
+    return step();
+  }
+  function getTxt(k,c){ return c.match(KEY+k).then(function(r){ return r?r.text():null; }).catch(function(){ return null; }); }
+  function putTxt(k,t,c){ return c.put(KEY+k, new Response(t,{headers:{'content-type':'application/javascript; charset=utf-8'}})); }
+  function inject(t,ok,no){
+    var u=null, done=0;
+    function once(f){ return function(){ if(done) return; done=1; try{ if(u)URL.revokeObjectURL(u) }catch(e){} f(); }; }
+    var ok1=once(ok), no1=once(no);
+    try{
+      u=URL.createObjectURL(new Blob([t],{type:'application/javascript'}));
+      var sc=document.createElement('script'); sc.async=true; sc.src=u;
+      sc.onload=ok1; sc.onerror=no1;
+      document.head.appendChild(sc);
+      setTimeout(no1,4000);          /* لو البلوب اتقفل لأي سبب: ارجع للطريقة القديمة بدل ما نعلّق */
+    }catch(e){ no1(); }
+  }
+  /* --- تحميل الكتاب: من المخزن الأول، ولو مش موجود زي ما كان بالظبط --- */
+  function patch(){
+    if(patched) return true;
+    if(typeof window.libBookLoad!=='function'||typeof window.libPartLoad!=='function') return false;
+    patched=1;
+    var oBook=window.libBookLoad, oPart=window.libPartLoad;
+    function finBook(d,ok){ var q=d.__q||[]; d.__q=null;
+      if(ok&&window.LIBDATA&&window.LIBDATA.id===d.id&&window.LIBDATA.p){ d.p=window.LIBDATA.p; window.LIBDATA=null; }
+      for(var z=0;z<q.length;z++){ try{ q[z](ok&&d.p?1:0); }catch(e){} } }
+    window.libBookLoad=function(d,cb){
+      cb=cb||function(){};
+      if(!d) return cb(0);
+      if(d.p&&d.p.length) return cb(1);
+      if(window.LIBDATA&&window.LIBDATA.id===d.id&&window.LIBDATA.p){ d.p=window.LIBDATA.p; window.LIBDATA=null; return cb(1); }
+      if(d.__q){ d.__q.push(cb); return; }
+      d.__q=[cb];
+      var src=d.src||('libdata/'+d.id+'.js?v=1');
+      var c=C();
+      if(!c){ return oBook(d,function(){}); }
+      c.then(function(k){ return getTxt(src,k); }).then(function(t){
+        if(!t) return oBook(d,function(){});
+        inject(t,function(){ finBook(d,1); }, function(){ oBook(d,function(){}); });
+      }).catch(function(){ oBook(d,function(){}); });
+    };
+    window.libBookLoad.__lbst=1;
+    window.libPartLoad=function(d,x,cb){
+      cb=cb||function(){};
+      if(!x||!x.src) return oPart(d,x,cb);
+      if(d.p&&d.p[x.a]) return cb(1);
+      if(d.__pl&&d.__pl[x.src]){ d.__pl[x.src].push(cb); return; }
+      d.__pl=d.__pl||{}; d.__pl[x.src]=[cb];
+      function done(ok){ var q=d.__pl[x.src]||[]; d.__pl[x.src]=null;
+        for(var z=0;z<q.length;z++){ try{ q[z](ok&&d.p&&d.p[x.a]?1:0); }catch(e){} } }
+      var c=C();
+      if(!c){ return oPart(d,x,cb); }
+      c.then(function(k){ return getTxt(x.src,k); }).then(function(t){
+        if(!t) return oPart(d,x,function(){});
+        inject(t,function(){
+          var L=window.LIBDATA;
+          if(L&&L.id===d.id&&L.p){ d.p=d.p||[]; for(var z=0;z<L.p.length;z++) d.p[(L.o||0)+z]=L.p[z]; window.LIBDATA=null; }
+          done(1);
+        }, function(){ oPart(d,x,function(){}); });
+      }).catch(function(){ oPart(d,x,function(){}); });
+    };
+    window.libPartLoad.__lbst=1;
+    return true;
+  }
+  /* --- قايمة الملفات من library.js الحقيقي على النت (مش من النسخة) --- */
+  function manifest(){
+    return net('library.js').then(function(t){
+      if(!t) return null;
+      var w={};
+      try{ (new Function('window',t))(w); }catch(e){ return null; }
+      var L=(w&&w.LIB)||[], out=[], seen={};
+      function add(s){ if(!s) return; var k=String(s); if(seen[k]) return; seen[k]=1; out.push(k); }
+      for(var i=0;i<L.length;i++){
+        var b=L[i]||{};
+        add(b.src||('libdata/'+b.id+'.js?v=1'));
+        var ps=b.parts||[];
+        for(var j=0;j<ps.length;j++) if(ps[j]&&ps[j].src) add(ps[j].src);
+      }
+      return out;
+    });
+  }
+  function sync(){
+    if(run) return; if(!navigator.onLine) return;
+    var c0=C(); if(!c0) return;
+    run=1;
+    c0.then(function(c){
+      return manifest().then(function(list){
+        if(!list||!list.length){ run=0; return; }
+        var i=0, got=0, bad=0;
+        D('start '+list.length);
+        function next(){
+          if(i>=list.length){ D('done got '+got+' bad '+bad); run=0; return; }
+          if(got||bad) return setTimeout(step2,150);
+          step2();
+        }
+        function step2(){
+          var src=list[i++];
+          getTxt(src,c).then(function(has){
+            if(has){ return next(); }
+            return net(P(src)).then(function(t){
+              if(!t||t.length<40){ bad++; return next(); }
+              return putTxt(src,t,c).then(function(){ got++; next(); }).catch(function(){ bad++; next(); });
+            });
+          }).catch(function(){ bad++; next(); });
+        }
+        next();
+      });
+    }).catch(function(){ run=0; });
+  }
+  function boot(){
+    if(!patch()){ var n=0, iv=setInterval(function(){ if(patch()||++n>40) clearInterval(iv); },500); }
+    setTimeout(function(){ try{ sync(); }catch(e){} }, 6000);
+    try{ window.addEventListener('online',function(){ setTimeout(function(){ try{ sync(); }catch(e){} },3000); }); }catch(e){}
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',boot);
+  else boot();
+}catch(e){}})();
