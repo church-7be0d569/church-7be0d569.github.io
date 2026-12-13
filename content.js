@@ -746,3 +746,144 @@ const PUSH_URL="https://church-push.parish-7be0d569.workers.dev";
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',boot);
   else boot();
 }catch(e){}})();
+
+/* علامة القراءة بقت من السيرفر: الإصحاح مايتعلّمش مقروء غير لما السيرفر يقول إن القراءة دي اتحسبت.
+   العلامة المحلية القديمة (plan_read) مابقتش تتعرض. لو الإرسال فشل بنحفظه ونعيده لما النت يرجع. */
+(function(){
+try{
+  if(window.__rdok1) return; window.__rdok1=1;
+  var OKK='rd_ok_v1', PND='rd_pend_v1', RDURL='https://church-push.parish-7be0d569.workers.dev/rd';
+  function ls(k,d){try{var v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}}
+  function ss(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+  function kk(b,c){return String(b==null?'':b)+':'+(parseInt(c,10)||0)}
+  function good(){var o=ls(OKK,{});return (o&&typeof o==='object')?o:{}}
+  function pend(){var o=ls(PND,[]);return Array.isArray(o)?o:[]}
+  function mark(b,c,day){try{
+    var n=parseInt(c,10)||0; if(!b||!(n>0))return;
+    var o=good(); o[kk(b,n)]={d:String(day||''),t:Date.now()}; ss(OKK,o);
+    var raw=window.__prMarkRaw; if(typeof raw==='function'){try{raw(b,n)}catch(e){}}
+  }catch(e){}}
+  function drop(b,c,day){try{
+    var p=pend(),q=[],k=kk(b,c),d=String(day||'');
+    for(var i=0;i<p.length;i++){ if(!(kk(p[i].b,p[i].c)===k&&String(p[i].day||'')===d))q.push(p[i]); }
+    ss(PND,q);
+  }catch(e){}}
+  function queue(b){try{
+    if(!b||b.k!=='read'||!b.b||!(parseInt(b.c,10)>0))return;
+    var p=pend(),k=kk(b.b,b.c),d=String(b.day||''),i;
+    for(i=0;i<p.length;i++){ if(kk(p[i].b,p[i].c)===k&&String(p[i].day||'')===d){ p[i].t=Date.now(); ss(PND,p); return; } }
+    p.push({ph:String(b.ph||''),day:d,b:String(b.b||''),c:parseInt(b.c,10)||0,s:String(b.s||''),e:String(b.e||''),d:Number(b.d)||0,r:Number(b.r)||0,t:Date.now(),n:0});
+    if(p.length>40)p=p.slice(-40);
+    ss(PND,p);
+  }catch(e){}}
+  window.__rdOk=good; window.__rdMark=mark;
+  /* أسماء الأسفار: الخطة بتنادي بالرقم، والسيرفر بيحفظ بالاسم */
+  function nmOf(b){try{
+    if(typeof b==='number'||/^\d+$/.test(String(b))){ var nm=(typeof NAMES!=='undefined'&&NAMES[Number(b)])||((window.NAMES&&window.NAMES[Number(b)])||''); return String(nm||''); }
+  }catch(e){} return String(b==null?'':b);}
+  /* ١) العلامة على بلاطة الخطة من السيرفر بس */
+  var tries=0;
+  function guardDone(){
+    try{
+      var rm=window.prMark;
+      if(typeof rm==='function'&&!rm.__srv){ window.__prMarkRaw=rm; }
+      var raw=window.prDone;
+      if(typeof raw==='function'&&!raw.__srv){
+        window.__prDoneRaw=raw;
+        var g=function(b,c){ try{ return !!good()[kk(nmOf(b),c)]; }catch(e){ return false; } };
+        g.__srv=1; window.prDone=g;
+      }
+      /* نفس العلامة في قسم الكتاب المقدس: قايمة الإصحاحات بتقرا من نفس مصدر السيرفر */
+      var rb=window.bIsRead;
+      if(typeof rb==='function'&&!rb.__srv){
+        window.__bIsReadRaw=rb;
+        var gb=function(i,c){ try{
+          var nm=nmOf(i); var n=(parseInt(c,10)||0)+1;
+          if(!nm||!(n>0)) return false;
+          return !!good()[kk(nm,n)];
+        }catch(e){ return false; } };
+        gb.__srv=1; window.bIsRead=gb;
+      }
+    }catch(e){}
+  }
+  guardDone(); var gv=setInterval(function(){ guardDone(); if(++tries>80) clearInterval(gv); },250);
+  /* ٢) نقرا رد السيرفر على /rd: بنعلّم بس لما يقول اتحسبت (v=1) */
+  function hookFetch(){
+    try{
+      var of=window.fetch;
+      if(!of||of.__rdok) return;
+      var wf=function(u,o){
+        var url=''; try{ url=(typeof u==='string')?u:((u&&u.url)||''); }catch(e){}
+        var isRd=(url.indexOf('/rd')>=0)&&(url.indexOf('/rd2')<0);
+        var body=null;
+        if(isRd){ try{ body=(o&&o.body)?JSON.parse(String(o.body)):null; }catch(e){ body=null; } }
+        var pr=of.apply(this,arguments);
+        if(isRd&&body&&pr&&typeof pr.then==='function'){
+          try{
+            pr.then(function(r){
+              try{
+                if(!r||!r.ok){ queue(body); return r; }
+                r.clone().json().then(function(j){
+                  try{
+                    if(j&&j.ok&&Number(j.v)===1){ mark(j.b,j.c,j.day||body.day); drop(body.b,body.c,body.day); }
+                    else if(j&&j.ok&&Number(j.v)===0){ drop(body.b,body.c,body.day); }
+                    else queue(body);
+                  }catch(e){}
+                }).catch(function(){ queue(body); });
+              }catch(e){}
+              return r;
+            },function(e){ try{ queue(body); }catch(_){} return Promise.reject(e); });
+          }catch(e){}
+        }
+        return pr;
+      };
+      wf.__rdok=1; window.fetch=wf;
+    }catch(e){}
+  }
+  hookFetch();
+  /* ٣) لو الإرسال خرج بـsendBeacon وقت الخروج، بنحفظه ونأكده بعد كده */
+  try{
+    var ob=navigator.sendBeacon;
+    if(ob&&!ob.__rdok){
+      var wb=function(u,d){
+        try{ var url=String(u||''); if(url.indexOf('/rd')>=0&&url.indexOf('/rd2')<0&&d){ queue(JSON.parse(String(d))); } }catch(e){}
+        return ob.apply(navigator,arguments);
+      };
+      wb.__rdok=1; navigator.sendBeacon=wb;
+    }
+  }catch(e){}
+  /* ٤) إعادة إرسال اللي ما اتأكدش (أوفلاين أو الرد ضاع) */
+  var busy=0;
+  function retry(){
+    if(busy) return;
+    var p=pend(); if(!p.length) return;
+    busy=1;
+    var i=0;
+    function next(){
+      if(i>=p.length){ busy=0; return; }
+      var it=p[i++];
+      if(!it||!it.b||!(Number(it.c)>0)){ next(); return; }
+      if((Number(it.n)||0)>=4){ drop(it.b,it.c,it.day); next(); return; }
+      it.n=(Number(it.n)||0)+1; ss(PND,p);
+      var body={k:'read',ph:it.ph,day:it.day,b:it.b,c:it.c,s:it.s,e:it.e,d:it.d,r:it.r};
+      var pr=null;
+      try{ pr=window.fetch(RDURL,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body)}); }catch(e){ pr=null; }
+      if(!pr||typeof pr.then!=='function'){ busy=0; return; }
+      pr.then(function(r){ return r.json(); }).then(function(j){
+        try{
+          if(j&&j.ok&&Number(j.v)===1){ mark(it.b,it.c,it.day); drop(it.b,it.c,it.day); }
+          else if(j&&j.ok){ drop(it.b,it.c,it.day); }
+        }catch(e){}
+        next();
+      }).catch(function(){ busy=0; });
+    }
+    next();
+  }
+  window.__rdRetry=retry;
+  function boot2(){
+    setTimeout(function(){ try{ retry(); }catch(e){} },5000);
+    try{ window.addEventListener('online',function(){ setTimeout(function(){ try{ retry(); }catch(e){} },2000); }); }catch(e){}
+    try{ document.addEventListener('visibilitychange',function(){ if(!document.hidden){ setTimeout(function(){ try{ retry(); }catch(e){} },2000); } }); }catch(e){}
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',boot2); else boot2();
+}catch(e){}})();
