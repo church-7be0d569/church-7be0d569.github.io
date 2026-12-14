@@ -1,16 +1,16 @@
 {
- "apk": 96,
- "url": "https://church-push.parish-7be0d569.workers.dev/dl/church-app-v96.apk",
+ "apk": 100,
+ "url": "https://church-push.parish-7be0d569.workers.dev/dl/church-app-v100.apk",
  "notes_ar": [
-  "سهم الرجوع داخل التطبيق بقى يرجّعك للمكان اللي كنت فيه، زي زرار رجوع الموبايل",
-  "الإصحاح اللي تفتحه أطول من وقته المسموح ميتحسبش مقروء ومش بياخد نقاط",
+  "قسم «مدارس الأحد» بقى فيه المنهج حسب المراحل: حضانة وتانية إبتدائي، تالتة وسادسة إبتدائي، إعدادي، ثانوي — كل مرحلة لوحدها بالشاهد الكتابي وأرقام التعليم المسيحي",
+  "الأسئلة في الدروس بقت أوضح وأسهل في القراءة",
   "نفس شكل التطبيق ومحتوياته زي ما هي"
  ],
  "notes_en": [
-  "The in-app back arrow now returns to the previous place, like the phone's back button",
-  "A chapter kept open longer than its allowed reading time is not counted as read and earns no points",
+  "The Sunday school section now has the curriculum by stage: kindergarten and grade 2, grades 3-6, preparatory, secondary - each stage on its own with the scripture reference and Catechism numbers",
+  "Lesson questions are clearer and easier to read",
   "Same look and content as before"
  ],
- "size": 52010039,
- "sha256": "f101ec636ebeb3bbf2b40c126df092a3daa300827c6cd64310bd980cbc7b3d32"
+ "size": 51674229,
+ "sha256": "cb85323ea426ea07326309ed93e19c6d5c6a95eac9f1f0d193b24508c58c709a"
 }
