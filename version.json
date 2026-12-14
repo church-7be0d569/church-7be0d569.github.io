@@ -1,16 +1,16 @@
 {
- "apk": 102,
- "url": "https://church-push.parish-7be0d569.workers.dev/dl/church-app-v102.apk",
+ "apk": 103,
+ "url": "https://church-push.parish-7be0d569.workers.dev/dl/church-app-v103.apk",
  "notes_ar": [
-  "فيديو لكل درس من دروس إعدادي الستة الأولى، بيتفرّج جوه الدرس نفسه، وفيه زرار تنزيل بيقول الحجم",
-  "قسم مدارس الأحد كامل بكل المراحل",
-  "التطبيق بقى يستقبل تحديثات الكود من غير نسخة جديدة"
+  "فيديو جوه كل درس من أول ستة دروس إعدادي، بيتفرّج جوه الدرس نفسه، وفيه زرار تنزيل بيقول الحجم",
+  "التطبيق بقى بيوريك رقم النسخة الحقيقي اللي على جهازك",
+  "رابط المشاركة بقى صح — كان بيتكرر فيه عنوان الموقع قبل رابط التحميل"
  ],
  "notes_en": [
   "A video inside each of the first six preparatory lessons, playable in the lesson with a download button that shows the size",
-  "The Sunday school section is complete for every stage",
-  "The app can now receive code updates without a new version"
+  "The app now shows the real version installed on your device",
+  "The share link is fixed - the site address was being repeated before the download link"
  ],
  "size": 49494545,
- "sha256": "b1b576522f4cb7407fa757a2661559fa01a225457381f34a00dede2aefa2ef40"
+ "sha256": "4851a84a6561c18c575b2b437648c4a9ac055960f115d2798e3d75c9333f25f0"
 }
