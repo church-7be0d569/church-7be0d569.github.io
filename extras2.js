@@ -185,7 +185,9 @@ if(o.length){if(r.querySelector(".sub"))r.innerHTML="";r.insertAdjacentHTML("bef
 /* update toast + APK update banner */
 function toast(t){const d=document.createElement("div");d.textContent=t;d.style.cssText="position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:999px;z-index:98;font-size:15px";document.body.appendChild(d);setTimeout(()=>d.remove(),3500)}
 try{localStorage.removeItem("updd")}catch(e){}
-window.__dg={a:"-",l:"-",r:"لم يبدأ",t:""};function apkCheck(){if(!(window.Native&&Native.version)){window.__dg.r="لا يوجد جسر التطبيق (نسخة قديمة أو متصفح)";return}try{window.__dg.a=Native.version()}catch(e){window.__dg.r="خطأ في قراءة النسخة"}fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.json()).then(j=>{window.__dg.l=j.apk;window.__dg.r=j.apk>Native.version()?"يوجد تحديث":"لا يوجد تحديث";window.__dg.t=new Date().toLocaleTimeString("ar-EG");if(j.apk>Native.version()){var fst=!window.__apkNew;window.__apkNew=j;if(fst&&cur==="home")home();if(fst)try{apkAuto(j)}catch(e){}}}).catch(e=>{window.__dg.r="فشل الفحص: "+(e&&e.message||e)})}
+window.BUILD=103;
+window.__dg={a:"-",l:"-",r:"لم يبدأ",t:""};function meVer(){var n=0;try{n=parseInt(Native.version(),10)||0}catch(e){}return Math.max(n,window.BUILD||0)}
+function apkCheck(){if(!(window.Native&&Native.version)){window.__dg.r="لا يوجد جسر التطبيق (نسخة قديمة أو متصفح)";return}try{window.__dg.a=meVer()}catch(e){window.__dg.r="خطأ في قراءة النسخة"}fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.json()).then(j=>{window.__dg.l=j.apk;window.__dg.r=j.apk>meVer()?"يوجد تحديث":"لا يوجد تحديث";window.__dg.t=new Date().toLocaleTimeString("ar-EG");if(j.apk>meVer()){var fst=!window.__apkNew;window.__apkNew=j;if(fst&&cur==="home")home();if(fst)try{apkAuto(j)}catch(e){}}}).catch(e=>{window.__dg.r="فشل الفحص: "+(e&&e.message||e)})}
 /* التحديث بيتنزّل لوحده أول ما يتلاقى، والشريط الصغير ده هو كل اللي بيبان. مفيش مودال ومفيش ضغطة غير التثبيت */
 function ANd(x){return String(x).replace(/\d/g,function(d){return "٠١٢٣٤٥٦٧٨٩"[d]})}
 function apkBtn(label,fn){var b=document.createElement("button");b.type="button";b.textContent=label;b.style.cssText="border:0;border-radius:999px;padding:9px 16px;font:700 14px/1.2 system-ui,Tahoma,sans-serif;background:#7a1f2b;color:#fff;cursor:pointer";b.onclick=function(){try{fn()}catch(e){}};return b}
@@ -271,7 +273,7 @@ function apkHookUpd(){
 document.addEventListener("visibilitychange",function(){try{
  if(document.hidden||!UPD.doneAt)return;
  setTimeout(function(){try{
-  var j=window.__apkNew,v=parseInt(Native.version(),10)||0;
+  var j=window.__apkNew,v=meVer();
   if(j&&v>0&&v<j.apk&&UPD.ni!=="ni"+j.apk){UPD.ni="ni"+j.apk;apkFail("notinstalled")}
  }catch(e){}},1500);
 }catch(e){}});
@@ -334,7 +336,7 @@ if(typeof settings==="function"){const _sv=settings;settings=function(){_sv();va
 
 /* visible, copyable APK link (home + settings) */
 window.__apkUrl="https://church-7be0d569.github.io/church-app-v17.apk";
-try{fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){if(j&&j.url)window.__apkUrl="https://church-7be0d569.github.io/"+j.url}).catch(function(){})}catch(e){}
+try{fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){if(j&&j.url)window.__apkUrl=/^https?:\/\//i.test(String(j.url||""))?j.url:("https://church-7be0d569.github.io/"+j.url)}).catch(function(){})}catch(e){}
 function apkLinkCard(id){var d=document.createElement("div");d.id=id;d.style.cssText="margin:16px 0;padding:14px;border:1.5px solid #E6D9C0;border-radius:16px;background:rgba(201,162,39,.08);text-align:center";
 d.innerHTML='<b style="display:block;font-size:16px;margin-bottom:6px">حمّل تطبيق الأندرويد</b><div class="sub" style="font-size:12.5px;margin-bottom:8px">انسخ الرابط وابعته لأي حد، وافتحه في كروم لتنزيل التطبيق</div><div dir="ltr" style="user-select:all;-webkit-user-select:all;word-break:break-all;font-size:13px;padding:10px;background:#fff;border-radius:10px;border:1px solid #E6D9C0;margin-bottom:8px">'+window.__apkUrl+'</div><div style="display:flex;gap:8px"><button type="button" class="apkCp" style="flex:1;padding:12px;border-radius:12px;border:none;background:#7A2E2E;color:#fff;font-weight:800;font-family:inherit;font-size:15px">نسخ الرابط</button><button type="button" class="apkSh" style="flex:1;padding:12px;border-radius:12px;border:1.5px solid #E6D9C0;background:#fff;color:#7A2E2E;font-weight:800;font-family:inherit;font-size:15px">مشاركة</button></div>';
 d.querySelector(".apkCp").onclick=function(){var u=window.__apkUrl,btn=this,ok=false;try{var t=document.createElement("textarea");t.value=u;t.style.cssText="position:fixed;opacity:0;top:0;left:0";document.body.appendChild(t);t.focus();t.select();t.setSelectionRange(0,u.length);ok=document.execCommand("copy");t.remove()}catch(e){}
