@@ -1,4 +1,5 @@
 try{if(typeof NAMES==="undefined"){window.NAMES=[];}}catch(e){}
+try{if(typeof BIBLE==="undefined"){window.BIBLE=[];}}catch(e){}
 /* عدّاد الأجهزة: معرّف عشوائي لكل جهاز + نوع الجهاز والنظام، يُرسل عند فتح التطبيق */
 (function(){try{
 var k='dev_id_v1';var id='';try{id=localStorage.getItem(k)||''}catch(e){}
@@ -107,7 +108,7 @@ const JEX=["طوبيا","يهوديت","الحكمة","يشوع بن سيراخ"
 const JCH={26:14,28:4,38:3,66:14,67:16,68:19,69:51,70:6,71:16,72:15};
 const JORD={ot:[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,66,67,16,71,72,17,18,19,20,21,68,69,22,23,24,70,25,26,27,28,29,30,31,32,33,34,35,36,37,38],nt:[39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65]};
 function jxn(){try{if(NAMES.length===66)JEX.forEach(n=>NAMES.push(n))}catch(e){}}
-function NCH(i){return(VER==="js"&&JCH[i])?JCH[i]:(BIBLE[i]?BIBLE[i].ch.length:0)}
+function NCH(i){try{return(VER==="js"&&JCH[i])?JCH[i]:(BIBLE[i]?BIBLE[i].ch.length:0)}catch(e){return 0}}
 function books(t){bStop();if(t)tab=t;const ot=tab==="ot";jxn();
 const b=JORD[ot?"ot":"nt"].map(i=>`<button onclick="chs(${i})"${bkAttr(i)} onpointerdown="bkDown(event,${i})" onpointermove="bkMove(event)" onpointerup="bkUp()" onpointercancel="bkUp()" onpointerleave="bkUp()" oncontextmenu="return false">${NAMES[i]}</button>`).join("");
 el(`<div class="seg"><button class="${!ot?"on":""}" onclick="books('nt')">العهد الجديد</button><button class="${ot?"on":""}" onclick="books('ot')">العهد القديم</button></div>${vb("books()")}<div class="grid">${b}</div><p class="sub" style="margin-top:10px">اضغط مطوّل على اسم السفر عشان تحطله علامة أو تشيلها.</p>`,"bible")}
