@@ -38,14 +38,64 @@ function css(){
 }
 function esc(t){return String(t==null?'':t).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function ov(){var o=document.getElementById('ssov');if(!o){o=document.createElement('div');o.id='ssov';o.className='ssov';document.body.appendChild(o)}return o}
+
+var MOVED={0:[],1:[],2:[],3:[]};
+function stageOf(sub){
+  var t=String(sub||'');
+  if(/حضانة|أولى إبتدائي|تانية إبتدائي/.test(t)) return 0;
+  if(/تالتة|رابعة|خامسة|سادسة|ابتدائي/.test(t)) return 1;
+  if(/إعدادي/.test(t)) return 2;
+  if(/ثانوي/.test(t)) return 3;
+  return -1;
+}
+function injectStages(){
+  var hs=document.querySelectorAll('h2'), par=null;
+  for(var i=0;i<hs.length;i++){ if((hs[i].textContent||'').indexOf('مَدَارِس')>=0||(hs[i].textContent||'').indexOf('مدارس')>=0){ par=hs[i].parentNode; break; } }
+  if(!par||par.querySelector('.ssstage')) return;
+  var tiles=[].slice.call(par.querySelectorAll('button.tile'));
+  MOVED={0:[],1:[],2:[],3:[]};
+  tiles.forEach(function(b){
+    var oc=b.getAttribute('onclick')||''; var m=oc.match(/sundL\((\d+)\)/); if(!m) return;
+    var sp=b.querySelector('span'); var st=stageOf(sp?sp.textContent:'');
+    if(st<0) return;
+    MOVED[st].push({i:+m[1], t:(b.querySelector('b')||{}).textContent||'', s:sp?sp.textContent:''});
+    b.parentNode.removeChild(b);
+  });
+  var names=['حضانة – تانية إبتدائي','تالتة – سادسة إبتدائي','إعدادي','ثانوي'];
+  var desc=['ابتدائي صغير','ابتدائي كبير','١٢–١٤ سنة','١٥–١٧ سنة'];
+  var anchor=hs.length?null:null;
+  var first=par.querySelector('button.tile');
+  var frag=document.createDocumentFragment();
+  names.forEach(function(n,k){
+    var b=document.createElement('button'); b.className='tile ssstage';
+    var cnt=MOVED[k].length, cs='';
+    if(cnt===1) cs=' · درس قديم واحد';
+    else if(cnt===2) cs=' · درسان قديمان';
+    else if(cnt>2) cs=' · '+esc(String(cnt))+' دروس قديمة';
+    b.innerHTML='<b>'+n+'</b><span>'+desc[k]+cs+'</span>';
+    b.onclick=function(){window.ssStage(k)};
+    frag.appendChild(b);
+  });
+  if(first) par.insertBefore(frag,first); else par.appendChild(frag);
+}
+window.ssStage=function(k){ cur={b:k,s:0,single:1}; draw(); };
+
 function draw(){
   css();
   var b=D.bands[cur.b]; if(!b)return; var s=b.subs[cur.s]||b.subs[0];
   var h='<div class="sswrap"><button class="ssx" onclick="window.ssBack()">✕ إغلاق</button>';
-  h+='<div class="ssbar">'+D.bands.map(function(x,i){return '<button class="'+(i===cur.b?'on':'')+'" data-b="'+i+'">'+esc(x.t)+'</button>'}).join('')+'</div>';
+  if(cur.single){ h+='<div class="ssbar"><button onclick="window.ssList()">→ كل المراحل</button></div>'; h+='<h2 style="margin:6px 4px 2px;font-size:17px;color:#7a1f2b">'+esc(b.t)+'</h2>'; }
+  else { h+='<div class="ssbar">'+D.bands.map(function(x,i){return '<button class="'+(i===cur.b?'on':'')+'" data-b="'+i+'">'+esc(x.t)+'</button>'}).join('')+'</div>'; }
   if(b.subs.length>1){ h+='<div class="ssbar sub">'+b.subs.map(function(x,i){return '<button class="'+(i===cur.s?'on':'')+'" data-s="'+i+'">'+esc(x.t)+'</button>'}).join('')+'</div>'; }
   h+='<span class="ssrev">قيد المراجعة عند أبونا</span>';
   if(b.note)h+='<div class="ssnote">'+esc(b.note)+'</div>';
+  if(cur.single&&MOVED[cur.b]&&MOVED[cur.b].length){
+    h+='<div class="sssrc" style="margin:2px 0 6px">دروس موجودة في المرحلة دي</div>';
+    for(var z=0;z<MOVED[cur.b].length;z++){ var mv=MOVED[cur.b][z];
+      h+='<button class="tile" data-o="'+mv.i+'" style="text-align:right"><b>'+esc(mv.t)+'</b><span>'+esc(mv.s)+'</span></button>';
+    }
+    h+='<div class="sssrc" style="margin:10px 0 6px">موضوعات المرحلة</div>';
+  }
   h+='<div>';
   for(var i=0;i<s.items.length;i++){ var it=s.items[i];
     var has=!!D.les[it.l];
@@ -64,6 +114,7 @@ function draw(){
   [].forEach.call(box.querySelectorAll('[data-b]'),function(el){el.onclick=function(){cur.b=+el.getAttribute('data-b');cur.s=0;draw()}});
   [].forEach.call(box.querySelectorAll('[data-s]'),function(el){el.onclick=function(){cur.s=+el.getAttribute('data-s');draw()}});
   [].forEach.call(box.querySelectorAll('[data-l]'),function(el){el.onclick=function(){var it=s.items[+el.getAttribute('data-l')];if(it&&D.les[it.l])lesson(it.l)}});
+  [].forEach.call(box.querySelectorAll('[data-o]'),function(el){el.onclick=function(){var i=+el.getAttribute('data-o');window.ssBack();setTimeout(function(){try{sundL(i)}catch(e){}},60)}});
 }
 window.ssOpen=function(){ snap=null; cur={b:0,s:0}; draw(); };
 window.ssBack=function(){ var o=document.getElementById('ssov'); if(o)o.remove(); snap=null; };
@@ -90,24 +141,13 @@ function lesson(name){
   h+='</div>';
   box.innerHTML=h; box.scrollTop=0;
 }
-window.ssList=function(){draw()};
+window.ssList=function(){cur.single=0;draw()};
 function hook(){
   if(!window.sund||window.sund.__ssw)return;
   var orig=window.sund;
   var w=function(){ var r=orig.apply(this,arguments);
-    setTimeout(function(){
-      var hs=document.querySelectorAll('h2');
-      for(var i=0;i<hs.length;i++){
-        var t=hs[i].textContent||'';
-        if(t.indexOf('مَدَارِس')>=0||t.indexOf('مدارس')>=0){
-          var par=hs[i].parentNode; if(!par||par.querySelector('.sstile'))return;
-          var b=document.createElement('button'); b.className='tile sstile';
-          b.innerHTML='<b>المنهج حسب المراحل</b><span>ابتدائي · إعدادي · ثانوي — الشاهد الكتابي وأرقام التعليم المسيحي</span>';
-          b.onclick=function(){window.ssOpen()};
-          par.insertBefore(b,hs[i].nextSibling); return;
-        }
-      }
-    },40);
+    setTimeout(function(){ injectStages(); },40);
+
     return r;
   };
   w.__ssw=1; window.sund=w;
