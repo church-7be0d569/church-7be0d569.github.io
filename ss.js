@@ -6,6 +6,8 @@ function css(){
   if(document.getElementById('sscss'))return;
   var s=document.createElement('style'); s.id='sscss';
   s.textContent=''
+  +'.ssov{position:fixed;inset:0;z-index:99999;background:#faf6f2;overflow:auto;-webkit-overflow-scrolling:touch}'
+  +'.ssx{position:sticky;top:0;z-index:2;background:#7a1f2b;color:#fff;border:0;font:inherit;font-size:14px;padding:11px 14px;width:100%;text-align:right}'
   +'.sswrap{padding:2px 12px 26px;direction:rtl}'
   +'.ssbar{display:flex;flex-wrap:wrap;gap:8px;padding:8px 0 10px}'
   +'.ssbar button{max-width:100%}'
@@ -35,10 +37,11 @@ function css(){
   document.head.appendChild(s);
 }
 function esc(t){return String(t==null?'':t).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function ov(){var o=document.getElementById('ssov');if(!o){o=document.createElement('div');o.id='ssov';o.className='ssov';document.body.appendChild(o)}return o}
 function draw(){
   css();
   var b=D.bands[cur.b]; if(!b)return; var s=b.subs[cur.s]||b.subs[0];
-  var h='<div class="sswrap">';
+  var h='<div class="sswrap"><button class="ssx" onclick="window.ssBack()">✕ إغلاق</button>';
   h+='<div class="ssbar">'+D.bands.map(function(x,i){return '<button class="'+(i===cur.b?'on':'')+'" data-b="'+i+'">'+esc(x.t)+'</button>'}).join('')+'</div>';
   if(b.subs.length>1){ h+='<div class="ssbar sub">'+b.subs.map(function(x,i){return '<button class="'+(i===cur.s?'on':'')+'" data-s="'+i+'">'+esc(x.t)+'</button>'}).join('')+'</div>'; }
   h+='<span class="ssrev">قيد المراجعة عند أبونا</span>';
@@ -55,9 +58,7 @@ function draw(){
   h+='</div>';
   h+='<div class="sssrc">المصدر: '+esc(s.src)+'</div>';
   h+='</div>';
-  var box=document.getElementById('h61');
-  if(!box){box=document.querySelector('.wrap')||document.body;}
-  if(!snap)snap=box.innerHTML;
+  var box=ov();
   box.innerHTML=h;
   box.scrollTop=0;
   [].forEach.call(box.querySelectorAll('[data-b]'),function(el){el.onclick=function(){cur.b=+el.getAttribute('data-b');cur.s=0;draw()}});
@@ -65,14 +66,16 @@ function draw(){
   [].forEach.call(box.querySelectorAll('[data-l]'),function(el){el.onclick=function(){var it=s.items[+el.getAttribute('data-l')];if(it&&D.les[it.l])lesson(it.l)}});
 }
 window.ssOpen=function(){ snap=null; cur={b:0,s:0}; draw(); };
-window.ssBack=function(){ var box=document.getElementById('h61'); if(box&&snap){box.innerHTML=snap;snap=null} };
+window.ssBack=function(){ var o=document.getElementById('ssov'); if(o)o.remove(); snap=null; };
 function lesson(name){
   css(); var L=D.les[name]; if(!L)return;
-  var box=document.getElementById('h61'); if(!box)return;
-  var h='<div class="sswrap"><button class="ssback" onclick="window.ssList()">→ رجوع للقايمة</button>';
+  var box=ov(); if(!box)return;
+  var h='<div class="sswrap"><button class="ssx" onclick="window.ssBack()">✕ إغلاق</button><button class="ssback" onclick="window.ssList()">→ رجوع للقايمة</button>';
   h+='<div class="sd-card" style="background:#fff;border:1px solid #eee4dc;border-radius:16px;padding:12px 14px;margin:6px 0">';
   h+='<h3 style="margin:0 0 6px;font-size:17px;color:#7a1f2b">'+esc(name)+'</h3>';
-  h+='<div style="font-size:12.5px;color:#8a6f63;line-height:1.9">المرحلة: '+esc(L.stage||'')+' · الشاهد: '+esc(L.ref||'')+' · CCC '+esc(L.cc||'')+'</div>';
+  h+='<div style="font-size:12.5px;color:#8a6f63;line-height:2">المرحلة: '+esc(L.stage||'')+'</div>';
+  h+='<div style="font-size:12.5px;color:#8a6f63;line-height:2">الشاهد الكتابي: '+esc(L.ref||'')+'</div>';
+  h+='<div style="font-size:12.5px;color:#8a6f63;line-height:2">التعليم المسيحي: CCC '+esc(L.cc||'')+'</div>';
   h+='</div>';
   h+='<div class="sscard"><h3>نقطة الانطلاق</h3><p>'+esc(L.nt)+'</p></div>';
   h+='<div class="sscard"><h3>الهدف من اللقاء</h3><p>'+esc(L.hd)+'</p></div>';
@@ -88,13 +91,32 @@ function lesson(name){
   box.innerHTML=h; box.scrollTop=0;
 }
 window.ssList=function(){draw()};
-function tile(){
-  var g=document.querySelector('#h61 .grid'); if(!g||g.querySelector('.sst61'))return;
-  var b=document.createElement('button'); b.className='gt sst61';
-  b.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 5.5h16v13H4z"/><path d="M8 5.5v13M12 9h5M12 12h5"/></svg><span>مدارس الأحد</span>';
-  b.onclick=function(){window.ssOpen()};
-  g.appendChild(b);
+function hook(){
+  if(!window.sund||window.sund.__ssw)return;
+  var orig=window.sund;
+  var w=function(){ var r=orig.apply(this,arguments);
+    setTimeout(function(){
+      var hs=document.querySelectorAll('h2');
+      for(var i=0;i<hs.length;i++){
+        var t=hs[i].textContent||'';
+        if(t.indexOf('مَدَارِس')>=0||t.indexOf('مدارس')>=0){
+          var par=hs[i].parentNode; if(!par||par.querySelector('.sstile'))return;
+          var b=document.createElement('button'); b.className='tile sstile';
+          b.innerHTML='<b>المنهج حسب المراحل</b><span>ابتدائي · إعدادي · ثانوي — الشاهد الكتابي وأرقام التعليم المسيحي</span>';
+          b.onclick=function(){window.ssOpen()};
+          par.insertBefore(b,hs[i].nextSibling); return;
+        }
+      }
+    },40);
+    return r;
+  };
+  w.__ssw=1; window.sund=w;
 }
-if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){setTimeout(tile,1200)});else setTimeout(tile,1200);
-setTimeout(tile,2500);
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){hook()});else hook();
+hook();setTimeout(hook,1500);setTimeout(hook,4000);
+function dig(t){return String(t==null?'':t).replace(/[0-9]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[+d]})}
+
+var _esc=esc;
+function iso(t){return String(t).replace(/[٠-٩0-9]+(?:[ \-–,،]+[٠-٩0-9]+)*/g,function(m){return '\u2066'+m+'\u2069'})}
+esc=function(t){return _esc(iso(String(t==null?'':t).replace(/[0-9]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[+d]})))};
 })();
