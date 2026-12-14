@@ -238,10 +238,23 @@ function apkGo(j){
   if(!ok){updReport("badfile");apkFail("badfile","ملف التحديث اللي على السيرفر مش كامل دلوقتي. جرّب تاني، أو نزّله من المتصفح.");return}
   apkStrip("بيتجهّز تحديث جديد للتطبيق…");
   apkHookUpd();
-  try{Native.download(j.url)}catch(e){apkFail("fail")}
+  /* التنزيل الأصلي في التطبيق بيضيف https://church-7be0d569.github.io/ قبل المسار،
+     فبنمرّر مسار نسبي (j.path) بدل الـURL الكامل — وإلا بيتحوّل لعنوان مكرر ويرجّع صفحة HTML (١٤ ديسمبر ٢٠٢٦). */
+  try{Native.download((j&&j.path)?j.path:j.url)}catch(e){apkFail("fail")}
  });
 }
 function apkRetry(){var j=window.__apkNew;if(!j)return;updReport("retry");apkGo(j)}
+function apkVerify(){
+ try{
+  var want=parseInt(((window.__apkNew||{}).apk)||0,10)||0; if(!want)return;
+  var n=0; var iv=setInterval(function(){
+   n++;
+   var v=0; try{v=parseInt(Native.version(),10)||0}catch(e){}
+   if(v>=want){clearInterval(iv);return}
+   if(n>=30){clearInterval(iv);apkStrip("التحميل ما كملش. جرّب «نزّل من المتصفح» — المتصفح بيكمّل التنزيل من مكانه بدل ما يبدأ من الأول.",{buttons:[["نزّل من المتصفح",apkBrowser],["حاول تاني",apkRetry]]})}
+  },3000);
+ }catch(e){}
+}
 function apkBrowser(){updReport("browser");try{if(window.Native&&Native.download){Native.download("install.html");return}}catch(e){}try{window.open("https://church-7be0d569.github.io/install.html","_blank")}catch(e){}}
 function apkFail(tag,msg){updReport(tag||"fail");apkStrip(msg||"التحديث ماتثبتش. جرّب تاني، ولو فضل بيفشل نزّله من المتصفح.",{buttons:[["حاول تاني",apkRetry],["نزّل من المتصفح",apkBrowser]]})}
 function apkAuto(j){
@@ -261,9 +274,9 @@ function apkHookUpd(){
   var o=window.onUpd;
   if(o&&o.__auto)return;
   var w=function(k,p){try{o&&o(k,p)}catch(e){}try{
-   if(k==="prog")apkStrip("بيتجهّز تحديث جديد… "+ANd(p)+"٪");
-   else if(k==="start")apkStrip("بيتجهّز تحديث جديد للتطبيق…");
-   else if(k==="done"){UPD.doneAt=Date.now();try{sessionStorage.setItem("updDone"+((window.__apkNew||{}).apk||""),"1")}catch(e){}updReport("done");apkStrip("التحديث جاهز. اضغط «تثبيت» في الشاشة اللي ظهرت",{buttons:[["الشاشة ماظهرتش",apkRetry]]})}
+   if(k==="prog")apkStrip("بينزل التحديث… "+ANd(p)+"٪ — سيب التطبيق مفتوح");
+   else if(k==="start")apkStrip("بيبدأ تنزيل التحديث…");
+   else if(k==="done"){UPD.doneAt=Date.now();try{sessionStorage.setItem("updDone"+((window.__apkNew||{}).apk||""),"1")}catch(e){}updReport("done");apkStrip("التحديث جاهز. اضغط «تثبيت» في الشاشة اللي ظهرت",{buttons:[["الشاشة ماظهرتش",apkRetry]]});apkVerify()}
    else if(k==="perm"){try{sessionStorage.removeItem("updTry"+((window.__apkNew||{}).apk||""))}catch(e){}updReport("perm");apkStrip("اسمح للتطبيق بتثبيت التحديث من الإعدادات، وبعدين ارجع واضغط «حاول تاني».",{buttons:[["حاول تاني",apkRetry],["نزّل من المتصفح",apkBrowser]]})}
    else if(k==="err"){try{sessionStorage.removeItem("updTry"+((window.__apkNew||{}).apk||""))}catch(e){}apkFail("err","التحميل قطع قبل ما يخلص. جرّب تاني، ولو فضل بيفشل نزّله من المتصفح.")}
   }catch(e){}};
