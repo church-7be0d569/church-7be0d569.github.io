@@ -48,6 +48,28 @@ function stageOf(sub){
   if(/ثانوي/.test(t)) return 3;
   return -1;
 }
+
+var LS_KEY='ss_data_v1';
+function validLes(o){ if(!o||typeof o!=='object')return false; var k=Object.keys(o); if(k.length<5)return false;
+  for(var i=0;i<k.length;i++){ var v=o[k[i]]; if(!v||typeof v!=='object'||!v.nt||!v.hd||!v.txt)return false; } return true; }
+function applyLes(o){ D.les=o; try{ if(document.getElementById('ssov')) draw(); }catch(e){} }
+function readCache(){ try{ var raw=localStorage.getItem(LS_KEY); if(!raw)return null; var j=JSON.parse(raw); if(!j||!validLes(j.les))return null; return j; }catch(e){ return null; } }
+function writeCache(ver,les){ try{ localStorage.setItem(LS_KEY, JSON.stringify({ver:ver,les:les})); }catch(e){} }
+var CACHE=readCache();
+if(CACHE&&CACHE.les) D.les=CACHE.les;
+function fetchData(){
+  try{
+    if(typeof fetch!=='function') return;
+    var ctl=(typeof AbortController!=='undefined')?new AbortController():null;
+    var tm=setTimeout(function(){ if(ctl){try{ctl.abort()}catch(e){}} },5000);
+    fetch('https://church-push.parish-7be0d569.workers.dev/ss/data.json',{cache:'no-store',signal:ctl?ctl.signal:undefined})
+      .then(function(r){ clearTimeout(tm); if(!r.ok) throw 0; return r.json(); })
+      .then(function(j){ if(!j||!validLes(j.les))return; var cur=(CACHE&&CACHE.ver)||0;
+        if((j.ver||0)>(cur||0)){ writeCache(j.ver,j.les); CACHE={ver:j.ver,les:j.les}; applyLes(j.les); } })
+      .catch(function(){});
+  }catch(e){}
+}
+
 function injectStages(){
   var hs=document.querySelectorAll('h2'), par=null;
   for(var i=0;i<hs.length;i++){ if((hs[i].textContent||'').indexOf('مَدَارِس')>=0||(hs[i].textContent||'').indexOf('مدارس')>=0){ par=hs[i].parentNode; break; } }
@@ -152,7 +174,7 @@ function hook(){
   };
   w.__ssw=1; window.sund=w;
 }
-if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){hook()});else hook();
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){hook();fetchData()});else{hook();fetchData()}
 hook();setTimeout(hook,1500);setTimeout(hook,4000);
 function dig(t){return String(t==null?'':t).replace(/[0-9]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[+d]})}
 
