@@ -1,17 +1,19 @@
 {
- "apk": 103,
- "url": "https://church-push.parish-7be0d569.workers.dev/dl/church-app-v103.apk",
+ "apk": 104,
+ "url": "https://church-push.parish-7be0d569.workers.dev/dl/church-app-v104.apk",
+ "path": "church-app-v104.apk",
  "notes_ar": [
-  "فيديو جوه كل درس من أول ستة دروس إعدادي، بيتفرّج جوه الدرس نفسه، وفيه زرار تنزيل بيقول الحجم",
-  "التطبيق بقى بيوريك رقم النسخة الحقيقي اللي على جهازك",
-  "رابط المشاركة بقى صح — كان بيتكرر فيه عنوان الموقع قبل رابط التحميل"
+  "التحديث بقى بيتثبت على الموبايلات الحديثة (أندرويد ١١ وأحدث) — كان بيرفض التثبيت قبل كده",
+  "التنزيل من جوه التطبيق بقى بيكمّل صح، ولو التحميل ما كملش بيقولك تنزّل من المتصفح",
+  "فيديو جوه كل درس من أول ستة دروس إعدادي، وفيه زرار تنزيل بيقول الحجم",
+  "التطبيق بيوريك رقم النسخة الحقيقي اللي على جهازك، ورابط المشاركة اتصلح"
  ],
  "notes_en": [
-  "A video inside each of the first six preparatory lessons, playable in the lesson with a download button that shows the size",
-  "The app now shows the real version installed on your device",
-  "The share link is fixed - the site address was being repeated before the download link"
+  "The update now installs on modern Android (11 and newer) - it used to be refused",
+  "In-app download works and tells you to use the browser if it does not finish",
+  "A video inside each of the first six preparatory lessons with a download button showing the size",
+  "The app shows the real installed version, and the share link is fixed"
  ],
- "size": 49494545,
- "sha256": "4851a84a6561c18c575b2b437648c4a9ac055960f115d2798e3d75c9333f25f0",
- "path": "church-app-v103.apk"
+ "size": 50018833,
+ "sha256": "8e249e8db69c5ce2c46db059602fcbfdddec55597a4ea3ae04000012c331bef7"
 }
