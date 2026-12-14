@@ -186,7 +186,7 @@ if(o.length){if(r.querySelector(".sub"))r.innerHTML="";r.insertAdjacentHTML("bef
 function toast(t){const d=document.createElement("div");d.textContent=t;d.style.cssText="position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:999px;z-index:98;font-size:15px";document.body.appendChild(d);setTimeout(()=>d.remove(),3500)}
 try{localStorage.removeItem("updd")}catch(e){}
 window.BUILD=103;
-window.__dg={a:"-",l:"-",r:"لم يبدأ",t:""};function meVer(){var n=0;try{n=parseInt(Native.version(),10)||0}catch(e){}return Math.max(n,window.BUILD||0)}
+window.__dg={a:"-",l:"-",r:"لم يبدأ",t:""};function meVer(){var n=0;try{n=parseInt(Native.version(),10)||0}catch(e){}return n>0?n:(window.BUILD||0)}
 function apkCheck(){if(!(window.Native&&Native.version)){window.__dg.r="لا يوجد جسر التطبيق (نسخة قديمة أو متصفح)";return}try{window.__dg.a=meVer()}catch(e){window.__dg.r="خطأ في قراءة النسخة"}fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.json()).then(j=>{window.__dg.l=j.apk;window.__dg.r=j.apk>meVer()?"يوجد تحديث":"لا يوجد تحديث";window.__dg.t=new Date().toLocaleTimeString("ar-EG");if(j.apk>meVer()){var fst=!window.__apkNew;window.__apkNew=j;if(fst&&cur==="home")home();if(fst)try{apkAuto(j)}catch(e){}}}).catch(e=>{window.__dg.r="فشل الفحص: "+(e&&e.message||e)})}
 /* التحديث بيتنزّل لوحده أول ما يتلاقى، والشريط الصغير ده هو كل اللي بيبان. مفيش مودال ومفيش ضغطة غير التثبيت */
 function ANd(x){return String(x).replace(/\d/g,function(d){return "٠١٢٣٤٥٦٧٨٩"[d]})}
