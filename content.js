@@ -698,7 +698,7 @@ const PUSH_URL="https://church-push.parish-7be0d569.workers.dev";
       function add(s){ if(!s) return; var k=String(s); if(seen[k]) return; seen[k]=1; out.push(k); }
       for(var i=0;i<L.length;i++){
         var b=L[i]||{};
-        add(b.src||('libdata/'+b.id+'.js?v=1'));
+        if(b.src||!(b.parts&&b.parts.length)) add(b.src||('libdata/'+b.id+'.js?v=1'));
         var ps=b.parts||[];
         for(var j=0;j<ps.length;j++) if(ps[j]&&ps[j].src) add(ps[j].src);
       }
