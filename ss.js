@@ -40,6 +40,7 @@ function css(){
   +'.versecard{background:#fff;color:#2b211c}'
   +'.ssvid{display:block;width:100%;max-width:100%;border-radius:12px;background:#000;aspect-ratio:16/9}'
   +'.ssvbar{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-top:8px;font-size:13px;color:#6b5348}'
+  +'.ssver{font-size:11px;color:#8a6f63;margin:2px 0 8px}'
   +'.ssvdl{border:0;border-radius:999px;padding:8px 14px;font:inherit;font-size:13.5px;background:#7a1f2b;color:#fff}';
   document.head.appendChild(s);
 }
@@ -64,16 +65,17 @@ function readCache(){ try{ var raw=localStorage.getItem(LS_KEY); if(!raw)return 
 function writeCache(ver,les,vids){ try{ localStorage.setItem(LS_KEY, JSON.stringify({ver:ver,les:les,vids:vids||{}})); }catch(e){} }
 var CACHE=readCache();
 if(CACHE&&CACHE.les) D.les=CACHE.les;
+if(CACHE&&CACHE.ver) D.ver=CACHE.ver;
 if(CACHE&&CACHE.vids&&typeof CACHE.vids==='object') D.vids=CACHE.vids;
 function fetchData(){
   try{
     if(typeof fetch!=='function') return;
     var ctl=(typeof AbortController!=='undefined')?new AbortController():null;
-    var tm=setTimeout(function(){ if(ctl){try{ctl.abort()}catch(e){}} },5000);
+    var tm=setTimeout(function(){ if(ctl){try{ctl.abort()}catch(e){}} },15000);
     fetch('https://church-push.parish-7be0d569.workers.dev/ss/data.json',{cache:'no-store',signal:ctl?ctl.signal:undefined})
       .then(function(r){ clearTimeout(tm); if(!r.ok) throw 0; return r.json(); })
       .then(function(j){ if(!j||!validLes(j.les))return; try{ if(j.vids&&typeof j.vids==='object') D.vids=j.vids; }catch(e){} var cur=(CACHE&&CACHE.ver)||0;
-        if((j.ver||0)>(cur||0)){ writeCache(j.ver,j.les,j.vids); CACHE={ver:j.ver,les:j.les,vids:j.vids}; applyLes(j.les); } })
+        if((j.ver||0)>(cur||0)){ writeCache(j.ver,j.les,j.vids); CACHE={ver:j.ver,les:j.les,vids:j.vids}; D.ver=j.ver; applyLes(j.les); } })
       .catch(function(){});
   }catch(e){}
 }
@@ -118,6 +120,9 @@ function draw(){
   else { h+='<div class="ssbar">'+D.bands.map(function(x,i){return '<button class="'+(i===cur.b?'on':'')+'" data-b="'+i+'">'+esc(x.t)+'</button>'}).join('')+'</div>'; }
   if(b.subs.length>1){ h+='<div class="ssbar sub">'+b.subs.map(function(x,i){return '<button class="'+(i===cur.s?'on':'')+'" data-s="'+i+'">'+esc(x.t)+'</button>'}).join('')+'</div>'; }
   h+='<span class="ssrev">قيد المراجعة عند أبونا</span>';
+  h+='<div class="ssver">نسخة التطبيق '+esc(String(APPV()))+' · بيانات '+esc(String((D&&D.ver)||'-'))+' · فيديوهات '+esc(String(Object.keys(VIDS_STATIC).length))+'</div>';
+  try{ if(!window.__ssSeen){ window.__ssSeen=1; var nv=0; try{ nv=parseInt(Native.version(),10)||0 }catch(e){}
+    if(window.__sgD) window.__sgD('ss open build='+(window.BUILD||0)+' native='+nv+' data='+((D&&D.ver)||0)+' vids='+Object.keys(VIDS_STATIC).length); } }catch(e){}
   if(b.note)h+='<div class="ssnote">'+esc(b.note)+'</div>';
   if(cur.single&&MOVED[cur.b]&&MOVED[cur.b].length){
     h+='<div class="sssrc" style="margin:2px 0 6px">دروس موجودة في المرحلة دي</div>';
@@ -149,9 +154,11 @@ function draw(){
 window.ssOpen=function(){ snap=null; cur={b:0,s:0}; draw(); };
 window.ssBack=function(){ var o=document.getElementById('ssov'); if(o)o.remove(); snap=null; };
 
-function vidOf(name){ try{ var V=(D&&D.vids)||{}; return V[name]||null; }catch(e){ return null; } }
+var VIDS_STATIC={"الله خالق كل شيء": {"u": "https://church-push.parish-7be0d569.workers.dev/ss/vid/creation.mp4", "s": 18461277, "d": 64.55}, "الإنسان على صورة الله": {"u": "https://church-push.parish-7be0d569.workers.dev/ss/vid/insan.mp4", "s": 16686174, "d": 85.56}, "الخطيئة الأصلية ونتائجها": {"u": "https://church-push.parish-7be0d569.workers.dev/ss/vid/khatia.mp4", "s": 13982355, "d": 89.6}, "الوحي والكتاب المقدس": {"u": "https://church-push.parish-7be0d569.workers.dev/ss/vid/wahy.mp4", "s": 7922022, "d": 79.6}, "تجسّد الابن": {"u": "https://church-push.parish-7be0d569.workers.dev/ss/vid/tajassud.mp4", "s": 6999813, "d": 83.28}, "الفداء والصليب": {"u": "https://church-push.parish-7be0d569.workers.dev/ss/vid/fida.mp4", "s": 10738195, "d": 80.92}};
+function vidOf(name){ try{ var V=(D&&D.vids)||{}; return V[name]||VIDS_STATIC[name]||null; }catch(e){ return VIDS_STATIC[name]||null; } }
 function mb(x){ var n=(+x||0)/1048576; return (n<1? Math.round(n*1024)+' كيلو': n.toFixed(n<10?1:0)+' ميجا'); }
 function vsec(x){ var q=+x||0; if(q<=0) return ''; if(q<60) return Math.round(q)+' ث'; var t=Math.round(q/60); return t+' د'; }
+function APPV(){ var v=0; try{ v=parseInt(Native.version(),10)||0 }catch(e){} if(!v) v=window.BUILD||0; return v||'-'; }
 function escA(t){ return String(t==null?'':t).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]}); }
 function vidBlock(name){
   var v=vidOf(name); if(!v||!v.u) return '';
