@@ -189,3 +189,10 @@ html[data-th=dark] .rdh.prall{background:#22301f;border-color:#3f5c3c;border-inl
 .apx .h{font-weight:600;direction:rtl}
 .apx .a{direction:rtl}
 .apxh{font-weight:700;font-size:17px;margin:18px 0 6px;padding:6px;border-bottom:2px solid rgba(0,0,0,.16);color:#6b4a1f}
+
+/* khu79 v2: عمودين قبطي/عربي مع عنوان المتكلم */
+.kh-seg{margin:14px 0}
+.kh-say{font-size:14px;font-weight:700;color:#8a3a3a;text-align:center;margin:0 2px 3px}
+.kh-pair{display:flex;align-items:stretch}
+.kh-ar{flex:1 1 52%;min-width:0;font-size:15px;line-height:1.85;padding:0 4px}
+.kh-cop2{flex:1 1 48%;min-width:0;font-size:15px;line-height:1.85;color:#6a4a1f;padding:0 8px;border-right:1px solid #ddd2bd}
