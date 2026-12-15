@@ -52,7 +52,7 @@ NEWS.forEach((x,i)=>{if(x.t.includes(v))o.push(`<button class="tile" onclick="nw
 PL.forEach((x,i)=>{if(x[0].includes(v))o.push(`<button class="tile" onclick="pd(${i})"><b>${x[0]}</b><span>صلوات عامة</span></button>`)});
 for(const k in SEC)SEC[k].items.forEach((n,j)=>{if(n.includes(v)||SEC[k].t.includes(v))o.push(`<button class="tile" onclick="det('${k}',${j})"><b>${n}</b><span>${SEC[k].t}</span></button>`)});
 b.style.display="none";r.innerHTML=o.length?o.slice(0,30).join(""):'<p class="sub">لا توجد نتائج</p>'}
-function home(){el(`${vodCard()}${rdTile()}${bdTile()}<button class="tile" onclick="books()"><b>الكتاب المقدس</b><span>٦٦ سفرًا، ترجمة اليسوعية</span><span class="tag">نص حقيقي كامل</span></button>
+function home(){el(`${vodCard()}${rdHomeTile()}${bdTile()}<button class="tile" onclick="books()"><b>الكتاب المقدس</b><span>٦٦ سفرًا، ترجمة اليسوعية</span><span class="tag">نص حقيقي كامل</span></button>
 <button class="tile" onclick="pr()"><b>صلوات عامة</b><span>تسابيح، مزامير، تطويبات، ونصوص من الرسائل</span><span class="tag">من نص اليسوعية</span></button>`+`<button class="tile" onclick="nws()"><b>أخبار الكنيسة</b><span>إعلانات ومواعيد الكنيسة</span></button>`+`<button class="tile" onclick="libList('lib')"><b>مكتبة الكنيسة</b><span>كتب ووثائق كاثوليكية للقراءة</span><span class="tag">جديد</span></button><button class="tile" onclick="agl()"><b>الأجبية</b><span>مزامير وإنجيل كل ساعة، من اليسوعية</span></button>`+Object.keys(SEC).map(k=>`<button class="tile" onclick="lst('${k}')"><b>${SEC[k].t}</b><span>${SEC[k].d}</span></button>`).join(""),"home",1)}
 let TK=false,VER="js";try{TK=localStorage.getItem("tk")==="1";VER=localStorage.getItem("ver")==="vd"?"vd":localStorage.getItem("ver")==="on"?"on":"js"}catch(e){}
 function BCvd(i,c){try{if(TK&&typeof BTK!=="undefined"&&BTK[i]&&BTK[i][c])return BTK[i][c]}catch(e){}try{return(BIBLE[i]&&BIBLE[i].ch[c])||[]}catch(e){return[]}}
@@ -125,9 +125,19 @@ function chDone(i,c){try{var o=RDCH();var m=o[i];return !!(m&&typeof m==="object
 function chColor(i,c){try{var o=RDCH();var m=o[i];return (m&&typeof m==="object"&&m[c])?m[c]:0}catch(e){return 0}}
 function unsetRDCH(i,c){try{var o=RDCH();if(o[i]&&typeof o[i]==="object"){delete o[i][c];if(!Object.keys(o[i]).length)delete o[i];localStorage.setItem("rd_ch_v1",JSON.stringify(o))}}catch(e){}}
 /* الإصحاح في الكتاب المقدس بيتعلّم مقروء بعد ١٢٠ ثانية على الإصحاح المفتوح، واللون بيفضل زي ما هو */
-function bRead(){try{var o=JSON.parse(localStorage.getItem("rd_read_v1")||"{}");return (o&&typeof o==="object")?o:{}}catch(e){return {}}}
+/* v105: علامات القراءة بقت تتبع الحساب بدل الموبايل (قرار بيتر ١٥ ديسمبر) */
+function rdPhone(){try{return String(localStorage.getItem("sg_acct_v1")||"").replace(/\D/g,"")}catch(e){return ""}}
+function bReadKey(){try{var p=rdPhone();return /^01\d{9}$/.test(p)?("rd_read_v2:"+p):"rd_read_v1"}catch(e){return "rd_read_v1"}}
+function bRead(){try{var o=JSON.parse(localStorage.getItem(bReadKey())||"{}");if(!o||typeof o!=="object")o={};
+ var p=rdPhone(),own="";try{own=localStorage.getItem("rd_mig_owner")||""}catch(e){}
+ if(p&&(!own||own===p)){var L=null;try{L=JSON.parse(localStorage.getItem("rd_read_v1")||"null")}catch(e){}
+  if(L&&typeof L==="object"){for(var i in L){var m=L[i];if(!m||typeof m!=="object")continue;var t=o[i]||{};for(var c in m){if(m[c]&&!t[c]){t[c]=1;o[i]=t}}}}}
+ return o}catch(e){return {}}}
+window.bReadAll=bRead;
+window.bReadSet=function(o){try{localStorage.setItem(bReadKey(),JSON.stringify(o||{}))}catch(e){}};
+window.bMarkUI=function(i,c){try{if(!document.querySelector('[data-bch="'+i+':'+c+'"]'))return;var t=document.getElementById("brmark");if(t)t.outerHTML='<p class="sub" id="brmark">\u2713 \u0627\u0644\u0625\u0635\u062d\u0627\u062d \u062f\u0647 \u0627\u062a\u0642\u0631\u0623</p>'}catch(e){}};
 function bIsRead(i,c){try{var o=bRead();var m=o[i];return !!(m&&typeof m==="object"&&m[c])}catch(e){return false}}
-function bSetRead(i,c){try{var o=bRead();var m=(o[i]&&typeof o[i]==="object")?o[i]:{};m[c]=1;o[i]=m;localStorage.setItem("rd_read_v1",JSON.stringify(o))}catch(e){}}
+function bSetRead(i,c){try{var o=bRead();var m=(o[i]&&typeof o[i]==="object")?o[i]:{};m[c]=1;o[i]=m;localStorage.setItem(bReadKey(),JSON.stringify(o))}catch(e){}}
 var __bRT=null,__bRC="";
 function bStop(){try{if(__bRT){clearTimeout(__bRT);__bRT=null}__bRC=""}catch(e){}}
 function bStart(i,c){bStop();var key=i+":"+c;__bRC=key;
@@ -528,7 +538,7 @@ const RD_MN=["توت","بابة","هاتور","كيهك","طوبة","أمشير"
 const RD_GN=["يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"];
 const RD_DY=["الأحد","الاثنين","الثلاثاء","الأربعاء","الخميس","الجمعة","السبت"];
 const rdAr=n=>String(n).replace(/\d/g,d=>"٠١٢٣٤٥٦٧٨٩"[d]);
-function rdTile(){return `<button class="tile" onclick="rdt()"><b>قراءات اليوم</b><span>البولس والكاثوليكون والإبركسيس والمزمور والإنجيل</span><span class="tag">من قطمارس الرعية</span></button>`}
+function rdHomeTile(){return `<button class="tile" onclick="rdt()"><b>قراءات اليوم</b><span>البولس والكاثوليكون والإبركسيس والمزمور والإنجيل</span><span class="tag">من قطمارس الرعية</span></button>`}
 function rdSaint(dt){try{const m=dt.getMonth()+1,d=dt.getDate();const hit=SAINTS.find(x=>x[0]===m&&x[1]===d);return hit?hit[2]:""}catch(e){return ""}}
 function rdCard(t,ref,body){return `<section style="background:#fff;border:1px solid #e8dfd6;border-radius:16px;padding:12px 14px;margin:10px 0"><h3 style="margin:0 0 2px;font-size:16px;color:#6b1f2a">${t}</h3><span style="display:block;font-size:12px;color:#8a7a72;margin-bottom:8px">${ref||""}</span><p style="margin:0;font-size:15px;line-height:1.95;color:#2f2a28">${body}</p></section>`}
 function rdt(){
