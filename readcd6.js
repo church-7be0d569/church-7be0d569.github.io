@@ -9,7 +9,7 @@ function inWindow(){if(/[?&]cdmin=\d+/.test(location.search))return true;return 
 function read(){try{return localStorage.getItem(KEY())==='1'}catch(e){return false}}
 function txt(m){var h=Math.floor(m/60),mm=m%60;return (h?ar(h)+(h>=3&&h<=10?' ساعات ':' ساعة '):'')+(mm?ar(mm)+' دقيقة':'')+(h||mm?'':'أقل من دقيقة')}
 function bar(){if(onQuiz())return null;var d=document.getElementById('rcd');if(d)return d;var b=document.getElementById('body');if(!b)return null;
- d=document.createElement('div');d.id='rcd';d.style.cssText='margin:10px 0 4px;padding:12px 14px;border-radius:16px;background:#fff8e6;border:1px solid #e6d9bf;display:flex;align-items:center;gap:10px;font-family:inherit';
+ d=document.createElement('div');d.id='rcd';d.style.cssText='margin:10px 0 4px;padding:12px 14px;border-radius:16px;background:#fff8e6;border:1px solid #e6d9bf;display:flex;color:#3b2a26;align-items:center;gap:10px;font-family:inherit';
  d.innerHTML='<div style="flex:1"><b style="display:block;font-size:15px;color:#6b1f2a">قراءات اليوم لسه</b><span id="rcdt" style="font-size:13px;color:#7a6a64;text-wrap:balance"></span></div><button type="button" id="rcdb" style="border:0;border-radius:12px;background:#6b1f2a;color:#fff;font:700 14px/1 inherit;padding:11px 14px">افتح الكتاب المقدس</button>';
  var vb=document.querySelector('#body .vban')||b.querySelector('.vban');var par=vb?vb.parentNode:(b.querySelector('main')||b); d.style.flex='0 0 auto';d.style.width='100%';d.style.boxSizing='border-box'; if(vb)par.insertBefore(d,vb.nextSibling);else par.insertBefore(d,par.firstChild);
  d.querySelector('#rcdb').onclick=function(){try{go('bible')}catch(e){};tick()};return d}
