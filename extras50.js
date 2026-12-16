@@ -76,7 +76,7 @@
     tk.forEach(function(w){
       if(w.length<2)return;
       var re=new RegExp("("+pat(w)+")","g");
-      out=out.replace(re,'<b style="background:#f6efd9">$1</b>');
+      out=out.replace(re,'<b style="background:#f6efd9;color:#3b2a26">$1</b>');
     });
     return out;
   }
