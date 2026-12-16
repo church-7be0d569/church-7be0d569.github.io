@@ -31,37 +31,71 @@ function send(o,day){try{var ph=PH();if(!/^01\d{9}$/.test(ph))return null;o.ph=p
  var body=JSON.stringify(o),url='https://church-push.parish-7be0d569.workers.dev/rd';
  if(window.__rdLeave){try{if(navigator.sendBeacon){var b=new Blob([body],{type:'application/json'});if(navigator.sendBeacon(url,b))return null}}catch(e){}}
  return fetch(url,{method:'POST',headers:{'content-type':'application/json'},body:body,keepalive:true})}catch(e){return null}}
-function live(){try{if(!SESS)return;send2({k:'live',b:SESS.b||'',c:SESS.c||0,s:new Date(SESS.t).toISOString()},SESS.day)}catch(e){}}
+function live(){try{if(!SESS||!SESS.t)return;if(document.visibilityState!=='visible')return;send2({k:'live',b:SESS.b||'',c:SESS.c||0,s:new Date(SESS.t).toISOString()},SESS.day)}catch(e){}}
 function send2(o,day){try{var ph=PH();if(!/^01\d{9}$/.test(ph))return null;o.ph=ph;o.day=day||KEY().slice(3);var body=JSON.stringify(o),url='https://church-deduct.parish-7be0d569.workers.dev/rd2';if(window.__rdLeave){try{if(navigator.sendBeacon){var b=new Blob([body],{type:'application/json'});if(navigator.sendBeacon(url,b))return null}}catch(e){}}return fetch(url,{method:'POST',headers:{'content-type':'application/json'},body:body,keepalive:true})}catch(e){return null}}
 function accGet(){try{var a=JSON.parse(localStorage.getItem('rd_acc_v1')||'{}');if(!a||typeof a!=='object')return {};var k=Object.keys(a);if(k.length>40){k.sort();k.slice(0,k.length-40).forEach(function(x){delete a[x]})}return a}catch(e){return {}}}
 function accKey(s){return s.day+'|'+s.b+'|'+s.c}
 function sessSave(){try{if(SESS){SESS.seen=Date.now();localStorage.setItem('rd_sess_v1',JSON.stringify(SESS))}else localStorage.removeItem('rd_sess_v1')}catch(e){}}
-function snap(s,e){var a=accGet(),r=a[accKey(s)]||{t:0,s:new Date(s.t).toISOString()};return {tot:Math.round((r.t||0)+Math.max(0,(e-s.t)/1000)),first:r.s}}
+function snap(s,e){var a=accGet(),r=a[accKey(s)]||{t:0,s:new Date(s.t||s.seen||e).toISOString()};var run=s.t?Math.max(0,(e-s.t)/1000):0;return {tot:Math.round((r.t||0)+(s.acc||0)/1000+run),first:r.s}}
 // ends the open chapter at time e (ms). The clock ran from s.t to e, in the app or away from it.
-function flush(e,keep){if(!SESS)return;var s=SESS;if(!keep)SESS=null;e=e||Date.now();var p=snap(s,e),tot=p.tot,req=REQ(s);
+function flush(e,keep){if(!SESS)return;var s=SESS;try{kfixLast={b:s.b,c:s.c,at:Date.now()}}catch(_){}if(!keep)SESS=null;e=e||Date.now();var p=snap(s,e),tot=p.tot,req=REQ(s);
  if(!keep){try{var a=accGet();a[accKey(s)]={t:tot,s:p.first};localStorage.setItem('rd_acc_v1',JSON.stringify(a));localStorage.removeItem('rd_sess_v1')}catch(_){}}
- if(tot<3)return;
+ if(tot<3){try{send2({k:'short',u:Math.max(1,Math.round(tot)),r:req,b:s.b||'',c:s.c||0},s.day)}catch(_){}return;}
  /* قاعدة بيتر (١١ ديسمبر): الطبيعي = كلمات÷٣ (الحد الأدنى).
     أقل من الطبيعي بـ٣٠ ثانية: متحسبش. أطول من الطبيعي: تتحسب وتاخد نقاط، والسلسلة ما تتكسرش. */
- var allow=req+180;
+ var allow=req+300;
  /* لو الطبيعي صفر أو مش معروف (req = 0) شرط التأخير ما يتطبّقش — القراءة تتحسب. */
  if(req>0&&tot>allow){try{send2({k:'over',u:tot,r:req,b:s.b||'',c:s.c||0},s.day)}catch(_){}return;}
  if(req>0&&tot<req-30){try{send2({k:'short',u:tot,r:req,b:s.b||'',c:s.c||0},s.day)}catch(_){}return;}
  if(s.day===KEY().slice(3)){try{localStorage.setItem(KEY(),'1')}catch(_){}try{armed=1;nat('rdOff')}catch(_){}tick()}
  var pr=send({k:'read',b:s.b||'',c:s.c||0,s:p.first,e:new Date(e).toISOString(),d:tot,r:req},s.day);
- if(pr&&pr.then){pr.then(function(r){return r.json()}).then(function(j){if(!j||!j.ok)return;var cur=parseInt(localStorage.getItem('wq_pts'),10)||0;if(typeof j.pt==='number'&&j.pt>cur){try{window.__ptc={n:'قراءة',t:Date.now()}}catch(e){}try{window.__ptq_off=1;localStorage.setItem('wq_pts',String(j.pt))}catch(e){}window.__ptq_off=0}if(j.add)show('تمت إضافة نقاط لإتمام القراءة (+'+ar(j.add)+')')}).catch(function(){})}}
+ if(pr&&pr.then){pr.then(function(r){return r.json()}).then(function(j){if(!j||!j.ok)return;var cur=parseInt(localStorage.getItem('wq_pts'),10)||0;if(typeof j.pt==='number'&&j.pt>cur){try{window.__ptc={n:'قراءة',t:Date.now()}}catch(e){}try{window.__ptq_off=1;localStorage.setItem('wq_pts',String(j.pt))}catch(e){}window.__ptq_off=0}if(j.add)show('تمت إضافة نقاط لإتمام القراءة (+'+ar(j.add)+')');try{if(j.v===1&&j.b&&window.NAMES){var _i=window.NAMES.indexOf(j.b);if(_i>=0&&parseInt(j.c,10)>0&&window.bSetRead){window.bSetRead(_i,parseInt(j.c,10)-1);if(window.bMarkUI)window.bMarkUI(_i,parseInt(j.c,10)-1)}}}catch(_){}try{if(j.v===1)marksPush()}catch(_){}}).catch(function(){})}}
 // an open chapter left over from a closed app: end it at the last moment the app was seen
-function sessRestore(){try{var r=JSON.parse(localStorage.getItem('rd_sess_v1')||'null');localStorage.removeItem('rd_sess_v1');if(r&&r.b&&r.t&&!SESS){SESS=r;flush(Math.max(r.t,r.seen||r.t))}}catch(e){}}
+function sessRestore(){try{var r=JSON.parse(localStorage.getItem('rd_sess_v1')||'null');localStorage.removeItem('rd_sess_v1');if(r&&r.b&&!SESS){SESS=r;var e=r.t?Math.max(r.t,r.seen||r.t):(r.seen||Date.now());flush(e)}}catch(e){}}
+/* kfix2: العدّاد يشتغل بس والتطبيق قصاد العين — الإخفاء يوقف العد، الرجوع يكمّل من جديد */
+function pause(){try{if(!SESS||!SESS.t)return;SESS.acc=(SESS.acc||0)+Math.max(0,Date.now()-SESS.t);SESS.t=null;sessSave()}catch(e){}}
+function resume(){try{if(!SESS||SESS.t)return;SESS.t=Date.now();sessSave();live()}catch(e){}}
 var rdT=null;function stopT(){flush()}
 function wrap(name,fn){var g=window[name];if(typeof g!=='function'||g.__rd)return;var w=function(){var r=g.apply(this,arguments);try{fn.apply(null,arguments)}catch(e){}return r};w.__rd=1;window[name]=w}
 window.__rdSess=function(b,c){try{flush();SESS={b:String(b||""),c:(parseInt(c,10)||0),t:Date.now(),day:dayOf(Date.now())};sessSave()}catch(e){}};
 window.__rdEnd=function(){try{flush()}catch(e){}};
+/* kfix: الجلسة تتبع الإصحاح الظاهر على الشاشة، مش الإصحاح اللي اتفتح بيه */
+function kfixCur(){try{var b=document.getElementById('body');if(!b)return null;var cn=b.querySelector('h2 .cn');if(!cn)return null;var c=parseInt(String(cn.textContent).replace(/[^0-9]/g,''),10);if(!c)return null;var h=cn.parentNode;var bn=String(h.textContent||'').replace(String(cn.textContent||''),'').replace(/\s+/g,' ').trim();if(!bn)return null;return {b:bn,c:c}}catch(e){return null}}
+var kfixLast={b:'',c:0,at:0};
+function kfixSync(){try{var k=kfixCur();if(!k)return;if(SESS&&(String(SESS.b)!==String(k.b)||Number(SESS.c)!==Number(k.c))){flush();}if(!SESS){var t0=Date.now();if(String(k.b)===String(kfixLast.b)&&Number(k.c)===Number(kfixLast.c)&&(t0-kfixLast.at)<6000)return;SESS={b:k.b,c:k.c,t:t0,day:dayOf(t0)};sessSave();live();}}catch(e){}}
+/* v105: علامات القراءة تتبع الحساب — ترحيل علامات الموبايل القديمة مرة واحدة، ومزامنة مع السيرفر */
+var __mkPushT=null;
+function marksPush(){try{if(__mkPushT)return;__mkPushT=setTimeout(function(){__mkPushT=null;marksSync(1)},1500)}catch(e){}}
+function marksSync(push){
+ try{
+  var ph=PH(); if(!/^01\d{9}$/.test(ph))return;
+  var body={ph:ph,get:1};
+  if(push){var A=window.bReadAll?window.bReadAll():{},add=[];
+   for(var i in A){var m=A[i];if(!m||typeof m!=="object")continue;for(var c in m){if(!m[c])continue;var bn=window.NAMES&&window.NAMES[i];if(!bn)continue;add.push([bn,parseInt(c,10)+1]);if(add.length>=300)break}if(add.length>=300)break}
+   if(add.length)body.add=add;
+   try{localStorage.setItem('rd_mig_owner',ph)}catch(e){}
+  }
+  fetch('https://church-push.parish-7be0d569.workers.dev/dev/marks',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body),keepalive:true})
+   .then(function(r){return r.json()}).then(function(j){
+    try{
+     if(!j||!j.ok||!j.m||!j.m.length)return;
+     var B=window.bReadAll?window.bReadAll():{},ch=false;
+     for(var k=0;k<j.m.length;k++){var p=j.m[k];var i=window.NAMES?window.NAMES.indexOf(p[0]):-1;var cc=parseInt(p[1],10);if(i<0||!cc)continue;var t=B[i]||{};if(!t[cc-1]){t[cc-1]=1;B[i]=t;ch=true}}
+     if(ch&&window.bReadSet){window.bReadSet(B);try{var h=document.querySelector('#body h2 .cn');if(h){var c2=parseInt(String(h.textContent).replace(/[^0-9]/g,''),10);if(c2&&window.bMarkUI)window.bMarkUI(window.NAMES.indexOf(String(h.parentNode.textContent).replace(String(h.textContent||''),'').trim()),c2-1)}}catch(_){}}
+    }catch(_){}
+   }).catch(function(){});
+ }catch(e){}
+}
 function hookGo(){if(typeof window.rd!=='function'||typeof window.go!=='function')return false;if(window.rd.__rd)return true;sessRestore();setInterval(sessSave,20000);
+ try{marksSync(1)}catch(e){}
  wrap('go',function(s){flush();if(String(s)==='bible')mark()});
  wrap('rd',function(i,c){flush();var bn='';try{bn=NAMES[i]||''}catch(e){}var cn=(parseInt(c,10)||0)+1;var n=Date.now();SESS={b:bn,c:cn,t:n,day:dayOf(n)};sessSave();live()});
- try{document.addEventListener('visibilitychange',function(){if(document.visibilityState==='hidden'){window.__rdLeave=1;flush(Date.now(),1);window.__rdLeave=0;sessSave();live()}})}catch(e){}
- try{window.addEventListener('pagehide',function(){window.__rdLeave=1;flush(Date.now(),1);window.__rdLeave=0;sessSave()})}catch(e){}
- ['books','chs','home'].forEach(function(n){wrap(n,stopT)});return true}
+ try{document.addEventListener('visibilitychange',function(){if(document.visibilityState==='hidden'){pause()}else{resume();kfixSync()}})}catch(e){}
+ try{window.addEventListener('pagehide',function(){window.__rdLeave=1;flush(Date.now(),0);window.__rdLeave=0;sessSave()})}catch(e){}
+ ['books','chs','home'].forEach(function(n){wrap(n,stopT)});
+ try{setInterval(kfixSync,1200)}catch(e){}
+ try{var _kb=document.getElementById('body');if(_kb&&window.MutationObserver){new MutationObserver(function(){kfixSync()}).observe(_kb,{childList:true,subtree:true})}}catch(e){}
+ return true}
 if(!hookGo())[300,900,1800,3000,5000].forEach(function(t){setTimeout(hookGo,t)});
 setInterval(tick,1500);setInterval(live,45000);document.addEventListener('DOMContentLoaded',tick);[800,1600,2600,4000,6000,8000].forEach(function(t){setTimeout(tick,t)});
 }catch(e){}})();
