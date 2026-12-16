@@ -174,7 +174,7 @@ function lesson(name){
   css(); var L=D.les[name]; if(!L)return;
   var box=ov(); if(!box)return;
   var h='<div class="sswrap"><button class="ssx" onclick="window.ssBack()">✕ إغلاق</button><button class="ssback" onclick="window.ssList()">→ رجوع للقايمة</button>';
-  h+='<div class="sd-card" style="background:#fff;border:1px solid #eee4dc;border-radius:16px;padding:12px 14px;margin:6px 0">';
+  h+='<div class="sd-card" style="background:#fff;border:1px solid #eee4dc;border-radius:16px;padding:12px 14px;margin:6px 0;color:#3b2a26">';
   h+='<h3 style="margin:0 0 6px;font-size:17px;color:#7a1f2b">'+esc(name)+'</h3>';
   h+='<div style="font-size:12.5px;color:#8a6f63;line-height:2">المرحلة: '+esc(L.stage||'')+'</div>';
   h+='<div style="font-size:12.5px;color:#8a6f63;line-height:2">الشاهد الكتابي: '+esc(L.ref||'')+'</div>';
