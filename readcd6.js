@@ -30,9 +30,9 @@ function dayOf(t){var d=new Date(t);return d.getFullYear()+'-'+('0'+(d.getMonth(
 function send(o,day){try{var ph=PH();if(!/^01\d{9}$/.test(ph))return null;o.ph=ph;o.day=day||KEY().slice(3);
  var body=JSON.stringify(o),url='https://church-push.parish-7be0d569.workers.dev/rd';
  if(window.__rdLeave){try{if(navigator.sendBeacon){var b=new Blob([body],{type:'application/json'});if(navigator.sendBeacon(url,b))return null}}catch(e){}}
- return fetch(url,{method:'POST',headers:{'content-type':'application/json'},body:body,keepalive:true})}catch(e){return null}}
+ return pf(url,body)}catch(e){return null}}
 function live(){try{if(!SESS||!SESS.t)return;if(document.visibilityState!=='visible')return;send2({k:'live',b:SESS.b||'',c:SESS.c||0,s:new Date(SESS.t).toISOString()},SESS.day)}catch(e){}}
-function send2(o,day){try{var ph=PH();if(!/^01\d{9}$/.test(ph))return null;o.ph=ph;o.day=day||KEY().slice(3);var body=JSON.stringify(o),url='https://church-deduct.parish-7be0d569.workers.dev/rd2';if(window.__rdLeave){try{if(navigator.sendBeacon){var b=new Blob([body],{type:'application/json'});if(navigator.sendBeacon(url,b))return null}}catch(e){}}return fetch(url,{method:'POST',headers:{'content-type':'application/json'},body:body,keepalive:true})}catch(e){return null}}
+function send2(o,day){try{var ph=PH();if(!/^01\d{9}$/.test(ph))return null;o.ph=ph;o.day=day||KEY().slice(3);var body=JSON.stringify(o),url='https://church-deduct.parish-7be0d569.workers.dev/rd2';if(window.__rdLeave){try{if(navigator.sendBeacon){var b=new Blob([body],{type:'application/json'});if(navigator.sendBeacon(url,b))return null}}catch(e){}}return pf(url,body)}catch(e){return null}}
 function accGet(){try{var a=JSON.parse(localStorage.getItem('rd_acc_v1')||'{}');if(!a||typeof a!=='object')return {};var k=Object.keys(a);if(k.length>40){k.sort();k.slice(0,k.length-40).forEach(function(x){delete a[x]})}return a}catch(e){return {}}}
 function accKey(s){return s.day+'|'+s.b+'|'+s.c}
 function sessSave(){try{if(SESS){SESS.seen=Date.now();localStorage.setItem('rd_sess_v1',JSON.stringify(SESS))}else localStorage.removeItem('rd_sess_v1')}catch(e){}}
@@ -99,3 +99,18 @@ function hookGo(){if(typeof window.rd!=='function'||typeof window.go!=='function
 if(!hookGo())[300,900,1800,3000,5000].forEach(function(t){setTimeout(hookGo,t)});
 setInterval(tick,1500);setInterval(live,45000);document.addEventListener('DOMContentLoaded',tick);[800,1600,2600,4000,6000,8000].forEach(function(t){setTimeout(tick,t)});
 }catch(e){}})();
+
+/* ——— طابور إعادة إرسال القراءة ———
+   لو الشبكة أو السيرفر رجعوا خطأ (مثلاً D1 واقع)، الطلب بيتحفظ في الجهاز وبيتبعت تاني
+   لما الشبكة ترجع أو لما الصفحة تتفتح. السيرفر بيمنع التكرار (صف واحد لكل يوم وإصحاح). */
+function pendGet(){try{var a=JSON.parse(localStorage.getItem('rd_pend_v1')||'[]');return Array.isArray(a)?a:[]}catch(e){return []}}
+function pendSet(a){try{localStorage.setItem('rd_pend_v1',JSON.stringify(a.slice(-20)))}catch(e){}}
+function pendAdd(url,body){try{var a=pendGet(),now=Date.now();a=a.filter(function(x){return x&&x.b!==body&&(now-(x.t||0))<259200000});a.push({u:url,b:body,t:now});pendSet(a)}catch(e){}}
+function pf(url,body){try{return fetch(url,{method:'POST',headers:{'content-type':'application/json'},body:body,keepalive:true}).then(function(r){try{if(!r||!r.ok)pendAdd(url,body)}catch(_){}return r}).catch(function(e){try{pendAdd(url,body)}catch(_){}return null})}catch(e){return null}}
+var _pf=0;
+function pendFlush(){try{if(_pf)return;_pf=1;var a=pendGet(),left=[],i=0,now=Date.now();
+ function one(){if(i>=a.length){pendSet(left);_pf=0;return}var x=a[i++];if(!x||!x.u||!x.b||(now-(x.t||0))>259200000){one();return}
+  pf2(x,function(ok){if(!ok)left.push(x);one()})}
+ function pf2(x,cb){try{fetch(x.u,{method:'POST',headers:{'content-type':'application/json'},body:x.b,keepalive:true}).then(function(r){cb(!!(r&&r.ok))}).catch(function(){cb(false)})}catch(e){cb(false)}}
+ one()}catch(e){_pf=0}}
+try{window.addEventListener('online',function(){pendFlush()});document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')pendFlush()});setTimeout(pendFlush,2000)}catch(e){}
