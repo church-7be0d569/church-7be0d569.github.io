@@ -44,7 +44,7 @@ function css(){
   +'.ssvdl{border:0;border-radius:999px;padding:8px 14px;font:inherit;font-size:13.5px;background:#7a1f2b;color:#fff}';
   document.head.appendChild(s);
 }
-function esc(t){return String(t==null?'':t).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function ard(n){try{return String(n).replace(/[0-9]/g,function(d){return "٠١٢٣٤٥٦٧٨٩"[+d]})}catch(e){return String(n)}} function esc(t){return String(t==null?'':t).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function ov(){var o=document.getElementById('ssov');if(!o){o=document.createElement('div');o.id='ssov';o.className='ssov';document.body.appendChild(o)}return o}
 
 var MOVED={0:[],1:[],2:[],3:[]};
@@ -134,7 +134,7 @@ function draw(){
   h+='<div>';
   for(var i=0;i<s.items.length;i++){ var it=s.items[i];
     var key=it.k||it.l; var has=!!D.les[key];
-    h+='<div class="ssrow'+(has?' sslink':'')+'"'+(has?' data-l="'+i+'"':'')+'><span class="ssn">'+(i+1)+'</span><span class="sst"><b>'+esc(it.l)+'</b>';
+    h+='<div class="ssrow'+(has?' sslink':'')+'"'+(has?' data-l="'+i+'"':'')+'><span class="ssn">'+ard(i+1)+'</span><span class="sst"><b>'+esc(it.l)+'</b>';
     var sub=[]; if(it.r)sub.push(esc(it.r)); if(it.c)sub.push('CCC '+esc(it.c));
     if(sub.length)h+='<small>'+sub.join(' · ')+'</small>';
     if(has)h+='<small class="ssgo">افتح الدرس ←</small>';
