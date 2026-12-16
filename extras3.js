@@ -1,4 +1,6 @@
 // Extras 3: app lock for private pages (APK), backup/restore, streak, offline download.
+/* TODAY: رقم اليوم بتوقيت القاهرة (أيام من 1970) — كان ناقص وsStreak/sMark/streakTile بيعتمدوا عليه */
+window.TODAY=window.TODAY||function TODAY(){try{const p=new Intl.DateTimeFormat("en-CA",{timeZone:"Africa/Cairo",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date()).split("-");return Math.floor(Date.UTC(+p[0],+p[1]-1,+p[2])/864e5)}catch(e){return Math.floor(Date.now()/864e5)}};
 const BKEYS=/^(bm1|jr1|ex1|qwk|qb_.*|hl1|plog|pdone|pdays|plan|th|ac|fz|rm|calm|lock|lang)$/;
 /* lock (device PIN / pattern / biometric through Android's own screen; only in the APK) */
 let UNL=false,_pend=null;
