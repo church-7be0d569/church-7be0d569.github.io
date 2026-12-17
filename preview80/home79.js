@@ -182,70 +182,24 @@
     });
   }
   function rows(h){
-    var box0=h.querySelector(".rows");if(box0&&box0.dataset.done79)return;
-    if(box0)box0.dataset.done79="1";
-    var title=h.querySelector("h3");
-    if(title&&title.textContent!=="أبرز المحتوى")title.textContent="أبرز المحتوى";
     var box=h.querySelector(".rows");if(!box)return;
-    function findRow(name){
-      var found=null;
-      [].forEach.call(box.children,function(r){var t=r.querySelector("b");if(!found&&t&&t.textContent.indexOf(name)>=0)found=r});
-      return found;
+    var title=h.querySelector("h3");
+    if(title&&title.textContent!=="خدمات اليوم")title.textContent="خدمات اليوم";
+    if(title&&title.parentElement&&!h.querySelector(".all79")){
+      var a=document.createElement("button");a.className="all79";a.type="button";a.textContent="عرض الكل";
+      a.onclick=function(){try{goK("year")}catch(e){}};title.parentElement.appendChild(a);
     }
-    function mkRow(name,desc,bg,icon,fn){
+    if(box.dataset.done79b)return;box.dataset.done79b="1";
+    box.innerHTML="";
+    function row(name,desc,thumb,fn){
       var b=document.createElement("button");b.className="row";b.type="button";
-      b.innerHTML='<div class="ic" style="background:'+bg+'">'+icon+'</div><div><b>'+name+'</b><small>'+desc+'</small></div><span class="ch">‹</span>';
-      b.onclick=fn;box.appendChild(b);return b;
+      b.innerHTML='<img class="th79" src="'+thumb+'" alt=""><div><b>'+name+'</b><small>'+desc+'</small></div><span class="ch">‹</span>';
+      b.onclick=fn;box.appendChild(b);
     }
-    var defs=[
-      ["بودكاست","حلقات وتأملات قصيرة","#6b1f2a",I.star,function(){if(typeof podMain==="function")podMain()}],
-      ["قراءات اليوم","البولس والكاثوليكون والإبركسيس والمزمور والإنجيل","#7a1f2b",I.book,function(){try{rdt()}catch(e){}}],
-      ["بداية اليوم ونهايته","مزامير باكر والنوم وقراءات اليوم","#2f6b73",I.book,function(){try{bdn()}catch(e){}}],
-      ["القطمارس","قراءات القداس واليوم","#2f6b73",I.book,tileGo79("القطمارس")],
-      ["الأعياد والأصوام",null,"#7a1f2b",I.cal,goK("year")],
-      ["تسبحة كيهك","أجزاء تسبحة كل يوم من أيام الأسبوع","#7a1f2b",I.star,goK("kiahk")],
-      ["البصخة المقدسة","أسبوع الآلام: ليلة ويوم لكل يوم","#7a1f2b",I.cath,function(){location.assign("bascha.html")}],
-      ["الخولاجي","القداس الباسيلي - رفع بخور عشية وباكر","#7a1f2b",I.cath,function(){if(typeof kholOpen62==="function")kholOpen62();else location.href="kholagy.html"}],
-      ["آياتي المفضلة","احفظ آياتك المفضلة","#b8892f",I.star,tileGo79("آياتي المفضلة")]
-    ];
-    defs.forEach(function(d){
-      var r=findRow(d[0]);
-      if(!r){r=mkRow(d[0],d[1]||"مواعيد الأعياد والصوم الكبير",d[2],d[3],d[4]);
-        if(d[0]==="الأعياد والأصوام")r.setAttribute("data-home79feast","1");}
-      else{
-        var b=r.querySelector("b");if(b&&b.textContent!==d[0])b.textContent=d[0];
-        if(d[1]){var sm=r.querySelector("small");if(!sm){sm=document.createElement("small");if(b&&b.parentNode)b.parentNode.appendChild(sm)}
-          if(sm&&sm.textContent!==d[1])sm.textContent=d[1];}
-      }
-    });
-    var dynFeast=box.querySelector("[data-fc61]"),genFeast=box.querySelector("[data-home79feast]");
-    if(dynFeast&&genFeast&&dynFeast!==genFeast)genFeast.remove();
-    var order=["بودكاست","قراءات اليوم","بداية اليوم ونهايته","القطمارس","الأعياد والأصوام","تسبحة كيهك","البصخة المقدسة","الخولاجي","آياتي المفضلة"];
-    [].slice.call(box.children).forEach(function(r){var t=r.querySelector("b"),name=t?t.textContent:"";
-      if(!order.some(function(o){return name.indexOf(o)>=0}))r.remove()});
-    var seen79={};
-    [].slice.call(box.children).forEach(function(r){var t=r.querySelector("b"),name=t?t.textContent:"";
-      if(seen79[name])r.remove();else seen79[name]=1});
-    var sorted=[].slice.call(box.children).sort(function(a,b){
-      function idx(r){var t=r.querySelector("b"),name=t?t.textContent:"";
-        for(var i=0;i<order.length;i++)if(name.indexOf(order[i])>=0)return i;
-        return order.length}
-      return idx(a)-idx(b);
-    });
-    var same=sorted.every(function(r,i){return box.children[i]===r});
-    if(!same)sorted.forEach(function(r){box.appendChild(r)});
-    var thumbs={"بودكاست":"pod","قراءات اليوم":"read","بداية اليوم":"dawn","القطمارس":"kat",
-      "الأعياد":"feast","تسبحة كيهك":"kiahk","البصخة":"pascha","الخولاجي":"kat","آياتي المفضلة":"fav"};
-    [].forEach.call(box.children,function(r){
-      if(r.querySelector(".thumb79"))return;
-      var t=r.querySelector("b"),name=t?t.textContent:"",key=null;
-      for(var k in thumbs)if(name.indexOf(k)>=0){key=thumbs[k];break}
-      if(!key)return;
-      var im=document.createElement("img");im.className="thumb79";im.alt="";
-      im.dataset.th79=key;im.src="thumb79-"+key+"-"+(isDark()?"dark":"light")+".jpg";
-      var ch=r.querySelector(".ch");
-      if(ch)r.insertBefore(im,ch);else r.appendChild(im);
-    });
+    var th=isDark()?"dark":"light";
+    row("قراءات اليوم","القداس الإلهي · قراءات الأحد","thumb79-dawn-"+th+".jpg",function(){try{rdt()}catch(e){}});
+    row("القطمارس","تفسير إنجيل اليوم","thumb79-kat-"+th+".jpg",tileGo79("القطمارس"));
+    row("الأعياد والأصوام","مواعيد الأعياد والصوم الكبير","thumb79-feast-"+th+".jpg",goK("year"));
   }
   function nav(){
     var extra=document.getElementById("nav79more");if(extra)extra.remove();
@@ -277,7 +231,7 @@
   function style79(){
     if(document.getElementById("home79css2"))return;
     var st=document.createElement("style");st.id="home79css2";
-    st.textContent="main#app,#h61,.app{padding-bottom:150px!important}#nav61{z-index:70!important}"+
+    st.textContent="main#app,#h61,.app{padding-bottom:150px!important}#nav61{z-index:70!important}.all79{background:none;border:0;color:#7a1f2b;font:inherit;font-size:13px;float:left}#h61 .row .th79{width:54px;height:54px;border-radius:12px;object-fit:cover;margin-inline-end:10px}"+
       "#nav61{position:fixed!important;bottom:0!important;left:0!important;right:0!important;z-index:60!important}"+
       "body.h61on header.h73,body.h61on #hg73,body.h61on #hc73,#hg73,#hc73{display:none!important}#hero79 .hero79bar{display:flex!important;align-items:flex-end!important;justify-content:space-between!important;gap:10px!important;padding:12px 14px 14px!important}"+
       "#hero79 .hero79hi b{white-space:normal!important;font-size:20px!important}"+
