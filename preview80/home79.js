@@ -272,7 +272,7 @@
   function style79(){
     if(document.getElementById("home79css2"))return;
     var st=document.createElement("style");st.id="home79css2";
-    st.textContent="body.h61on main#app,body.h61on #h61{padding-bottom:104px!important}"+
+    st.textContent="body.h61on main#app,body.h61on #h61,body.h61on .app{padding-bottom:118px!important}"+
       "#nav61{position:fixed!important;bottom:0!important;left:0!important;right:0!important;z-index:60!important}"+
       "#hero79 .hero79bar{display:flex!important;align-items:flex-end!important;justify-content:space-between!important;gap:10px!important;padding:12px 14px 14px!important}"+
       "#hero79 .hero79hi b{white-space:normal!important;font-size:20px!important}"+
@@ -289,6 +289,7 @@
     window.__e79busy=1;
     try{
       style79();
+      if(!window.__top79){window.__top79=1;try{window.scrollTo(0,0);[].forEach.call(document.querySelectorAll("#app,main,.app"),function(e){e.scrollTop=0})}catch(e){}}
       nav();
       var h=document.getElementById("h61");if(!h)return;
       hero(h);grid(h);rows(h);fill79();
