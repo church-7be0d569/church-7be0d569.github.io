@@ -44,6 +44,27 @@
   function call(f){try{if(typeof window[f]==="function")return window[f]()}catch(e){}}
   function el(t,c,h){var e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e}
 
+
+  /* أيقونات الصفوف — واحدة لكل موضوع، مفيش تكرار */
+  var IC={
+    read:'<path d="M4 6h6a2 2 0 0 1 2 2v10a2 2 0 0 0-2-2H4z"/><path d="M20 6h-6a2 2 0 0 0-2 2v10a2 2 0 0 1 2-2h6z"/><path d="M12 5v13"/>',
+    kat:'<path d="M6 4h9a2 2 0 0 1 2 2v14H8a2 2 0 0 1-2-2z"/><path d="M6 17h11"/><path d="M17 4h1a2 2 0 0 1 2 2v3h-3"/><path d="M10 9h3"/>',
+    feast:'<path d="M12 3l2.2 4.5 5 .7-3.6 3.5.9 5-4.5-2.4-4.5 2.4.9-5L4.8 8.2l5-.7z"/><path d="M7 21h10"/>',
+    pod:'<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0"/><path d="M12 18v3"/><path d="M8 21h8"/>',
+    dawn:'<path d="M4 18h16"/><path d="M7 18a5 5 0 0 1 10 0"/><path d="M12 3v3"/><path d="M4.5 8.5l2 2"/><path d="M19.5 8.5l-2 2"/><path d="M2 21h20"/>',
+    kiahk:'<path d="M9 18V6l6 3v9"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="17" r="2"/><path d="M15 9V5"/>',
+    pascha:'<path d="M12 21V8"/><path d="M12 8c-3 0-4.5-2-4.5-4 2.5 0 4.5 1 4.5 4z"/><path d="M12 8c3 0 4.5-2 4.5-4-2.5 0-4.5 1-4.5 4z"/><path d="M7 21h10"/>',
+    khoul:'<path d="M8 3h8l-1 4H9z"/><path d="M9 7c0 3-2 3-2 6a5 5 0 0 0 10 0c0-3-2-3-2-6"/><path d="M6 21h12"/><path d="M12 14v4"/>',
+    fav:'<path d="M12 20s-7-4.3-7-9a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 4.7-7 9-7 9z"/>',
+    agpeya:'<path d="M6 4h8a2 2 0 0 1 2 2v14H8a2 2 0 0 1-2-2z"/><path d="M16 4h2a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-2"/><circle cx="10.5" cy="8" r="0.9"/><circle cx="10.5" cy="11.5" r="0.9"/><circle cx="10.5" cy="15" r="0.9"/>',
+    psalms:'<path d="M4 20c4-1 6-4 6-8V6"/><path d="M10 6c3 0 5 2 5 5s-2 4-4 4"/><path d="M10 6l6-2v5"/><path d="M4 20h4"/>',
+    synax:'<path d="M7 4h8a3 3 0 0 1 3 3v10a3 3 0 0 1-3 3H7z"/><path d="M7 4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2"/><path d="M11 8h4"/><path d="M11 12h4"/><circle cx="10" cy="16" r="0.9"/>'
+  };
+  function rowIcon(key,C,d){
+    var col=d?"#e8c987":"#7a1f2b", bg=d?"rgba(232,201,135,.10)":"rgba(122,31,43,.07)";
+    return '<span style="width:54px;height:54px;border-radius:12px;flex:none;display:flex;align-items:center;justify-content:center;background:'+bg+';border:1px solid '+C.bd+'">'
+      +'<svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="'+col+'" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">'+(IC[key]||IC.read)+'</svg></span>';
+  }
   function bell79(){
     var bell=document.querySelector(".nt-bell"),row=document.getElementById("h79left");
     if(!bell||!row)return;
@@ -177,7 +198,7 @@
       rows.forEach(function(r){
         var b=el("button");b.type="button";
         b.style.cssText="width:100%;display:flex;align-items:center;gap:10px;background:"+C.card+";border:1px solid "+C.bd+";border-radius:16px;padding:8px 10px;margin-bottom:8px;color:"+C.txt+";font:inherit;text-align:start";
-        b.innerHTML='<img src="thumb79-'+r[2]+'-'+th+'.jpg" alt="" style="width:54px;height:54px;border-radius:12px;object-fit:cover;flex:none">'
+        b.innerHTML=rowIcon(r[2],C,d)
           +'<div style="flex:1"><b style="display:block;font-size:14px">'+r[0]+'</b><small style="opacity:.75;font-size:11.5px">'+r[1]+'</small></div>'
           +'<span style="opacity:.5">‹</span>';
         b.onclick=r[3];w.appendChild(b);
@@ -186,7 +207,7 @@
     }
 
     root.appendChild(section("خدمات اليوم",[
-      ["قراءات اليوم","القداس الإلهي · قراءات الأحد","dawn",function(){try{rdt()}catch(e){}}],
+      ["قراءات اليوم","القداس الإلهي · قراءات الأحد","read",function(){try{rdt()}catch(e){}}],
       ["القطمارس","تفسير إنجيل اليوم","kat",function(){try{tileGo79("القطمارس")}catch(e){}}],
       ["الأعياد والأصوام","مواعيد الأعياد والصوم الكبير","feast",function(){try{goK("year")}catch(e){}}]]));
 
@@ -195,11 +216,11 @@
       ["بداية اليوم ونهايته","مزامير باكر والنوم","dawn",function(){try{bdn()}catch(e){}}],
       ["تسبحة كيهك","أجزاء تسبحة كل يوم","kiahk",function(){try{goK("kiahk")}catch(e){}}],
       ["البصخة المقدسة","أسبوع الآلام","pascha",function(){try{goK("pascha")}catch(e){}}],
-      ["الخولاجي","صلوات الخولاجي","read",function(){try{tileGo79("الخولاجي")}catch(e){}}],
+      ["الخولاجي","صلوات الخولاجي","khoul",function(){try{tileGo79("الخولاجي")}catch(e){}}],
       ["آياتي المفضلة","الآيات اللي حفظتها","fav",function(){try{tileGo79("آياتي المفضلة")}catch(e){}}],
-      ["الأجبية","صلوات الأجبية السبعة","dawn",function(){try{goK("agpeya")}catch(e){}}],
-      ["المزامير","مزامير داود النبي","read",function(){try{goK("psalms")}catch(e){}}],
-      ["السنكسار","سير القديسين والشهداء","fav",function(){try{goK("synaxarium")}catch(e){}}]]));
+      ["الأجبية","صلوات الأجبية السبعة","agpeya",function(){try{goK("agpeya")}catch(e){}}],
+      ["المزامير","مزامير داود النبي","psalms",function(){try{goK("psalms")}catch(e){}}],
+      ["السنكسار","سير القديسين والشهداء","synax",function(){try{goK("synaxarium")}catch(e){}}]]));
 
     window.__h79th=th79();document.documentElement.setAttribute("data-th",th79());
     h.insertBefore(root,h.firstChild);
