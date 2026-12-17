@@ -251,16 +251,15 @@
   }
   function ensure(){
     if(window.__e79busy)return;
-    if(document.querySelector("#hero79 .hero79bar"))return;
     window.__e79busy=1;
     try{
       nav();
       var h=document.getElementById("h61");if(!h)return;
       hero(h);grid(h);rows(h);
-    }catch(e){window.__e79=String(e&&e.stack||e)}finally{window.__e79busy=0}
+    }catch(e){window.__e79=String(e&&e.stack||e)}finally{window.__e79busy=0;if(window.__mo79){window.__mo79.disconnect();window.__mo79=0}}
   }
   ensure();
-  try{new MutationObserver(ensure).observe(document.documentElement,{childList:true,subtree:true})}catch(e){}
+  try{window.__mo79=new MutationObserver(ensure);window.__mo79.observe(document.documentElement,{childList:true,subtree:true})}catch(e){}
   setInterval(ensure,600);
   try{new MutationObserver(paintToggle).observe(document.documentElement,{attributes:true,attributeFilter:["data-th"]})}catch(e){}
 })();
