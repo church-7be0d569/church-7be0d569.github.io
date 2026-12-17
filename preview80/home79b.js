@@ -201,16 +201,21 @@
       rows.forEach(function(r){
         var b=el("button");b.type="button";
         b.style.cssText="width:100%;display:flex;align-items:center;gap:9px;background:"+C.card+";border:1px solid "+C.bd+";border-radius:18px;padding:8px;margin-bottom:10px;color:"+C.txt+";font:inherit;text-align:start";
-        var key=r[2],photo=r[5];
+        var key=r[2],photo=r[5],gold=d?"#e8c987":"#7a1f2b";
+        var svg='<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="'+gold+'" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">'+(IC[key]||IC.read)+'</svg>';
         var right = photo
           ? '<img src="ph79-'+photo+'.jpg" alt="" style="width:92px;height:62px;border-radius:13px;object-fit:cover;flex:none">'
           : '<span style="width:92px;height:62px;border-radius:13px;flex:none;display:flex;align-items:center;justify-content:center;background:linear-gradient(150deg,'+C.card2+','+C.card+')">'
-            +'<svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="'+(d?"#e8c987":"#7a1f2b")+'" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">'+(IC[key]||IC.read)+'</svg></span>';
-        var mid='<div style="flex:1 1 auto;min-width:0"><b style="display:block;font-size:14.5px;font-weight:800">'+r[0]+'</b>'
+            +'<svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="'+gold+'" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">'+(IC[key]||IC.read)+'</svg></span>';
+        var head = d ? '<span style="display:block;margin-bottom:4px;line-height:0">'+svg+'</span>' : '';
+        var mid='<div style="flex:1 1 auto;min-width:0"><div>'+head+'<b style="display:block;font-size:14.5px;font-weight:800">'+r[0]+'</b></div>'
           +'<small style="display:block;opacity:.72;font-size:11.5px;margin-top:3px;line-height:1.5">'+r[1]+'</small></div>';
-        var ic='<span style="width:30px;height:30px;border-radius:999px;flex:none;display:flex;align-items:center;justify-content:center;background:'+(d?"rgba(232,201,135,.12)":"rgba(122,31,43,.07)")+'">'
-          +'<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="'+(d?"#e8c987":"#7a1f2b")+'" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">'+(IC[key]||IC.read)+'</svg></span>';
-        var chv='<span style="width:30px;height:30px;border-radius:999px;flex:none;display:flex;align-items:center;justify-content:center;border:1px solid '+C.bd+';color:'+C.sub+';font-size:15px">‹</span>';
+        var ic='',chv;
+        if(d){ chv='<span style="flex:none;color:'+C.sub+';font-size:19px;line-height:1;padding:0 2px">‹</span>'; }
+        else{
+          ic='<span style="width:30px;height:30px;border-radius:999px;flex:none;display:flex;align-items:center;justify-content:center;background:rgba(122,31,43,.07)">'+svg+'</span>';
+          chv='<span style="width:30px;height:30px;border-radius:999px;flex:none;display:flex;align-items:center;justify-content:center;border:1px solid '+C.bd+';color:'+C.sub+';font-size:15px">‹</span>';
+        }
         b.innerHTML=right+mid+ic+chv;
         b.onclick=r[3];w.appendChild(b);
       });
@@ -226,7 +231,7 @@
       ["تسبحة كيهك","أجزاء تسبحة كل يوم من أيام الأسبوع","kiahk",function(){try{goK("kiahk")}catch(e){}},"#7a1f2b","kiahk"],
       ["البصخة المقدسة","أسبوع الآلام: ليلة ويوم لكل يوم","pascha",function(){try{goK("pascha")}catch(e){}},"#7a1f2b","pascha"],
       ["الخولاجي","القداس الباسيلي - رفع بخور عشية وباكر","khoul",function(){try{tileGo79("الخولاجي")}catch(e){}},"#7a1f2b",""],
-      ["آياتي المفضلة","احفظ آياتك المفضلة","fav",function(){try{tileGo79("آياتي المفضلة")}catch(e){}},"#b08524",""]]));
+      ["آياتي المفضلة","احفظ آياتك المفضلة","fav",function(){try{tileGo79("آياتي المفضلة")}catch(e){}},"#b08524","fav"]]));
 
     h.insertBefore(root,h.firstChild);
     try{var off=root.getBoundingClientRect().top+window.pageYOffset;if(off>0)root.style.marginTop="-"+(off)+"px"}catch(e){}
