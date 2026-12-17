@@ -228,7 +228,7 @@
     h.style.setProperty("padding-top","0","important");
     try{document.body.style.setProperty("padding-bottom","0","important")}catch(e){}
     h.style.setProperty("margin-top","0","important");
-    h.style.setProperty("padding-bottom","0","important");
+    h.style.setProperty("padding-bottom","18px","important");
   }
   function settle(){var b=document.getElementById("b79");if(!b)return;var t=b.getBoundingClientRect().top+window.pageYOffset;if(Math.abs(t)>0.5){var cur=parseFloat(b.style.marginTop)||0;b.style.marginTop=(cur-t)+"px"}}
   setInterval(function(){build();settle();nav79();bell79()},700);setTimeout(function(){build();settle();nav79();bell79()},250);
