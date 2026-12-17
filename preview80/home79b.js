@@ -32,6 +32,8 @@
     yd+=1;var mo=Math.floor((yd-1)/30)+1,dd=yd-30*(mo-1);if(mo>13)mo=13;
     return "\u2066"+ar79(dd)+"\u2069 "+CM[mo-1]+" \u2066"+ar79(yr+1)+"\u2069";
   }
+  function daysTo(month,day){var t=new Date(),y=t.getFullYear();var tgt=new Date(y,month-1,day);if(tgt<t){tgt=new Date(y+1,month-1,day)}
+    var a=new Date(t.getFullYear(),t.getMonth(),t.getDate());return Math.round((tgt-a)/86400000)}
   function nav79(){
     var els=[].slice.call(document.querySelectorAll("div,footer,nav"));
     for(var i=0;i<els.length;i++){var e=els[i];if(e.id==="b79")continue;var s=getComputedStyle(e),r=e.getBoundingClientRect();
@@ -62,8 +64,8 @@
   };
   var COLOUR={read:"#7a1f2b",kat:"#1f5f5b",feast:"#7a1f2b",pod:"#7a1f2b",dawn:"#1f5f5b",kiahk:"#7a1f2b",
               pascha:"#7a1f2b",khoul:"#7a1f2b",fav:"#b08524",agpeya:"#1f5f5b",psalms:"#7a1f2b",synax:"#1f5f5b"};
-  function rowIcon(key,C,d){
-    var bg=COLOUR[key]||"#7a1f2b";
+  function rowIcon(key,C,d,col){
+    var bg=col||COLOUR[key]||"#7a1f2b";
     return '<span style="width:52px;height:52px;border-radius:15px;flex:none;display:flex;align-items:center;justify-content:center;background:'+bg+'">'
       +'<svg viewBox="0 0 24 24" width="27" height="27" fill="none" stroke="#ffffff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">'+(IC[key]||IC.read)+'</svg></span>';
   }  function bell79(){
@@ -199,7 +201,7 @@
       rows.forEach(function(r){
         var b=el("button");b.type="button";
         b.style.cssText="width:100%;display:flex;align-items:center;gap:10px;background:"+C.card+";border:1px solid "+C.bd+";border-radius:16px;padding:8px 10px;margin-bottom:8px;color:"+C.txt+";font:inherit;text-align:start";
-        b.innerHTML=rowIcon(r[2],C,d)
+        b.innerHTML=rowIcon(r[2],C,d,r[4])
           +'<div style="flex:1"><b style="display:block;font-size:14px">'+r[0]+'</b><small style="opacity:.75;font-size:11.5px">'+r[1]+'</small></div>'
           +'<span style="opacity:.5">‹</span>';
         b.onclick=r[3];w.appendChild(b);
@@ -207,23 +209,17 @@
       return w;
     }
 
-    root.appendChild(section("خدمات اليوم",[
-      ["قراءات اليوم","القداس الإلهي · قراءات الأحد","read",function(){try{rdt()}catch(e){}}],
-      ["القطمارس","تفسير إنجيل اليوم","kat",function(){try{tileGo79("القطمارس")}catch(e){}}],
-      ["الأعياد والأصوام","مواعيد الأعياد والصوم الكبير","feast",function(){try{goK("year")}catch(e){}}]]));
-
     root.appendChild(section("أبرز المحتوى",[
-      ["بودكاست","حلقات وتأملات قصيرة","pod",function(){try{podMain()}catch(e){}}],
-      ["بداية اليوم ونهايته","مزامير باكر والنوم","dawn",function(){try{bdn()}catch(e){}}],
-      ["تسبحة كيهك","أجزاء تسبحة كل يوم","kiahk",function(){try{goK("kiahk")}catch(e){}}],
-      ["البصخة المقدسة","أسبوع الآلام","pascha",function(){try{goK("pascha")}catch(e){}}],
-      ["الخولاجي","صلوات الخولاجي","khoul",function(){try{tileGo79("الخولاجي")}catch(e){}}],
-      ["آياتي المفضلة","الآيات اللي حفظتها","fav",function(){try{tileGo79("آياتي المفضلة")}catch(e){}}],
-      ["الأجبية","صلوات الأجبية السبعة","agpeya",function(){try{goK("agpeya")}catch(e){}}],
-      ["المزامير","مزامير داود النبي","psalms",function(){try{goK("psalms")}catch(e){}}],
-      ["السنكسار","سير القديسين والشهداء","synax",function(){try{goK("synaxarium")}catch(e){}}]]));
+      ["بودكاست","حلقات وتأملات قصيرة","pod",function(){try{podMain()}catch(e){}},"#7a1f2b"],
+      ["قراءات اليوم","البولس والكاثوليكون والإبركسيس والمزمور والإنجيل","read",function(){try{rdt()}catch(e){}},"#7a1f2b"],
+      ["بداية اليوم ونهايته","مزامير باكر والنوم وقراءات اليوم","dawn",function(){try{bdn()}catch(e){}},"#1f5f5b"],
+      ["القطمارس","قراءات القداس واليوم","kat",function(){try{tileGo79("القطمارس")}catch(e){}},"#1f5f5b"],
+      ["الأعياد والأصوام","صوم الميلاد (حساب شرقي، ينتهي ٦ يناير): بعد "+ar79(daysTo(1,6))+" يوم","feast",function(){try{goK("year")}catch(e){}},"#7a1f2b"],
+      ["تسبحة كيهك","أجزاء تسبحة كل يوم من أيام الأسبوع","kiahk",function(){try{goK("kiahk")}catch(e){}},"#7a1f2b"],
+      ["البصخة المقدسة","أسبوع الآلام: ليلة ويوم لكل يوم","pascha",function(){try{goK("pascha")}catch(e){}},"#7a1f2b"],
+      ["الخولاجي","القداس الباسيلي - رفع بخور عشية وباكر","khoul",function(){try{tileGo79("الخولاجي")}catch(e){}},"#7a1f2b"],
+      ["آياتي المفضلة","احفظ آياتك المفضلة","fav",function(){try{tileGo79("آياتي المفضلة")}catch(e){}},"#b08524"]]));
 
-    window.__h79th=th79();document.documentElement.setAttribute("data-th",th79());
     h.insertBefore(root,h.firstChild);
     try{var off=root.getBoundingClientRect().top+window.pageYOffset;if(off>0)root.style.marginTop="-"+(off)+"px"}catch(e){}
     h.style.setProperty("padding-top","0","important");
