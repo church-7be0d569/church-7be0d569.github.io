@@ -887,3 +887,15 @@ try{
   }
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',boot2); else boot2();
 }catch(e){}})();
+
+/* ===== فحص النسخة اللايف — المرحلة 1: طلب واحد، بدون أي تغيير في الصفحة ===== */
+try{
+ if(typeof NEWS!=='undefined'&&typeof SCHED!=='undefined'&&typeof INFO!=='undefined'&&!window.__lvChk){
+  window.__lvChk=1;
+  fetch('/live/version.json?n='+Date.now(),{cache:'no-store'}).then(function(r){return (r&&r.ok)?r.json():null}).then(function(j){
+   if(!j)return;
+   window.__lvVer=j;
+   try{fetch('https://church-beacon.parish-7be0d569.workers.dev/b?k=lv1&v='+encodeURIComponent(String(j.apk||'0'))+'&t='+Date.now(),{cache:'no-store'}).catch(function(){})}catch(e){}
+  }).catch(function(){});
+ }
+}catch(e){}
