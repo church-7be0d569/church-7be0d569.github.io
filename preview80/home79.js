@@ -152,10 +152,12 @@
   function hero(h){
     if(h.querySelector("#hero79")){paintToggle();return}
     var d=document.createElement("div");d.id="hero79";
-    d.innerHTML='<button type="button" id="th79" aria-label="تبديل المظهر"></button>';
+    d.innerHTML='<button type="button" id="th79" aria-label="تبديل المظهر"></button>'+
+      '<div class="hero79bar"><div class="hero79hi"><b></b><small></small></div>'+
+      '<div class="hero79pts"><span class="st">&#9733;</span><span class="n">0</span></div></div>';
     d.querySelector("#th79").onclick=toggleTheme;
     h.insertBefore(d,h.firstChild);
-    paintToggle();
+    paintToggle();fill79();
   }
   function grid(h){
     var g=h.querySelector(".grid");if(!g)return;
@@ -163,9 +165,11 @@
     var haveTiles=[].map.call(g.children,function(x){var sp=x.querySelector("span");return sp?sp.textContent.trim():""}).join("|");
     if(g.dataset.done79&&haveTiles===wantTiles)return;g.dataset.done79="1";
     var items=[["الكتاب المقدس","book",bib],["الصلوات","pray",goK("prayers")],
-      ["مكتبة","lib",function(){try{libList("lib")}catch(e){}}],
-      ["المسابقة","trophy",goK("quiz")],["اكتشف","compass",goK("faith")],
-      ["الإيمان الكاثوليكي","cath",cathGo,"cath77t"]];
+      ["مكتبة","book",function(){try{libList("lib")}catch(e){}}],
+      ["المسابقة","trophy",goK("quiz")],["اكتشف","ros",goK("faith")],
+      ["الإيمان الكاثوليكي","pray",cathGo,"cath77t"],
+      ["مدارس الأحد","ppl",tileGo79("مدارس الأحد")],
+      ["شمعة صلاة","candle",tileGo79("شمعة صلاة")]];
     g.innerHTML="";
     var imgIcons={book:1,pray:1,ros:1,candle:1,ppl:1,trophy:1};
     items.forEach(function(it){
@@ -246,16 +250,44 @@
     var want=["الرئيسية","الكتاب المقدس","المواعيد","أخبار الكنيسة"],seen={};
     [].slice.call(n.children).forEach(function(b){
       var sp=b.querySelector("span"),label=sp?sp.textContent.trim():b.textContent.trim();
-      if(want.indexOf(label)<0||seen[label])b.remove();else seen[label]=1;
+      if(seen[label])b.remove();else seen[label]=1;
     });
+  }
+  function fill79(){
+    var bar=document.querySelector("#hero79 .hero79hi");if(!bar)return;
+    var nm="";
+    try{var pr=JSON.parse(localStorage.getItem("sg_prof_v1")||"null");if(pr&&pr.name)nm=String(pr.name).trim().split(/\s+/)[0]}catch(e){}
+    if(!nm){var hn=document.querySelector("#hg73 #hnm10");if(hn&&hn.textContent.trim())nm=hn.textContent.trim().split(/\s+/)[0]}
+    var b=bar.querySelector("b");if(b)b.textContent=nm?("أهلاً "+nm):"أهلاً بك";
+    var sm=bar.querySelector("small");if(sm&&!sm.textContent)sm.textContent="أحد مبارك، ليبارك الرب";
+    var d1=document.querySelector("#hc73 .d1");
+    var pts=d1?(d1.textContent.match(/[\d\u0660-\u0669]+/)||[""])[0]:"";
+    var chip=document.querySelector("#hero79 .hero79pts");
+    if(chip)chip.innerHTML='<span class="st">&#9733;</span><span class="lbl">نقاطي</span><span class="n">'+(pts||"0")+'</span>';
+  }
+  function style79(){
+    if(document.getElementById("home79css2"))return;
+    var st=document.createElement("style");st.id="home79css2";
+    st.textContent="body.h61on main#app,body.h61on #h61{padding-bottom:104px!important}"+
+      "#nav61{position:fixed!important;bottom:0!important;left:0!important;right:0!important;z-index:60!important}"+
+      "#hero79 .hero79bar{display:flex!important;align-items:flex-end!important;justify-content:space-between!important;gap:10px!important;padding:12px 14px 14px!important}"+
+      "#hero79 .hero79hi b{white-space:normal!important;font-size:20px!important}"+
+      "#hero79 .hero79hi small{display:block!important;font-size:12px!important}"+
+      "#hero79 .hero79pts{display:flex!important;align-items:center!important;gap:6px!important}"+
+      "#hero79 .hero79pts .lbl{font-size:12px!important;opacity:.95}"+
+      "#hero79 .hero79pts .n{font-weight:800!important}"+
+      "#h61 .vban{padding:16px 16px 16px 112px!important;min-height:170px!important;overflow:visible!important}"+
+      "#h61 .gt{min-height:104px!important}";
+    document.head.appendChild(st);
   }
   function ensure(){
     if(window.__e79busy)return;
     window.__e79busy=1;
     try{
+      style79();
       nav();
       var h=document.getElementById("h61");if(!h)return;
-      hero(h);grid(h);rows(h);
+      hero(h);grid(h);rows(h);fill79();
     }catch(e){window.__e79=String(e&&e.stack||e)}finally{window.__e79busy=0;if(window.__mo79){window.__mo79.disconnect();window.__mo79=0}}
   }
   ensure();
