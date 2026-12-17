@@ -1,7 +1,8 @@
 /* home79b.js — رسم الرئيسية الجديدة مرة واحدة من بيانات التطبيق. */
 (function(){
   if(window.__h79b)return;window.__h79b=1;
-  function dark(){try{return document.documentElement.getAttribute("data-th")==="dark"}catch(e){return false}}
+  function th79(){try{return localStorage.getItem("h79th")==="dark"?"dark":"light"}catch(e){return "light"}}
+  function dark(){return th79()==="dark"}
   function q(s,r){return (r||document).querySelector(s)}
   function nm79(){var n="";try{var p=JSON.parse(localStorage.getItem("sg_prof_v1")||"null");if(p&&p.name)n=String(p.name).trim().split(/\s+/)[0]}catch(e){}if(!n){var e=q("#hnm10");if(e&&e.textContent.trim())n=e.textContent.trim().split(/\s+/)[0]}return n}
   function pt79(){var e=q(".sk-hnm10pv");if(e){var d=(e.textContent||"").match(/[0-9\u0660-\u0669]+/);if(d)return d[0]}var h=q("header");if(h){var m=(h.textContent||"").replace(/\s+/g," ").match(/نقاط[يى]?\s*([0-9\u0660-\u0669]+)/);if(m)return m[1]}return ""}
@@ -14,7 +15,10 @@
 
   function build(){
     var h=document.getElementById("h61");if(!h)return;
-    if(document.getElementById("b79"))return;
+    var prev=document.getElementById("b79");
+    if(prev&&window.__h79th&&window.__h79th!==th79()){prev.remove();prev=null}
+    [].forEach.call(h.children,function(c){if(c.id!=="b79")c.style.setProperty("display","none","important")});
+    if(prev)return;
     var name=nm79(),pts=pt79(),dates=dt79(),verse=vv("#h61 .vban .tx"),ref=vv("#h61 .vban .rf");
     var d=dark(),th=d?"dark":"light";
     var C=d?{card:"#141a2e",card2:"#1b2340",bd:"#8a6a2f",txt:"#f5efe6",sub:"#cbbfa8",ttl:"#e8c987"}
@@ -24,8 +28,7 @@
     /* صفّر ارتفاع شريط الهيدر القديم (الفراغ اللي فوق) — وبيرجع لوحده عند أي تنقل */
     var sk=document.getElementById("sk74");
     if(sk){sk.style.setProperty("height","0","important");sk.style.setProperty("min-height","0","important");sk.style.setProperty("padding","0","important");sk.style.setProperty("overflow","hidden","important");sk.style.setProperty("border","0","important")}
-    if(!window.__h79restore){window.__h79restore=1;
-      document.addEventListener("click",function(){var e=document.getElementById("sk74");if(e&&e.style.height==="0px"){e.style.removeProperty("height");e.style.removeProperty("overflow");e.style.removeProperty("padding")}},true);}
+
     var root=el("div");root.id="b79";root.style.cssText="padding:0 0 150px;margin-top:0";
 
     /* الجرس + زرار الثيم */
@@ -34,7 +37,9 @@
     var bell=q(".nt-bell");if(bell){bell.style.setProperty("display","flex","important");left.appendChild(bell)}
     var tb=el("button",null,d?"☀ فاتح":"☾ غامق");tb.type="button";
     tb.style.cssText="background:"+(d?"rgba(20,26,46,.9)":"rgba(255,255,255,.9)")+";border:1px solid "+C.bd+";border-radius:999px;padding:5px 12px;font:inherit;font-size:12.5px;color:"+C.txt;
-    tb.onclick=function(){try{toggleTheme()}catch(e){var t=document.getElementById("th79");if(t)t.click()}};
+    tb.onclick=function(){try{localStorage.setItem("h79th",dark()?"light":"dark")}catch(e){}
+      document.documentElement.setAttribute("data-th",dark()?"dark":"light");
+      var b=document.getElementById("b79");if(b)b.remove();window.__h79th=null;build();};
     left.appendChild(tb);top.appendChild(left);root.appendChild(top);
 
     /* صورة الهيرو (اسم الكنيسة جزء منها) */
@@ -112,6 +117,7 @@
       ["المزامير","مزامير داود النبي","read",function(){try{goK("psalms")}catch(e){}}],
       ["السنكسار","سير القديسين والشهداء","fav",function(){try{goK("synaxarium")}catch(e){}}]]));
 
+    window.__h79th=th79();document.documentElement.setAttribute("data-th",th79());
     h.insertBefore(root,h.firstChild);
     try{var off=root.getBoundingClientRect().top;if(off>0)root.style.marginTop="-"+(off)+"px"}catch(e){}
     h.style.setProperty("padding-top","0","important");
