@@ -170,13 +170,14 @@
       ["الإيمان الكاثوليكي","pray",cathGo,"cath77t"],
       ["مدارس الأحد","ppl",tileGo79("مدارس الأحد")],
       ["شمعة صلاة","candle",tileGo79("شمعة صلاة")]];
+    var okIcon={book:1,pray:1,trophy:1,ros:1,ppl:1,candle:1};
     g.innerHTML="";
     var imgIcons={book:1,pray:1,ros:1,candle:1,ppl:1,trophy:1};
     items.forEach(function(it){
       var b=document.createElement("button");b.className="gt"+(it[3]?" "+it[3]:"");b.type="button";
-      var icon=imgIcons[it[1]]
-        ? '<img class="ic79" data-ic79="'+it[1]+'" src="icon79-'+it[1]+'-'+(isDark()?"dark":"light")+'.jpg" alt="">'
-        : I[it[1]];
+      var icon=(okIcon[it[1]]||imgIcons[it[1]])
+        ? '<img class="ic79" data-ic79="'+it[1]+'" src="icon79-'+it[1]+'-'+(isDark()?"dark":"light")+'.jpg" alt="" onerror="this.style.display=\'none\'">'
+        : (I[it[1]]||I.book||"");
       b.innerHTML=icon+"<span>"+it[0]+"</span>";b.onclick=it[2];g.appendChild(b);
     });
   }
