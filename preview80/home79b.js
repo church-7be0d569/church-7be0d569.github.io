@@ -200,25 +200,33 @@
       w.appendChild(hd);
       rows.forEach(function(r){
         var b=el("button");b.type="button";
-        b.style.cssText="width:100%;display:flex;align-items:center;gap:10px;background:"+C.card+";border:1px solid "+C.bd+";border-radius:16px;padding:8px 10px;margin-bottom:8px;color:"+C.txt+";font:inherit;text-align:start";
-        b.innerHTML=rowIcon(r[2],C,d,r[4])
-          +'<div style="flex:1"><b style="display:block;font-size:14px">'+r[0]+'</b><small style="opacity:.75;font-size:11.5px">'+r[1]+'</small></div>'
-          +'<span style="opacity:.5">‹</span>';
+        b.style.cssText="width:100%;display:flex;align-items:center;gap:9px;background:"+C.card+";border:1px solid "+C.bd+";border-radius:18px;padding:8px;margin-bottom:10px;color:"+C.txt+";font:inherit;text-align:start";
+        var key=r[2],photo=r[5];
+        var right = photo
+          ? '<img src="ph79-'+photo+'.jpg" alt="" style="width:92px;height:62px;border-radius:13px;object-fit:cover;flex:none">'
+          : '<span style="width:92px;height:62px;border-radius:13px;flex:none;display:flex;align-items:center;justify-content:center;background:linear-gradient(150deg,'+C.card2+','+C.card+')">'
+            +'<svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="'+(d?"#e8c987":"#7a1f2b")+'" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">'+(IC[key]||IC.read)+'</svg></span>';
+        var mid='<div style="flex:1 1 auto;min-width:0"><b style="display:block;font-size:14.5px;font-weight:800">'+r[0]+'</b>'
+          +'<small style="display:block;opacity:.72;font-size:11.5px;margin-top:3px;line-height:1.5">'+r[1]+'</small></div>';
+        var ic='<span style="width:30px;height:30px;border-radius:999px;flex:none;display:flex;align-items:center;justify-content:center;background:'+(d?"rgba(232,201,135,.12)":"rgba(122,31,43,.07)")+'">'
+          +'<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="'+(d?"#e8c987":"#7a1f2b")+'" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">'+(IC[key]||IC.read)+'</svg></span>';
+        var chv='<span style="width:30px;height:30px;border-radius:999px;flex:none;display:flex;align-items:center;justify-content:center;border:1px solid '+C.bd+';color:'+C.sub+';font-size:15px">‹</span>';
+        b.innerHTML=right+mid+ic+chv;
         b.onclick=r[3];w.appendChild(b);
       });
       return w;
     }
 
     root.appendChild(section("أبرز المحتوى",[
-      ["بودكاست","حلقات وتأملات قصيرة","pod",function(){try{podMain()}catch(e){}},"#7a1f2b"],
-      ["قراءات اليوم","البولس والكاثوليكون والإبركسيس والمزمور والإنجيل","read",function(){try{rdt()}catch(e){}},"#7a1f2b"],
-      ["بداية اليوم ونهايته","مزامير باكر والنوم وقراءات اليوم","dawn",function(){try{bdn()}catch(e){}},"#1f5f5b"],
-      ["القطمارس","قراءات القداس واليوم","kat",function(){try{tileGo79("القطمارس")}catch(e){}},"#1f5f5b"],
-      ["الأعياد والأصوام","صوم الميلاد (حساب شرقي، ينتهي ٦ يناير): بعد "+ar79(daysTo(1,6))+" يوم","feast",function(){try{goK("year")}catch(e){}},"#7a1f2b"],
-      ["تسبحة كيهك","أجزاء تسبحة كل يوم من أيام الأسبوع","kiahk",function(){try{goK("kiahk")}catch(e){}},"#7a1f2b"],
-      ["البصخة المقدسة","أسبوع الآلام: ليلة ويوم لكل يوم","pascha",function(){try{goK("pascha")}catch(e){}},"#7a1f2b"],
-      ["الخولاجي","القداس الباسيلي - رفع بخور عشية وباكر","khoul",function(){try{tileGo79("الخولاجي")}catch(e){}},"#7a1f2b"],
-      ["آياتي المفضلة","احفظ آياتك المفضلة","fav",function(){try{tileGo79("آياتي المفضلة")}catch(e){}},"#b08524"]]));
+      ["بودكاست","حلقات وتأملات قصيرة","pod",function(){try{podMain()}catch(e){}},"#7a1f2b",""],
+      ["قراءات اليوم","البولس والكاثوليكون والإبركسيس والمزمور والإنجيل","read",function(){try{rdt()}catch(e){}},"#7a1f2b","read"],
+      ["بداية اليوم ونهايته","مزامير باكر والنوم وقراءات اليوم","dawn",function(){try{bdn()}catch(e){}},"#1f5f5b","dawn"],
+      ["القطمارس","قراءات القداس واليوم","kat",function(){try{tileGo79("القطمارس")}catch(e){}},"#1f5f5b","kat"],
+      ["الأعياد والأصوام","صوم الميلاد (حساب شرقي، ينتهي ٦ يناير): بعد "+ar79(daysTo(1,6))+" يوم","feast",function(){try{goK("year")}catch(e){}},"#7a1f2b","feast"],
+      ["تسبحة كيهك","أجزاء تسبحة كل يوم من أيام الأسبوع","kiahk",function(){try{goK("kiahk")}catch(e){}},"#7a1f2b","kiahk"],
+      ["البصخة المقدسة","أسبوع الآلام: ليلة ويوم لكل يوم","pascha",function(){try{goK("pascha")}catch(e){}},"#7a1f2b","pascha"],
+      ["الخولاجي","القداس الباسيلي - رفع بخور عشية وباكر","khoul",function(){try{tileGo79("الخولاجي")}catch(e){}},"#7a1f2b",""],
+      ["آياتي المفضلة","احفظ آياتك المفضلة","fav",function(){try{tileGo79("آياتي المفضلة")}catch(e){}},"#b08524",""]]));
 
     h.insertBefore(root,h.firstChild);
     try{var off=root.getBoundingClientRect().top+window.pageYOffset;if(off>0)root.style.marginTop="-"+(off)+"px"}catch(e){}
