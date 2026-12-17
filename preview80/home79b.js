@@ -94,7 +94,9 @@
     var mb=document.getElementById("m79");
     if(!mb){mb=el("button");mb.id="m79";mb.type="button";mb.setAttribute("aria-label","القائمة");mb.onclick=menu79;
       mb.innerHTML='<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>';}
-    if(mb.parentElement!==row)row.appendChild(mb);
+    var col2=document.getElementById("h79col");
+    if(col2){if(mb.parentElement!==col2)col2.insertBefore(mb,col2.firstChild);}
+    else if(mb.parentElement!==row)row.appendChild(mb);
     mb.style.setProperty("display","flex","important");mb.style.setProperty("width","40px","important");mb.style.setProperty("height","40px","important");
     mb.style.setProperty("align-items","center","important");mb.style.setProperty("justify-content","center","important");
     mb.style.setProperty("border-radius","999px","important");
@@ -133,7 +135,8 @@
     tb.onclick=function(){try{localStorage.setItem("h79th",dark()?"light":"dark")}catch(e){}
       document.documentElement.setAttribute("data-th",dark()?"dark":"light");
       var b=document.getElementById("b79");if(b)b.remove();window.__h79th=null;build();};
-    left.appendChild(tb);top.appendChild(left);root.appendChild(top);
+    var col=el("div");col.id="h79col";col.style.cssText="display:flex;flex-direction:column;align-items:center;gap:8px";
+    col.appendChild(tb);top.appendChild(col);top.appendChild(left);root.appendChild(top);
 
     /* صورة الهيرو (اسم الكنيسة جزء منها) */
     var hero=el("div");
