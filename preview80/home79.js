@@ -277,7 +277,7 @@
   function style79(){
     if(document.getElementById("home79css2"))return;
     var st=document.createElement("style");st.id="home79css2";
-    st.textContent="body.h61on main#app,body.h61on #h61,body.h61on .app{padding-bottom:118px!important}"+
+    st.textContent="main#app,#h61,.app{padding-bottom:150px!important}#nav61{z-index:70!important}"+
       "#nav61{position:fixed!important;bottom:0!important;left:0!important;right:0!important;z-index:60!important}"+
       "body.h61on header.h73,body.h61on #hg73,body.h61on #hc73,#hg73,#hc73{display:none!important}#hero79 .hero79bar{display:flex!important;align-items:flex-end!important;justify-content:space-between!important;gap:10px!important;padding:12px 14px 14px!important}"+
       "#hero79 .hero79hi b{white-space:normal!important;font-size:20px!important}"+
