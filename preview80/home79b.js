@@ -63,7 +63,8 @@
     var root=el("div");root.id="b79";root.style.cssText="padding:0 0 150px;margin-top:0";
 
     /* الجرس + زرار الثيم */
-    var top=el("div");top.style.cssText="position:absolute;top:0;left:0;right:0;z-index:9;display:flex;align-items:center;justify-content:space-between;gap:8px;box-sizing:border-box;padding:8px 12px 0;min-height:40px";
+    var top=el("div");top.style.cssText="position:absolute;top:0;left:0;right:0;z-index:9;display:flex;align-items:center;justify-content:space-between;gap:8px;box-sizing:border-box;"
+      +"padding:max(30px, calc(env(safe-area-inset-top, 0px) + 12px)) 12px 0;min-height:40px";
     var left=el("div");left.style.cssText="display:flex;align-items:center;gap:8px";
     var bell=q(".nt-bell");if(bell){bell.style.setProperty("display","flex","important");
       bell.style.setProperty("width","40px","important");bell.style.setProperty("height","40px","important");
