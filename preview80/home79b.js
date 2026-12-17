@@ -9,6 +9,14 @@
   function dt79(){var h=q("header.h73")||q("header");if(!h)return "";var t=(h.textContent||"").replace(/\s+/g," ");
     var g=t.match(/[ء-ي]+،?\s*[٠-٩\d]+\s*[ء-ي]+\s*[٠-٩\d]{4}/),c=t.match(/[٠-٩\d]+\s*[ء-ي]{3,}\s*[٠-٩\d]{3,4}/);
     var a=g?g[0]:"",b=c?c[0]:"";if(b&&(a.indexOf(b)>=0||b.indexOf(a)>=0))b="";return [a,b].filter(Boolean).join(" · ")}
+  function ph79(){
+    try{var p=JSON.parse(localStorage.getItem("sg_prof_v1")||"null");
+      if(p){var ks=["img","photo","pic","ph","avatar"];for(var i=0;i<ks.length;i++){var v=p[ks[i]];if(typeof v==="string"&&v.length>40)return v}}}catch(e){}
+    try{var dk=["sg_img_v1","sg_photo_v1","prof_img_v1","sg_av_v1","sg_pic_v1"];
+      for(var j=0;j<dk.length;j++){var w=localStorage.getItem(dk[j]);if(w&&w.length>40)return w}}catch(e){}
+    try{for(var k=0;k<localStorage.length;k++){var key=localStorage.key(k);if(/acct|prof/i.test(key)){var o=null;try{o=JSON.parse(localStorage.getItem(key))}catch(e){};if(o&&typeof o==="object"){var f=["img","pic","photo","avatar"];for(var m=0;m<f.length;m++){var q2=o[f[m]];if(typeof q2==="string"&&q2.length>40)return q2}}}}}catch(e){}
+    return "";
+  }
   var CM=["توت","بابه","هاتور","كيهك","طوبه","أمشير","برمهات","برمودة","بشنس","بؤونة","أبيب","مسرى","النسئ"];
   function ar79(n){return String(n).replace(/[0-9]/g,function(c){return "٠١٢٣٤٥٦٧٨٩"[+c]})}
   function cop79(){
@@ -77,20 +85,49 @@
 
     /* التحية والتاريخ تحت الصورة */
     var who=el("div");
-    who.style.cssText="display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 2px 2px;color:"+C.txt;
-    var hi=el("div",null,'<b style="display:block;font-size:19px;font-weight:800">'+(name?"أهلاً "+name:"أهلاً بك")+'</b>'
-      +'<span style="display:block;font-size:11.5px;opacity:.82;margin-top:2px">'+(dates?dates+' · ':'')+cop79()+'</span>');
-    var chip=el("div",null,'<span style="font-size:12px;opacity:.9">نقاطي</span> <b style="font-weight:800">'+(pts||"0")+'</b>');
-    chip.style.cssText="background:linear-gradient(135deg,#7a1f2b,#5e1520);border:1px solid #c9a86a;border-radius:999px;padding:6px 13px;color:#f3d98b;flex:none";
+    who.style.cssText="display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 2px 2px;color:"+C.txt;
+    /* الاسم + الصورة */
+    var hi=el("div");hi.style.cssText="display:flex;align-items:center;gap:10px;min-width:0";
+    var pic=ph79();
+    var av=el("div");
+    av.style.cssText="width:46px;height:46px;border-radius:999px;flex:none;border:2px solid #c9a86a;box-shadow:0 0 0 2px rgba(201,168,106,.25);overflow:hidden;display:flex;align-items:center;justify-content:center;background:"+(d?"#1b2340":"#f3e4c8")+";color:"+(d?"#e8c987":"#7a1f2b")+";font-weight:800;font-size:19px";
+    if(pic){av.innerHTML='<img src="'+pic+'" alt="" style="width:100%;height:100%;object-fit:cover">'}
+    else{av.textContent=(name||"؟").trim().charAt(0)}
+    var nm=el("div");
+    nm.innerHTML='<b style="display:block;font-size:20px;font-weight:800;color:'+C.ttl+'">'+(name?"أهلاً "+name:"أهلاً بك")+'</b>'
+      +'<span style="display:block;font-size:11.5px;opacity:.82;margin-top:3px">'+(dates?dates+' · ':'')+cop79()+'</span>';
+    hi.appendChild(av);hi.appendChild(nm);
+    /* كارت النقاط شمال */
+    var chip=el("div",null,'<span style="display:flex;flex-direction:column;line-height:1.15"><span style="font-size:11px;opacity:.95">نقاطي</span><b style="font-weight:800;font-size:16px">'+(pts||"0")+'</b></span>'
+      +'<span style="font-size:16px;opacity:.8">‹</span>');
+    chip.style.cssText="display:flex;align-items:center;gap:8px;background:linear-gradient(135deg,#7a1f2b,#5e1520);border:1px solid #c9a86a;border-radius:16px;padding:6px 12px 6px 8px;color:#f3d98b;flex:none";
+    var star=el("span",null,'★');star.style.cssText="width:28px;height:28px;border-radius:999px;background:linear-gradient(135deg,#f0d79a,#c9a86a);color:#7a1f2b;display:flex;align-items:center;justify-content:center;font-size:15px;flex:none";
+    chip.insertBefore(star,chip.firstChild);
     who.appendChild(hi);who.appendChild(chip);root.appendChild(who);
 
     /* آية اليوم */
     if(verse){
       var vc=el("div");
-      vc.style.cssText="margin:12px 0 0;border:1px solid "+C.bd+";border-radius:22px;padding:16px;background:"+C.card+" url(verse79-"+th+".jpg) left bottom/110px auto no-repeat;min-height:140px;color:"+C.txt;
-      vc.innerHTML='<div style="font-size:12px;font-weight:700;color:'+C.ttl+';margin-bottom:8px">آيَةُ الْيَوْمِ</div>'
-        +'<div style="font-size:16.5px;line-height:1.7;font-weight:700">'+verse+'</div>'
-        +'<div style="font-size:12px;opacity:.8;margin-top:8px">'+(ref||"")+'</div>';
+      vc.style.cssText="position:relative;margin:14px 0 0;border:1.5px solid #c9a86a;border-radius:22px;padding:14px 14px 12px;overflow:hidden;color:#f3d98b;"
+        +"background:linear-gradient(150deg,#101a30,#1b2340 55%,#2a2033);box-shadow:0 6px 20px rgba(0,0,0,.28)";
+      var vh=el("div",null,'<span style="display:inline-flex;align-items:center;gap:6px;border:1px solid #c9a86a;border-radius:999px;padding:4px 12px;color:#f3d98b;font-size:12.5px;font-weight:700;background:rgba(0,0,0,.25)">'
+        +'<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="#e8c987" stroke-width="1.8"><path d="M4 5h6a2 2 0 0 1 2 2v12a2 2 0 0 0-2-2H4z"/><path d="M20 5h-6a2 2 0 0 0-2 2v12a2 2 0 0 1 2-2h6z"/></svg>آيَةُ الْيَوْمِ</span>');
+      vh.style.cssText="display:flex;justify-content:flex-start";
+      var vt=el("div",null,verse);
+      vt.style.cssText="font-size:22px;line-height:1.7;font-weight:800;color:#f0d79a;text-align:center;margin:12px 0 8px";
+      var vr=el("div",null,'<span style="opacity:.7">✦</span> '+(ref||"")+' <span style="opacity:.7">✦</span>');
+      vr.style.cssText="text-align:center;font-size:12.5px;color:#e8c987;margin-bottom:12px";
+      var vf=el("div");
+      vf.style.cssText="display:flex;align-items:center;justify-content:space-between;gap:8px";
+      var sb=el("button",null,'<span style="font-size:13px">⤴</span> مشاركة الآية');
+      sb.type="button";
+      sb.style.cssText="flex:none;background:linear-gradient(135deg,#f0d79a,#c9a86a);color:#5e1520;border:0;border-radius:999px;padding:8px 14px;font:inherit;font-size:12.5px;font-weight:800;display:flex;align-items:center;gap:6px";
+      sb.onclick=function(){var t=verse+(ref?" — "+ref:"");try{if(navigator.share){navigator.share({text:t});return}}catch(e){}
+        try{navigator.clipboard.writeText(t);sb.textContent="اتنسخت"}catch(e){}};
+      var dots=el("div");dots.style.cssText="display:flex;gap:5px";
+      [1,0,0].forEach(function(on,i){var dt=el("span");dt.style.cssText="width:"+(on?16:6)+"px;height:6px;border-radius:999px;background:"+(on?"#e8c987":"rgba(232,201,135,.35)");dots.appendChild(dt)});
+      vf.appendChild(sb);vf.appendChild(dots);
+      vc.appendChild(vh);vc.appendChild(vt);vc.appendChild(vr);vc.appendChild(vf);
       root.appendChild(vc);
     }
 
