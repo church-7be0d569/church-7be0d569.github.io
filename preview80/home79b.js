@@ -49,7 +49,11 @@
     var tb=el("button","b79th","");tb.type="button";tb.textContent=d?"☀ فاتح":"☾ غامق";
     tb.style.cssText="background:rgba(255,255,255,.85);border:1px solid rgba(201,168,106,.7);border-radius:999px;padding:6px 12px;font:inherit;font-size:13px;color:#5e1520";
     tb.onclick=function(){var t=document.getElementById("th79");if(t){t.click();return}try{toggleTheme()}catch(e){}};
-    top.appendChild(tb);hero.appendChild(top);
+    var topR=el("div",null,"");topR.style.cssText="position:absolute;top:10px;inset-inline-end:10px";
+    topR.appendChild(tb);hero.appendChild(topR);
+    var bell=q(".nt-bell");
+    if(bell){bell.style.setProperty("display","flex","important");top.appendChild(bell)}
+    hero.appendChild(top);
     var bar=el("div",null,"");
     bar.style.cssText="display:flex;align-items:flex-end;justify-content:space-between;gap:10px;color:#f5efe6";
     var hi=el("div",null,"<b style=\"display:block;font-size:20px;font-weight:800\">"+((nm?"أهلاً "+nm:"أهلاً بك"))+"</b>"
