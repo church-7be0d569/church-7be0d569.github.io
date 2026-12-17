@@ -34,7 +34,7 @@
 
     /* صورة الهيرو (اسم الكنيسة جزء منها) */
     var hero=el("div");
-    hero.style.cssText="border-radius:24px;overflow:hidden;background:url(hero79-"+th+".jpg) center top/cover no-repeat;height:150px";
+    hero.style.cssText="border-radius:24px;overflow:hidden;background:url(hero79-"+th+".jpg) center top/cover no-repeat;height:172px";
     root.appendChild(hero);
 
     /* التحية والتاريخ تحت الصورة */
@@ -108,6 +108,7 @@
       ["السنكسار","سير القديسين والشهداء","fav",function(){try{goK("synaxarium")}catch(e){}}]]));
 
     h.insertBefore(root,h.firstChild);
+    try{var off=root.getBoundingClientRect().top;if(off>6)root.style.marginTop="-"+(off-6)+"px"}catch(e){}
     h.style.setProperty("padding-top","0","important");
     h.style.setProperty("margin-top","0","important");
     h.style.setProperty("padding-bottom","150px","important");
