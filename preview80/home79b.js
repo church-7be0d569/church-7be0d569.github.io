@@ -55,17 +55,18 @@
     kiahk:'<path d="M9 18V6l6 3v9"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="17" r="2"/><path d="M15 9V5"/>',
     pascha:'<path d="M12 21V9"/><path d="M12 9V4"/><path d="M9.6 6.2h4.8"/><path d="M12 12c-2.6-.6-4.6-2.4-5.6-4.6 2.4-.4 4.6.9 5.6 4.6z"/><path d="M12 12c2.6-.6 4.6-2.4 5.6-4.6-2.4-.4-4.6.9-5.6 4.6z"/><path d="M12 16c-2.2-.5-3.8-1.9-4.6-3.8 2-.3 3.8.8 4.6 3.8z"/><path d="M12 16c2.2-.5 3.8-1.9 4.6-3.8-2-.3-3.8.8-4.6 3.8z"/>',
     khoul:'<path d="M8 3h8l-1 4H9z"/><path d="M9 7c0 3-2 3-2 6a5 5 0 0 0 10 0c0-3-2-3-2-6"/><path d="M6 21h12"/><path d="M12 14v4"/>',
-    fav:'<path d="M12 20s-7-4.3-7-9a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 4.7-7 9-7 9z"/>',
+    fav:'<path d="M12 3.6l2.5 5.1 5.6.8-4 3.9.9 5.6-5-2.6-5 2.6.9-5.6-4-3.9 5.6-.8z"/>',
     agpeya:'<path d="M6 4h8a2 2 0 0 1 2 2v14H8a2 2 0 0 1-2-2z"/><path d="M16 4h2a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-2"/><circle cx="10.5" cy="8" r="0.9"/><circle cx="10.5" cy="11.5" r="0.9"/><circle cx="10.5" cy="15" r="0.9"/>',
     psalms:'<path d="M5 19V7a2 2 0 0 1 2-2h11"/><path d="M5 19c5 0 11-3 13-9"/><path d="M9 6v11"/><path d="M12.5 6v9.5"/><path d="M16 6v6.5"/>',
     synax:'<circle cx="12" cy="12" r="8"/><path d="M12 8.2v7.6"/><path d="M9 11.2h6"/>'
   };
+  var COLOUR={read:"#7a1f2b",kat:"#1f5f5b",feast:"#7a1f2b",pod:"#7a1f2b",dawn:"#1f5f5b",kiahk:"#7a1f2b",
+              pascha:"#7a1f2b",khoul:"#7a1f2b",fav:"#b08524",agpeya:"#1f5f5b",psalms:"#7a1f2b",synax:"#1f5f5b"};
   function rowIcon(key,C,d){
-    var col=d?"#e8c987":"#7a1f2b", bg=d?"rgba(232,201,135,.10)":"rgba(122,31,43,.07)";
-    return '<span style="width:54px;height:54px;border-radius:12px;flex:none;display:flex;align-items:center;justify-content:center;background:'+bg+';border:1px solid '+C.bd+'">'
-      +'<svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="'+col+'" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">'+(IC[key]||IC.read)+'</svg></span>';
-  }
-  function bell79(){
+    var bg=COLOUR[key]||"#7a1f2b";
+    return '<span style="width:52px;height:52px;border-radius:15px;flex:none;display:flex;align-items:center;justify-content:center;background:'+bg+'">'
+      +'<svg viewBox="0 0 24 24" width="27" height="27" fill="none" stroke="#ffffff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">'+(IC[key]||IC.read)+'</svg></span>';
+  }  function bell79(){
     var bell=document.querySelector(".nt-bell"),row=document.getElementById("h79left");
     if(!bell||!row)return;
     if(bell.parentElement!==row){try{row.appendChild(bell)}catch(e){}}
