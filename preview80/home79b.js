@@ -6,9 +6,10 @@
   function q(s,r){return (r||document).querySelector(s)}
   function nm79(){var n="";try{var p=JSON.parse(localStorage.getItem("sg_prof_v1")||"null");if(p&&p.name)n=String(p.name).trim().split(/\s+/)[0]}catch(e){}if(!n){var e=q("#hnm10");if(e&&e.textContent.trim())n=e.textContent.trim().split(/\s+/)[0]}return n}
   function pt79(){var e=q(".sk-hnm10pv");if(e){var d=(e.textContent||"").match(/[0-9\u0660-\u0669]+/);if(d)return d[0]}var h=q("header");if(h){var m=(h.textContent||"").replace(/\s+/g," ").match(/نقاط[يى]?\s*([0-9\u0660-\u0669]+)/);if(m)return m[1]}return ""}
-  function dt79(){var h=q("header.h73")||q("header");if(!h)return "";var t=(h.textContent||"").replace(/\s+/g," ");
-    var g=t.match(/[ء-ي]+،?\s*[٠-٩\d]+\s*[ء-ي]+\s*[٠-٩\d]{4}/),c=t.match(/[٠-٩\d]+\s*[ء-ي]{3,}\s*[٠-٩\d]{3,4}/);
-    var a=g?g[0]:"",b=c?c[0]:"";if(b&&(a.indexOf(b)>=0||b.indexOf(a)>=0))b="";return [a,b].filter(Boolean).join(" · ")}
+  function dt79(){var t=new Date();
+    var WD=["الأحد","الاثنين","الثلاثاء","الأربعاء","الخميس","الجمعة","السبت"];
+    var MO=["يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"];
+    return WD[t.getDay()]+" \u2066"+ar79(t.getDate())+"\u2069 "+MO[t.getMonth()]+" \u2066"+ar79(t.getFullYear())+"\u2069"}
   function ph79(){
     /* صورة الحساب بتحفظ في church_birthday_v2.photo (birthday13.js) */
     try{var bd=JSON.parse(localStorage.getItem("church_birthday_v2")||"null");
