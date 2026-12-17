@@ -162,7 +162,7 @@
     nm.style.cssText="font-size:20px;font-weight:800;color:"+C.ttl+";white-space:nowrap;overflow:hidden;text-overflow:ellipsis";
     row.appendChild(av);row.appendChild(nm);
     var dt=el("span",null,(dates?dates+" · ":"")+cop79());
-    dt.style.cssText="display:block;font-size:11.5px;opacity:.82;white-space:nowrap;overflow:hidden;text-overflow:ellipsis";
+    dt.style.cssText="display:block;font-size:11.5px;color:"+C.sub+";opacity:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis";
     blk.appendChild(row);blk.appendChild(dt);
     /* كارت النقاط شمال */
     var chip=el("div");
