@@ -168,7 +168,6 @@
       ["مكتبة","lib",function(){try{libList("lib")}catch(e){}}],
       ["المسابقة","trophy",goK("quiz")],["اكتشف","comp",goK("faith")],
       ["الإيمان الكاثوليكي","cath",cathGo,"cath77t"],
-      ["مدارس الأحد","ppl",tileGo79("مدارس الأحد")],
       ["شمعة صلاة","candle",tileGo79("شمعة صلاة")]];
     var okIcon={book:1,pray:1,trophy:1,ros:1,ppl:1,candle:1};
     g.innerHTML="";
