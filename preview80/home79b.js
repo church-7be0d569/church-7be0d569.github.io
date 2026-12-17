@@ -128,14 +128,14 @@
 
     /* الجرس + زرار الثيم */
     var top=el("div");top.style.cssText="position:absolute;top:0;left:0;right:0;z-index:9;display:flex;align-items:center;justify-content:space-between;gap:8px;box-sizing:border-box;"
-      +"padding:max(30px, calc(env(safe-area-inset-top, 0px) + 12px)) 12px 0;min-height:40px";
+      +"padding:max(8px, calc(env(safe-area-inset-top, 0px) + 4px)) 12px 0;min-height:0";
     var left=el("div");left.id="h79left";left.style.cssText="display:flex;align-items:center;gap:8px";
     var tb=el("button",null,d?"☀ فاتح":"☾ غامق");tb.type="button";
     tb.style.cssText="flex:none;box-sizing:border-box;white-space:nowrap;background:"+(d?"rgba(20,26,46,.9)":"rgba(255,255,255,.9)")+";border:1px solid "+C.bd+";border-radius:999px;padding:5px 12px;font:inherit;font-size:12.5px;color:"+C.txt;
     tb.onclick=function(){try{localStorage.setItem("h79th",dark()?"light":"dark")}catch(e){}
       document.documentElement.setAttribute("data-th",dark()?"dark":"light");
       var b=document.getElementById("b79");if(b)b.remove();window.__h79th=null;build();};
-    var col=el("div");col.id="h79col";col.style.cssText="display:flex;flex-direction:column;align-items:center;gap:8px";
+    var col=el("div");col.id="h79col";col.style.cssText="display:flex;flex-direction:column;align-items:center;gap:5px";
     col.appendChild(tb);top.appendChild(col);top.appendChild(left);root.appendChild(top);
 
     /* صورة الهيرو (اسم الكنيسة جزء منها) */
