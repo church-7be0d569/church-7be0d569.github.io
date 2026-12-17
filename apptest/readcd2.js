@@ -1,0 +1,34 @@
+(function(){try{if(window.__rcd)return;window.__rcd=1;
+var READ_SECS=60; // a chapter counts as read after it stays open this long (one place to change)
+
+function KEY(){var d=new Date();return 'rd_'+d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2)}
+function ar(n){return String(n).replace(/\d/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[d]})}
+function mins(){var q=/[?&]cdmin=(\d+)/.exec(location.search);if(q)return parseInt(q[1],10);var h=cairoHour(),mi=new Date().getMinutes();return Math.max(0,(24-h)*60-mi)}
+function cairoHour(){try{var p=new Intl.DateTimeFormat('en-GB',{timeZone:'Africa/Cairo',hour:'2-digit',hour12:false}).formatToParts(new Date());for(var i=0;i<p.length;i++)if(p[i].type==='hour')return parseInt(p[i].value,10)%24}catch(e){}return new Date().getHours()}
+function inWindow(){if(/[?&]cdmin=\d+/.test(location.search))return true;return cairoHour()>=19}
+function read(){try{return localStorage.getItem(KEY())==='1'}catch(e){return false}}
+function txt(m){var h=Math.floor(m/60),mm=m%60;return (h?ar(h)+(h>=3&&h<=10?' ساعات ':' ساعة '):'')+(mm?ar(mm)+' دقيقة':'')+(h||mm?'':'أقل من دقيقة')}
+function bar(){var d=document.getElementById('rcd');if(d)return d;var b=document.getElementById('body');if(!b)return null;
+ d=document.createElement('div');d.id='rcd';d.style.cssText='margin:10px 0 4px;padding:12px 14px;border-radius:16px;background:#fff8e6;border:1px solid #e6d9bf;display:flex;align-items:center;gap:10px;font-family:inherit';
+ d.innerHTML='<div style="flex:1"><b style="display:block;font-size:15px;color:#6b1f2a">قراءات اليوم لسه</b><span id="rcdt" style="font-size:13px;color:#7a6a64;text-wrap:balance"></span></div><button type="button" id="rcdb" style="border:0;border-radius:12px;background:#6b1f2a;color:#fff;font:700 14px/1 inherit;padding:11px 14px">افتح الكتاب المقدس</button>';
+ var vb=document.querySelector('#body .vban')||b.querySelector('.vban');var par=vb?vb.parentNode:(b.querySelector('main')||b); d.style.flex='0 0 auto';d.style.width='100%';d.style.boxSizing='border-box'; if(vb)par.insertBefore(d,vb.nextSibling);else par.insertBefore(d,par.firstChild);
+ d.querySelector('#rcdb').onclick=function(){try{go('bible')}catch(e){};tick()};return d}
+function nat(fn){try{if(window.Native&&typeof window.Native[fn]==='function')window.Native[fn]()}catch(e){}}
+var armed=0;
+function tick(){if(!armed){armed=1;try{if(read())nat('rdOff');else nat('rdArm')}catch(e){}}
+ var d=document.getElementById('rcd');if(read()||!inWindow()){if(d&&d.parentNode)d.parentNode.removeChild(d);return}
+ if(!d)d=bar();if(!d)return;var t=d.querySelector('#rcdt');if(t)t.textContent='فاضل '+txt(mins())+' على آخر\u00a0اليوم'}
+function PH(){try{return (localStorage.getItem('sg_acct_v1')||'').replace(/\D/g,'')}catch(e){return ''}}
+function post(o){try{var ph=PH();if(/^01\d{9}$/.test(ph)){o.ph=ph;o.day=KEY().slice(3);fetch('https://church-push.parish-7be0d569.workers.dev/rd',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(o)})}}catch(e){}}
+function mark(){try{localStorage.setItem(KEY(),'1')}catch(e){}
+ try{nat('rdOff')}catch(e){}
+ post({});tick()}
+function markRead(bn,cn){post({k:'read',b:bn||'',c:cn||0})}
+var rdT=null;function stopT(){if(rdT){clearTimeout(rdT);rdT=null}}
+function wrap(name,fn){var g=window[name];if(typeof g!=='function'||g.__rd)return;var w=function(){var r=g.apply(this,arguments);try{fn.apply(null,arguments)}catch(e){}return r};w.__rd=1;window[name]=w}
+function hookGo(){if(typeof window.rd!=='function'||typeof window.go!=='function')return false;if(window.rd.__rd)return true;
+ wrap('go',function(s){stopT();if(String(s)==='bible')mark()});
+ wrap('rd',function(i,c){stopT();try{if(localStorage.getItem('rr_'+KEY())==='1')return}catch(e){}var bn='';try{bn=NAMES[i]||''}catch(e){}var cn=(parseInt(c,10)||0)+1;rdT=setTimeout(function(){rdT=null;try{localStorage.setItem('rr_'+KEY(),'1')}catch(e){}markRead(bn,cn)},READ_SECS*1000)});
+ ['books','chs','home'].forEach(function(n){wrap(n,stopT)});return true}
+if(!hookGo())[300,900,1800,3000,5000].forEach(function(t){setTimeout(hookGo,t)});
+setInterval(tick,1500);document.addEventListener('DOMContentLoaded',tick);[800,1600,2600,4000,6000,8000].forEach(function(t){setTimeout(tick,t)});}catch(e){}})();

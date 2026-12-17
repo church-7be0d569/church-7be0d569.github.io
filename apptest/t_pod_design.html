@@ -1,0 +1,89 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>تصميم بودكاست</title>
+<style>body{font-family:system-ui,Tahoma,sans-serif;background:#f7f3ea;margin:0;padding:14px;color:#2a1a12}
+h1{font-size:19px;color:#6b1f2a;margin:0 0 10px}
+.card{background:#fff;border:1px solid #e6d9bf;border-radius:14px;padding:12px;margin:0 0 12px}
+h2{font-size:16px;margin:0 0 8px;color:#6b1f2a}
+label{display:block;font-weight:700;font-size:13px;margin:10px 0 4px}
+input,textarea{width:100%;box-sizing:border-box;font:inherit;padding:9px;border:1px solid #d9c9a8;border-radius:10px;background:#fff}
+textarea{min-height:110px}
+button{font:inherit;font-weight:700;background:#6b1f2a;color:#fff;border:0;border-radius:12px;padding:11px 16px;margin-top:12px;width:100%}
+button:disabled{opacity:.6}
+.st{margin-top:10px;font-size:14px;font-weight:700;min-height:18px}
+.ok{color:#1c6b2a}.bad{color:#b23b3b}
+.dev{font-size:13px;border-top:1px solid #eee;padding:7px 0}
+.dev b{font-size:14px}
+.hid{position:absolute;top:0;right:0;width:1px;height:1px;opacity:0;overflow:hidden;clip:rect(0 0 0 0)}.thumbs{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.thumbs img{width:72px;height:72px;object-fit:cover;border-radius:8px;border:1px solid #e6d9bf}.thw{position:relative;display:inline-block}.thx{position:absolute;top:-6px;left:-6px;width:22px;height:22px;border-radius:50%;border:0;background:#a33;color:#fff;font-size:13px;line-height:22px;text-align:center;padding:0;cursor:pointer;font-family:inherit}.thca{align-self:center;border:1px solid #d98a8a;background:#fff;color:#a33;border-radius:9px;padding:6px 12px;font:inherit;font-size:13px;font-weight:700;cursor:pointer}
+label.recbtn{display:block;width:100%;padding:14px;border:1px dashed #8a2432;border-radius:12px;background:#fbf6ea;color:#8a2432;font:700 17px/1.2 inherit;cursor:pointer}.recbtn.rec{background:#8a2432;color:#fff;border-style:solid}.recrow{margin:10px 0}.fn.ok{color:#1c7a3c}.fn.bad{color:#a11}.fn.rec{color:#8a2432;font-weight:700}
+.pick{display:block;font-size:13px;font-weight:700;color:#6b1f2a;background:#fffdf7;border:1px dashed #c9a86a;border-radius:10px;padding:10px 12px;margin:2px 0 0;text-align:center;box-sizing:border-box}
+.fn{display:block;font-size:12px;color:#6b5a4a;margin-top:5px;min-height:14px}
+.note2{font-size:12px;color:#6b5a4a;margin-top:8px;line-height:1.5}
+.seg{display:flex;flex-wrap:wrap;gap:8px;margin-top:2px}
+label.segbtn{flex:1 1 30%;min-width:88px;display:flex;align-items:center;justify-content:center;gap:6px;font-weight:700;font-size:13px;color:#6b1f2a;background:#fffdf7;border:1px solid #d9c9a8;border-radius:10px;padding:10px 8px;margin:0}
+label.segbtn input{width:auto;margin:0}
+
+.note{font-size:12.5px;color:#7a6a64;margin:6px 0 0}
+.ok{background:#eefaf0;border:1px solid #bfe3c6;color:#1e6b33;border-radius:10px;padding:8px 10px;font-size:13px;margin:10px 0 0}
+.bad{background:#fdecec;border:1px solid #f0c2c2;color:#8a1f1f;border-radius:10px;padding:8px 10px;font-size:13px;margin:10px 0 0}
+.bar{height:12px;border-radius:8px;background:#eee3cb;overflow:hidden;margin:10px 0 0}
+.bar>i{display:block;height:100%;width:45%;background:#6b1f2a}
+.row{display:flex;align-items:center;gap:8px;border-top:1px solid #f0e6d2;padding:9px 0;font-size:13px}
+.row b{flex:1;font-weight:700}
+.row span{color:#8a7a72;font-size:12px}
+.row button{background:#fff;color:#8a1f1f;border:1px solid #e0c4c4;border-radius:9px;padding:6px 10px;font-size:12px;font-weight:700}
+.lab{font:700 12px/1 system-ui;color:#2f6bd8;letter-spacing:.3px;margin:16px 0 6px}
+.pick{display:flex;gap:8px;align-items:center}
+.pick .b1{background:#fff;color:#6b1f2a;border:1px solid #6b1f2a;border-radius:12px;padding:11px 14px;font-weight:700;font-size:14px}
+.fname{font-size:12.5px;color:#5a4a42}
+</style></head><body>
+<h1>لوحة التحكم</h1>
+<div class="note" style="margin-bottom:14px">تصميم مقترح لكارت «بودكاست» في صفحة النشر — ده رسم للشكل، مش الصفحة الحقيقية</div>
+
+<div class="lab">1 — قبل ما يختار</div>
+<div class="card">
+ <h2>بودكاست</h2>
+ <div class="note">ارفع حلقات البودكاست من هنا. حاجة منفصلة عن الأخبار.</div>
+ <label>عنوان الحلقة</label>
+ <input placeholder="مثال: الصمت والحضور">
+ <label>ملف الفيديو</label>
+ <div class="pick"><button class="b1" type="button">اختار فيديو</button><span class="fname">مفيش ملف مختار</span></div>
+ <div class="note">MP4 — أقصى حجم ٢٥ ميجا</div>
+ <button type="button" style="margin-top:12px;width:100%">ارفع الحلقة</button>
+</div>
+
+<div class="lab">2 — وهو بيرفع</div>
+<div class="card">
+ <h2>بودكاست</h2>
+ <label>عنوان الحلقة</label>
+ <input value="الصمت والحضور">
+ <label>ملف الفيديو</label>
+ <div class="pick"><button class="b1" type="button">غيّر الفيديو</button><span class="fname">ep-new.mp4 · ١٣.٤ ميجا</span></div>
+ <div class="bar"><i></i></div>
+ <div class="note">بيترفع… ٤٥٪ — سيب الصفحة مفتوحة لحد ما تخلص</div>
+</div>
+
+<div class="lab">3 — بعد ما خلص</div>
+<div class="card">
+ <h2>بودكاست</h2>
+ <label>عنوان الحلقة</label>
+ <input placeholder="مثال: الصمت والحضور">
+ <label>ملف الفيديو</label>
+ <div class="pick"><button class="b1" type="button">اختار فيديو</button><span class="fname">مفيش ملف مختار</span></div>
+ <button type="button" style="margin-top:12px;width:100%">ارفع الحلقة</button>
+ <div class="ok">اترفعت ✓ هتظهر في قسم البودكاست في التطبيق فوق القائمة</div>
+ <label style="margin-top:14px">الحلقات المرفوعة</label>
+ <div class="row"><b>الصمت والحضور</b><span>١٣.٤ ميجا · ٥ ديسمبر</span><button type="button">حذف</button></div>
+ <div class="row"><b>الرب راعيّ</b><span>١٤.١ ميجا · ٣ ديسمبر</span><button type="button">حذف</button></div>
+ <div class="row"><b>تعالوا إليّ</b><span>١٣.١ ميجا · ١ ديسمبر</span><button type="button">حذف</button></div>
+</div>
+
+<div class="lab">4 — لو الفيديو أكبر من المسموح</div>
+<div class="card">
+ <h2>بودكاست</h2>
+ <label>عنوان الحلقة</label>
+ <input value="حلقة طويلة">
+ <label>ملف الفيديو</label>
+ <div class="pick"><button class="b1" type="button">اختار فيديو</button><span class="fname">long.mp4 · ٣١.٢ ميجا</span></div>
+ <div class="bad">الفيديو أكبر من ٢٥ ميجا. اختار فيديو أصغر.</div>
+</div>
+</body></html>

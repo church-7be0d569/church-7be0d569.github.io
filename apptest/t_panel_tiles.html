@@ -1,0 +1,550 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>Admin panel</title>
+<style>body{font-family:system-ui,Tahoma,sans-serif;background:#f7f3ea;margin:0;padding:14px;color:#2a1a12}
+h1{font-size:19px;color:#6b1f2a;margin:0 0 10px}
+.card{background:#fff;border:1px solid #e6d9bf;border-radius:14px;padding:12px;margin:0 0 12px}
+h2{font-size:16px;margin:0 0 8px;color:#6b1f2a}
+label{display:block;font-weight:700;font-size:13px;margin:10px 0 4px}
+input,textarea{width:100%;box-sizing:border-box;font:inherit;padding:9px;border:1px solid #d9c9a8;border-radius:10px;background:#fff}
+textarea{min-height:110px}
+button{font:inherit;font-weight:700;background:#6b1f2a;color:#fff;border:0;border-radius:12px;padding:11px 16px;margin-top:12px;width:100%}
+button:disabled{opacity:.6}
+.st{margin-top:10px;font-size:14px;font-weight:700;min-height:18px}
+.ok{color:#1c6b2a}.bad{color:#b23b3b}
+.dev{font-size:13px;border-top:1px solid #eee;padding:7px 0}
+.dev b{font-size:14px}
+.hid{position:absolute;top:0;right:0;width:1px;height:1px;opacity:0;overflow:hidden;clip:rect(0 0 0 0)}.thumbs{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.thumbs img{width:72px;height:72px;object-fit:cover;border-radius:8px;border:1px solid #e6d9bf}.thw{position:relative;display:inline-block}.thx{position:absolute;top:-6px;left:-6px;width:22px;height:22px;border-radius:50%;border:0;background:#a33;color:#fff;font-size:13px;line-height:22px;text-align:center;padding:0;cursor:pointer;font-family:inherit}.thca{align-self:center;border:1px solid #d98a8a;background:#fff;color:#a33;border-radius:9px;padding:6px 12px;font:inherit;font-size:13px;font-weight:700;cursor:pointer}
+label.recbtn{display:block;width:100%;padding:14px;border:1px dashed #8a2432;border-radius:12px;background:#fbf6ea;color:#8a2432;font:700 17px/1.2 inherit;cursor:pointer}.recbtn.rec{background:#8a2432;color:#fff;border-style:solid}.recrow{margin:10px 0}.fn.ok{color:#1c7a3c}.fn.bad{color:#a11}.fn.rec{color:#8a2432;font-weight:700}
+.pick{display:block;font-size:13px;font-weight:700;color:#6b1f2a;background:#fffdf7;border:1px dashed #c9a86a;border-radius:10px;padding:10px 12px;margin:2px 0 0;text-align:center;box-sizing:border-box}
+.fn{display:block;font-size:12px;color:#6b5a4a;margin-top:5px;min-height:14px}
+.note2{font-size:12px;color:#6b5a4a;margin-top:8px;line-height:1.5}
+.seg{display:flex;flex-wrap:wrap;gap:8px;margin-top:2px}
+label.segbtn{flex:1 1 30%;min-width:88px;display:flex;align-items:center;justify-content:center;gap:6px;font-weight:700;font-size:13px;color:#6b1f2a;background:#fffdf7;border:1px solid #d9c9a8;border-radius:10px;padding:10px 8px;margin:0}
+label.segbtn input{width:auto;margin:0}
+</style><style>
+*{box-sizing:border-box}
+body{background:#f7f3ea;padding:0;margin:0}
+.top{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:10px;background:#fff;border-bottom:1px solid #e6d9bf;padding:12px 14px}
+.brand{font-weight:700;font-size:16px;letter-spacing:.3px;color:#2a1a12}
+.cur{margin-inline-start:auto;font-size:13px;color:#6b5a4a}
+.back{background:none;border:0;line-height:1;color:#39424f;cursor:pointer;padding:0 2px;width:auto;margin:0;display:flex;align-items:center}
+main{padding:14px}
+.pane>h1{margin-bottom:10px}
+[hidden]{display:none!important}
+.kpi{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:0 0 12px}
+@media(min-width:520px){.kpi{grid-template-columns:repeat(4,1fr)}}
+.kpi .c{background:#fff;border:1px solid #e6d9bf;border-radius:12px;padding:12px 8px;text-align:center}
+.kpi .n{font-size:22px;font-weight:700;color:#8a6d1f}
+.kpi .l{font-size:11.5px;color:#6b5a4a;margin-top:3px;line-height:1.5}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.grid .tile:last-child:nth-child(odd){grid-column:span 2}
+.tile{background:#fff;border:1px solid #e6d9bf;border-radius:16px;padding:16px 14px;text-align:start;font:inherit;cursor:pointer;
+ width:auto;margin-top:0;display:flex;flex-direction:column;gap:6px;min-height:96px;position:relative;color:#2a1a12}
+.tile b{font-size:16.5px;color:#2a1a12}
+.tile span{font-size:12px;color:#7b8492;line-height:1.5}
+.tile i{position:absolute;inset-inline-end:12px;top:14px;font-style:normal;color:#c9a24b;font-size:14px}
+</style></head><body>
+<div class="top"><button class="back" id="bk" hidden><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button><div class="brand">Admin panel</div><div class="cur" id="cur">لوحة النشر</div></div>
+<main>
+<section class="pane" id="pane-HOME"><h1>لوحة النشر (نسخة تجربة)</h1><div class="card" id="tbn"><div class="note2" style="margin:0">دي نسخة تجربة من اللوحة. اللي بتنشره أو تبعته منها بيتنشر ويتبعت بجد، زي اللوحة العادية.</div></div><div id="gate" class="card" style="display:none"><h2>الكود</h2><label>اكتب كود النشر</label><input id="gk" type="password" autocomplete="off"><button id="gg" type="button">افتح</button></div><div id="home-extra">
+<div class="kpi">
+<div class="c"><div class="n">11</div><div class="l">أقسام</div></div>
+<div class="c"><div class="n" id="kn">-</div><div class="l">أخبار منشورة</div></div>
+<div class="c"><div class="n" id="ks">-</div><div class="l">مجدول</div></div>
+<div class="c"><div class="n" id="kd">-</div><div class="l">جهاز</div></div>
+</div>
+<div class="card" id="podcard"><h2>تأمل اليوم</h2><div class="note2" id="podc" style="margin:0 0 6px">بيتحمّل…</div><div id="podl"></div></div>
+<div class="grid"><button class="tile" data-p="التطبيق"><b>التطبيق</b><span>النسخة والتحديث</span><i>&#8250;</i></button><button class="tile" data-p="الناس"><b>الناس</b><span>مسح البيانات والحظر</span><i>&#8250;</i></button><button class="tile" data-p="الإشعارات"><b>الإشعارات</b><span>إشعارات وتنبيهات</span><i>&#8250;</i></button><button class="tile" data-p="الأخبار"><b>الأخبار</b><span>أضيف وانشر</span><i>&#8250;</i></button><button class="tile" data-p="الإعلانات"><b>الإعلانات</b><span>إعلانات التطبيق</span><i>&#8250;</i></button><button class="tile" data-p="المواعيد"><b>المواعيد</b><span>القداسات والاجتماعات</span><i>&#8250;</i></button><button class="tile" data-p="المناسبات"><b>المناسبات</b><span>مناسبات وأصوام</span><i>&#8250;</i></button><button class="tile" data-p="الأجهزة"><b>الأجهزة</b><span>الأجهزة المسجلة</span><i>&#8250;</i></button><button class="tile" data-p="الأخطاء"><b>الأخطاء</b><span>أخطاء التطبيق</span><i>&#8250;</i></button><button class="tile" data-p="الأرقام"><b>الأرقام</b><span>الفتح والاستهلاك</span><i>&#8250;</i></button><button class="tile" data-p="السجل"><b>السجل</b><span>اللي اتبعت واتنشر</span><i>&#8250;</i></button></div></div></section>
+<section class="pane" id="pane-التطبيق" hidden><div class="card" id="apkc"><h2>التطبيق</h2><div id="apkd" class="note2" style="margin:0 0 6px">بيتحمّل رقم آخر نسخة…</div><a id="apka" href="#" style="display:none;background:#6b1f2a;color:#fff;border-radius:12px;padding:12px;text-align:center;font-weight:700;text-decoration:none;margin-top:6px">نزّل آخر نسخة</a></div>
+</section><section class="pane" id="pane-الناس" hidden><div class="card" id="pplcard"><h2>الناس (مسح البيانات والحظر)</h2><div class="note2" id="pplc" style="margin:0 0 6px"></div><input id="pplq" placeholder="دوّر بالاسم أو الرقم" style="margin-bottom:6px"><div id="ppl">بيتحمّل…</div><div id="pplst" class="st"></div><label>حظر رقم مش مسجّل</label><input id="pplbi" type="tel" inputmode="numeric" placeholder="01xxxxxxxxx" style="direction:ltr;text-align:right"><button type="button" id="pplbn" style="background:#8a5a1f">حظر الرقم</button></div>
+</section><section class="pane" id="pane-الإشعارات" hidden><div class="card"><h2>ابعت إشعار</h2>
+<label>نص الإشعار</label><input id="nt" maxlength="200"><div id="ntc" class="fn">٠ / ٢٠٠</div>
+<label>الصوت</label><div class="seg"><label class="segbtn"><input type="radio" name="snd" value="snd_news"> خبر جديد</label><label class="segbtn"><input type="radio" name="snd" value="snd_update"> تحديث جديد</label><label class="segbtn"><input type="radio" name="snd" value="snd_verse"> آية اليوم</label><label class="segbtn"><input type="radio" name="snd" value="snd_remind"> تذكير</label><label class="segbtn"><input type="radio" name="snd" value="snd_alert"> تنبيه</label><label class="segbtn"><input type="radio" name="snd" value="normal" checked> نغمة عادية</label><label class="segbtn"><input type="radio" name="snd" value="silent"> من غير صوت</label></div>
+<div class="note2" id="sndnote">الأصوات الخمسة بيتكلموا وقت وصول الإشعار، وبيتسمعوا حتى لو الموبايل صامت - على آخر نسخة من التطبيق. نغمة عادية: صوت الإشعارات العادي بتاع الموبايل. من غير صوت: بيوصل صامت. الموبايلات اللي لسه على نسخة أقدم هيوصلها إشعار عادي بالنغمة العادية بدل الصوت.</div>
+<label>صورة الإشعار (اختياري)</label><input id="nf" type="file" accept="image/*" class="hid" onchange="fnShow('nf','nfn')"><label class="pick" for="nf">اختار صورة من الموبايل</label><span id="nfn" class="fn"></span>
+<label>مقطع صوتي (اختياري)</label><input id="na" type="file" accept="audio/*" class="hid" onchange="fnShowA()"><label class="pick" for="na">اختار مقطع صوتي من الموبايل</label><span id="nan" class="fn"></span>
+<div class="note2">الصوت بيتسمع تلقائي وقت وصول الإشعار على آخر نسخة من التطبيق؛ النسخ الأقدم توصلها رسالة عادية بالنغمة المختارة فوق. خلّيه قصير، أقل من دقيقة أحسن.</div>
+<div class="recrow"><button type="button" id="rcb" class="recbtn">سجّل صوت من الموبايل</button><span id="rcs" class="fn"></span></div>
+<label>وقت الإرسال (اختياري - لو سبته فاضي هيتبعت دلوقتي)</label><input id="nat" type="datetime-local"><div class="note2">المجدول بيطلع في خلال حوالي ٥ دقايق من الوقت اللي تختاره.</div>
+<button id="ng" type="button">ابعت لكل المشتركين</button><div id="nst" class="st"></div></div>
+<div class="card"><h2>تنبيه قبل الموعد بساعة</h2>
+<div class="note2" style="margin:0 0 6px">لما يكون شغال، بيتبعت إشعار لكل الأجهزة قبل كل موعد بساعة، مرة واحدة في اليوم. التنبيه بيمشي على المواعيد المحفوظة فوق.</div>
+<label class="segbtn" style="display:flex"><input id="preon" type="checkbox" style="width:auto;margin:0 6px 0 0"> شغال</label>
+<button id="presave" type="button">احفظ</button><div id="prest" class="fn"></div></div>
+<div class="card"><h2>وقت آية اليوم</h2><div class="note2">الوقت اللي بيوصل فيه إشعار آية اليوم على كل الموبايلات. التغيير بيوصل لكل جهاز بيفتح التطبيق، من غير نسخة جديدة. لو السيرفر مش قادر يوصل الوقت، التطبيق بيفضل على آخر وقت متخزن عنده، وافتراضي ١٠:٠٠.</div><label>الوقت</label><input id="vt" type="time" value="10:00"><div class="recrow"><button type="button" id="vts">احفظ الوقت</button><span id="vtsm" class="fn"></span></div></div>
+</section><section class="pane" id="pane-الأخبار" hidden><div class="card"><h2>أضيف خبر</h2>
+<label>عنوان الخبر</label><input id="t" maxlength="120">
+<label>سطر التاريخ</label><input id="d" maxlength="60" placeholder="مثال: ١ ديسمبر ٢٠٢٦">
+<label>نص الخبر</label><textarea id="b" maxlength="3000"></textarea>
+<label>صور الخبر (اختياري - لحد ١٠ صور)</label><input id="f" type="file" accept="image/*" multiple class="hid" onchange="fnShowM('f','fn','fth')"><label class="pick" for="f">اختار الصور من الموبايل</label><span id="fn" class="fn"></span><div id="fth" class="thumbs"></div>
+<label>وقت النشر (اختياري - لو سبته فاضي هينشر دلوقتي)</label><input id="tat" type="datetime-local">
+<button id="go" type="button">انشر الخبر</button><div id="st" class="st"></div></div>
+<div class="card"><h2>الأخبار المنشورة</h2><div id="nl" class="note2" style="margin:0">بيتحمّل…</div></div>
+<div class="card"><h2>المجدولة</h2><div id="sl" class="note2" style="margin:0">بيتحمّل…</div></div>
+</section><section class="pane" id="pane-الإعلانات" hidden><div class="card"><h2>📣 إعلانات التطبيق</h2><div class="note2">اكتب الإعلان بنفسك. بيظهر في صفحة المواعيد في التطبيق. تقدر تحذفه في أي وقت وبيختفي من التطبيق.</div><label>الإعلان</label><input id="an_t" maxlength="120" placeholder="مثال: اجتماع الشباب"><label>اليوم والوقت (اختياري)</label><input id="an_w" maxlength="80" placeholder="مثال: الخميس ٥ م"><label>سطر واحد (اختياري)</label><input id="an_n" maxlength="200"><label>صورة (اختياري)</label><input id="an_f" type="file" accept="image/*" class="hid" onchange="fnShow('an_f','an_fn')"><label class="pick" for="an_f">اختار صورة من الموبايل</label><span id="an_fn" class="fn"></span><button id="an_go" type="button" style="width:100%;font-size:19px;padding:14px;margin-top:12px">انشر الإعلان</button><div id="an_st" class="st" style="font-size:17px;font-weight:700;margin-top:8px"></div><div id="an_l" style="margin-top:10px"></div></div>
+</section><section class="pane" id="pane-المواعيد" hidden><div class="card"><h2>مواعيد القداسات والاجتماعات</h2>
+<div class="note2" style="margin:0 0 6px">عدّل المواعيد هنا وهتظهر في التطبيق. الوقت اللي بتختاره هو اللي بيتبعت قبله تنبيه بساعة. المواعيد اللي كل ١٥ يوم مش بيتبعت لها تنبيه تلقائي.</div>
+<div id="scst" class="note2" style="margin:0 0 6px">بيتحمّل…</div>
+<div id="sc"></div>
+<button id="scaddday" type="button" style="background:#fff;color:#6b1f2a;border:1px solid #6b1f2a">+ يوم</button>
+<button id="scsave" type="button">احفظ المواعيد</button></div>
+</section><section class="pane" id="pane-المناسبات" hidden><div class="card"><h2>مناسبات وأصوام</h2>
+<div class="note2" style="margin:0 0 6px">ضيف التواريخ بنفسك. التنبيه بيتبعت صباح يوم المناسبة. القايمة فاضية لحد ما تحط التواريخ.</div>
+<label class="segbtn" style="display:flex"><input id="occon" type="checkbox" style="width:auto;margin:0 6px 0 0"> شغال</label>
+<div id="occl"></div>
+<button id="occadd" type="button" style="background:#fff;color:#6b1f2a;border:1px solid #6b1f2a">+ مناسبة</button>
+<button id="occsave" type="button">احفظ</button><div id="occst" class="fn"></div></div>
+</section><section class="pane" id="pane-الأجهزة" hidden><div class="card"><h2>الأجهزة</h2><div id="devs">بيتحمّل…</div></div>
+<div class="card"><h2>الأجهزة على نسخة قديمة</h2>
+<div class="note2" style="margin:0 0 6px">الأجهزة دي لسه على نسخة أقدم من آخر نسخة. تقدر تبعتلهم إشعار لوحدهم.</div>
+<div id="od" class="note2" style="margin:0">بيتحمّل…</div>
+<input id="odt" placeholder="نص الإشعار" maxlength="200" style="margin-top:8px">
+<button id="odsend" type="button">ابعت للموبايلات دي بس</button></div>
+</section><section class="pane" id="pane-الأخطاء" hidden><div class="card" id="errcard"><h2>أخطاء التطبيق</h2><div class="note2" id="errc" style="margin:0 0 6px"></div><div id="errl">بيتحمّل…</div><h2 style="margin-top:14px;font-size:16px">مين يوصله تنبيه الأخطاء</h2><div class="note2" style="margin:0 0 6px">التنبيه بيوصل على موبايلات الأرقام دي بس (آخر جهازين لكل رقم). الرقم لازم يكون مسجّل في التطبيق.</div><div id="eol"></div><div style="display:flex;gap:6px;margin-top:8px"><input id="eoin" type="tel" inputmode="numeric" placeholder="01xxxxxxxxx" style="direction:ltr;text-align:right;flex:1"><button type="button" id="eoadd" style="width:auto;padding:0 16px">ضيف</button></div><div id="eost" class="st"></div></div>
+</section><section class="pane" id="pane-الأرقام" hidden><div class="card"><h2>أرقام الفتح</h2><div id="stt" class="note2" style="margin:0">بيتحمّل…</div></div>
+<div class="card"><h2>الاستهلاك (حدود الخطة المجانية)</h2><div class="note2">الأرقام من حساب Cloudflare مباشرة. بتتحدث لما تفتح الصفحة أو تدوس تحديث.</div><div id="ulist">بيتحمّل…</div><button type="button" style="margin-top:8px" onclick="uList()">تحديث</button></div>
+</section><section class="pane" id="pane-السجل" hidden><div class="card"><h2>سجل اللي اتبعت واتنشر</h2><div class="note2" style="margin:0 0 6px">عدد الأجهزة هو عدد الأجهزة المسجلة وقت الإرسال. خدمة جوجل مش بتقول كام جهاز استلم فعلًا، فالرقم ده مش عدد الاستلام.</div><div id="lg">بيتحمّل…</div>
+<div id="aft" class="note2" style="margin-top:6px"></div></div>
+</section>
+</main>
+<div id="ovl" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:9;padding:16px;overflow:auto"><div class="card" style="margin:20px auto;max-width:420px"><h2 id="ovt"></h2><div id="ovb"></div><div id="ovs" class="st"></div><button id="ovy" type="button"></button><button id="ovn" type="button" style="background:#fff;color:#6b1f2a;border:1px solid #6b1f2a">رجوع</button></div></div>
+<script>
+var KC='pub_k',qk='';
+var SEED=[{"t": "الأحد", "note": "", "img": "", "rows": [["قداس الصباح", "٧:٣٠ صباحًا", "07:30"], ["قداس المساء", "٥:٠٠ مساءً", "17:00"], ["اجتماع الأسرة (حياة الجسد الواحد) (كل ١٥ يومًا)", "٦:٠٠ مساءً", "18:00"]]}, {"t": "الاثنين", "note": "", "img": "", "rows": [["اجتماع ثانوي", "٥:٠٠ مساءً", "17:00"]]}, {"t": "الثلاثاء", "note": "", "img": "", "rows": [["اجتماع السيدات", "٨:٠٠ صباحًا", "08:00"], ["اجتماع الخدام (كل ١٥ يومًا)", "٥:٠٠ مساءً", "17:00"]]}, {"t": "الأربعاء", "note": "", "img": "", "rows": [["اجتماع إعدادي", "٥:٠٠ مساءً", "17:00"]]}, {"t": "الخميس", "note": "", "img": "", "rows": [["اجتماع الشباب", "٥:٠٠ مساءً", "17:00"]]}, {"t": "الجمعة", "note": "", "img": "", "rows": [["قداس الصباح", "٨:٣٠ صباحًا", "08:30"], ["مدارس الأحد", "٣:٠٠ مساءً", "15:00"]]}, {"t": "السبت", "note": "لا توجد مواعيد مؤكدة بعد", "img": "", "rows": []}, {"t": "ملاحظة", "note": "كل المواعيد تراجع مع الكنيسة قبل النشر", "img": "", "rows": []}];
+try{qk=(new URLSearchParams(location.search)).get('k')||''}catch(e){qk=''}
+if(qk){try{localStorage.setItem(KC,qk)}catch(e){}}
+var CODE=qk;if(!CODE){try{CODE=localStorage.getItem(KC)||''}catch(e){CODE=''}}
+var Q='?k='+encodeURIComponent(CODE);
+function gate(){var g=document.getElementById('gate');if(g)g.style.display='block';[].forEach.call(document.querySelectorAll('.card'),function(c){if(c.id!=='gate')c.style.display='none'});var hx=document.getElementById('home-extra');if(hx)hx.style.display='none';
+ var b=document.getElementById('gg');if(b)b.onclick=function(){var v=(document.getElementById('gk').value||'').trim();if(!v)return;try{localStorage.setItem(KC,v)}catch(e){}location.reload()};
+ var i=document.getElementById('gk');if(i)i.onkeydown=function(e){if(e.key==='Enter')document.getElementById('gg').click()};}
+if(!CODE){document.addEventListener('DOMContentLoaded',gate);}
+function vtLoad(){fetch('/verse.json',{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){if(!j||!j.ok)return;var e=document.getElementById('vt');if(e&&j.t)e.value=j.t;var m=document.getElementById('vtsm');if(m)m.textContent='الوقت الحالي: '+arNum(j.t)}).catch(function(){})}
+function vtSave(){var e=document.getElementById('vt'),m=document.getElementById('vtsm');if(!e||!m)return;var v=(e.value||'').trim();if(!/^([01][0-9]|2[0-3]):[0-5][0-9]$/.test(v)){m.textContent='اكتب الوقت بالشكل 10:00';return}m.textContent='بيتحفظ…';fetch('/pub/versetime'+Q,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({t:v})}).then(function(r){return r.json()}).then(function(j){if(j&&j.ok){m.textContent='اتحفظ: '+arNum(j.t)}else{m.textContent='مش قادر أحفظ الوقت دلوقتي'}}).catch(function(){m.textContent='مش عارف أوصل للسيرفر'})}
+document.addEventListener('DOMContentLoaded',function(){vtLoad();var b=document.getElementById('vts');if(b)b.onclick=vtSave});
+document.addEventListener('DOMContentLoaded',function(){var t=document.getElementById('nt'),c=document.getElementById('ntc');
+ if(!t||!c)return;
+ var f=function(){var n=t.value.length;c.textContent=arNum(n)+' / ٢٠٠';c.style.color=n>=200?'#b23b3b':'#6b5a4a'};
+ t.addEventListener('input',f);f()});
+function say(el,m,c){var e=document.getElementById(el);e.textContent=m;e.className='st '+(c||'')}
+function errText(j,st){if(!j)return 'مش عارف أقرأ رد السيرفر (رد '+st+')';
+ if(j.error==='storage')return 'التخزين مش قادر يستقبل دلوقتي (حد الكتابة اليومي). جرّب بعد ٢ الفجر';
+ if(j.error==='text')return 'اكتب نص الإشعار الأول';
+ if(j.error==='fields')return 'اكتب العنوان ونص الخبر';
+ if(j.error==='long')return 'النص أطول من ٢٠٠ حرف. اختصره شوية';
+ if(j.error==='wait')return 'استنى ١٠ دقايق بين كل إرسالين للكل';
+ if(j.error==='bad audio')return 'الملف ده مش صوت واضح. جرّب تسجيل صوت من الموبايل';
+ if(j.error==='audio too big')return 'المقطع أكبر من ٢ ميجا. صغّره وحاول تاني';
+ if(j.error==='past')return 'الوقت اللي اخترته فات. اختار وقت بعد دقيقتين على الأقل';
+ if(j.error==='gone')return 'العنصر ده مبقاش موجود';
+ if(j.error==='no key')return 'خدمة الإشعارات مش متظبطة';
+ return 'مش نجح: '+(j.error||('رد '+st))}
+var RCD={mr:null,ch:[],t0:0,tm:null,size:0,aud:''};
+function rcShow(m,cls){var s=document.getElementById('rcs');s.textContent=m;s.className='fn'+(cls?(' '+cls):'')}
+function rcStop(){if(RCD.mr&&RCD.mr.state!=='inactive'){try{RCD.mr.stop()}catch(e){}}}
+document.getElementById('rcb').onclick=function(){var b=this;
+ if(RCD.mr&&RCD.mr.state==='recording'){rcStop();return}
+ if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia||typeof MediaRecorder==='undefined'){rcShow('التسجيل بيشتغل من كروم بس - افتح الصفحة في كروم','bad');return}
+ navigator.mediaDevices.getUserMedia({audio:true}).then(function(st){
+  var mt='';try{if(MediaRecorder.isTypeSupported('audio/webm;codecs=opus'))mt='audio/webm;codecs=opus';else if(MediaRecorder.isTypeSupported('audio/mp4'))mt='audio/mp4'}catch(e){}
+  var mr=mt?new MediaRecorder(st,{mimeType:mt}):new MediaRecorder(st);
+  RCD.mr=mr;RCD.ch=[];RCD.t0=Date.now();RCD.size=0;RCD.aud='';
+  mr.ondataavailable=function(ev){if(ev.data&&ev.data.size){RCD.ch.push(ev.data);RCD.size+=ev.data.size;if(RCD.size>2000000){rcStop()}}};
+  mr.onstop=function(){
+   try{st.getTracks().forEach(function(t){try{t.stop()}catch(e){}})}catch(e){}
+   if(RCD.tm){clearInterval(RCD.tm);RCD.tm=null}
+   b.textContent='سجّل صوت من الموبايل';b.className='recbtn';
+   if(RCD.size>2000000){rcShow('المقطع أكبر من ٢ ميجا - سجّل مدة أقصر','bad');RCD.mr=null;return}
+   if(!RCD.ch.length){rcShow('مفيش صوت اتسجل','bad');RCD.mr=null;return}
+   var blob=new Blob(RCD.ch,{type:(RCD.ch[0]&&RCD.ch[0].type)||'audio/webm'});
+   var rd=new FileReader();
+   rd.onload=function(){RCD.aud=rd.result;var sec=Math.round((Date.now()-RCD.t0)/1000);
+    rcShow('المقطع: تسجيل '+arNum(Math.floor(sec/60))+':'+arNum(('0'+(sec%60)).slice(-2))+' ('+arNum(Math.round(blob.size/1024))+' كيلو)','ok')};
+   rd.onerror=function(){rcShow('مش عارف أقرأ التسجيل','bad')};
+   rd.readAsDataURL(blob);RCD.mr=null};
+  mr.start(1000);
+  b.textContent='وقّف التسجيل';b.className='recbtn rec';
+  RCD.tm=setInterval(function(){var sec=Math.round((Date.now()-RCD.t0)/1000);
+   rcShow('بيسجل '+arNum(Math.floor(sec/60))+':'+arNum(('0'+(sec%60)).slice(-2))+' - دوس وقّف لما تخلص','rec')},500)
+ }).catch(function(){rcShow('مفيش إذن للميكروفون - اسمح للتسجيل من المتصفح','bad')})};
+function fnShow(a,b){var el=document.getElementById(a),sp=document.getElementById(b);var f=el&&el.files&&el.files[0];sp.textContent=f?('الصورة: '+f.name):''}
+function fnShowM(a,b,th){var el=document.getElementById(a),sp=document.getElementById(b),td=document.getElementById(th);var fs=el&&el.files?Array.prototype.slice.call(el.files):[];if(fs.length>10)fs=fs.slice(0,10);sp.textContent=fs.length?(fs.length===1?('صورة واحدة: '+fs[0].name):('الصور: '+arNum(fs.length))):'';if(td){td.textContent='';fs.forEach(function(f,i){var w=document.createElement('span');w.className='thw';var im=document.createElement('img');im.src=URL.createObjectURL(f);var x=document.createElement('button');x.type='button';x.className='thx';x.textContent='✕';x.title='شيل الصورة دي';x.onclick=function(){rmNewsImg(a,b,th,i)};w.appendChild(im);w.appendChild(x);td.appendChild(w)});if(fs.length>1){var ca=document.createElement('button');ca.type='button';ca.className='thca';ca.textContent='مسح كل الصور';ca.onclick=function(){rmNewsImg(a,b,th,-1)};td.appendChild(ca)}}}
+function rmNewsImg(a,b,th,i){var el=document.getElementById(a);if(!el)return;if(i<0){el.value=''}else{var dt=new DataTransfer();Array.prototype.slice.call(el.files||[]).forEach(function(f,j){if(j!==i)dt.items.add(f)});el.files=dt.files}fnShowM(a,b,th)}
+function readOneImg(f){return new Promise(function(res){var rd=new FileReader();rd.onload=function(){var im=new Image();im.onload=function(){var m=1200,w=im.width,h=im.height;if(w>m||h>m){var sc=m/Math.max(w,h);w=Math.round(w*sc);h=Math.round(h*sc)}var cv=document.createElement('canvas');cv.width=w;cv.height=h;cv.getContext('2d').drawImage(im,0,0,w,h);try{res(cv.toDataURL('image/jpeg',0.82))}catch(e){res('')}};im.onerror=function(){res('')};im.src=rd.result};rd.onerror=function(){res('')};rd.readAsDataURL(f)})}
+function readImgs(inp){var fs=inp&&inp.files?Array.prototype.slice.call(inp.files).slice(0,10):[];var out=[];return fs.reduce(function(p,f){return p.then(function(){return readOneImg(f).then(function(u){if(u)out.push(u)})})},Promise.resolve()).then(function(){return out})}
+function previewFiles(id){var el=document.getElementById(id);var fs=el&&el.files?Array.prototype.slice.call(el.files).slice(0,10):[];if(!fs.length)return null;var g=document.createElement('div');g.className='thumbs';fs.forEach(function(f){var im=document.createElement('img');im.src=URL.createObjectURL(f);g.appendChild(im)});return g}
+function fnShowA(){var el=document.getElementById('na'),sp=document.getElementById('nan');var f=el&&el.files&&el.files[0];sp.textContent=f?('المقطع: '+f.name):''}
+function readAud(inp){return new Promise(function(res){var f=inp.files&&inp.files[0];if(!f){res('');return}
+ if(f.size>2000000){res('TOOBIG');return}
+ var rd=new FileReader();rd.onload=function(){res(rd.result)};rd.onerror=function(){res('')};rd.readAsDataURL(f)})}
+function arNum(v){return String(v==null?'':v).replace(/[0-9]/g,function(c){return '٠١٢٣٤٥٦٧٨٩'[+c]})}
+function arDate(iso){if(!iso)return '';var t=new Date(iso);if(isNaN(t.getTime()))return '';
+ var g={};(new Intl.DateTimeFormat('en-GB',{timeZone:'Africa/Cairo',year:'numeric',month:'numeric',day:'numeric',hour:'numeric',minute:'2-digit',hour12:true}).formatToParts(t)).forEach(function(p){g[p.type]=p.value});
+ var mo=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'][(+g.month||1)-1];
+ var ap=String(g.dayPeriod||'').toLowerCase().indexOf('p')>=0?'م':'ص';
+ return arNum(g.day)+' '+mo+'، '+arNum(g.hour)+':'+arNum(g.minute)+' '+ap}
+fetch('/pub/devices'+Q).then(function(r){if(r.status===404){try{localStorage.removeItem(KC)}catch(e){};gate();return null}return r.json()}).then(function(j){if(!j)return;
+ var d=document.getElementById('devs');
+ if(!j||!j.ok){d.textContent='مش قادر أجيب الأجهزة';return}
+ var devs=j.devices||[];
+ d.innerHTML='<div style="font-weight:700;margin-bottom:6px">العدد: '+arNum(j.count)+' جهاز</div>'+devs.map(function(x){
+  var os=[x.os,x.model].filter(Boolean).join(' ');
+  var nm=x.name||(x.ph?'':'جهاز من غير رقم');
+  return '<div class="dev"><b>'+(nm||x.ph)+'</b>'+(os?('<br>'+os):'')+'<br>'+arDate(x.last)+(x.name&&x.ph?(' · '+x.ph):'')+(x.v?(' · نسخة '+arNum(x.v)):' · نسخة غير معروفة')+'</div>'}).join('')}).catch(function(){document.getElementById('devs').textContent='مفيش اتصال'});
+function readImg(inp){return new Promise(function(res){var f=inp.files&&inp.files[0];if(!f){res('');return}
+ var rd=new FileReader();rd.onload=function(){var im=new Image();im.onload=function(){var m=1200,w=im.width,h=im.height;
+  if(w>m||h>m){var sc=m/Math.max(w,h);w=Math.round(w*sc);h=Math.round(h*sc)}
+  var cv=document.createElement('canvas');cv.width=w;cv.height=h;cv.getContext('2d').drawImage(im,0,0,w,h);
+  try{res(cv.toDataURL('image/jpeg',0.82))}catch(e){res('')}};im.onerror=function(){res('')};im.src=rd.result};rd.onerror=function(){res('')};rd.readAsDataURL(f)})}
+var origGo=function(){var g=this;g.disabled=true;say('st','بيتنشر…');
+ var t=document.getElementById('t').value.trim(),d=document.getElementById('d').value.trim(),b=document.getElementById('b').value.trim();
+ if(!t||!b){say('st','اكتب العنوان ونص الخبر','bad');g.disabled=false;return}
+ readImgs(document.getElementById('f')).then(function(imgs){
+  return fetch('/pub2/news'+Q,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({t:t,d:d,b:b,imgs:imgs,at:atVal('tat')})})
+ }).then(function(r){return r.text().then(function(x){var j=null;try{j=JSON.parse(x)}catch(e){}return{s:r.status,j:j}})})
+ .then(function(o){if(o.j&&o.j.ok){try{document.getElementById('t').value='';document.getElementById('d').value='';document.getElementById('b').value='';var fi=document.getElementById('f');if(fi)fi.value='';var fnn=document.getElementById('fn');if(fnn)fnn.textContent='';var fth=document.getElementById('fth');if(fth)fth.textContent=''}catch(e1){}say('st',(o.j.sched?'اتجدول ✓ - هينزل في الميعاد اللي اخترته':'اتنشر ✓ - هيظهر في التطبيق خلال دقيقة. تقدر تنشر خبر تاني دلوقتي'),'ok');try{document.getElementById('tat').value=''}catch(e2){}loadAll();g.disabled=false;return}
+  say('st',errText(o.j,o.s),'bad');g.disabled=false}).catch(function(){say('st','مش اتنشر: مفيش اتصال','bad');g.disabled=false})};
+var origNg=function(){var g=this;g.disabled=true;say('nst','بيبعت…');
+ var t=document.getElementById('nt').value.trim();if(!t){say('nst','اكتب نص الإشعار','bad');g.disabled=false;return}
+ (RCD.aud?Promise.resolve(RCD.aud):readAud(document.getElementById('na'))).then(function(aud){
+  if(aud==='TOOBIG'){say('nst','المقطع أكبر من ٢ ميجا - صغّره وحاول تاني','bad');g.disabled=false;return null}
+  return readImg(document.getElementById('nf')).then(function(img){
+   var sv=(function(){var x=document.querySelector('input[name=snd]:checked');return x?x.value:'normal'})();
+   var isSnd=sv.indexOf('snd_')===0;
+   return fetch('/pub2/notify'+Q,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({text:t,img:img,audio:aud,go:true,sound:isSnd?'normal':sv,snd:isSnd?sv:'',at:atVal('nat')})})
+  })
+ }).then(function(r){if(!r)return{s:-1,j:null};return r.text().then(function(x){var j=null;try{j=JSON.parse(x)}catch(e){}return{s:r.status,j:j}})})
+ .then(function(o){if(o.j&&o.j.ok){try{document.getElementById('nt').value='';var fi=document.getElementById('nf');if(fi)fi.value='';var fn=document.getElementById('nfn');if(fn)fn.textContent='';var fa=document.getElementById('na');if(fa)fa.value='';var an=document.getElementById('nan');if(an)an.textContent='';RCD.aud='';var rb=document.getElementById('rcb');if(rb){rb.textContent='سجّل صوت من الموبايل';rb.className='recbtn'}var rs=document.getElementById('rcs');if(rs){rs.textContent='';rs.className='fn'}}catch(e1){}say('nst',(o.j.sched?'اتجدول ✓ - هيتبعت في الميعاد اللي اخترته':'اتبعت ✓ - الخدمة قبلته للتسليم. تقدر تبعت تاني على طول'),'ok');try{document.getElementById('nat').value=''}catch(e2){}loadAll();g.disabled=false;return}
+  say('nst',errText(o.j,o.s),'bad');g.disabled=false}).catch(function(){say('nst','مبعتش: مفيش اتصال','bad');g.disabled=false})};
+function atVal(id){var e=document.getElementById(id);if(!e||!e.value)return 0;var t=new Date(e.value).getTime();return isNaN(t)?0:t}
+function E(tag,txt,st){var e=document.createElement(tag);if(txt!=null)e.textContent=txt;if(st)e.style.cssText=st;return e}
+function api2(path,body){var o=body?{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body)}:{cache:'no-store'};
+ return fetch(path+Q,o).then(function(r){return r.text().then(function(x){var j=null;try{j=JSON.parse(x)}catch(e){}return{s:r.status,j:j}})})}
+function fdt(ms){return arDate(new Date(ms).toISOString())}
+/* preview + confirm */
+function ovOpen(title,bodyNode,yesTxt,yesFn){document.getElementById('ovt').textContent=title;var b=document.getElementById('ovb');b.textContent='';b.appendChild(bodyNode);
+ var y=document.getElementById('ovy'),n=document.getElementById('ovn');y.textContent=yesTxt;y.disabled=false;document.getElementById('ovs').textContent='';
+ y.onclick=function(){ovClose();yesFn()};n.onclick=ovClose;document.getElementById('ovl').style.display='block'}
+function ovClose(){document.getElementById('ovl').style.display='none'}
+function sndName(v){return {snd_news:'خبر جديد',snd_update:'تحديث جديد',snd_verse:'آية اليوم',snd_remind:'تذكير',snd_alert:'تنبيه',normal:'نغمة عادية',silent:'من غير صوت'}[v]||v}
+function whenTxt(id){var a=atVal(id);if(!a)return 'دلوقتي';return 'هيتبعت '+fdt(a)}
+function previewFile(id){var f=document.getElementById(id).files&&document.getElementById(id).files[0];if(!f)return null;var im=document.createElement('img');im.src=URL.createObjectURL(f);im.style.cssText='max-width:100%;max-height:160px;border-radius:8px;margin-top:6px;display:block';return im}
+document.getElementById('go').onclick=function(){var btn=this;
+ var t=document.getElementById('t').value.trim(),d=document.getElementById('d').value.trim(),b=document.getElementById('b').value.trim();
+ if(!t||!b){say('st','اكتب العنوان ونص الخبر','bad');return}
+ if(atVal('tat')&&atVal('tat')<Date.now()+60000){say('st',errText({error:'past'},0),'bad');return}
+ var w=document.createElement('div');var c=E('div',null,'border:1px solid #e6d9bf;border-radius:12px;padding:10px;background:#fffdf7');
+ c.appendChild(E('div',t,'font-weight:700;font-size:15px'));if(d)c.appendChild(E('div',d,'font-size:12px;color:#6b5a4a;margin:2px 0'));c.appendChild(E('div',b,'font-size:13px;margin-top:6px;white-space:pre-wrap'));var im=previewFiles('f');if(im)c.appendChild(im);
+ w.appendChild(c);w.appendChild(E('div','التوقيت: '+(atVal('tat')?('هينزل '+fdt(atVal('tat'))):'هيتنشر دلوقتي'),'margin-top:8px;font-size:13px;font-weight:700'));
+ w.appendChild(E('div','ده شكل تقريبي. الشكل في التطبيق ممكن يختلف شوية.','font-size:12px;color:#6b5a4a;margin-top:4px'));
+ ovOpen('راجع الخبر قبل النشر',w,atVal('tat')?'تأكيد وجدولة':'تأكيد وانشر',function(){origGo.call(btn)})};
+document.getElementById('ng').onclick=function(){var btn=this;
+ var t=document.getElementById('nt').value.trim();if(!t){say('nst','اكتب نص الإشعار','bad');return}
+ if(atVal('nat')&&atVal('nat')<Date.now()+60000){say('nst',errText({error:'past'},0),'bad');return}
+ var sv=(function(){var x=document.querySelector('input[name=snd]:checked');return x?x.value:'normal'})();
+ var w=document.createElement('div');var c=E('div',null,'border:1px solid #e6d9bf;border-radius:12px;padding:10px;background:#fffdf7');
+ c.appendChild(E('div','تطبيق الكنيسة','font-size:12px;color:#6b5a4a'));c.appendChild(E('div',t,'font-weight:700;font-size:15px;margin-top:2px'));var im=previewFile('nf');if(im)c.appendChild(im);
+ w.appendChild(c);
+ w.appendChild(E('div','الصوت: '+sndName(sv)+((RCD.aud||(document.getElementById('na').files&&document.getElementById('na').files[0]))?' · مع مقطع صوتي':''),'margin-top:8px;font-size:13px'));
+ w.appendChild(E('div','هيوصل لكل المشتركين'+(window.__devn>0?(' ('+arNum(window.__devn)+' جهاز مسجل)'):''),'margin-top:4px;font-size:13px;font-weight:700'));
+ w.appendChild(E('div','التوقيت: '+whenTxt('nat'),'margin-top:4px;font-size:13px'));
+ w.appendChild(E('div','الإرسال مش بيترجع بعد ما يتبعت.','font-size:12px;color:#b23b3b;margin-top:6px'));
+ ovOpen('تأكيد قبل الإرسال لكل المشتركين',w,atVal('nat')?'تأكيد وجدولة':'تأكيد وابعت',function(){origNg.call(btn)})};
+/* apk */
+function loadApk(){fetch('https://church-7be0d569.github.io/version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){if(!j||!j.url||!/^church-app-v\d+\.apk$/.test(j.url))throw 0;
+ document.getElementById('apkd').textContent='آخر نسخة رسمية: '+arNum(j.apk);var a=document.getElementById('apka');a.href='https://church-7be0d569.github.io/'+j.url;a.textContent='نزّل آخر نسخة ('+arNum(j.apk)+')';a.style.display='block'}).catch(function(){document.getElementById('apkd').textContent='مش قادر أقرا رقم آخر نسخة دلوقتي'})}
+/* stats */
+function loadStats(){api2('/pub2/stats').then(function(o){var el=document.getElementById('stt');if(!o.j||!o.j.ok){el.textContent='مش قادر أجيب الأرقام';return}
+ el.textContent='';var days=o.j.days||[];var t=days[0]||{o:0,u:0};el.appendChild(E('div','النهاردة: '+arNum(t.o)+' فتحة · '+arNum(t.u)+' جهاز مختلف','font-weight:700;font-size:14px;color:#2a1a12'));
+ days.slice(1).forEach(function(x){el.appendChild(E('div',x.d+': '+arNum(x.o)+' فتحة · '+arNum(x.u)+' جهاز'))});
+ el.appendChild(E('div','الأرقام دي بتعد الموبايلات اللي فتحت التطبيق وكان عندها نت. اللي فتح من غير نت مش بيتحسب.','margin-top:6px'))})}
+/* news list */
+function loadNews(){fetch('/news.json',{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){var el=document.getElementById('nl');el.textContent='';var a=(j&&j.news)||[];if(!a.length){el.textContent='مفيش أخبار منشورة';return}
+ a.forEach(function(n){var row=E('div',null,'border-top:1px solid #eee;padding:8px 0');row.appendChild(E('div',n.t,'font-weight:700;font-size:14px;color:#2a1a12'));if(n.d)row.appendChild(E('div',n.d));var pc=(n.imgs&&n.imgs.length)||(n.img?1:0);if(pc)row.appendChild(E('div',pc>1?('الصور: '+arNum(pc)):'فيه صورة','font-size:12px;color:#6b5a4a'));
+  var bar=E('div',null,'display:flex;gap:8px');var be=E('button','عدّل الخبر','margin-top:6px;padding:10px 14px');var bd=E('button','احذفه خالص','margin-top:6px;padding:10px 14px;background:#b23b3b');bar.appendChild(be);bar.appendChild(bd);row.appendChild(bar);el.appendChild(row);
+  be.onclick=function(){editNews(n,row)};
+  bd.onclick=function(){if(!confirm('تحذف الخبر ده خالص من التطبيق؟ مش هيرجع.\n'+n.t))return;bd.disabled=true;api2('/pub2/news/del',{id:n.id}).then(function(o){if(o.j&&o.j.ok)loadAll();else{bd.disabled=false;alert(errText(o.j,o.s))}})}})}).catch(function(){document.getElementById('nl').textContent='مش قادر أجيب الأخبار'})}
+function editNews(n,row){row.textContent='';var t=E('input');t.value=n.t;t.maxLength=120;var d=E('input');d.value=n.d||'';d.maxLength=60;var b=E('textarea');b.value=n.b||'';b.maxLength=3000;
+ row.appendChild(E('label','عنوان الخبر'));row.appendChild(t);row.appendChild(E('label','سطر التاريخ'));row.appendChild(d);row.appendChild(E('label','نص الخبر'));row.appendChild(b);
+ row.appendChild(E('label','الصور'));var cur=(n.imgs&&n.imgs.length?n.imgs.slice():(n.img?[n.img]:[]));var th=E('div',null,'display:flex;flex-wrap:wrap;gap:6px;margin-top:4px');function drawTh(){th.textContent='';cur.forEach(function(u,ix){var w=E('div',null,'position:relative;width:72px;height:72px');var im=document.createElement('img');im.src=u;im.style.cssText='width:72px;height:72px;object-fit:cover;border-radius:8px;border:1px solid #e6d9bf';var x=E('button','✕','position:absolute;top:-6px;left:-6px;width:24px;height:24px;border-radius:999px;background:#b23b3b;color:#fff;border:0;padding:0;font-size:13px;line-height:1');x.type='button';x.onclick=function(){cur.splice(ix,1);drawTh()};w.appendChild(im);w.appendChild(x);th.appendChild(w)});if(!cur.length)th.appendChild(E('div','مفيش صور - الخبر هيتحفظ من غير صور','font-size:13px;color:#6b5a4a'))}
+ drawTh();row.appendChild(th);
+ var fi=E('input');fi.type='file';fi.accept='image/*';fi.multiple=true;fi.className='hid';fi.id='ef';row.appendChild(fi);var pk=E('label','اختار صور تضيفها من الموبايل');pk.className='pick';pk.htmlFor='ef';row.appendChild(pk);var fn2=E('span','','display:block;font-size:13px;margin-top:4px;color:#6b5a4a');fi.onchange=function(){var n=fi.files?fi.files.length:0;fn2.textContent=n?('هتتضاف: '+arNum(n)+(n===1?' صورة':' صور')):''};row.appendChild(fn2);row.appendChild(E('div','لو اخترت صور جديدة هتتضاف للموجودة. اضغط ✕ على أي صورة عشان تشيلها.','font-size:13px;margin-top:4px;color:#6b5a4a'));
+ var s=E('button','احفظ التعديل');var c=E('button','رجوع','background:#fff;color:#6b1f2a;border:1px solid #6b1f2a');var m=E('div','','font-weight:700;margin-top:6px');row.appendChild(s);row.appendChild(c);row.appendChild(m);
+ c.onclick=loadNews;s.onclick=function(){if(!t.value.trim()||!b.value.trim()){m.textContent='اكتب العنوان ونص الخبر';return}s.disabled=true;m.textContent='بيتحفظ…';readImgs(fi).then(function(imgs){return api2('/pub2/news/edit',{id:n.id,t:t.value,d:d.value,b:b.value,imgs:cur.concat(imgs)})}).then(function(o){if(o.j&&o.j.ok)loadAll();else{s.disabled=false;m.textContent=errText(o.j,o.s)}})}}
+/* scheduled */
+function loadSched(){api2('/pub2/sched').then(function(o){var el=document.getElementById('sl');el.textContent='';var a=(o.j&&o.j.items)||[];if(!o.j||!o.j.ok){el.textContent='مش قادر أجيب المجدول';return}if(!a.length){el.textContent='مفيش حاجة مجدولة';return}
+ a.sort(function(x,y){return x.at-y.at});a.forEach(function(x){var row=E('div',null,'border-top:1px solid #eee;padding:8px 0');row.appendChild(E('div',(x.kind==='news'?'خبر: ':'إشعار: ')+x.text,'font-weight:700;font-size:14px;color:#2a1a12'));row.appendChild(E('div','هينزل '+fdt(x.at)));
+  var bc=E('button','الغي','margin-top:6px;padding:8px;background:#b23b3b');bc.onclick=function(){if(!confirm('تلغي الجدولة دي؟'))return;bc.disabled=true;api2('/pub2/sched/del',{id:x.id}).then(function(r){if(r.j&&r.j.ok)loadAll();else{bc.disabled=false;alert(errText(r.j,r.s))}})};row.appendChild(bc);el.appendChild(row)})})}
+/* log */
+function loadLog(){api2('/pub2/log').then(function(o){var el=document.getElementById('lg');el.textContent='';if(!o.j||!o.j.ok){el.textContent='مش قادر أجيب السجل';return}window.__devn=o.j.devs;var a=o.j.log||[];if(!a.length){el.textContent='لسه مفيش حاجة في السجل. السجل بيبدأ من أول مرة تبعت أو تنشر من هنا.';return}
+ var K={news:'خبر اتنشر','news-edit':'خبر اتعدّل','news-del':'خبر اتمسح',notify:'إشعار'};
+ a.forEach(function(x){var row=E('div',null,'border-top:1px solid #eee;padding:7px 0;font-size:13px');row.appendChild(E('b',(K[x.kind]||x.kind)+(x.sched?' (مجدول)':'')+(x.ok?'':' - فشل')));row.appendChild(E('div',x.text||''));
+  var meta=arDate(x.ts);if(x.kind==='notify'){meta+=(x.ok?' · الخدمة قبلته':' · الخدمة رفضته')+(x.devs>=0?(' · '+arNum(x.devs)+' جهاز مسجل'):'')+(x.img?' · مع صورة':'')+(x.clip?' · مع صوت':'')}row.appendChild(E('div',meta,'color:#6b5a4a'));el.appendChild(row)})})}
+function annList(){fetch('/pub/meetings'+Q,{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){var d=document.getElementById('an_l');if(!d)return;d.textContent='';var a=(j&&j.items)||[];if(!a.length){d.textContent='مفيش إعلانات دلوقتي.';return}a.forEach(function(x){var b=E('div',null,'border-top:1px solid #eadfc8;padding:8px 0');b.appendChild(E('b',x.t));if(x.w)b.appendChild(E('div',x.w));if(x.note)b.appendChild(E('div',x.note));if(x.img)b.appendChild(E('div','فيه صورة','color:#6b5a4a'));var bt=E('button','احذف','background:#b23b3b;margin-top:6px;padding:8px 18px');bt.onclick=function(){if(!confirm('تحذف الإعلان ده؟ هيختفي من التطبيق.'))return;bt.disabled=true;api2('/pub/meeting/del',{id:x.id}).then(function(o){if(o.j&&o.j.ok){say('an_st','اتحذف واختفى من التطبيق','ok');annList()}else{bt.disabled=false;say('an_st','معرفتش أحذف','bad')}})};b.appendChild(bt);d.appendChild(b)})}).catch(function(){})}
+function annAdd(){var t=document.getElementById('an_t').value.trim();if(!t){say('an_st','اكتب الإعلان الأول','bad');return}var g=document.getElementById('an_go');g.disabled=true;say('an_st','بيتنشر…','');readImg(document.getElementById('an_f')).then(function(img){return api2('/pub/meeting',{t:t,w:document.getElementById('an_w').value.trim(),note:document.getElementById('an_n').value.trim(),img:img,news:false})}).then(function(o){g.disabled=false;if(o.j&&o.j.ok){['an_t','an_w','an_n'].forEach(function(i){document.getElementById(i).value=''});document.getElementById('an_f').value='';document.getElementById('an_fn').textContent='';say('an_st','✅ اتنشر في التطبيق','ok');annList()}else say('an_st',errText(o.j,o.s),'bad')}).catch(function(){g.disabled=false;say('an_st','مبعتش: مفيش اتصال','bad')})}
+function uList(){var d=document.getElementById('ulist');if(!d)return;fetch('/pub/usage'+Q).then(function(r){return r.json()}).then(function(j){if(!j||!j.ok){d.textContent='مقدرتش أقرا الأرقام: '+((j&&j.err)||'خطأ');return}var f=function(n){return n==null?'?':Number(n).toLocaleString('en-US')};d.innerHTML=j.rows.map(function(x){var pc=(x.used!=null&&x.limit)?Math.min(100,Math.round(x.used/x.limit*100)):0;return '<div class="dev"><b>'+x.label+'</b> <span style="color:#6b5a4a">('+x.period+')</span><br>'+(x.used==null?'<span style="color:#b23b3b">مقدرتش أقرا الرقم بالظبط'+(x.err?': '+x.err:'')+'</span>':'اتستخدم '+f(x.used)+' من '+f(x.limit)+' · فاضل '+f(x.limit-x.used)+x.unit)+'<div style="height:6px;background:#eadfc8;border-radius:4px;margin-top:5px"><div style="height:6px;width:'+pc+'%;background:#6b1f2a;border-radius:4px"></div></div></div>'}).join('')+'<div class="note2">'+(j.note||'')+'</div>'}).catch(function(){d.textContent='مفيش اتصال'})}
+function podLoad(){api2('/pub2/pod').then(function(o){var el=document.getElementById('podl'),cc=document.getElementById('podc');if(!el||!cc)return;
+ if(!o.j||!o.j.ok){cc.textContent='مش قادر أجيب أرقام التأملات';return}
+ var a=o.j.items||[];el.textContent='';cc.textContent=a.length?('إعجابات ومشاركات لكل حلقة · '+arNum(a.length)+' حلقات'):'مفيش حلقات';
+ a.forEach(function(x){var row=E('div',null,'border-top:1px solid #eee;padding:9px 0;display:flex;align-items:center;gap:10px');
+  row.appendChild(E('div',x.t,'font-weight:700;font-size:14px;color:#2a1a12;flex:1'));
+  row.appendChild(E('div','♥ '+arNum(x.l||0),'font-size:13px;color:#b23b3b;font-weight:700'));
+  row.appendChild(E('div','مشاركات '+arNum(x.s||0),'font-size:13px;color:#6b5a4a'));
+  el.appendChild(row)})}).catch(function(){var cc=document.getElementById('podc');if(cc)cc.textContent='مفيش اتصال'})}
+function loadAll(){uList();loadNews();loadSched();loadLog();loadStats();podLoad();annList();var ag=document.getElementById("an_go");if(ag)ag.onclick=annAdd}
+document.addEventListener('DOMContentLoaded',function(){if(!CODE)return;loadApk();loadAll()});
+
+/* ---- v31 client: schedule editor, one-hour switch, occasions, old devices, after-send ---- */
+var SC = null, OCC = null, LATEST = 0;
+function arTime(v) {
+  if (!v) return "";
+  var p = String(v).split(":"), h = parseInt(p[0], 10), m = parseInt(p[1], 10);
+  if (isNaN(h) || isNaN(m)) return "";
+  var ap = h < 12 ? "صباحًا" : "مساءً", h2 = h % 12; if (h2 === 0) h2 = 12;
+  return arNum(h2) + ":" + arNum(m < 10 ? "0" + m : m) + " " + ap;
+}
+function renderSched(days) {
+  var el = document.getElementById("sc"); if (!el) return;
+  el.textContent = ""; el.style.overflow = "hidden"; SC = days;
+  days.forEach(function (d, di) {
+    var card = E("div", null, "border:1px solid #e6d9bf;border-radius:12px;padding:10px;margin:8px 0;background:#fffdf7");
+    var t = E("input"); t.value = d.t || ""; t.placeholder = "اسم اليوم"; t.oninput = function () { d.t = t.value };
+    card.appendChild(t);
+    var rows = E("div"); card.appendChild(rows);
+    d.rows = d.rows || [];
+    var rr = function () {
+      rows.textContent = "";
+      d.rows.forEach(function (r, ri) {
+        var box = E("div", null, "display:flex;gap:6px;align-items:center;margin:6px 0");
+        var a = E("input"); a.value = r[0] || ""; a.placeholder = "الاسم"; a.style.cssText = "flex:1 1 0;min-width:0;width:auto;margin:0"; a.oninput = function () { r[0] = a.value };
+        var ti = E("input"); ti.type = "time"; ti.value = r[2] || ""; ti.style.cssText = "flex:0 0 112px;width:112px;margin:0";
+        ti.onchange = function () { r[2] = ti.value; r[1] = arTime(ti.value) };
+        var x = E("button", "×", "flex:0 0 40px;width:40px;min-width:0;padding:9px 0;background:#b23b3b;margin:0");
+        x.onclick = function () { d.rows.splice(ri, 1); rr() };
+        box.appendChild(a); box.appendChild(ti); box.appendChild(x); rows.appendChild(box);
+      });
+    }; rr();
+    var add = E("button", "+ موعد", "background:#fff;color:#6b1f2a;border:1px solid #6b1f2a;margin-top:6px;padding:8px");
+    add.onclick = function () { d.rows.push(["", "", ""]); rr() };
+    card.appendChild(add);
+    var nt = E("input"); nt.value = d.note || ""; nt.placeholder = "ملاحظة (اختياري)"; nt.style.marginTop = "6px";
+    nt.oninput = function () { d.note = nt.value };
+    card.appendChild(nt);
+    var im = E("div", d.img ? "في صورة على الكارت" : "مفيش صورة", "font-size:12px;color:#6b5a4a;margin-top:6px");
+    card.appendChild(im);
+    var fu = E("input"); fu.type = "file"; fu.accept = "image/*"; fu.style.marginTop = "4px";
+    fu.onchange = function () {
+      var f = fu.files && fu.files[0]; if (!f) return;
+      if (f.size > 1500000) { alert("الصورة كبيرة. اختار صورة أصغر"); fu.value = ""; return }
+      var rd = new FileReader();
+      rd.onload = function () {
+        api2("/pub2/schedimg", { img: String(rd.result) }).then(function (o) {
+          if (o.j && o.j.ok) { d.img = o.j.url; im.textContent = "في صورة على الكارت" } else alert(errText(o.j, o.s))
+        })
+      };
+      rd.readAsDataURL(f);
+    };
+    card.appendChild(fu);
+    var rm = E("button", "امسح اليوم", "background:#fff;color:#b23b3b;border:1px solid #b23b3b;margin-top:6px;padding:8px");
+    rm.onclick = function () { SC.splice(di, 1); renderSched(SC) };
+    var sv = E("button", "انشر " + (d.t || "اليوم") + " ✓", "background:#2e7d32;font-size:18px;padding:12px;margin-top:10px;width:100%");
+    var svs = E("div", "", "font-weight:700;margin-top:6px");
+    sv.onclick = function () { saveSched(svs, sv) };
+    card.appendChild(sv); card.appendChild(svs);
+    card.appendChild(rm);
+    el.appendChild(card);
+  });
+}
+function loadSchedData() {
+  api2("/pub2/scheddata").then(function (o) {
+    var days = (o.j && o.j.days) || null, st = document.getElementById("scst");
+    if (!days || !days.length) { days = JSON.parse(JSON.stringify(SEED)); st.textContent = "دي المواعيد اللي في الموقع دلوقتي. عدّل واحفظ." }
+    else st.textContent = "آخر حفظ: " + (o.j.at ? arDate(o.j.at) : "");
+    renderSched(days);
+  }).catch(function () { document.getElementById("scst").textContent = "مش قادر أجيب المواعيد" });
+}
+function saveSched(sx, bx) {
+  var b = bx || document.getElementById("scsave"), st = sx || document.getElementById("scst");
+  if (!SC || !SC.length) { st.textContent = "لازم يكون فيه يوم واحد على الأقل"; return }
+  b.disabled = true; st.textContent = "بيتحفظ…";
+  api2("/pub2/scheddata", { days: SC }).then(function (o) {
+    b.disabled = false;
+    if (o.j && o.j.ok) { st.textContent = "✅ اتنشر - هيظهر في التطبيق خلال دقيقة"; var g0 = document.getElementById("scst"); if (g0) g0.textContent = "آخر حفظ: دلوقتي"; loadLog() } else st.textContent = errText(o.j, o.s)
+  }).catch(function () { b.disabled = false; st.textContent = "مبعتش: مفيش اتصال" });
+}
+function loadPre() {
+  api2("/pub2/pre").then(function (o) { if (o.j && o.j.ok) document.getElementById("preon").checked = !!o.j.on });
+}
+function savePre() {
+  var b = document.getElementById("presave"), st = document.getElementById("prest");
+  b.disabled = true;
+  api2("/pub2/pre", { on: document.getElementById("preon").checked }).then(function (o) {
+    b.disabled = false;
+    st.textContent = (o.j && o.j.ok) ? (o.j.on ? "التنبيه شغال ✓" : "التنبيه مقفول") : errText(o.j, o.s)
+  }).catch(function () { b.disabled = false; st.textContent = "مبعتش: مفيش اتصال" });
+}
+function renderOcc() {
+  var el = document.getElementById("occl"); if (!el) return;
+  el.textContent = "";
+  (OCC.items || []).forEach(function (it, i) {
+    var box = E("div", null, "display:flex;gap:6px;align-items:center;margin:6px 0");
+    var d = E("input"); d.type = "date"; d.value = it.d || ""; d.style.cssText = "flex:0 0 130px;width:130px;margin:0"; d.onchange = function () { it.d = d.value };
+    var t = E("input"); t.value = it.t || ""; t.placeholder = "اسم المناسبة"; t.style.cssText = "flex:1 1 0;min-width:0;width:auto;margin:0"; t.oninput = function () { it.t = t.value };
+    var x = E("button", "×", "flex:0 0 40px;width:40px;min-width:0;padding:9px 0;background:#b23b3b;margin:0");
+    x.onclick = function () { OCC.items.splice(i, 1); renderOcc() };
+    box.appendChild(d); box.appendChild(t); box.appendChild(x); el.appendChild(box);
+  });
+  if (!(OCC.items || []).length) el.appendChild(E("div", "مفيش مناسبات مضافة", "font-size:13px;color:#6b5a4a"));
+}
+function loadOcc() {
+  api2("/pub2/occ").then(function (o) {
+    OCC = { on: !!(o.j && o.j.on), items: (o.j && o.j.items) || [] };
+    document.getElementById("occon").checked = OCC.on;
+    renderOcc();
+  }).catch(function () { OCC = { on: false, items: [] }; renderOcc() });
+}
+function saveOcc() {
+  var b = document.getElementById("occsave"), st = document.getElementById("occst");
+  b.disabled = true;
+  api2("/pub2/occ", { on: document.getElementById("occon").checked, items: (OCC && OCC.items) || [] }).then(function (o) {
+    b.disabled = false;
+    st.textContent = (o.j && o.j.ok) ? ("اتحفظ ✓ - " + arNum(o.j.n) + " مناسبة" + (o.j.on ? " والتنبيه شغال" : " والتنبيه مقفول")) : errText(o.j, o.s)
+  }).catch(function () { b.disabled = false; st.textContent = "مبعتش: مفيش اتصال" });
+}
+function oldFetch() {
+  var el = document.getElementById("od"); if (!el) return;
+  api2("/pub2/olddevs" + Q + "&latest=" + LATEST).then(function (o) {
+    if (!o.j || !o.j.ok) { el.textContent = "مش قادر أجيب الأجهزة"; return }
+    var a = o.j.old || [];
+    el.textContent = "";
+    if (!a.length) { el.textContent = "مفيش أجهزة على نسخة قديمة معروفة"; window.__oldn = 0; return }
+    var unk = 0, oldv = 0;
+    a.forEach(function (d) { if (!d.v) unk++; else oldv++ });
+    window.__oldn = a.filter(function (d) { return d.can && d.v && d.v < LATEST }).length;
+    el.appendChild(E("div", "العدد: " + arNum(a.length) + " جهاز من " + arNum(o.j.total) + " — نسخة غير معروفة: " + arNum(unk) + " · نسخة أقدم من " + arNum(LATEST) + ": " + arNum(oldv), "font-weight:700;font-size:14px"));
+    a.slice(0, 12).forEach(function (d) {
+      el.appendChild(E("div", (d.ph || "جهاز من غير رقم") + " · " + (d.model || d.os || "") + " · " + (d.v ? ("نسخة " + arNum(d.v)) : "نسخة غير معروفة") + (d.can ? "" : " · مش قادر أوصل له"), "font-size:13px;border-top:1px solid #eee;padding:4px 0"));
+    });
+    el.appendChild(E("div", "النسخة بتتعرف من أول مرة يفتح فيها الجهاز التطبيق بعد التحديث. اللي لسه مفتحش بيظهر «غير معروفة».", "font-size:12px;color:#6b5a4a;margin-top:6px"));
+  }).catch(function () { el.textContent = "مش قادر أجيب الأجهزة" });
+}
+function loadOld() {
+  fetch("https://church-7be0d569.github.io/version.json?t=" + Date.now(), { cache: "no-store" }).then(function (r) { return r.json() }).then(function (j) {
+    LATEST = (j && j.apk) || 0; oldFetch();
+  }).catch(function () { LATEST = 0; oldFetch() });
+}
+function sendOld() {
+  var t = document.getElementById("odt").value.trim();
+  if (!t) { alert("اكتب نص الإشعار"); return }
+  var w = E("div");
+  w.appendChild(E("div", t, "font-weight:700;font-size:15px"));
+  w.appendChild(E("div", "هيوصل للموبايلات اللي على نسخة أقدم بس (" + arNum(window.__oldn || 0) + " جهاز). الدفعة بتوصل ٢٠ جهاز، ولو فيه أكتر تبعت تاني.", "font-size:13px;margin-top:6px"));
+  w.appendChild(E("div", "الإرسال مش بيترجع بعد ما يتبعت.", "font-size:12px;color:#b23b3b;margin-top:6px"));
+  ovOpen("تأكيد الإرسال للموبايلات القديمة", w, "تأكيد وابعت", function () {
+    api2("/pub2/notifyold", { text: t, latest: LATEST }).then(function (o) {
+      if (o.j && o.j.ok) {
+        alert("اتبعت لـ " + arNum(o.j.sent) + " جهاز" + (o.j.failed ? (" · فشل " + arNum(o.j.failed)) : "") + (o.j.left ? (" · باقي " + arNum(o.j.left) + "، ابعت تاني") : ""));
+        document.getElementById("odt").value = ""; loadOld(); loadLog();
+      } else alert(o.j && o.j.error === "none" ? "مفيش أجهزة قديمة أقدر أبعت لها" : errText(o.j, o.s));
+    }).catch(function () { alert("مبعتش: مفيش اتصال") });
+  });
+}
+function loadAfter() {
+  var el = document.getElementById("aft"); if (!el) return;
+  api2("/pub2/after").then(function (o) {
+    if (!o.j || !o.j.ok || o.j.none) { el.textContent = ""; return }
+    el.textContent = "بعد آخر إشعار: " + arNum(o.j.opened) + " جهاز فتح التطبيق في الساعة اللي بعده (من " + arNum(o.j.total) + " جهاز مسجل). ده تقدير مش عدد استلام.";
+  }).catch(function () { el.textContent = "" });
+}
+document.getElementById("scaddday").onclick = function () {
+  if (!SC) SC = [];
+  SC.push({ t: "", note: "", img: "", rows: [["", "", ""]] });
+  renderSched(SC);
+};
+document.getElementById("scsave").onclick = function () { saveSched() };
+document.getElementById("presave").onclick = savePre;
+document.getElementById("occsave").onclick = saveOcc;
+document.getElementById("occadd").onclick = function () { if (!OCC) OCC = { on: false, items: [] }; OCC.items.push({ d: "", t: "" }); renderOcc() };
+document.getElementById("odsend").onclick = sendOld;
+document.addEventListener("DOMContentLoaded", function () {
+  if (!CODE) return;
+  loadSchedData(); loadPre(); loadOcc(); loadOld(); loadAfter();
+});
+
+/* people: delete data / block */
+var PPL=[],PQ='';
+function pplSay(t,c){var s=document.getElementById('pplst');s.textContent=t;s.className='st '+(c||'')}
+function pplLoad(){api2('/pub2/people').then(function(o){var el=document.getElementById('ppl');if(!o.j||!o.j.ok){el.textContent='مش قادر أجيب قايمة الناس';return}PPL=o.j.people||[];pplRender()}).catch(function(){document.getElementById('ppl').textContent='مش قادر أجيب قايمة الناس'})}
+function pplRender(){var el=document.getElementById('ppl');el.textContent='';var q=PQ.trim();var a=PPL.filter(function(p){return !q||(p.name||'').indexOf(q)>-1||p.phone.indexOf(q)>-1});
+ document.getElementById('pplc').textContent=arNum(PPL.length)+' شخص'+(PQ?' (ظاهر '+arNum(a.length)+')':'');
+ if(!a.length){el.textContent=PPL.length?'مفيش نتيجة':'مفيش حد مسجّل';return}
+ a.forEach(function(p){var row=E('div',null,'border-top:1px solid #eee;padding:10px 0');
+  var nm=E('div',null,'font-weight:700;font-size:15px');nm.appendChild(E('span',p.name||'بدون حساب'));
+  if(p.blocked){nm.appendChild(E('span',' · محظور','color:#b23b3b;font-size:13px'))}
+  row.appendChild(nm);
+  row.appendChild(E('div',p.phone+(p.pt!==null&&p.pt!==undefined?' · '+arNum(p.pt)+' نقطة':'')+(p.n?' · فتح '+arNum(p.n)+' مرة':''),'font-size:13px;color:#6b5a4a;direction:ltr;text-align:right'));
+  var br=E('div',null,'display:flex;gap:8px;margin-top:8px');
+  if(!p.noacct){var bd=E('button','مسح بياناته','margin:0;padding:10px;background:#b23b3b;flex:1');bd.onclick=function(){pplDel(p)};br.appendChild(bd)}
+  var bb=E('button',p.blocked?'إلغاء الحظر':'حظر','margin:0;padding:10px;flex:1;background:'+(p.blocked?'#1c6b2a':'#8a5a1f'));bb.onclick=function(){pplBlk(p,!p.blocked)};br.appendChild(bb);
+  row.appendChild(br);el.appendChild(row)})}
+function pplAct(path,ph,okTxt){pplSay('ثانية…','');api2(path,{phone:ph}).then(function(o){if(o.j&&o.j.ok){pplSay(okTxt(o.j),'ok');pplLoad()}else pplSay('معرفتش أنفّذ: '+((o.j&&o.j.error)||('خطأ '+o.s)),'bad')}).catch(function(){pplSay('مفيش اتصال','bad')})}
+function pplDel(p){var d=E('div',null,'font-size:14px;line-height:1.8');d.appendChild(E('div','هتمسح كل بيانات الجهاز ده؟','font-weight:700'));d.appendChild(E('div',(p.name||'')+' · '+p.phone,'direction:ltr;text-align:right'));d.appendChild(E('div','هيتمسح: الحساب (الاسم والميلاد والنوع والنقاط)، الصورة، كل أجهزته المربوطة بالرقم ده، سجل الإشعارات، وعدّاد الفتح. ده مش بيرجع. الموبايل هيطلب تسجيل من جديد أول ما يتفتح التطبيق.','color:#6b5a4a'));
+ ovOpen('مسح بيانات شخص',d,'امسح كل بياناته',function(){pplAct('/pub2/people/delete',p.phone,function(j){return 'اتمسح. حساب '+arNum(j.account||0)+' · أجهزة '+arNum(j.devices||0)+' · صورة '+(j.photo?'اتمسحت':'مفيش')})})}
+function pplBlk(p,on){var d=E('div',null,'font-size:14px;line-height:1.8');d.appendChild(E('div',(p.name||'')+' · '+p.phone,'direction:ltr;text-align:right;font-weight:700'));d.appendChild(E('div',on?'الرقم ده مش هيقدر يدخل التطبيق ولا يعمل حساب تاني. هتظهر له رسالة إن الرقم موقوف. بياناته بتفضل زي ما هي (امسحها لوحدك لو عايز). تقدر ترجّعه في أي وقت.':'الرقم ده هيقدر يسجّل ويدخل التطبيق تاني.','color:#6b5a4a'));
+ ovOpen(on?'حظر الرقم':'إلغاء الحظر',d,on?'احظر':'ألغِ الحظر',function(){pplAct(on?'/pub2/people/block':'/pub2/people/unblock',p.phone,function(){return on?'اتحظر':'اتفكّ الحظر'})})}
+document.getElementById('pplq').oninput=function(){PQ=this.value;pplRender()};
+document.getElementById('pplbn').onclick=function(){var v=document.getElementById('pplbi').value.replace(/[^0-9]/g,'');if(!/^01[0125]\d{8}$/.test(v)){pplSay('اكتب رقم موبايل مصري صحيح (١١ رقم)','bad');return}
+ var p={name:'',phone:v,blocked:0,noacct:0};for(var i=0;i<PPL.length;i++)if(PPL[i].phone===v)p=PPL[i];pplBlk(p,true)};
+document.addEventListener('DOMContentLoaded',function(){if(CODE)pplLoad()});
+
+/* app errors list */
+function errTm(iso){var d=iso?new Date(iso):null;if(!d||isNaN(d))return '';var z={timeZone:'Africa/Cairo'};var day=new Intl.DateTimeFormat('en-CA',z).format(d),td=new Intl.DateTimeFormat('en-CA',z).format(new Date());var tm=new Intl.DateTimeFormat('ar-EG-u-nu-latn',{hour:'numeric',minute:'2-digit',hour12:true,timeZone:'Africa/Cairo'}).format(d);if(day===td)return tm;return new Intl.DateTimeFormat('ar-EG-u-nu-latn',{day:'numeric',month:'long',timeZone:'Africa/Cairo'}).format(d)+' '+tm}
+function errLoad(){api2('/pub2/errs').then(function(o){var el=document.getElementById('errl');if(!o.j||!o.j.ok){el.textContent='مش قادر أجيب الأخطاء';return}var a=o.j.errs||[];el.textContent='';document.getElementById('errc').textContent=a.length?arNum(a.length)+' نوع خطأ، الأحدث فوق':'';if(!a.length){el.textContent='مفيش أخطاء مسجّلة.';return}
+ a.forEach(function(x){var row=E('div',null,'border-top:1px solid #eee;padding:10px 0');var h=E('div',null,'font-size:14px');h.appendChild(E('span',x.kind||'','background:#eee;border-radius:8px;padding:1px 8px;font-size:12px'));h.appendChild(E('span',' '+(x.page||'—'),'font-weight:700;direction:ltr;unicode-bidi:isolate'));row.appendChild(h);
+  row.appendChild(E('div',arNum(x.cnt)+' مرة · آخر مرة '+errTm(x.last_ts)+' · أول مرة '+errTm(x.first_ts)+(x.ver?' · نسخة '+x.ver:'')+(x.plat?' · '+x.plat:''),'color:#7a6a5a;font-size:12px;margin-top:2px'));
+  row.appendChild(E('div',x.msg||'','direction:ltr;text-align:left;font-size:13px;margin-top:2px;word-break:break-word'));el.appendChild(row)})}).catch(function(){document.getElementById('errl').textContent='مش قادر أجيب الأخطاء'})}
+document.addEventListener('DOMContentLoaded',function(){if(CODE)errLoad()});
+
+
+function eoSay(t,c){var s=document.getElementById('eost');s.textContent=t;s.className='st '+(c||'')}
+function eoLoad(){api2('/pub2/errowners').then(function(o){var el=document.getElementById('eol');if(!o.j||!o.j.ok){el.textContent='مش قادر أجيب الأرقام';return}el.textContent='';(o.j.owners||[]).forEach(function(x){var r=E('div',null,'display:flex;align-items:center;justify-content:space-between;border-top:1px solid #eee;padding:8px 0');var l=E('div',null,'');l.appendChild(E('div',x.phone,'direction:ltr;font-weight:700;text-align:right'));l.appendChild(E('div',(x.name?x.name+' · ':'')+(x.devs?arNum(x.devs)+' جهاز يستقبل':'مفيش جهاز يستقبل'),'font-size:12px;color:'+(x.devs?'#7a6a5a':'#b23b3b')));r.appendChild(l);var b=E('button','شيل','width:auto;padding:6px 14px;background:#b23b3b;font-size:13px');b.type='button';b.onclick=function(){eoAct(x.phone,'remove')};r.appendChild(b);el.appendChild(r)})}).catch(function(){document.getElementById('eol').textContent='مش قادر أجيب الأرقام'})}
+function eoAct(ph,a){eoSay('ثانية…','');api2('/pub2/errowners',{phone:ph,action:a}).then(function(o){if(o.j&&o.j.ok){eoSay(a==='add'?'اتضاف':'اتشال','ok');document.getElementById('eoin').value='';eoLoad()}else eoSay(o.j&&o.j.error==='last'?'لازم يفضل رقم واحد على الأقل':o.j&&o.j.error==='phone'?'الرقم مش صحيح':'معرفتش أنفّذ','bad')}).catch(function(){eoSay('معرفتش أنفّذ','bad')})}
+document.addEventListener('DOMContentLoaded',function(){document.getElementById('eoadd').onclick=function(){eoAct(document.getElementById('eoin').value,'add')};if(CODE)eoLoad()});
+</script>
+
+<script>
+function go(p){
+ [].forEach.call(document.querySelectorAll('.pane'),function(x){x.hidden=true});
+ var el=document.getElementById('pane-'+p);if(el)el.hidden=false;
+ var t=document.querySelector('.tile[data-p="'+p+'"]');
+ document.getElementById('cur').textContent=t?t.querySelector('b').textContent:(p==='HOME'?'لوحة النشر':p);
+ document.getElementById('bk').hidden=(p==='HOME');
+ window.scrollTo(0,0);
+}
+document.addEventListener('click',function(e){
+ var t=e.target.closest('.tile');if(t){go(t.getAttribute('data-p'));return}
+ if(e.target.closest('#bk')){go('HOME')}
+});
+function kpiSet(id,v){var e=document.getElementById(id);if(e)e.textContent=(v==null?'-':v)}
+function kpiLoad(){
+ try{fetch('/news.json',{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){kpiSet('kn',((j&&j.news)||[]).length)}).catch(function(){})}catch(e){}
+ try{api2('/pub2/sched').then(function(o){if(o&&o.j&&o.j.ok)kpiSet('ks',(o.j.items||[]).length)}).catch(function(){})}catch(e){}
+ try{api2('/pub2/log').then(function(o){if(o&&o.j&&o.j.ok)kpiSet('kd',o.j.devs)}).catch(function(){})}catch(e){}
+}
+document.addEventListener('DOMContentLoaded',function(){if(typeof CODE!=='undefined'&&CODE)kpiLoad()});
+</script>
+<script>window.addEventListener('load',function(){setTimeout(function(){
+ var g=document.querySelector('.grid'); if(!g) return;
+ var c=g.cloneNode(true);
+ var nb=document.createElement('button'); nb.className='tile'; nb.setAttribute('data-p','بودكاست');
+ nb.innerHTML='<b>بودكاست</b><span>ارفع حلقات البودكاست</span><i>&#8250;</i>';
+ var tiles=c.querySelectorAll('.tile'); var after=null;
+ for(var i=0;i<tiles.length;i++){ if(tiles[i].getAttribute('data-p')==='الأخبار'){after=tiles[i];break} }
+ if(after) c.insertBefore(nb, after.nextSibling); else c.appendChild(nb);
+ var w=document.createElement('div'); w.style.cssText='padding:14px;background:#f7f3ea';
+ var h=document.createElement('h1'); h.textContent='لوحة التحكم'; h.style.cssText='font-size:19px;color:#6b1f2a;margin:0 0 10px';
+ var cp=document.createElement('div'); cp.style.cssText='background:#eef4ff;border:1px solid #bcd0f5;color:#1e3f7a;border-radius:10px;padding:8px 10px;font:700 12.5px system-ui;margin:0 0 10px';
+ cp.textContent='تصميم مقترح — التايل الجديد «بودكاست» في شبكة اللوحة (رسم توضيحي، مش الصفحة الحقيقية)';
+ w.appendChild(h); w.appendChild(cp); w.appendChild(c);
+ document.body.insertBefore(w, document.body.firstChild);
+},400)});</script></body></html>
