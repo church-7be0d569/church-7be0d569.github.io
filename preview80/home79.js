@@ -197,6 +197,16 @@
       b.onclick=fn;box.appendChild(b);
     }
     var th=isDark()?"dark":"light";
+    function tidy79(){
+      var keep={"قراءات اليوم":1,"القطمارس":1,"الأعياد والأصوام":1},seen={};
+      [].forEach.call(box.querySelectorAll(".row"),function(r){
+        var b=r.querySelector("b"),nm=b?b.textContent.replace(/[\u064B-\u0652]/g,"").trim():"";
+        if(!keep[nm]||seen[nm]){r.remove();return}
+        seen[nm]=1;
+        if(!r.querySelector("img")){var im=document.createElement("img");im.className="th79";im.src="thumb79-"+(nm==="القطمارس"?"kat":nm==="قراءات اليوم"?"dawn":"feast")+"-"+th+".jpg";r.insertBefore(im,r.firstChild)}
+      });
+    }
+    window.__tidy79=tidy79;
     row("قراءات اليوم","القداس الإلهي · قراءات الأحد","thumb79-dawn-"+th+".jpg",function(){try{rdt()}catch(e){}});
     row("القطمارس","تفسير إنجيل اليوم","thumb79-kat-"+th+".jpg",tileGo79("القطمارس"));
     row("الأعياد والأصوام","مواعيد الأعياد والصوم الكبير","thumb79-feast-"+th+".jpg",goK("year"));
@@ -242,7 +252,7 @@
       "#h61 .vban{padding:16px 16px 16px 112px!important;min-height:170px!important;overflow:visible!important}"+
       "#h61 .gt{min-height:104px!important}";
     document.head.appendChild(st);
-    if(!window.__hd79){window.__hd79=setInterval(function(){[].forEach.call(document.querySelectorAll("header,#hg73,#hc73"),function(e){if(e.closest&&e.closest("#hero79"))return;if(/نقاط|أهلاً/.test(e.textContent||""))e.style.setProperty("display","none","important")})},800)}
+    if(!window.__hd79){window.__hd79=setInterval(function(){[].forEach.call(document.querySelectorAll("header,#hg73,#hc73"),function(e){if(e.closest&&e.closest("#hero79"))return;if(/نقاط|أهلاً/.test(e.textContent||""))e.style.setProperty("display","none","important")});try{window.__tidy79&&window.__tidy79()}catch(e){} },800)}
   }
   function ensure(){
     if(window.__e79busy)return;
