@@ -3,6 +3,63 @@
 2) الأخبار: عدّل NEWS. كل خبر له d (التاريخ) و t (العنوان) و b (النص). احذف s:1 من الخبر التجريبي.
 3) بيانات الكنيسة: عدّل INFO في آخر الملف (العنوان، الكاهن، التليفون...).
 بعد التعديل ارفع الملف المعدل فقط. لا تحذف علامات الاقتباس ولا الفواصل. */
+
+/* v107 batch v1 (17 Dec 2026, بأمر بيتر): تجميع التشخيص.
+   /diag و /err ما بيتبعتوش واحد واحد — بيتجمعوا في طابور، وبيتبعتوا في طلب واحد
+   كل دقيقة كأقصى حد، وبحد أقصى ٢٠ سطر في الطلب. الشكل والسلوك ما اتغيرش. */
+(function(){
+  try{
+    if(window.__bq1) return; window.__bq1=1;
+    var W="https://church-push.parish-7be0d569.workers.dev";
+    var q=[], last=0, timer=null;
+    function send(items){
+      try{ fetch(W+"/diagq",{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({items:items}),keepalive:true}).catch(function(){}); }catch(e){}
+    }
+    function flush(){
+      timer=null;
+      if(!q.length) return;
+      var items=q.slice(0,20); q=q.slice(items.length);
+      last=Date.now();
+      send(items);
+      if(q.length) schedule();
+    }
+    function schedule(){
+      if(timer) return;
+      var w=Math.max(0, 60000-(Date.now()-last));
+      try{ timer=setTimeout(flush, w); }catch(e){}
+    }
+    window.__bqPush=function(it){ try{ if(q.length<300) q.push(it); schedule(); }catch(e){} };
+    var of=window.fetch;
+    if(of&&!of.__bq1){
+      var nf=function(u,o){
+        var url=''; try{ url=(typeof u==='string')?u:((u&&u.url)||''); }catch(e){}
+        try{
+          var pn=''; try{ pn=new URL(url, location.href).pathname; }catch(e){ pn=url.split('?')[0]; }
+          if(pn==='/diagq') return of.apply(this,arguments);
+          if(pn==='/diag' || pn==='/err' || pn==='/dev/diag'){
+            var b='';
+            try{ if(o&&typeof o.body==='string') b=String(o.body).slice(0,400); }catch(e){}
+            window.__bqPush({u:url.slice(0,220), b:b});
+            return Promise.resolve(new Response('{"ok":true}',{status:200,headers:{'content-type':'application/json'}}));
+          }
+          /* نبضة الجهاز: مرة واحدة كل ٥ دقايق كأقصى حد (بأمر بيتر) */
+          if(url.indexOf('/dev/ping')>=0){
+            var now=Date.now(), lp=0;
+            try{ lp=parseInt(localStorage.getItem('png_t_v1')||'0',10)||0; }catch(e){}
+            if(lp && now-lp < 300000){
+              return Promise.resolve(new Response('{"ok":true}',{status:200,headers:{'content-type':'application/json'}}));
+            }
+            try{ localStorage.setItem('png_t_v1', String(now)); }catch(e){}
+          }
+        }catch(e){}
+        return of.apply(this,arguments);
+      };
+      nf.__bq1=1; window.fetch=nf;
+    }
+    try{ window.addEventListener('pagehide', function(){ try{ flush(); }catch(e){} }); }catch(e){}
+    try{ document.addEventListener('visibilitychange', function(){ try{ if(document.visibilityState==='hidden') flush(); }catch(e){} }); }catch(e){}
+  }catch(e){}
+})();
 const NEWS=[
 {d:"١ ديسمبر ٢٠٢٦",t:"اجتماع الخدام",b:"اجتماع الخدام — بنبدأ الساعة ٥. مستنيينك",img:"img/khoddam-2026-12-01.jpg"},
 {d:"٣٠ نوفمبر",t:"اجتماع شبيبة ثانوي: قلوب مقدسة",b:"قلوب مقدسة ✨<br>أول محطة في رحلتنا: معرفة الله.<br>هل عرفته بجد، ولا سمعت عنه بس؟<br>الاتنين ٣٠ نوفمبر، الساعة ٥ بالظبط، في الكنيسة، مع الأخ جون.<br>متتأخرش، الرحلة بتبدأ في الميعاد.",img:"news-qulub.jpg"}
@@ -456,8 +513,6 @@ const PUSH_URL="https://church-push.parish-7be0d569.workers.dev";
     function dev(){ try{ return String(localStorage.getItem('sg_dev_v1')||'').slice(0,40); }catch(e){ return ''; } }
     function D(m){
       try{
-        var q=W+"/diag?m="+encodeURIComponent(String(m).slice(0,110))+"&ph="+ph()+"&v="+lv()+"&dev="+dev()+"&ua="+encodeURIComponent(String(navigator.userAgent||'').slice(0,90))+"&t="+ms()+"&r="+Math.random().toString(36).slice(2,7);
-        var im=new Image(); im.onerror=function(){}; im.onload=function(){}; im.src=q;
       }catch(e){}
       try{ fetch(W+"/diag",{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({m:String(m).slice(0,110),ph:ph(),v:String(lv()),dev:dev(),ua:String(navigator.userAgent||'').slice(0,90)}),keepalive:true}).catch(function(){}); }catch(e){}
     }
