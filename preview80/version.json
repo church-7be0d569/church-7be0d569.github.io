@@ -1,0 +1,21 @@
+{
+ "apk": 105,
+ "url": "https://church-push.parish-7be0d569.workers.dev/dl/church-app-v105.apk",
+ "path": "church-app-v105.apk",
+ "notes_ar": [
+  "عدّاد القراءة بقى يقف لما تقفل الشاشة أو تخرج من التطبيق، والوقت اللي التطبيق فيه في الخلفية ما بيتحسبش",
+  "لو قفلت ورجعت، العدّاد يكمّل من لحظة الرجوع، والقراءة بتتسجل على الإصحاح اللي قدامك",
+  "علامات القراءة بقت على حسابك: لو مسحت التطبيق أو غيّرت الموبايل، الإصحاحات اللي قرأتها بترجع",
+  "المسموح بعد الطبيعي بقى ٥ دقايق بدل ٣، والتطبيق بقى أحمى لو جزء من ملفاته ما وصلش",
+  "حجم النسخة أقل شوية"
+ ],
+ "notes_en": [
+  "The reading timer now stops when you lock the screen or leave the app; background time is not counted",
+  "When you come back the timer continues from that moment, and the reading is saved for the chapter in front of you",
+  "Read marks now follow your account: after a reinstall or a new phone the chapters you read come back",
+  "The grace after the expected time is now 5 minutes instead of 3, and the app is safer if part of its files do not load",
+  "The download is a bit smaller"
+ ],
+ "size": 49433105,
+ "sha256": "c43fdb0e71acb926998c0f78426326b8b4f5e1155db76674cd8b32fc4dd0eb4c"
+}

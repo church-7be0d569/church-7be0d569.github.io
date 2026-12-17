@@ -1,0 +1,956 @@
+/* ===== دليل التعديل (للكنيسة) =====
+1) المواعيد: عدّل SCHED بالأسفل. كل يوم له t (اسم اليوم) و rows (كل سطر: [الاسم، الوقت]). مثال: {t:"السبت",rows:[["قداس","٦:٠٠ مساءً"]]}. ويمكن إضافة note لملاحظة.
+2) الأخبار: عدّل NEWS. كل خبر له d (التاريخ) و t (العنوان) و b (النص). احذف s:1 من الخبر التجريبي.
+3) بيانات الكنيسة: عدّل INFO في آخر الملف (العنوان، الكاهن، التليفون...).
+بعد التعديل ارفع الملف المعدل فقط. لا تحذف علامات الاقتباس ولا الفواصل. */
+
+/* v107 batch v1 (17 Dec 2026, بأمر بيتر): تجميع التشخيص.
+   /diag و /err ما بيتبعتوش واحد واحد — بيتجمعوا في طابور، وبيتبعتوا في طلب واحد
+   كل دقيقة كأقصى حد، وبحد أقصى ٢٠ سطر في الطلب. الشكل والسلوك ما اتغيرش. */
+(function(){
+  try{
+    if(window.__bq1) return; window.__bq1=1;
+    var W="https://church-push.parish-7be0d569.workers.dev";
+    var q=[], last=0, timer=null;
+    function send(items){
+      try{ fetch(W+"/diagq",{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({items:items}),keepalive:true}).catch(function(){}); }catch(e){}
+    }
+    function flush(){
+      timer=null;
+      if(!q.length) return;
+      var items=q.slice(0,20); q=q.slice(items.length);
+      last=Date.now();
+      send(items);
+      if(q.length) schedule();
+    }
+    function schedule(){
+      if(timer) return;
+      var w=Math.max(0, 60000-(Date.now()-last));
+      try{ timer=setTimeout(flush, w); }catch(e){}
+    }
+    window.__bqPush=function(it){ try{ if(q.length<300) q.push(it); schedule(); }catch(e){} };
+    var of=window.fetch;
+    if(of&&!of.__bq1){
+      var nf=function(u,o){
+        var url=''; try{ url=(typeof u==='string')?u:((u&&u.url)||''); }catch(e){}
+        try{
+          var pn=''; try{ pn=new URL(url, location.href).pathname; }catch(e){ pn=url.split('?')[0]; }
+          if(pn==='/diagq') return of.apply(this,arguments);
+          if(pn==='/diag' || pn==='/err' || pn==='/dev/diag'){
+            var b='';
+            try{ if(o&&typeof o.body==='string') b=String(o.body).slice(0,400); }catch(e){}
+            window.__bqPush({u:url.slice(0,220), b:b});
+            return Promise.resolve(new Response('{"ok":true}',{status:200,headers:{'content-type':'application/json'}}));
+          }
+          /* نبضة الجهاز: مرة واحدة كل ٥ دقايق كأقصى حد (بأمر بيتر) */
+          if(url.indexOf('/dev/ping')>=0){
+            var now=Date.now(), lp=0;
+            try{ lp=parseInt(localStorage.getItem('png_t_v1')||'0',10)||0; }catch(e){}
+            if(lp && now-lp < 900000){
+              return Promise.resolve(new Response('{"ok":true}',{status:200,headers:{'content-type':'application/json'}}));
+            }
+            try{ localStorage.setItem('png_t_v1', String(now)); }catch(e){}
+          }
+        }catch(e){}
+        return of.apply(this,arguments);
+      };
+      nf.__bq1=1; window.fetch=nf;
+    }
+    try{ window.addEventListener('pagehide', function(){ try{ flush(); }catch(e){} }); }catch(e){}
+    try{ document.addEventListener('visibilitychange', function(){ try{ if(document.visibilityState==='hidden') flush(); }catch(e){} }); }catch(e){}
+  }catch(e){}
+})();
+const NEWS=[
+{d:"١ ديسمبر ٢٠٢٦",t:"اجتماع الخدام",b:"اجتماع الخدام — بنبدأ الساعة ٥. مستنيينك",img:"img/khoddam-2026-12-01.jpg"},
+{d:"٣٠ نوفمبر",t:"اجتماع شبيبة ثانوي: قلوب مقدسة",b:"قلوب مقدسة ✨<br>أول محطة في رحلتنا: معرفة الله.<br>هل عرفته بجد، ولا سمعت عنه بس؟<br>الاتنين ٣٠ نوفمبر، الساعة ٥ بالظبط، في الكنيسة، مع الأخ جون.<br>متتأخرش، الرحلة بتبدأ في الميعاد.",img:"news-qulub.jpg"}
+];
+const SCHED=[
+{t:"الأحد",rows:[["قداس الصباح","٧:٣٠ صباحًا"],["قداس المساء","٥:٠٠ مساءً"],["اجتماع الأسرة (حياة الجسد الواحد) (كل ١٥ يومًا)","٦:٠٠ مساءً"]]},
+{t:"الاثنين",rows:[["اجتماع ثانوي","٥:٠٠ مساءً"]]},
+{t:"الثلاثاء",rows:[["اجتماع السيدات","٨:٠٠ صباحًا"],["اجتماع الخدام (كل ١٥ يومًا)","٥:٠٠ مساءً"]]},
+{t:"الأربعاء",rows:[["اجتماع إعدادي","٥:٠٠ مساءً"]]},
+{t:"الخميس",rows:[["اجتماع الشباب","٥:٠٠ مساءً"]]},
+{t:"الجمعة",rows:[["قداس الصباح","٨:٣٠ صباحًا"],["مدارس الأحد","٣:٠٠ مساءً"]]},
+{t:"السبت",note:"لا توجد مواعيد مؤكدة بعد"},
+{t:"ملاحظة",note:"كل المواعيد"}
+];
+const BAS=[];let BASFOOT="";
+const AGH=[{"k": "mid1", "n": "نصف الليل: الخدمة الأولى", "ps": [[3, 3, 0, 0], [6, 6, 0, 0], [12, 13, 0, 0], [69, 70, 0, 0], [85, 86, 0, 0], [90, 91, 0, 0], [116, 117, 0, 0], [117, 118, 0, 0], [118, 119, 0, 0]], "g": [[39, 25, 1, 13]], "gr": "متى ٢٥: ١-١٣"}, {"k": "mid2", "n": "نصف الليل: الخدمة الثانية", "ps": [[119, 120, 0, 0], [120, 121, 0, 0], [121, 122, 0, 0], [122, 123, 0, 0], [123, 124, 0, 0], [124, 125, 0, 0], [125, 126, 0, 0], [126, 127, 0, 0], [127, 128, 0, 0], [128, 129, 0, 0]], "g": [[41, 7, 36, 50]], "gr": "لوقا ٧: ٣٦-٥٠"}, {"k": "mid3", "n": "نصف الليل: الخدمة الثالثة", "ps": [[129, 130, 0, 0], [130, 131, 0, 0], [131, 132, 0, 0], [132, 133, 0, 0], [133, 134, 0, 0], [136, 137, 0, 0], [137, 138, 0, 0], [140, 141, 0, 0], [141, 142, 0, 0], [145, 146, 0, 0], [146, 147, 1, 11], [147, 147, 12, 20]], "g": [[41, 12, 32, 46]], "gr": "لوقا ١٢: ٣٢-٤٦"}, {"k": "prime", "n": "الساعة الأولى (باكر)", "ps": [[50, 51, 0, 0], [1, 1, 0, 0], [2, 2, 0, 0], [3, 3, 0, 0], [4, 4, 0, 0], [5, 5, 0, 0], [6, 6, 0, 0], [8, 8, 0, 0], [11, 12, 0, 0], [12, 13, 0, 0], [14, 15, 0, 0], [15, 16, 0, 0], [18, 19, 0, 0], [24, 25, 0, 0], [26, 27, 0, 0], [62, 63, 0, 0], [66, 67, 0, 0], [69, 70, 0, 0], [112, 113, 0, 0], [142, 143, 0, 0]], "g": [[42, 1, 1, 17]], "gr": "يوحنا ١: ١-١٧"}, {"k": "terce", "n": "الساعة الثالثة", "ps": [[50, 51, 0, 0], [19, 20, 0, 0], [22, 23, 0, 0], [23, 24, 0, 0], [25, 26, 0, 0], [28, 29, 0, 0], [29, 30, 0, 0], [33, 34, 0, 0], [40, 41, 0, 0], [42, 43, 0, 0], [44, 45, 0, 0], [45, 46, 0, 0], [46, 47, 0, 0]], "g": [[42, 14, 26, 99], [42, 15, 1, 3]], "gr": "يوحنا ١٤: ٢٦ - ١٥: ٣"}, {"k": "sext", "n": "الساعة السادسة", "ps": [[50, 51, 0, 0], [53, 54, 0, 0], [56, 57, 0, 0], [60, 61, 0, 0], [62, 63, 0, 0], [66, 67, 0, 0], [69, 70, 0, 0], [83, 84, 0, 0], [84, 85, 0, 0], [85, 86, 0, 0], [86, 87, 0, 0], [90, 91, 0, 0], [92, 93, 0, 0]], "g": [[39, 5, 1, 16]], "gr": "متى ٥: ١-١٦"}, {"k": "none", "n": "الساعة التاسعة", "ps": [[50, 51, 0, 0], [95, 96, 0, 0], [96, 97, 0, 0], [97, 98, 0, 0], [98, 99, 0, 0], [99, 100, 0, 0], [100, 101, 0, 0], [109, 110, 0, 0], [110, 111, 0, 0], [111, 112, 0, 0], [112, 113, 0, 0], [114, 116, 1, 9], [115, 116, 10, 19]], "g": [[41, 9, 10, 17]], "gr": "لوقا ٩: ١٠-١٧"}, {"k": "vespers", "n": "الساعة الحادية عشرة (الغروب)", "ps": [[50, 51, 0, 0], [116, 117, 0, 0], [117, 118, 0, 0], [119, 120, 0, 0], [120, 121, 0, 0], [121, 122, 0, 0], [122, 123, 0, 0], [123, 124, 0, 0], [124, 125, 0, 0], [125, 126, 0, 0], [126, 127, 0, 0], [127, 128, 0, 0], [128, 129, 0, 0]], "g": [[41, 4, 38, 41]], "gr": "لوقا ٤: ٣٨-٤١"}, {"k": "compline", "n": "الساعة الثانية عشرة (النوم)", "ps": [[50, 51, 0, 0], [129, 130, 0, 0], [130, 131, 0, 0], [131, 132, 0, 0], [132, 133, 0, 0], [133, 134, 0, 0], [136, 137, 0, 0], [137, 138, 0, 0], [140, 141, 0, 0], [141, 142, 0, 0], [145, 146, 0, 0], [146, 147, 1, 11], [147, 147, 12, 20]], "g": [[41, 2, 25, 32]], "gr": "لوقا ٢: ٢٥-٣٢"}, {"k": "veil", "n": "صلاة الستار", "ps": [[50, 51, 0, 0], [4, 4, 0, 0], [6, 6, 0, 0], [12, 13, 0, 0], [15, 16, 0, 0], [24, 25, 0, 0], [26, 27, 0, 0], [66, 67, 0, 0], [69, 70, 0, 0], [22, 23, 0, 0], [29, 30, 0, 0], [42, 43, 0, 0], [56, 57, 0, 0], [85, 86, 0, 0], [90, 91, 0, 0], [96, 97, 0, 0], [109, 110, 0, 0], [114, 116, 1, 9], [115, 116, 10, 19], [120, 121, 0, 0], [128, 129, 0, 0], [129, 130, 0, 0], [130, 131, 0, 0], [131, 132, 0, 0], [132, 133, 0, 0], [133, 134, 0, 0], [136, 137, 0, 0], [140, 141, 0, 0], [145, 146, 0, 0], [118, 119, 0, 0]], "g": [[42, 6, 15, 23]], "gr": "يوحنا ٦: ١٥-٢٣"}];
+const PH="نص تجريبي - يستبدل بالنص المعتمد";
+const SEC={
+khu:{t:"الخولاجي",d:"القداسات والصلوات والأسرار",items:["القداس الغريغوري","القداس الكيرلسي","صلاة الشكر","المجمع"]},
+lit:{t:"القداس",d:"مراحل القداس",items:["نص القداس الباسيلي","قداس الموعوظين","القراءات","قداس المؤمنين","الاعتراف والقسمة","المناولة والبركة"]},
+rites:{t:"الطقوس",d:"المعمودية والإكليل والجنازات والمزيد",items:["الأسرار السبعة"]},
+year:{t:"السنة والأعياد",d:"الأعياد والأصوام",items:[]}};
+
+/* مخططات عامة (بلا نصوص صلوات). كلها بصياغتنا */
+const OUTN="مخطط عام بصياغة تعريفية، وليس نص صلاة.";
+const OUT={
+year:{n:"التواريخ الميلادية تقريبية وتتحرك يومًا واحدًا في بعض السنوات (قبل السنة الكبيسة الميلادية). المواعيد المتحركة تتبع موعد عيد القيامة.",
+ groups:[
+ {h:"الشهور القبطية (١٣ شهرًا)",items:[
+ ["توت","يبدأ ١١ سبتمبر · رأس السنة القبطية (النيروز)"],["بابه","يبدأ ١١ أكتوبر"],["هاتور","يبدأ ١٠ نوفمبر"],["كيهك","يبدأ ١٠ ديسمبر · شهر التسبحة والاستعداد للميلاد"],["طوبة","يبدأ ٩ يناير"],["أمشير","يبدأ ٨ فبراير"],["برمهات","يبدأ ١٠ مارس"],["برمودة","يبدأ ٩ أبريل"],["بشنس","يبدأ ٩ مايو"],["بؤونة","يبدأ ٨ يونيو"],["أبيب","يبدأ ٨ يوليو"],["مسرى","يبدأ ٧ أغسطس"],["النسيء","الشهر الصغير: ٥ أيام (٦ في السنة الكبيسة) بعد مسرى، يبدأ ٦ سبتمبر"]],
+ note:"كل شهر من الشهور الاثني عشر الأولى ٣٠ يومًا."},
+ {h:"أعياد ثابتة التاريخ (بحسب التقويم القبطي المعروف، ولم نؤكد موعدها في كنيستنا الكاثوليكية)",items:[
+ ["رأس السنة القبطية (النيروز)","١ توت · ١١ سبتمبر"],["عيد الصليب","١٧ توت · ٢٧ سبتمبر"],["عيد الميلاد المجيد","٢٥ ديسمبر (بحسب الكنيسة القبطية الكاثوليكية)."],["ختان السيد المسيح","٦ طوبة · ١٤ يناير"],["عيد الغطاس (الظهور الإلهي)","١١ طوبة · ١٩ يناير"],["عرس قانا الجليل","١٣ طوبة · ٢١ يناير"],["دخول السيد المسيح الهيكل","٨ أمشير · ١٥ فبراير"],["البشارة (الإعلان للعذراء مريم)","٢٩ برمهات · ٧ أبريل"],["استشهاد مارجرجس (شفيع الكنيسة) - يؤكد مع الكاهن","٢٣ برمودة · ١ مايو"],["دخول العائلة المقدسة أرض مصر","٢٤ بشنس · ١ يونيو"],["عيد الرسل بطرس وبولس","٢٩ يونيو."],["عيد التجلي","١٣ مسرى · ١٩ أغسطس"],["انتقال السيدة العذراء","١٥ أغسطس."]]},
+ {h:"أعياد متحركة (تتبع موعد القيامة)",items:[
+ ["أحد الشعانين","الأحد قبل القيامة · بداية أسبوع الآلام"],["خميس العهد","الخميس من أسبوع الآلام"],["الجمعة العظيمة","الجمعة من أسبوع الآلام"],["سبت النور","السبت قبل القيامة"],["عيد القيامة المجيد","أحد، يحدد بالحساب الإسكندري"],["الصعود","بعد القيامة بأربعين يومًا (يوم خميس)"],["العنصرة (حلول الروح القدس)","بعد القيامة بخمسين يومًا (يوم أحد)"]]},
+ {h:"الأصوام (يراجع مع الكاهن لمعرفة ما تتبعه الرعية)",items:[
+ ["صوم الميلاد","من ٢٣ ديسمبر إلى ٦ يناير، ١٥ يوم"],["صوم نينوى (يونان)","ثلاثة أيام قبل الصوم الكبير بأسبوعين تقريبًا، ٣ يوم"],["الصوم الكبير","يبدأ يوم الاثنين بعد أسبوع الاستعداد ويستمر حتى القيامة، ٤٨ يوم في تقويم التطبيق."],["صوم الرسل","أسبوع واحد، ٧ يوم، يبدأ يوم الاثنين بعد العنصرة."],["صوم السيدة العذراء","من ١ إلى ١٥ أغسطس، ١٥ يوم. في إيبارشيات الصعيد يصام من ٧ إلى ٢٢ أغسطس، ١٦ يوم حفاظًا على وحدة العائلة"]]}
+ ]},
+khu:{n:"عناوين أقسام الخولاجي (الكتاب الطقسي للصلوات) فقط، بلا نصوص.",
+ groups:[{h:"أقسام الكتاب",items:[
+ ["القداسات","القداس الباسيلي، القداس الغريغوري، القداس الكيرلسي"],["صلوات الأسرار","المعمودية، الميرون، الاعتراف، الإكليل، مسحة المرضى"],["صلوات الراحلين","الجنازات والتماجيد"],["صلوات الأيام والمناسبات","صلوات البركة والتدشين وغيرها"]]}]},
+lit:{n:"مراحل القداس بشكل عام، كما تعرف في الكنيسة، بعناوين فقط، بلا نصوص.",
+ groups:[{h:"ترتيب القداس",items:[
+ ["التحضير","تهيئة الحمل والكأس قبل القداس"],["قداس الموعوظين","الصلوات والقراءات من الكتاب المقدس والعظة"],["قداس المؤمنين","صلاة الشكر وتقديس القرابين"],["الاعتراف والقسمة","الإيمان وكسر الخبز"],["المناولة","التناول من الأسرار"],["الختام","الشكر والبركة والانصراف"]]}]},
+rites:{n:"الأسرار السبعة والطقوس الأخرى بعناوين فقط، بلا نصوص.",
+ groups:[{h:"الأسرار السبعة",items:[
+ ["المعمودية","الدخول إلى الكنيسة بالماء والروح"],["الميرون","التثبيت بزيت الميرون"],["الإفخارستيا","جسد الرب ودمه"],["الاعتراف","التوبة والمصالحة"],["مسحة المرضى","الصلاة من أجل المرضى"],["الزواج (الإكليل)","بركة الزواج"],["الكهنوت","خدمة الكهنة والأساقفة"]]},
+ {h:"طقوس أخرى",items:[["صلاة الجنازة","وداع المنتقلين"],["التدشين والبركات","تدشين الكنائس وبركات البيوت"]]}]}
+};
+
+/* بيانات الكنيسة: اتركها فارغة "" إلى أن تؤكدها الكنيسة. لا تخمن */
+const INFO={name:"كنيسة مارجرجس للأقباط الكاثوليك بجهينة",address:"",priest:"",phone:"",whatsapp:"",hours:"",map:"",note:""};
+
+// عنوان الـ Worker للتنبيهات وعدّاد الزيارات (يُملأ بعد النشر)
+const PUSH_URL="https://church-push.parish-7be0d569.workers.dev";
+
+
+/* ==== تحديث قائمة المكتبة من غير نسخة جديدة (صامت تمامًا) ====
+   بيقرا نسخة محدّثة من library.js لو النت متاح، بيتحقق من بصمتها، بيخزنها محليًا،
+   وبعد كده بيقرا منها دايمًا. لو أي خطوة فشلت، التطبيق بيفضل على اللي جوّه نفسه. */
+(function(){try{
+ var K='libboot1', KP='libboot1p';
+ function hex(b){var s='';for(var i=0;i<b.length;i++){s+=('0'+b[i].toString(16)).slice(-2)}return s}
+ function good(a){if(!Array.isArray(a)||a.length<10)return false;for(var i=0;i<a.length;i++){if(!a[i]||!a[i].id||!a[i].t)return false}return true}
+ function apply(t){var before=window.LIB;try{new Function(t)()}catch(e){window.LIB=before;return false}if(!good(window.LIB)){window.LIB=before;return false}return true}
+ function start(){
+  var st=null;try{st=JSON.parse(localStorage.getItem(K)||'null')}catch(e){}
+  if(st&&st.t){if(!apply(st.t)){try{localStorage.removeItem(K)}catch(e){};st=null}}
+  if(navigator.onLine===false)return;
+  var ctl=null;try{ctl=new AbortController();setTimeout(function(){ctl.abort()},6000)}catch(e){}
+  fetch('c/lib.json?t='+Date.now(),{cache:'no-store',signal:ctl&&ctl.signal}).then(function(r){return r&&r.ok?r.json():null}).then(function(m){
+   if(!m||!m.lib||!m.lib.u)return null;
+   if(st&&st.v===m.v&&st.t)return null;
+   return fetch(m.lib.u,{cache:'no-store',signal:ctl&&ctl.signal}).then(function(r){if(!r||!r.ok)throw 0;return r.arrayBuffer()}).then(function(buf){
+    if(m.lib.s&&buf.byteLength!==m.lib.s)throw 0;
+    if(!(window.crypto&&crypto.subtle&&crypto.subtle.digest))throw 0;
+    return crypto.subtle.digest('SHA-256',buf).then(function(d){
+     if(m.lib.h&&hex(new Uint8Array(d))!==m.lib.h)throw 0;
+     var t=new TextDecoder().decode(buf);
+     if(!apply(t))throw 0;
+     try{localStorage.setItem(KP,localStorage.getItem(K)||'')}catch(e){}
+     try{localStorage.setItem(K,JSON.stringify({v:m.v,h:m.lib.h,t:t}))}catch(e){}
+    });
+   });
+  }).catch(function(){});
+ }
+ if(document.readyState==='complete')setTimeout(start,1500);
+ else window.addEventListener('load',function(){setTimeout(start,1500)});
+}catch(e){}})();
+
+/* ===== اسم الهيدر في الوضع الداكن: أبيض عشان يبان (تعديل لون واحد بس) ===== */
+(function(){try{
+ var ID='hndk1';
+ function put(){
+  try{
+   if(document.getElementById(ID))return;
+   var st=document.createElement('style'); st.id=ID;
+   st.textContent='html[data-th=dark] #sk-hg73 #sk-hnm10{color:#ffffff !important}';
+   (document.head||document.documentElement).appendChild(st);
+  }catch(e){}
+ }
+ put();
+ try{new MutationObserver(put).observe(document.documentElement,{attributes:true,attributeFilter:['data-th'],childList:false,subtree:false})}catch(e){}
+ try{setInterval(put,2000)}catch(e){}
+}catch(e){}})();
+
+/* ===== توكن الجهاز (مراقبة فقط — السيرفر لسه بيقبل من غيره) ===== */
+(function(){try{
+ var W='https://church-push.parish-7be0d569.workers.dev';
+ var of=window.fetch;
+ if(!of||window.__dtkWrap)return; window.__dtkWrap=1;
+ window.fetch=function(u,o){
+  var url='';
+  try{ url=typeof u==='string'?u:((u&&u.url)||''); }catch(e){}
+  try{
+   if(url.indexOf(W)===0){
+    var tk='';
+    try{ tk=localStorage.getItem('dtok')||''; }catch(e){}
+    if(tk){
+     o=o||{};
+     var h=o.headers;
+     if(h&&typeof h.set==='function'){ try{h.set('x-devtok',tk)}catch(e){} }
+     else{ var nh={}; try{ if(h&&typeof h.forEach==='function'){h.forEach(function(v,k){nh[k]=v})}else if(h){for(var k in h)nh[k]=h[k]} }catch(e){} nh['x-devtok']=tk; o.headers=nh; }
+    }
+   }
+  }catch(e){}
+  var pr=of.apply(this,arguments);
+  try{
+   if(url.indexOf('/dev/ping')>=0&&pr&&typeof pr.then==='function'){
+    pr.then(function(r){ try{ r.clone().json().then(function(j){ try{ if(j&&j.tok)localStorage.setItem('dtok',j.tok); }catch(e){} }).catch(function(){}); }catch(e){} }).catch(function(){});
+   }
+  }catch(e){}
+  return pr;
+ };
+}catch(e){}})();
+
+/* ===== مفتاح الحساب: بياخده من السيرفر ويتبعت مع طلبات الوركر ===== */
+(function(){try{
+ if(window.__akW)return; window.__akW=1;
+ function cur(){ try{ return String(localStorage.getItem('sg_acct_v1')||'').replace(/\D/g,''); }catch(e){ return ''; } }
+ function get(ph){ try{ var m=JSON.parse(localStorage.getItem('atok_v1')||'{}')||{}; return ph?(m[ph]||''):''; }catch(e){ return ''; } }
+ function set(ph,tk){ try{ if(!ph||!tk)return; var m=JSON.parse(localStorage.getItem('atok_v1')||'{}')||{}; m[ph]=tk; localStorage.setItem('atok_v1',JSON.stringify(m)); }catch(e){} }
+ var of=window.fetch;
+ if(!of)return;
+ window.fetch=function(u,o){
+  var url='';
+  try{ url=typeof u==='string'?u:((u&&u.url)||''); }catch(e){}
+  try{
+   if(url.indexOf('church-push.')>=0){
+    var ph=cur(), tk=get(ph);
+    if(ph&&tk){
+     o=o||{};
+     var h=o.headers;
+     if(h&&typeof h.set==='function'){ try{h.set('x-acctok',tk)}catch(e){} }
+     else{ var nh={}; try{ if(h&&typeof h.forEach==='function'){h.forEach(function(v,k){nh[k]=v})}else if(h){for(var k in h)nh[k]=h[k]} }catch(e){} nh['x-acctok']=tk; o.headers=nh; }
+    }
+   }
+  }catch(e){}
+  var pr=of.apply(this,arguments);
+  try{
+   if(pr&&typeof pr.then==='function'&&(url.indexOf('/dev/ping')>=0||url.indexOf('/acct/create')>=0)){
+    pr.then(function(r){ try{ r.clone().json().then(function(j){ try{ if(j&&j.atok){ var ph=cur(); set(ph||String((j&&j.ph)||''),j.atok); } }catch(e){} }).catch(function(){}); }catch(e){} }).catch(function(){});
+   }
+  }catch(e){}
+  return pr;
+ };
+}catch(e){}})();
+
+/* sgfix v2 (12 Dec 2026): يصلّح زرار «إنشاء الحساب» — يمسك الزرار ويبعت الطلب بنفسه.
+   v2: الطلب بـkeepalive زي نبضة التطبيق اللي بتنجح، وXMLHttpRequest كاحتياطي، والبلاغات بنفس الطريقة. */
+(function(){
+  if (window.__sgfix2) return; window.__sgfix2 = 1; window.__sgfix = 1;
+  var EP = "https://church-push.parish-7be0d569.workers.dev/acct/create";
+  var BE = "https://church-push.parish-7be0d569.workers.dev/err";
+  var _bsent = {};
+  function post(url, body, cb){
+    var done = false;
+    function fin(ok, st, tx){ if(done) return; done = true; try{ cb(ok, st, tx); }catch(e){} }
+    function xhr(){
+      try{
+        var x = new XMLHttpRequest();
+        x.open('POST', url, true);
+        x.setRequestHeader('content-type','application/json');
+        x.timeout = 20000;
+        x.onload = function(){ fin(true, x.status, x.responseText); };
+        x.onerror = function(){ fin(false, 0, ''); };
+        x.ontimeout = function(){ fin(false, 0, ''); };
+        x.send(body);
+      }catch(e){ fin(false, 0, ''); }
+    }
+    try{
+      fetch(url, {method:'POST', headers:{'content-type':'application/json'}, body:body, keepalive:true})
+        .then(function(r){ return r.text().then(function(t){ fin(true, r.status, t); }); })
+        .catch(function(){ xhr(); });
+    }catch(e){ xhr(); }
+  }
+  function beacon(m){
+    try{
+      if(_bsent[m]) return; _bsent[m]=1;
+      post(BE, JSON.stringify({items:[{k:'sgfix',u:'/sgfix',m:String(m).slice(0,60)}]}), function(){});
+    }catch(e){}
+  }
+  function say(el,m){ try{ if(el) el.textContent = m; }catch(e){} }
+  function norm(v){
+    var d=String(v||'').replace(/[^\d]/g,'');
+    if(d.indexOf('0020')===0) d=d.slice(4);
+    else if(d.indexOf('20')===0 && d.length===12) d=d.slice(2);
+    if(d.length===10 && d.charAt(0)==='1') d='0'+d;
+    return d;
+  }
+  function saved(){
+    try{ return !!localStorage.getItem('sg_acct_v1'); }catch(e){ return false; }
+  }
+  function wire(){
+    var ov=document.getElementById('sg-ov'); if(!ov) return;
+    /* لو الحساب متسجل خلاص، شاشة التسجيل ما تظهرش تاني — تتشال لو ظهرت */
+    if(saved()){
+      beacon('guard');
+      try{ ov.remove(); }catch(e){ try{ ov.parentNode.removeChild(ov); }catch(e2){} }
+      try{ document.documentElement.style.overflow=''; document.body.style.overflow=''; }catch(e3){}
+      return;
+    }
+    var btn=ov.querySelector('#sg-send'); if(!btn||btn.__sgfix) return;
+    btn.__sgfix=1;
+    beacon('wired');
+    btn.onclick=function(){
+      var err=ov.querySelector('#sg-err');
+      var ph=norm((ov.querySelector('#sg-phone')||{}).value);
+      var nm=String((ov.querySelector('#sg-name')||{}).value||'').replace(/\s+/g,' ').trim();
+      var bd=String((ov.querySelector('#sg-birth')||{}).value||'');
+      var m=ov.querySelector('#sg-m'), f=ov.querySelector('#sg-f');
+      var g=(m&&m.className.indexOf('on')>=0)?'male':((f&&f.className.indexOf('on')>=0)?'female':'');
+      if(!/^01[0125]\d{8}$/.test(ph)) return say(err,'اكتب رقم موبايل مصري صحيح (11 رقم، يبدأ بـ 010 أو 011 أو 012 أو 015).');
+      var w=nm.split(' ').filter(function(x){return x.length>0});
+      if(w.length<2||nm.length<5) return say(err,'اكتب الاسم الأول واسم الأب — كلمتين على الأقل.');
+      if(!bd) return say(err,'اختر تاريخ الميلاد.');
+      if(!g) return say(err,'اختر النوع.');
+      var body={phone:ph,name:nm,birth:bd,gender:g};
+      try{ var d=window.__devinfo&&window.__devinfo(); if(d) for(var k in d) body[k]=d[k]; }catch(e){}
+      btn.disabled=true; say(err,'بنحفظ…'); beacon('try');
+      post(EP, JSON.stringify(body), function(ok, st, tx){
+        if(!ok){
+          btn.disabled=false;
+          say(err,'مفيش اتصال بالسيرفر. اتأكد من النت وجرّب تاني.');
+          beacon('netfail');
+          return;
+        }
+        var j=null; try{ j=JSON.parse(tx); }catch(e){}
+        if(j&&j.ok){
+          try{ localStorage.setItem('sg_acct_v1', ph); }catch(e){}
+          try{ localStorage.setItem('sg_prof_v1', JSON.stringify({phone:ph,name:nm,birth:bd,gender:g})); }catch(e){}
+          try{ if(window.__sg7bday) window.__sg7bday(); else if(window.__sg6bday) window.__sg6bday(); }catch(e){}
+          try{ localStorage.removeItem('sg_pend_v1'); }catch(e){}
+          beacon('ok');
+          say(err,'تم إنشاء الحساب. أهلاً بيك.');
+          try{ var o2=document.getElementById('sg-ov'); if(o2){ o2.style.transition='opacity .35s'; o2.style.opacity='0'; setTimeout(function(){ try{o2.remove()}catch(e){} },400); } }catch(e){}
+          try{ document.documentElement.style.overflow=''; document.body.style.overflow=''; }catch(e){}
+          return;
+        }
+        btn.disabled=false;
+        var code=(j&&j.error)||('http '+st);
+        beacon('status '+st+' '+code);
+        if(j&&j.rl){ say(err,'حاول تاني بعد '+Math.max(1,Math.round((Number(j.retry)||3600)/60))+' دقيقة'); }
+        else if(code==='blocked'){ say(err,'الرقم ده موقوف ومينفعش يدخل التطبيق. لو شايف إن ده غلط كلّم كاهن الرعية.'); }
+        else if(code==='phone'){ say(err,'الرقم مش مقبول. اكتبه 11 رقم يبدأ بـ 010 أو 011 أو 012 أو 015.'); }
+        else if(code==='name'){ say(err,'الاسم مش مقبول (من 3 لـ60 حرف).'); }
+        else if(code==='birth'){ say(err,'تاريخ الميلاد مش مقبول.'); }
+        else if(code==='gender'){ say(err,'النوع مطلوب (ذكر أو أنثى).'); }
+        else { say(err,'السيرفر رد بكود '+st+'. جرّب تاني.'); }
+      });
+    };
+  }
+  setInterval(wire,800);
+  try{ new MutationObserver(wire).observe(document.documentElement,{childList:true,subtree:true}); }catch(e){}
+  beacon('loaded2');
+})();
+
+/* sgfix v4 (12 Dec 2026): النبضة والتعديلات من غير نسخة.
+   - يقرا رد نبضة التطبيق نفسه، ولو فيه بند تعديل معلّم srv يكتب نقاط السيرفر في wq_pts ويحدّث الهيدر.
+   - لو التطبيق ما بعتش نبضة خلال ٨ ثواني، يبعتها هو بنفسه.
+   - يعيد نفس الشيء لما التطبيق يرجع للمقدمة. */
+(function(){
+  if(window.__sgfix4) return; window.__sgfix4=1;
+  var W="https://church-push.parish-7be0d569.workers.dev";
+  var _b={};
+  function beacon(m){ try{ var k=String(m).slice(0,60); if(_b[k])return; _b[k]=1;
+    fetch(W+"/err",{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({items:[{k:'sgfix',u:'/sgfix',m:k}]}),keepalive:true}).catch(function(){}); }catch(e){} }
+  function g(k){ try{ return localStorage.getItem(k)||''; }catch(e){ return ''; } }
+  function s(k,v){ try{ localStorage.setItem(k,v); return 1; }catch(e){ return 0; } }
+  function ph(){ var d=String(g('sg_acct_v1')||'').replace(/\D/g,''); if(d.length===12&&d.slice(0,2)==='20')d=d.slice(2); if(d.length===10&&d.charAt(0)==='1')d='0'+d; return /^01[0125]\d{8}$/.test(d)?d:''; }
+  function dev(){ var k='dev_id_v1',id=g(k); if(/^[0-9a-f-]{20,64}$/i.test(id))return id;
+    try{ if(window.crypto&&crypto.randomUUID) id=crypto.randomUUID(); }catch(e){}
+    if(!id){ var h=''; for(var i=0;i<24;i++)h+='0123456789abcdef'[Math.floor(Math.random()*16)]; id=h+Date.now().toString(16); }
+    s(k,id); return id; }
+  function apply(j){
+    try{
+      if(!j||!Array.isArray(j.adj)||!j.adj.length) return '';
+      var done=[]; try{ done=JSON.parse(g('wq_adj_done')||'[]'); }catch(e){ done=[]; }
+      if(!Array.isArray(done)) done=[];
+      var n=parseInt(g('wq_pts')||'0',10)||0, ch=0, sv=0;
+      j.adj.slice(0,10).forEach(function(x){
+        if(!x||typeof x.id!=='string'||done.indexOf(x.id)>=0) return;
+        var am=parseInt(x.amount,10)||0;
+        if(x.type==='reset') n=0;
+        else if(x.type==='bonus'&&am>=1&&am<=1000) n+=am;
+        else if(x.type==='sub'&&am>=1&&am<=1000) n-=am;
+        else return;
+        if(x.srv) sv=1; done.push(x.id); ch=1;
+      });
+      if(sv&&typeof j.pt==='number'&&j.pt>=0&&j.pt<1000000) n=j.pt;
+      if(!ch) return '';
+      try{ window.__ptc={n:'من السيرفر',t:Date.now()}; }catch(e){}
+      s('wq_pts',String(n)); s('wq_adj_done',JSON.stringify(done.slice(-50)));
+      try{ if(typeof window.v44upd==='function') window.v44upd(); }catch(e){}
+      return 'v4 sync '+n;
+    }catch(e){ return ''; }
+  }
+  var last=0;
+  try{
+    var of=window.fetch;
+    if(of&&!of.__sg4){
+      var nf=function(u,o){
+        var url=''; try{ url=typeof u==='string'?u:((u&&u.url)||''); }catch(e){}
+        var pr=of.apply(this,arguments);
+        try{ if(url.indexOf('/dev/ping')>=0&&pr&&typeof pr.then==='function'){
+          pr.then(function(r){ try{ r.clone().json().then(function(j){ last=Date.now(); var m=apply(j); if(m) beacon(m); }).catch(function(){}); }catch(e){} }).catch(function(){});
+        } }catch(e){}
+        return pr;
+      };
+      nf.__sg4=1; window.fetch=nf;
+    }
+  }catch(e){}
+  function selfPing(){
+    var p=ph(); if(!p) return;
+    var b={id:dev(), phone:p, br:(window.NativePh?'new':(window.Native?'old':'web')), lv:'L129'};
+    var pv=g('wq_pts'); if(/^-?\d{1,6}$/.test(pv)) b.pts=parseInt(pv,10);
+    try{ var dn=JSON.parse(g('wq_adj_done')||'[]'); if(Array.isArray(dn)&&dn.length) b.applied=dn.slice(-20); }catch(e){}
+    try{ var ua=navigator.userAgent||''; b.os=/Android/.test(ua)?'Android':((/iPhone|iPad/.test(ua))?'iOS':(/Windows/.test(ua)?'Windows':(/Mac/.test(ua)?'macOS':'Linux'))); }catch(e){}
+    try{ fetch(W+'/dev/ping',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(b),keepalive:true})
+      .then(function(r){ return r.json(); }).then(function(j){ var m=apply(j); beacon('v4 self '+(m||'ok')); }).catch(function(){ beacon('v4 selffail'); });
+    }catch(e){}
+  }
+  function arm(tag){
+    var p=ph();
+    beacon('v4 '+tag+' sg='+(p?1:0)+' pts='+(g('wq_pts')||'-'));
+    if(!p) return;
+    var t0=last;
+    setTimeout(function(){ if(last>t0) return; selfPing(); }, 8000);
+  }
+  try{ arm('load'); }catch(e){}
+  try{ document.addEventListener('visibilitychange', function(){ try{ if(document.visibilityState==='visible') arm('vis'); }catch(e){} }); }catch(e){}
+})();
+
+/* sgfix v7 (12 Dec 2026): مزامنة خفيفة من /dev/sync — بيانات بس، من غير أي عدّاد فتحات.
+   - بند تعديل معلّم srv ← ياخد رقم السيرفر، أو السيرفر أعلى من المحلي ← ياخده.
+   - بيكتب church_birthday_v2 من بيانات التسجيل لو ناقص، فشاشة «بياناتك» ما تظهرش تاني.
+   - بيكن تشخيصي أول كل دورة: حالة الظهور والرقم موجود ولا لأ. */
+(function(){
+  if(window.__sgfix7) return; window.__sgfix7=1; window.__sgfix6=1; window.__sgfix5=1;
+  var W="https://church-push.parish-7be0d569.workers.dev";
+  var said=0;
+  function beacon(m){ try{ fetch(W+"/err",{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({items:[{k:'sgfix',u:'/sgfix',m:String(m).slice(0,60)}]}),keepalive:true}).catch(function(){}); }catch(e){} }
+  function g(k){ try{ return localStorage.getItem(k)||''; }catch(e){ return ''; } }
+  function s(k,v){ try{ localStorage.setItem(k,v); return 1; }catch(e){ return 0; } }
+  function ph(){
+    var d=String(g('sg_acct_v1')||'').replace(/[^\d]/g,'');
+    if(d.indexOf('0020')===0) d=d.slice(4);
+    else if(d.length===12&&d.slice(0,2)==='20') d=d.slice(2);
+    if(d.length===10&&d.charAt(0)==='1') d='0'+d;
+    return /^01[0125]\d{8}$/.test(d)?d:'';
+  }
+  function vis(){ try{ return String(document.visibilityState||'?'); }catch(e){ return '?'; } }
+  function words(v){ return String(v||'').replace(/\s+/g,' ').trim().split(' ').filter(function(x){return x.length>0}); }
+  function apply(j){
+    try{
+      if(!j||typeof j!=='object') return '';
+      var done=[]; try{ done=JSON.parse(g('wq_adj_done')||'[]'); }catch(e){ done=[]; }
+      if(!Array.isArray(done)) done=[];
+      var n=parseInt(g('wq_pts')||'0',10)||0, ch=0, sv=0;
+      if(Array.isArray(j.adj)) j.adj.slice(0,10).forEach(function(x){
+        if(!x||typeof x.id!=='string'||done.indexOf(x.id)>=0) return;
+        var am=parseInt(x.amount,10)||0;
+        if(x.type==='reset') n=0;
+        else if(x.type==='bonus'&&am>=1&&am<=1000) n+=am;
+        else if(x.type==='sub'&&am>=1&&am<=1000) n-=am;
+        else return;
+        if(x.srv) sv=1; done.push(x.id); ch=1;
+      });
+      if(sv&&typeof j.pt==='number'&&j.pt>=0&&j.pt<1000000) n=j.pt;
+      if(typeof j.pt==='number'&&j.pt>=0&&j.pt<1000000&&j.pt>n){ n=j.pt; ch=1; }
+      if(!ch) return '';
+      try{ window.__ptc={n:'من السيرفر',t:Date.now()}; }catch(e){}
+      s('wq_pts',String(n)); s('wq_adj_done',JSON.stringify(done.slice(-50)));
+      try{ if(typeof window.v44upd==='function') window.v44upd(); }catch(e){}
+      return 'v7 sync '+n;
+    }catch(e){ return ''; }
+  }
+  function ensureBday(){
+    try{
+      var cur=null; try{ cur=JSON.parse(g('church_birthday_v2')||'null'); }catch(e){ cur=null; }
+      var okB = cur && typeof cur==='object' && words(cur.name).length>=2 && cur.birth && cur.voice;
+      if(okB) return '';
+      var p=null; try{ p=JSON.parse(g('sg_prof_v1')||'null'); }catch(e){ p=null; }
+      if(!p||typeof p!=='object') return '';
+      var nm=words(p.name).join(' ');
+      var bd=String(p.birth||'').trim();
+      var gg=String(p.gender||'').toLowerCase();
+      var vo=(gg==='male'||gg==='m')?'m':((gg==='female'||gg==='f')?'f':'');
+      if(!nm||words(nm).length<2||!vo||!/^\d{4}-\d{2}-\d{2}$/.test(bd)) return '';
+      var o=(cur&&typeof cur==='object')?cur:{};
+      o.name=nm; o.birth=bd; o.voice=vo;
+      if(!o.bdReset) o.bdReset='r1';
+      if(typeof o.edits!=='number') o.edits=0;
+      if(o.lastCelebrated===undefined) o.lastCelebrated='';
+      if(o.celebrateShown===undefined) o.celebrateShown='';
+      if(o.rewardYear===undefined) o.rewardYear='';
+      s('church_birthday_v2', JSON.stringify(o));
+      return 'bday';
+    }catch(e){ return ''; }
+  }
+  try{ window.__sg7bday=ensureBday; }catch(e){}
+  function sync(){
+    var v=vis(), p=ph();
+    beacon('v7 sync vis='+v+' ph='+(p?1:0)+' key='+(g('sg_acct_v1')?1:0));
+    if(v==='hidden') return;
+    var bd=ensureBday(); if(bd) beacon('v7 '+bd);
+    if(!p) return;
+    try{
+      fetch(W+"/dev/sync",{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({phone:p}),cache:'no-store'})
+        .then(function(r){ return r.json(); })
+        .then(function(j){ var m=apply(j); if(m) beacon(m); else if(!said){ said=1; beacon('v7 up'); } })
+        .catch(function(){ beacon('v7 netfail'); });
+    }catch(e){}
+  }
+  try{ setTimeout(function(){ var b=ensureBday(); if(b) beacon('v7 load '+b); },2500); }catch(e){}
+  try{ setTimeout(sync,1500); }catch(e){}
+  try{ setInterval(sync,60000); }catch(e){}
+  try{ document.addEventListener('visibilitychange', function(){ try{ if(vis()==='visible') setTimeout(sync,1200); }catch(e){} }); }catch(e){}
+})();
+
+/* sgdiag v1 (12 Dec 2026): قياس فقط — بيكن لكل خطوة، على مسار /diag المنفصل (مش /err، فما بيعملش إشعار ولا بيدخل جدول الأخطاء).
+   ما بيغيّرش أي سلوك: بيغلّف fetch/XHR ويرجّع نفس النتيجة زي ما هي، وبيجرّب قياسات مستقلة. */
+(function(){
+  try{
+    if(window.__sgdiag1) return; window.__sgdiag1=1;
+    var W="https://church-push.parish-7be0d569.workers.dev";
+    var T0=Date.now();
+    function ms(){ return Date.now()-T0; }
+    function ph(){ try{ return String(localStorage.getItem('sg_acct_v1')||'').replace(/[^\d]/g,''); }catch(e){ return ''; } }
+    function lv(){ try{ var n=window.Native; if(n&&typeof n.version==='function'){ var v=parseInt(n.version(),10); if(v>0) return v; } }catch(e){} return ''; }
+    function dev(){ try{ return String(localStorage.getItem('sg_dev_v1')||'').slice(0,40); }catch(e){ return ''; } }
+    function D(m){
+      try{
+      }catch(e){}
+      try{ fetch(W+"/diag",{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({m:String(m).slice(0,110),ph:ph(),v:String(lv()),dev:dev(),ua:String(navigator.userAgent||'').slice(0,90)}),keepalive:true}).catch(function(){}); }catch(e){}
+    }
+    window.__sgD=D;
+    /* ١) غلاف لـfetch: يسجّل كل طلب على /dev/ping و/rd و/rd2 من غير أي تغيير في النتيجة */
+    try{
+      var of=window.fetch;
+      if(of&&!of.__sgd){
+        var wf=function(u,o){
+          var url=''; try{ url=(typeof u==='string')?u:((u&&u.url)||''); }catch(e){}
+          var tag=null;
+          try{ if(url.indexOf('/dev/ping')>=0) tag='ping'; else if(url.indexOf('/rd2')>=0) tag='rd2'; else if(url.indexOf('/rd')>=0) tag='rd'; }catch(e){}
+          if(tag) D(tag+' seen t='+ms());
+          var pr=of.apply(this,arguments);
+          if(tag&&pr&&typeof pr.then==='function'){
+            var done=0;
+            try{
+              pr.then(function(r){ done=1; try{ D(tag+' ok '+r.status+' '+(ms())+'ms'); }catch(e){} return r; },function(e){ done=1; try{ D(tag+' fail '+String((e&&e.message)||e).slice(0,60)); }catch(e){} return Promise.reject(e); });
+            }catch(e){}
+            try{ setTimeout(function(){ if(!done){ try{ D(tag+' timeout 8s'); }catch(e){} } },8000); }catch(e){}
+          }
+          return pr;
+        };
+        wf.__sgd=1; window.fetch=wf;
+      }
+    }catch(e){}
+    /* ٢) غلاف لـXHR: نفس الفكرة */
+    try{
+      var OX=window.XMLHttpRequest;
+      if(OX&&OX.prototype&&!OX.prototype.__sgd){
+        var osend=OX.prototype.send, oopen=OX.prototype.open;
+        OX.prototype.open=function(m,u){ try{ this.__sgu=String(u||''); }catch(e){}; return oopen.apply(this,arguments); };
+        OX.prototype.send=function(){
+          var tag=null; try{ var u=this.__sgu||''; if(u.indexOf('/dev/ping')>=0) tag='xhr ping'; else if(u.indexOf('/rd')>=0) tag='xhr rd'; }catch(e){}
+          if(tag){ try{ D(tag+' seen'); var x=this; setTimeout(function(){ try{ if(!x.__sgd2){ D(tag+' timeout'); } }catch(e){} },8000); this.addEventListener('load',function(){ try{ x.__sgd2=1; D(tag+' ok '+x.status); }catch(e){} }); this.addEventListener('error',function(){ try{ x.__sgd2=1; D(tag+' fail net'); }catch(e){} }); }catch(e){} }
+          return osend.apply(this,arguments);
+        };
+        OX.prototype.__sgd=1;
+      }
+    }catch(e){}
+    /* ٣) هل الهوكس بتاعة القراءة اتعرّفت؟ */
+    [1500,4000,9000,15000].forEach(function(t){
+      setTimeout(function(){ try{ D('hooks '+t+'ms rd='+(typeof window.rd)+' go='+(typeof window.go)+' sess='+(typeof window.__rdSess)); }catch(e){} },t);
+    });
+    /* ٤) قياس userAgentData.getHighEntropyValues */
+    setTimeout(function(){
+      try{
+        var uad=navigator.userAgentData;
+        if(!uad||typeof uad.getHighEntropyValues!=='function'){ D('ua none'); return; }
+        D('ua start');
+        var done=0;
+        try{ setTimeout(function(){ if(!done){ D('ua timeout 3s'); } },3000); }catch(e){}
+        try{
+          uad.getHighEntropyValues(['model','platformVersion']).then(function(h){ done=1; D('ua ok '+(h&&h.model?'model='+String(h.model).slice(0,20):'nomodel')); },function(e){ done=1; D('ua reject '+String((e&&e.message)||e).slice(0,50)); });
+        }catch(e){ done=1; D('ua throw '+String((e&&e.message)||e).slice(0,50)); }
+      }catch(e){}
+    },1200);
+    /* ٥) قياس النقل: GET صورة، POST fetch مع قراءة الرد، وXHR */
+    setTimeout(function(){
+      D('net probe start');
+      var t1=Date.now(), d1=0;
+      try{ setTimeout(function(){ if(!d1) D('net post timeout 6s'); },6000); }catch(e){}
+      try{
+        fetch(W+"/diag",{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({m:'net post probe',ph:ph()}),keepalive:true})
+          .then(function(r){ d1=1; return r.text().then(function(t){ D('net post ok '+r.status+' '+(Date.now()-t1)+'ms len='+String(t||'').length); }); })
+          .catch(function(e){ d1=1; D('net post fail '+String((e&&e.message)||e).slice(0,60)); });
+      }catch(e){ D('net post throw '+String((e&&e.message)||e).slice(0,50)); }
+      setTimeout(function(){
+        try{
+          var t2=Date.now(), d2=0;
+          setTimeout(function(){ if(!d2) D('net xhr timeout 6s'); },6000);
+          var x=new XMLHttpRequest();
+          x.open('POST',W+"/diag",true);
+          x.setRequestHeader('content-type','application/json');
+          x.onload=function(){ d2=1; D('net xhr ok '+x.status+' '+(Date.now()-t2)+'ms'); };
+          x.onerror=function(){ d2=1; D('net xhr fail net'); };
+          x.send(JSON.stringify({m:'net xhr probe',ph:ph()}));
+        }catch(e){ D('net xhr throw '+String((e&&e.message)||e).slice(0,50)); }
+      },1500);
+    },2500);
+    D('diag loaded t=0');
+  }catch(e){}
+})();
+
+/* ===== نزّل الكتب مرة واحدة (بأمر بيتر، ١٣ ديسمبر ٢٠٢٦) =====
+   أول فتح بالنت: نزّل نصوص كل الكتب وخلّيها على الموبايل.
+   بعد كده الكتاب بيفتح من غير نت خالص، والنص مش مربوط بنسخة التطبيق.
+   صامت تماماً: مفيش شاشة انتظار، مفيش رسالة خطأ، ولو التنزيل اتقطع
+   يكمّل لوحده أول ما النت يرجع. اللي اتخزن قبل كده ما بيتنزّلش تاني.
+   التخزين بقى في IndexedDB (١٣ ديسمبر ٢٠٢٦): الـservice worker بيمسح كاشات
+   التطبيق أول ما يتفعّل، فالمخزن القديم كان بيتمسح مع كل تحديث. IndexedDB
+   مش بيتلمس، والكاش القديم باقي كاحتياطي وبيتنقل منه بدل ما يتنزّل تاني. */
+(function(){try{
+  if(window.__lbst1) return; window.__lbst1=1;
+  var CN='church-lib-v1';
+  var DBN='church-lib-idb', ST='txt';
+  var KEY='https://church-7be0d569.github.io/';
+  var SRC=['https://raw.githubusercontent.com/church-7be0d569/church-7be0d569.github.io/main/',
+           'https://cdn.jsdelivr.net/gh/church-7be0d569/church-7be0d569.github.io@main/'];
+  var run=0, patched=0, dbP=null, dbOK=0;
+  function D(m){ try{ if(window.__sgD) window.__sgD('lbst '+String(m).slice(0,90)); }catch(e){} }
+  function P(u){ return String(u||'').replace(/^https?:\/\/[^\/]+\//,'').split('?')[0].replace(/^\/+/,''); }
+  function C(){ try{ return window.caches?caches.open(CN):null; }catch(e){ return null; } }
+
+  /* --- IndexedDB: مخزن النصوص. لو مش متاح، كل حاجة ترجع للكاش زي الأول --- */
+  function db(){
+    if(dbP) return dbP;
+    dbP=new Promise(function(ok){
+      var fin=0; function done(v){ if(!fin){ fin=1; dbOK=v?1:0; ok(v); } }
+      try{
+        if(!window.indexedDB) return done(null);
+        var r=indexedDB.open(DBN,1);
+        r.onupgradeneeded=function(){ try{ if(!r.result.objectStoreNames.contains(ST)) r.result.createObjectStore(ST); }catch(e){} };
+        r.onsuccess=function(){ done(r.result) };
+        r.onerror=function(){ done(null) };
+        r.onblocked=function(){ done(null) };
+        setTimeout(function(){ done(null); },4000);
+      }catch(e){ done(null); }
+    });
+    return dbP;
+  }
+  function iGet(k){
+    return db().then(function(d){ if(!d) return null; return new Promise(function(ok){
+      try{ var t=d.transaction(ST,'readonly').objectStore(ST).get(String(k));
+        t.onsuccess=function(){ ok(t.result==null?null:String(t.result)) };
+        t.onerror=function(){ ok(null) };
+      }catch(e){ ok(null) }
+    }) }).catch(function(){ return null });
+  }
+  function iPut(k,v){
+    return db().then(function(d){ if(!d) return 0; return new Promise(function(ok){
+      try{ var t=d.transaction(ST,'readwrite'); t.objectStore(ST).put(String(v),String(k));
+        t.oncomplete=function(){ ok(1) }; t.onerror=function(){ ok(0) }; t.onabort=function(){ ok(0) };
+      }catch(e){ ok(0) }
+    }) }).catch(function(){ return 0 });
+  }
+
+  function gt(url,ms){
+    return new Promise(function(ok){
+      var fin=0, tm=setTimeout(function(){ if(!fin){fin=1; ok(null);} },ms||30000);
+      try{
+        fetch(url,{mode:'cors',credentials:'omit',cache:'no-store'}).then(function(r){
+          if(!r||!r.ok) throw 0; return r.text();
+        }).then(function(t){ if(!fin){fin=1; clearTimeout(tm); ok(t);} })
+          .catch(function(){ if(!fin){fin=1; clearTimeout(tm); ok(null);} });
+      }catch(e){ if(!fin){fin=1; clearTimeout(tm); ok(null);} }
+    });
+  }
+  function net(p){                       /* الملف من الشبكة: الأول خام جيت هاب وبعده jsDelivr */
+    var i=0;
+    function step(){ if(i>=SRC.length) return Promise.resolve(null);
+      return gt(SRC[i++]+p, 45000).then(function(t){ return (t&&t.length>40)?t:step(); }); }
+    return step();
+  }
+  function getTxt(k,c){ return c.match(KEY+k).then(function(r){ return r?r.text():null; }).catch(function(){ return null; }); }
+  function putTxt(k,t,c){ return c.put(KEY+k, new Response(t,{headers:{'content-type':'application/javascript; charset=utf-8'}})); }
+
+  /* قراءة من أي مخزن: IndexedDB الأول، وبعده الكاش القديم */
+  function readSrc(k){
+    return iGet(k).then(function(t){
+      if(t) return {t:t, from:'idb'};
+      var c=C(); if(!c) return null;
+      return c.then(function(cx){ return getTxt(k,cx).then(function(x){ return x?{t:x, from:'cache'}:null; }); });
+    }).catch(function(){ return null });
+  }
+  /* كتابة: IndexedDB، ولو فشل نرجع للكاش زي الأول */
+  function writeSrc(k,t){
+    return iPut(k,t).then(function(ok1){
+      if(ok1) return 1;
+      var c=C(); if(!c) return 0;
+      return c.then(function(cx){ return putTxt(k,t,cx).then(function(){ return 1; }).catch(function(){ return 0; }); }).catch(function(){ return 0; });
+    }).catch(function(){ return 0 });
+  }
+
+  function inject(t,ok,no){
+    var u=null, done=0;
+    function once(f){ return function(){ if(done) return; done=1; try{ if(u)URL.revokeObjectURL(u) }catch(e){} f(); }; }
+    var ok1=once(ok), no1=once(no);
+    try{
+      u=URL.createObjectURL(new Blob([t],{type:'application/javascript'}));
+      var sc=document.createElement('script'); sc.async=true; sc.src=u;
+      sc.onload=ok1; sc.onerror=no1;
+      document.head.appendChild(sc);
+      setTimeout(no1,4000);          /* لو البلوب اتقفل لأي سبب: ارجع للطريقة القديمة بدل ما نعلّق */
+    }catch(e){ no1(); }
+  }
+  /* --- تحميل الكتاب: من المخزن الأول، ولو مش موجود زي ما كان بالظبط --- */
+  function patch(){
+    if(patched) return true;
+    if(typeof window.libBookLoad!=='function'||typeof window.libPartLoad!=='function') return false;
+    patched=1;
+    var oBook=window.libBookLoad, oPart=window.libPartLoad;
+    function finBook(d,ok){ var q=d.__q||[]; d.__q=null;
+      if(ok&&window.LIBDATA&&window.LIBDATA.id===d.id&&window.LIBDATA.p){ d.p=window.LIBDATA.p; window.LIBDATA=null; }
+      for(var z=0;z<q.length;z++){ try{ q[z](ok&&d.p?1:0); }catch(e){} }
+    }
+    window.libBookLoad=function(d,cb){
+      cb=cb||function(){};
+      if(!d) return cb(0);
+      if(d.p&&d.p.length) return cb(1);
+      if(window.LIBDATA&&window.LIBDATA.id===d.id&&window.LIBDATA.p){ d.p=window.LIBDATA.p; window.LIBDATA=null; return cb(1); }
+      if(d.__q){ d.__q.push(cb); return; }
+      d.__q=[cb];
+      var src=d.src||('libdata/'+d.id+'.js?v=1');
+      readSrc(src).then(function(r){
+        if(!r||!r.t) return oBook(d,function(){});
+        inject(r.t,function(){ finBook(d,1); }, function(){ oBook(d,function(){}); });
+      }).catch(function(){ oBook(d,function(){}); });
+    };
+    window.libBookLoad.__lbst=1;
+    window.libPartLoad=function(d,x,cb){
+      cb=cb||function(){};
+      if(!x||!x.src) return oPart(d,x,cb);
+      if(d.p&&d.p[x.a]) return cb(1);
+      if(d.__pl&&d.__pl[x.src]){ d.__pl[x.src].push(cb); return; }
+      d.__pl=d.__pl||{}; d.__pl[x.src]=[cb];
+      function done(ok){ var q=d.__pl[x.src]||[]; d.__pl[x.src]=null;
+        for(var z=0;z<q.length;z++){ try{ q[z](ok&&d.p&&d.p[x.a]?1:0); }catch(e){} } }
+      readSrc(x.src).then(function(r){
+        if(!r||!r.t) return oPart(d,x,function(){});
+        inject(r.t,function(){
+          var L=window.LIBDATA;
+          if(L&&L.id===d.id&&L.p){ d.p=d.p||[]; for(var z=0;z<L.p.length;z++) d.p[(L.o||0)+z]=L.p[z]; window.LIBDATA=null; }
+          done(1);
+        }, function(){ oPart(d,x,function(){}); });
+      }).catch(function(){ oPart(d,x,function(){}); });
+    };
+    window.libPartLoad.__lbst=1;
+    return true;
+  }
+  /* --- قايمة الملفات من library.js الحقيقي على النت (مش من النسخة) --- */
+  function manifest(){
+    return net('library.js').then(function(t){
+      if(!t) return null;
+      var w={};
+      try{ (new Function('window',t))(w); }catch(e){ return null; }
+      var L=(w&&w.LIB)||[], out=[], seen={};
+      function add(s){ if(!s) return; var k=String(s); if(seen[k]) return; seen[k]=1; out.push(k); }
+      for(var i=0;i<L.length;i++){
+        var b=L[i]||{};
+        if(b.src||!(b.parts&&b.parts.length)) add(b.src||('libdata/'+b.id+'.js?v=1'));
+        var ps=b.parts||[];
+        for(var j=0;j<ps.length;j++) if(ps[j]&&ps[j].src) add(ps[j].src);
+      }
+      return out;
+    });
+  }
+  function sync(){
+    if(run) return; if(!navigator.onLine) return;
+    run=1;
+    db().then(function(d){
+      if(!d) run=0;                       /* مفيش IndexedDB: التنزيل مش هيفيد، نسيب الكاش زي ما هو */
+      return manifest().then(function(list){
+        if(!list||!list.length){ run=0; return; }
+        var i=0, got=0, bad=0, mig=0;
+        D('start '+list.length);
+        function next(){
+          if(i>=list.length){ D('done got '+got+' bad '+bad+' mig '+mig); run=0; return; }
+          if(got||bad||mig) return setTimeout(step2,150);
+          step2();
+        }
+        function step2(){
+          var src=list[i++];
+          readSrc(src).then(function(r){
+            if(r&&r.t){
+              if(r.from==='cache'){       /* موجود في الكاش القديم: انقله للـIDB بدل ما يتنزّل تاني */
+                return iPut(src,r.t).then(function(ok1){ if(ok1) mig++; next(); });
+              }
+              return next();
+            }
+            return net(P(src)).then(function(t){
+              if(!t||t.length<40){ bad++; return next(); }
+              return writeSrc(src,t).then(function(okw){ okw?got++:bad++; next(); });
+            });
+          }).catch(function(){ bad++; next(); });
+        }
+        next();
+      });
+    }).catch(function(){ run=0; });
+  }
+  function boot(){
+    if(!patch()){ var n=0, iv=setInterval(function(){ if(patch()||++n>40) clearInterval(iv); },500); }
+    setTimeout(function(){ try{ sync(); }catch(e){} }, 6000);
+    try{ window.addEventListener('online',function(){ setTimeout(function(){ try{ sync(); }catch(e){} },3000); }); }catch(e){}
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',boot);
+  else boot();
+}catch(e){}})();
+
+/* علامة القراءة بقت من السيرفر: الإصحاح مايتعلّمش مقروء غير لما السيرفر يقول إن القراءة دي اتحسبت.
+   العلامة المحلية القديمة (plan_read) مابقتش تتعرض. لو الإرسال فشل بنحفظه ونعيده لما النت يرجع. */
+(function(){
+try{
+  if(window.__rdok1) return; window.__rdok1=1;
+  var OKK='rd_ok_v1', PND='rd_pend_v1', RDURL='https://church-push.parish-7be0d569.workers.dev/rd';
+  function ls(k,d){try{var v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}}
+  function ss(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+  function kk(b,c){return String(b==null?'':b)+':'+(parseInt(c,10)||0)}
+  function good(){var o=ls(OKK,{});return (o&&typeof o==='object')?o:{}}
+  function pend(){var o=ls(PND,[]);return Array.isArray(o)?o:[]}
+  function mark(b,c,day){try{
+    var n=parseInt(c,10)||0; if(!b||!(n>0))return;
+    var o=good(); o[kk(b,n)]={d:String(day||''),t:Date.now()}; ss(OKK,o);
+    var raw=window.__prMarkRaw; if(typeof raw==='function'){try{raw(b,n)}catch(e){}}
+  }catch(e){}}
+  function drop(b,c,day){try{
+    var p=pend(),q=[],k=kk(b,c),d=String(day||'');
+    for(var i=0;i<p.length;i++){ if(!(kk(p[i].b,p[i].c)===k&&String(p[i].day||'')===d))q.push(p[i]); }
+    ss(PND,q);
+  }catch(e){}}
+  function queue(b){try{
+    if(!b||b.k!=='read'||!b.b||!(parseInt(b.c,10)>0))return;
+    var p=pend(),k=kk(b.b,b.c),d=String(b.day||''),i;
+    for(i=0;i<p.length;i++){ if(kk(p[i].b,p[i].c)===k&&String(p[i].day||'')===d){ p[i].t=Date.now(); ss(PND,p); return; } }
+    p.push({ph:String(b.ph||''),day:d,b:String(b.b||''),c:parseInt(b.c,10)||0,s:String(b.s||''),e:String(b.e||''),d:Number(b.d)||0,r:Number(b.r)||0,t:Date.now(),n:0});
+    if(p.length>40)p=p.slice(-40);
+    ss(PND,p);
+  }catch(e){}}
+  window.__rdOk=good; window.__rdMark=mark;
+  /* أسماء الأسفار: الخطة بتنادي بالرقم، والسيرفر بيحفظ بالاسم */
+  function nmOf(b){try{
+    if(typeof b==='number'||/^\d+$/.test(String(b))){ var nm=(typeof NAMES!=='undefined'&&NAMES[Number(b)])||((window.NAMES&&window.NAMES[Number(b)])||''); return String(nm||''); }
+  }catch(e){} return String(b==null?'':b);}
+  /* ١) العلامة على بلاطة الخطة من السيرفر بس */
+  var tries=0;
+  function guardDone(){
+    try{
+      var rm=window.prMark;
+      if(typeof rm==='function'&&!rm.__srv){ window.__prMarkRaw=rm; }
+      var raw=window.prDone;
+      if(typeof raw==='function'&&!raw.__srv){
+        window.__prDoneRaw=raw;
+        var g=function(b,c){ try{ return !!good()[kk(nmOf(b),c)]; }catch(e){ return false; } };
+        g.__srv=1; window.prDone=g;
+      }
+      /* نفس العلامة في قسم الكتاب المقدس: قايمة الإصحاحات بتقرا من نفس مصدر السيرفر */
+      var rb=window.bIsRead;
+      if(typeof rb==='function'&&!rb.__srv){
+        window.__bIsReadRaw=rb;
+        var gb=function(i,c){ try{
+          var nm=nmOf(i); var n=(parseInt(c,10)||0)+1;
+          if(!nm||!(n>0)) return false;
+          return !!good()[kk(nm,n)];
+        }catch(e){ return false; } };
+        gb.__srv=1; window.bIsRead=gb;
+      }
+    }catch(e){}
+  }
+  guardDone(); var gv=setInterval(function(){ guardDone(); if(++tries>80) clearInterval(gv); },250);
+  /* ٢) نقرا رد السيرفر على /rd: بنعلّم بس لما يقول اتحسبت (v=1) */
+  function hookFetch(){
+    try{
+      var of=window.fetch;
+      if(!of||of.__rdok) return;
+      var wf=function(u,o){
+        var url=''; try{ url=(typeof u==='string')?u:((u&&u.url)||''); }catch(e){}
+        var isRd=(url.indexOf('/rd')>=0)&&(url.indexOf('/rd2')<0);
+        var body=null;
+        if(isRd){ try{ body=(o&&o.body)?JSON.parse(String(o.body)):null; }catch(e){ body=null; } }
+        var pr=of.apply(this,arguments);
+        if(isRd&&body&&pr&&typeof pr.then==='function'){
+          try{
+            pr.then(function(r){
+              try{
+                if(!r||!r.ok){ queue(body); return r; }
+                r.clone().json().then(function(j){
+                  try{
+                    if(j&&j.ok&&Number(j.v)===1){ mark(j.b,j.c,j.day||body.day); drop(body.b,body.c,body.day); }
+                    else if(j&&j.ok&&Number(j.v)===0){ drop(body.b,body.c,body.day); }
+                    else queue(body);
+                  }catch(e){}
+                }).catch(function(){ queue(body); });
+              }catch(e){}
+              return r;
+            },function(e){ try{ queue(body); }catch(_){} return Promise.reject(e); });
+          }catch(e){}
+        }
+        return pr;
+      };
+      wf.__rdok=1; window.fetch=wf;
+    }catch(e){}
+  }
+  hookFetch();
+  /* ٣) لو الإرسال خرج بـsendBeacon وقت الخروج، بنحفظه ونأكده بعد كده */
+  try{
+    var ob=navigator.sendBeacon;
+    if(ob&&!ob.__rdok){
+      var wb=function(u,d){
+        try{ var url=String(u||''); if(url.indexOf('/rd')>=0&&url.indexOf('/rd2')<0&&d){ queue(JSON.parse(String(d))); } }catch(e){}
+        return ob.apply(navigator,arguments);
+      };
+      wb.__rdok=1; navigator.sendBeacon=wb;
+    }
+  }catch(e){}
+  /* ٤) إعادة إرسال اللي ما اتأكدش (أوفلاين أو الرد ضاع) */
+  var busy=0;
+  function retry(){
+    if(busy) return;
+    var p=pend(); if(!p.length) return;
+    busy=1;
+    var i=0;
+    function next(){
+      if(i>=p.length){ busy=0; return; }
+      var it=p[i++];
+      if(!it||!it.b||!(Number(it.c)>0)){ next(); return; }
+      if((Number(it.n)||0)>=4){ drop(it.b,it.c,it.day); next(); return; }
+      it.n=(Number(it.n)||0)+1; ss(PND,p);
+      var body={k:'read',ph:it.ph,day:it.day,b:it.b,c:it.c,s:it.s,e:it.e,d:it.d,r:it.r};
+      var pr=null;
+      try{ pr=window.fetch(RDURL,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body)}); }catch(e){ pr=null; }
+      if(!pr||typeof pr.then!=='function'){ busy=0; return; }
+      pr.then(function(r){ return r.json(); }).then(function(j){
+        try{
+          if(j&&j.ok&&Number(j.v)===1){ mark(it.b,it.c,it.day); drop(it.b,it.c,it.day); }
+          else if(j&&j.ok){ drop(it.b,it.c,it.day); }
+        }catch(e){}
+        next();
+      }).catch(function(){ busy=0; });
+    }
+    next();
+  }
+  window.__rdRetry=retry;
+  function boot2(){
+    setTimeout(function(){ try{ retry(); }catch(e){} },5000);
+    try{ window.addEventListener('online',function(){ setTimeout(function(){ try{ retry(); }catch(e){} },2000); }); }catch(e){}
+    try{ document.addEventListener('visibilitychange',function(){ if(!document.hidden){ setTimeout(function(){ try{ retry(); }catch(e){} },2000); } }); }catch(e){}
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',boot2); else boot2();
+}catch(e){}})();
+
+/* ===== فحص النسخة اللايف — المرحلة 1: طلب واحد، بدون أي تغيير في الصفحة ===== */
+try{
+ if(typeof NEWS!=='undefined'&&typeof SCHED!=='undefined'&&typeof INFO!=='undefined'&&!window.__lvChk){
+  window.__lvChk=1;
+  fetch('/live/version.json?n='+Date.now(),{cache:'no-store'}).then(function(r){return (r&&r.ok)?r.json():null}).then(function(j){
+   if(!j)return;
+   window.__lvVer=j;
+   try{fetch('https://church-beacon.parish-7be0d569.workers.dev/b?k=lv1&v='+encodeURIComponent(String(j.apk||'0'))+'&t='+Date.now(),{cache:'no-store'}).catch(function(){})}catch(e){}
+  }).catch(function(){});
+ }
+}catch(e){}

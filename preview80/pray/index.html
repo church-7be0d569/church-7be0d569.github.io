@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>نصلي معاً</title>
+<style>
+:root{--bg:#101a2e;--card:#18223a;--red:#7c1f27;--gold:#d9bb84;--ink:#f3e9d7;--mut:#9aa4bd;--dot:#3a4560}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:"Segoe UI",Tahoma,Arial,sans-serif}
+.wrap{max-width:520px;margin:0 auto;padding:20px 18px 28px;min-height:100vh}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:20px}
+h1{margin:0;font-size:clamp(26px,7vw,34px);font-weight:800;letter-spacing:0}
+.badge{background:var(--red);color:#fff;border-radius:999px;padding:8px 16px;font-size:clamp(13px,3.6vw,15px);font-weight:700;white-space:nowrap}
+.niat{background:var(--red);border-radius:20px;padding:18px 16px;text-align:center;margin-bottom:26px}
+.niat .lbl{font-size:clamp(14px,3.8vw,16px);color:#f0d9d9;margin-bottom:8px}
+.niat .val{font-size:clamp(20px,5.6vw,26px);font-weight:800}
+.mys{text-align:center;color:var(--gold);font-size:clamp(15px,4vw,17px);margin-bottom:14px}
+.myt{text-align:center;font-size:clamp(22px,6.2vw,30px);font-weight:800;line-height:1.5;margin-bottom:26px}
+.dots{display:flex;justify-content:center;gap:clamp(6px,2.4vw,12px);margin-bottom:14px}
+.dot{width:clamp(22px,6.6vw,30px);height:clamp(22px,6.6vw,30px);border-radius:50%;background:var(--dot);transition:background .3s,box-shadow .3s}
+.dot.on{background:var(--gold);box-shadow:0 0 0 4px rgba(217,187,132,.18)}
+.house{text-align:center;color:var(--mut);font-size:clamp(14px,3.8vw,16px);margin-bottom:26px}
+.amen{display:block;width:100%;border:0;border-radius:18px;background:var(--gold);color:#2a1e0d;font-size:clamp(22px,6vw,28px);font-weight:800;padding:18px 0;cursor:pointer;font-family:inherit}
+.amen:active{transform:scale(.99)}
+.amen[disabled]{opacity:.6}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:22px}
+.card{background:var(--card);border-radius:18px;padding:16px 14px;text-align:center;min-height:104px;display:flex;flex-direction:column;justify-content:center;gap:8px}
+.card .k{color:var(--mut);font-size:clamp(13px,3.5vw,15px)}
+.card .v{font-size:clamp(17px,4.6vw,20px);font-weight:800;line-height:1.5}
+.card .v.sm{font-size:clamp(15px,4vw,17px);font-weight:700}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <h1>نصلي معاً</h1>
+    <div class="badge" id="live">— بيصلوا دلوقتي</div>
+  </div>
+
+  <div class="niat">
+    <div class="lbl">نية صلاة اليوم</div>
+    <div class="val" id="niat">—</div>
+  </div>
+
+  <div class="mys" id="mys">السر الأول من أسرار الفرح</div>
+  <div class="myt" id="myt">السلام لكِ يا مريم،<br>يا ممتلئة نعمة</div>
+
+  <div class="dots" id="dots"></div>
+  <div class="house" id="house">البيت — من ١٠</div>
+
+  <button class="amen" id="amen">آمين</button>
+
+  <div class="cards">
+    <div class="card"><div class="k">أسماء المشاركين</div><div class="v sm" id="names">—</div></div>
+    <div class="card"><div class="k">نقاطك اليوم</div><div class="v" id="pts">—</div></div>
+  </div>
+</div>
+<script>
+var D=window.__PRAY__||{live:23,pts:50,names:["بيتر","مريم","جورج"],niat:"من أجل المرضى والمتألمين",start:0};
+function A(n){return String(n).replace(/[0-9]/g,function(c){return "٠١٢٣٤٥٦٧٨٩"[+c]})}
+var HOUSE_MS=10000, PER=10;
+/* نقطة بداية ثابتة للجميع: بداية اليوم بتوقيت القاهرة */
+function epoch(){
+  var now=new Date();
+  var s=now.toLocaleString("en-US",{timeZone:"Africa/Cairo"});
+  var d=new Date(s);
+  var mid=new Date(d.getFullYear(),d.getMonth(),d.getDate(),0,0,0,0);
+  return mid.getTime();
+}
+function houseNow(){
+  var ms=Date.now()-epoch();
+  var h=Math.floor(ms/HOUSE_MS)%PER;
+  return h+1;
+}
+var dots=document.getElementById("dots");
+for(var i=1;i<=PER;i++){var el=document.createElement("div");el.className="dot";el.dataset.i=i;dots.appendChild(el);}
+function paint(){
+  var h=houseNow();
+  [].forEach.call(dots.children,function(el){el.className="dot"+(+el.dataset.i<=h?" on":"");});
+  document.getElementById("house").textContent="البيت "+A(h)+" من "+A(PER);
+}
+paint();
+setInterval(paint,500);
+
+function render(){
+  document.getElementById("live").textContent=A(D.live)+" بيصلوا دلوقتي";
+  document.getElementById("niat").textContent=D.niat;
+  document.getElementById("pts").textContent=A(D.pts)+" نقطة";
+  document.getElementById("names").textContent=(D.names&&D.names.length)?D.names.join("، "):"—";
+}
+render();
+
+document.getElementById("amen").addEventListener("click",function(){
+  var b=this; if(b.disabled) return; b.disabled=true;
+  var ph="";try{ph=localStorage.getItem("sg_acct_v1")||""}catch(e){}
+  fetch("/pray/amen",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({ph:ph,h:houseNow()})})
+    .then(function(r){return r.json()}).then(function(j){
+      if(j&&typeof j.pts==="number"){D.pts=j.pts;render();}
+      b.textContent="آمين ✓";
+      setTimeout(function(){b.disabled=false;b.textContent="آمين"},2500);
+    }).catch(function(){b.disabled=false;});
+});
+</script>
+</body>
+</html>

@@ -250,11 +250,13 @@
     });
   }
   function ensure(){
+    if(window.__e79busy||document.getElementById("hero79"))return;
+    window.__e79busy=1;
     try{
       nav();
       var h=document.getElementById("h61");if(!h)return;
       hero(h);grid(h);rows(h);
-    }catch(e){window.__e79=String(e&&e.stack||e)}
+    }catch(e){window.__e79=String(e&&e.stack||e)}finally{window.__e79busy=0}
   }
   ensure();
   try{new MutationObserver(ensure).observe(document.documentElement,{childList:true,subtree:true})}catch(e){}

@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>معاينة: الدمج جوّه «اكتشف إيمانك»</title>
+<link rel="stylesheet" href="style.css">
+<style>
+body{background:#fdfbf9}
+.pv{max-width:720px;margin:0 auto}
+.pvbar{background:#fbf4e0;border:1px solid #e0c98f;border-radius:12px;padding:8px 12px;font-size:13px;color:#7a6a64;margin:10px 0}
+header.pvh{padding:14px 16px 8px;border-bottom:1px solid var(--line);display:block}
+header.pvh h1{font-size:20px;margin:0}
+header.pvh p{margin:2px 0 0;font-size:13px;color:var(--ink2)}
+.pvwrap{padding:12px 16px 40px}
+.tabs button.old{opacity:.5}
+</style></head><body>
+<div class="pv">
+  <header class="pvh"><h1>كنيسة مارجرجس للأقباط الكاثوليك بجهينة</h1><p>معاينة الدمج جوّه «اكتشف إيمانك» — مش منشور</p></header>
+  <div class="pvwrap">
+    <div class="pvbar">معاينة بس. البارات الباهتة تابات التطبيق الحالية. الشاشات اللي تحت هي اللي هتظهر في «اكتشف إيمانك» بعد الدمج.</div>
+    <nav class="tabs" id="tabs"></nav>
+    <div class="seg" id="modes"></div>
+    <div id="body"></div>
+  </div>
+</div>
+<script src="cathsec.js"></script>
+<script>
+const OLD=["الرئيسية","الكتاب المقدس","الخولاجي","القداس","الطقوس","كيهك","ترانيم","القراءة اليومية","المسبحة","درب الصليب","أخبار الكنيسة","الأجبية","السنة والأعياد","مكتبة"];
+const app=document.getElementById("body"),tabsEl=document.getElementById("tabs"),modesEl=document.getElementById("modes");
+const VIEWS=[["root","قائمة «اكتشف إيمانك»"],["sacrd","صفحة سرّ كاملة"],["ccs","ملخّص التعليم"],["patr","شفعاء المهن والاحتياجات"]];
+function bar(){tabsEl.innerHTML=OLD.map(t=>`<button class="old">${t}</button>`).join("")+`<button class="on">اكتشف</button>`}
+function modes(cur){modesEl.innerHTML=VIEWS.map(v=>`<button class="${v[0]===cur?"on":""}" onclick="show('${v[0]}')">${v[1]}</button>`).join("")}
+function show(k){({root:root,sacrd:sacrd,ccs:ccs,patr:patr})[k]()}
+function root(){
+  bar();modes("root");
+  app.innerHTML=`<button class="back">← الرئيسية</button><h2>اكتشف إيمانك</h2><p class="sub">موسوعة مبسطة للإيمان الكاثوليكي</p>
+  <ul class="list">
+    <li class="lk" onclick="show('sacrd')"><span class="n">▸</span><div><strong>الأسرار السبعة</strong><small>صفحة كاملة لكل سرّ — ٧ صفحات</small></div></li>
+    <li class="lk" onclick="show('ccs')"><span class="n">▸</span><div><strong>ملخّص التعليم المسيحي</strong><small>أجزاء التعليم المسيحي + المواضيع الستة كاملة</small></div></li>
+    <li class="lk" onclick="show('patr')"><span class="n">▸</span><div><strong>شفعاء المهن والاحتياجات</strong><small>شفعاء المهن والخدمات وشفعاء الاحتياجات — ٤١ مدخلًا</small></div></li>
+    <li class="lk"><span class="n">▸</span><div><strong>القديسون</strong><small>قصص قصيرة — موجود بالفعل</small></div></li>
+    <li class="lk"><span class="n">▸</span><div><strong>القداس الإلهي</strong><small>موجود بالفعل</small></div></li>
+    <li class="lk"><span class="n">▸</span><div><strong>تاريخ الكنيسة</strong><small>موجود بالفعل</small></div></li>
+    <li class="lk"><span class="n">▸</span><div><strong>الطقوس والتقاليد</strong><small>موجود بالفعل</small></div></li>
+  </ul>`;
+}
+function sacrd(){
+  bar();modes("sacrd");
+  const s=SACR[0];
+  app.innerHTML=`<button class="back" onclick="show('root')">← الأسرار السبعة</button><h2>${s[0]}</h2><p class="sub">${s[1]}</p>
+  <div class="txt">${s[2].split("\n\n").map(p=>`<p>${p}</p>`).join("")}</div>
+  <div class="seg"><button disabled>السابق</button><button>التالي: التثبيت</button></div>`;
+}
+function ccs(){
+  bar();modes("ccs");
+  app.innerHTML=`<button class="back" onclick="show('root')">← ملخّص التعليم المسيحي</button><h2>مُلَخَّصُ التَّعْلِيمِ المَسِيحِيّ</h2><p class="sub">الجزء الأول: الإيمان</p>
+  <ul class="list">${DOCT.map(d=>`<li class="lk"><span class="n">▸</span><div><strong>${d[0]}</strong><small>${d[1]}</small></div></li>`).join("")}</ul>
+  <div class="note">الستة دول جداد جوه الملخّص، ومعاهم فصول «الجزء الأول: الإيمان» الموجودة أصلًا.</div>`;
+}
+function patr(){
+  bar();modes("patr");
+  let out=`<button class="back" onclick="show('root')">← شفعاء المهن والاحتياجات</button><h2>القِدِّيسُون والشُّفَعَاء</h2>`;
+  let open=false;
+  PATR.forEach(g=>{
+    if(g[1]===""){ if(open) out+="</ul>"; out+=`<h3 class="gh">${g[0]}</h3><ul class="list">`; open=true; }
+    else out+=`<li><span class="n">•</span><div><strong>${g[0]}</strong><small>${g[1]}</small></div></li>`;
+  });
+  if(open) out+="</ul>";
+  app.innerHTML=out;
+}
+show("root");
+</script>
+</body></html>
