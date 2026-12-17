@@ -10,6 +10,9 @@
     var g=t.match(/[ء-ي]+،?\s*[٠-٩\d]+\s*[ء-ي]+\s*[٠-٩\d]{4}/),c=t.match(/[٠-٩\d]+\s*[ء-ي]{3,}\s*[٠-٩\d]{3,4}/);
     var a=g?g[0]:"",b=c?c[0]:"";if(b&&(a.indexOf(b)>=0||b.indexOf(a)>=0))b="";return [a,b].filter(Boolean).join(" · ")}
   function ph79(){
+    /* صورة الحساب بتحفظ في church_birthday_v2.photo (birthday13.js) */
+    try{var bd=JSON.parse(localStorage.getItem("church_birthday_v2")||"null");
+      if(bd&&typeof bd.photo==="string"&&bd.photo.indexOf("data:image")===0)return bd.photo}catch(e){}
     try{var p=JSON.parse(localStorage.getItem("sg_prof_v1")||"null");
       if(p){var ks=["img","photo","pic","ph","avatar"];for(var i=0;i<ks.length;i++){var v=p[ks[i]];if(typeof v==="string"&&v.length>40)return v}}}catch(e){}
     try{var dk=["sg_img_v1","sg_photo_v1","prof_img_v1","sg_av_v1","sg_pic_v1"];
