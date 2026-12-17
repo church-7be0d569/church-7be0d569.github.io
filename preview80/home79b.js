@@ -68,7 +68,16 @@
     var bg=col||COLOUR[key]||"#7a1f2b";
     return '<span style="width:52px;height:52px;border-radius:15px;flex:none;display:flex;align-items:center;justify-content:center;background:'+bg+'">'
       +'<svg viewBox="0 0 24 24" width="27" height="27" fill="none" stroke="#ffffff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">'+(IC[key]||IC.read)+'</svg></span>';
-  }  function bell79(){
+  }  function menu79(ev){
+    if(ev){ev.preventDefault();ev.stopPropagation()}
+    try{
+      var b=document.getElementById("hm61");
+      if(b){b.click();setTimeout(function(){try{document.body.classList.remove("h61on")}catch(e){}},40);return}
+      if(typeof window.dr==="function"){window.dr(1);return}
+      var d=document.getElementById("dr61");if(d)d.classList.add("open");
+    }catch(e){}
+  }
+  function bell79(){
     var bell=document.querySelector(".nt-bell"),row=document.getElementById("h79left");
     if(!bell||!row)return;
     if(bell.parentElement!==row){try{row.appendChild(bell)}catch(e){}}
@@ -82,6 +91,20 @@
     bell.style.setProperty("box-shadow","0 2px 8px rgba(0,0,0,.28)","important");
     bell.style.setProperty("font-size","18px","important");bell.style.setProperty("line-height","1","important");
     bell.style.setProperty("visibility","visible","important");bell.style.setProperty("opacity","1","important");
+    var mb=document.getElementById("m79");
+    if(!mb){mb=el("button");mb.id="m79";mb.type="button";mb.setAttribute("aria-label","القائمة");mb.onclick=menu79;
+      mb.innerHTML='<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>';}
+    if(mb.parentElement!==row)row.appendChild(mb);
+    mb.style.setProperty("display","flex","important");mb.style.setProperty("width","40px","important");mb.style.setProperty("height","40px","important");
+    mb.style.setProperty("align-items","center","important");mb.style.setProperty("justify-content","center","important");
+    mb.style.setProperty("border-radius","999px","important");
+    mb.style.setProperty("background",d?"#1b2340":"#7a1f2b","important");
+    mb.style.setProperty("border","1.5px solid #c9a86a","important");
+    mb.style.setProperty("box-shadow","0 2px 8px rgba(0,0,0,.28)","important");
+    mb.style.setProperty("color",d?"#e8c987":"#ffffff","important");
+    mb.style.setProperty("padding","0","important");mb.style.setProperty("cursor","pointer","important");
+    mb.style.setProperty("visibility","visible","important");mb.style.setProperty("opacity","1","important");
+    mb.style.setProperty("flex","none","important");
   }
   function build(){
     var h=document.getElementById("h61");if(!h)return;
