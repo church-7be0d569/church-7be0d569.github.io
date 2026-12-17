@@ -258,7 +258,7 @@
       ["تسبحة كيهك","أجزاء تسبحة كل يوم من أيام الأسبوع","kiahk",function(){try{goK("kiahk")}catch(e){}},"#7a1f2b","kiahk"],
       ["البصخة المقدسة","أسبوع الآلام: ليلة ويوم لكل يوم","pascha",function(){try{goK("pascha")}catch(e){}},"#7a1f2b","pascha"],
       ["الخولاجي","القداس الباسيلي - رفع بخور عشية وباكر","khoul",function(){try{tileGo79("الخولاجي")}catch(e){}},"#7a1f2b","kat"],
-      ["آياتي المفضلة","احفظ آياتك المفضلة","fav",function(){try{tileGo79("آياتي المفضلة")}catch(e){}},"#b08524","fav"]]));
+      ["آياتي المفضلة","احفظ آياتك المفضلة","fav",function(){try{tileGo79("آياتي المفضلة")}catch(e){}},"#b08524","favh",1]]));
 
     h.insertBefore(root,h.firstChild);
     try{var off=root.getBoundingClientRect().top+window.pageYOffset;if(off>0)root.style.marginTop="-"+(off)+"px"}catch(e){}
