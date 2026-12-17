@@ -183,33 +183,27 @@
   }
   function rows(h){
     var box=h.querySelector(".rows");if(!box)return;
+    box.style.setProperty("display","none","important");
     var title=h.querySelector("h3");
     if(title&&title.textContent!=="خدمات اليوم")title.textContent="خدمات اليوم";
     if(title&&title.parentElement&&!h.querySelector(".all79")){
       var a=document.createElement("button");a.className="all79";a.type="button";a.textContent="عرض الكل";
       a.onclick=function(){try{goK("year")}catch(e){}};title.parentElement.appendChild(a);
     }
-    if(box.dataset.done79b)return;box.dataset.done79b="1";
-    box.innerHTML="";
-    function row(name,desc,thumb,fn){
-      var b=document.createElement("button");b.className="row";b.type="button";
-      b.innerHTML='<img class="th79" src="'+thumb+'" alt=""><div><b>'+name+'</b><small>'+desc+'</small></div><span class="ch">‹</span>';
-      b.onclick=fn;box.appendChild(b);
-    }
     var th=isDark()?"dark":"light";
-    function tidy79(){
-      var keep={"قراءات اليوم":1,"القطمارس":1,"الأعياد والأصوام":1},seen={};
-      [].forEach.call(box.querySelectorAll(".row"),function(r){
-        var b=r.querySelector("b"),nm=b?b.textContent.replace(/[\u064B-\u0652]/g,"").trim():"";
-        if(!keep[nm]||seen[nm]){r.remove();return}
-        seen[nm]=1;
-        if(!r.querySelector("img")){var im=document.createElement("img");im.className="th79";im.src="thumb79-"+(nm==="القطمارس"?"kat":nm==="قراءات اليوم"?"dawn":"feast")+"-"+th+".jpg";r.insertBefore(im,r.firstChild)}
-      });
-    }
-    window.__tidy79=tidy79;
-    row("قراءات اليوم","القداس الإلهي · قراءات الأحد","thumb79-dawn-"+th+".jpg",function(){try{rdt()}catch(e){}});
-    row("القطمارس","تفسير إنجيل اليوم","thumb79-kat-"+th+".jpg",tileGo79("القطمارس"));
-    row("الأعياد والأصوام","مواعيد الأعياد والصوم الكبير","thumb79-feast-"+th+".jpg",goK("year"));
+    var want=[["قراءات اليوم","القداس الإلهي · قراءات الأحد","dawn",function(){try{rdt()}catch(e){}}],
+              ["القطمارس","تفسير إنجيل اليوم","kat",tileGo79("القطمارس")],
+              ["الأعياد والأصوام","مواعيد الأعياد والصوم الكبير","feast",goK("year")]];
+    var wrap=document.getElementById("sv79");
+    if(!wrap){wrap=document.createElement("div");wrap.id="sv79";box.parentElement.insertBefore(wrap,box.nextSibling)}
+    var sig=th+"|"+want.map(function(w){return w[0]}).join(",");
+    if(wrap.dataset.sig===sig)return;
+    wrap.dataset.sig=sig;wrap.innerHTML="";
+    want.forEach(function(w){
+      var b=document.createElement("button");b.className="row";b.type="button";
+      b.innerHTML='<img class="th79" src="thumb79-'+w[2]+'-'+th+'.jpg" alt=""><div><b>'+w[0]+'</b><small>'+w[1]+'</small></div><span class="ch">‹</span>';
+      b.onclick=w[3];wrap.appendChild(b);
+    });
   }
   function nav(){
     var extra=document.getElementById("nav79more");if(extra)extra.remove();
