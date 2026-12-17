@@ -165,9 +165,9 @@
     var haveTiles=[].map.call(g.children,function(x){var sp=x.querySelector("span");return sp?sp.textContent.trim():""}).join("|");
     if(g.dataset.done79)return;g.dataset.done79="1";
     var items=[["الكتاب المقدس","book",bib],["الصلوات","pray",goK("prayers")],
-      ["مكتبة","book",function(){try{libList("lib")}catch(e){}}],
-      ["المسابقة","trophy",goK("quiz")],["اكتشف","ros",goK("faith")],
-      ["الإيمان الكاثوليكي","pray",cathGo,"cath77t"],
+      ["مكتبة","lib",function(){try{libList("lib")}catch(e){}}],
+      ["المسابقة","trophy",goK("quiz")],["اكتشف","comp",goK("faith")],
+      ["الإيمان الكاثوليكي","cath",cathGo,"cath77t"],
       ["مدارس الأحد","ppl",tileGo79("مدارس الأحد")],
       ["شمعة صلاة","candle",tileGo79("شمعة صلاة")]];
     var okIcon={book:1,pray:1,trophy:1,ros:1,ppl:1,candle:1};
