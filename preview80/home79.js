@@ -250,7 +250,8 @@
     });
   }
   function ensure(){
-    if(window.__e79busy||document.getElementById("hero79"))return;
+    if(window.__e79busy)return;
+    if(document.querySelector("#hero79 .hero79bar"))return;
     window.__e79busy=1;
     try{
       nav();
