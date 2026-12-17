@@ -126,7 +126,7 @@
     document.head.appendChild(sc);
   }
   function isDark(){return document.documentElement.dataset.th==="dark"}
-  function paintToggle(){var b=document.getElementById("th79");if(b)b.textContent=isDark()?"☀ فاتح":"☾ غامق";var m=isDark()?"dark":"light";[].forEach.call(document.querySelectorAll("img[data-ic79]"),function(im){var src="icon79-"+im.dataset.ic79+"-"+m+".jpg";if(im.getAttribute("src")!==src)im.src=src});[].forEach.call(document.querySelectorAll("img[data-th79]"),function(im){var src="thumb79-"+im.dataset.th79+"-"+m+".jpg";if(im.getAttribute("src")!==src)im.src=src})}
+  function paintToggle(){var b=document.getElementById("th79");if(b)b.textContent=isDark()?"☀ فاتح":"☾ غامق";var m=isDark()?"dark":"light";[].forEach.call(document.querySelectorAll("img[data-ic79]"),function(im){var k79=im.dataset.ic79,isC=/^(lib|pray|book|cath|comp|trophy)$/.test(k79);var src=(isC?"t79-"+k79:"icon79-"+k79)+"-"+m+(isC?".png":".jpg");if(im.getAttribute("src")!==src)im.src=src});[].forEach.call(document.querySelectorAll("img[data-th79]"),function(im){var src="thumb79-"+im.dataset.th79+"-"+m+".jpg";if(im.getAttribute("src")!==src)im.src=src})}
   function toggleTheme(){
     var next=isDark()?"light":"dark";
     try{localStorage.setItem("th",JSON.stringify(next))}catch(e){}
@@ -175,8 +175,9 @@
     var imgIcons={book:1,pray:1,ros:1,candle:1,ppl:1,trophy:1};
     items.forEach(function(it){
       var b=document.createElement("button");b.className="gt"+(it[3]?" "+it[3]:"");b.type="button";
-      var icon=false
-        ? '<img class="ic79" data-ic79="'+it[1]+'" src="icon79-'+it[1]+'-'+(isDark()?"dark":"light")+'.jpg" alt="" onerror="this.style.display=\'none\'">'
+      var crop79={lib:1,pray:1,book:1,cath:1,comp:1,trophy:1};
+      var icon=crop79[it[1]]
+        ? '<img class="ic79" data-ic79="'+it[1]+'" src="t79-'+it[1]+'-'+(isDark()?"dark":"light")+'.png" alt="">'
         : (I[it[1]]||I.book||"");
       b.innerHTML=icon+"<span>"+it[0]+"</span>";b.onclick=it[2];g.appendChild(b);
     });
