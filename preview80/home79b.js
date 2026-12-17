@@ -21,10 +21,15 @@
              :{card:"#fffdf8",card2:"#fdf6e7",bd:"#e3cfa8",txt:"#5e1520",sub:"#7a6a52",ttl:"#7a1f2b"};
     /* اخفي محتوى الرئيسية القديم كله */
     [].forEach.call(h.children,function(c){if(c.id!=="b79")c.style.setProperty("display","none","important")});
-    var root=el("div");root.id="b79";root.style.cssText="padding:0 0 150px;margin-top:-14px";
+    /* صفّر ارتفاع شريط الهيدر القديم (الفراغ اللي فوق) — وبيرجع لوحده عند أي تنقل */
+    var sk=document.getElementById("sk74");
+    if(sk){sk.style.setProperty("height","0","important");sk.style.setProperty("min-height","0","important");sk.style.setProperty("padding","0","important");sk.style.setProperty("overflow","hidden","important");sk.style.setProperty("border","0","important")}
+    if(!window.__h79restore){window.__h79restore=1;
+      document.addEventListener("click",function(){var e=document.getElementById("sk74");if(e&&e.style.height==="0px"){e.style.removeProperty("height");e.style.removeProperty("overflow");e.style.removeProperty("padding")}},true);}
+    var root=el("div");root.id="b79";root.style.cssText="padding:0 0 150px;margin-top:0";
 
     /* الجرس + زرار الثيم */
-    var top=el("div");top.style.cssText="position:relative;display:flex;align-items:center;justify-content:space-between;padding:2px 2px 6px;min-height:40px";
+    var top=el("div");top.style.cssText="position:absolute;top:0;left:0;right:0;z-index:9;display:flex;align-items:center;justify-content:space-between;padding:8px 10px 0;min-height:40px";
     var left=el("div");left.style.cssText="display:flex;align-items:center;gap:8px";
     var bell=q(".nt-bell");if(bell){bell.style.setProperty("display","flex","important");left.appendChild(bell)}
     var tb=el("button",null,d?"☀ فاتح":"☾ غامق");tb.type="button";
@@ -34,7 +39,7 @@
 
     /* صورة الهيرو (اسم الكنيسة جزء منها) */
     var hero=el("div");
-    hero.style.cssText="border-radius:24px;overflow:hidden;background:url(hero79-"+th+".jpg) center top/cover no-repeat;height:172px";
+    hero.style.cssText="border-radius:0 0 24px 24px;overflow:hidden;margin:0;background:url(hero79-"+th+".jpg) center top/cover no-repeat;height:184px";
     root.appendChild(hero);
 
     /* التحية والتاريخ تحت الصورة */
@@ -108,7 +113,7 @@
       ["السنكسار","سير القديسين والشهداء","fav",function(){try{goK("synaxarium")}catch(e){}}]]));
 
     h.insertBefore(root,h.firstChild);
-    try{var off=root.getBoundingClientRect().top;if(off>6)root.style.marginTop="-"+(off-6)+"px"}catch(e){}
+    try{var off=root.getBoundingClientRect().top;if(off>0)root.style.marginTop="-"+(off)+"px"}catch(e){}
     h.style.setProperty("padding-top","0","important");
     h.style.setProperty("margin-top","0","important");
     h.style.setProperty("padding-bottom","150px","important");
