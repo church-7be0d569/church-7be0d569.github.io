@@ -269,7 +269,7 @@
     [].forEach.call(document.querySelectorAll("header,#hg73,#hc73"),function(e){
       if(e.closest&&e.closest("#hero79"))return;
       var t=e.textContent||"";
-      if(/نقاط|أهلاً/.test(t)){e.style.display="none"}
+      if(/نقاط|أهلاً/.test(t)){e.style.setProperty("display","none","important")}
     });
     var chip=document.querySelector("#hero79 .hero79pts");
     if(chip)chip.innerHTML='<span class="st">&#9733;</span><span class="lbl">نقاطي</span><span class="n">'+(pts||"0")+'</span>';
@@ -279,7 +279,7 @@
     var st=document.createElement("style");st.id="home79css2";
     st.textContent="body.h61on main#app,body.h61on #h61,body.h61on .app{padding-bottom:118px!important}"+
       "#nav61{position:fixed!important;bottom:0!important;left:0!important;right:0!important;z-index:60!important}"+
-      "header.h73,#hg73,#hc73,.nt-bell,#hm61{display:none!important}#hero79 .hero79bar{display:flex!important;align-items:flex-end!important;justify-content:space-between!important;gap:10px!important;padding:12px 14px 14px!important}"+
+      "body.h61on header.h73,body.h61on #hg73,body.h61on #hc73,#hg73,#hc73{display:none!important}#hero79 .hero79bar{display:flex!important;align-items:flex-end!important;justify-content:space-between!important;gap:10px!important;padding:12px 14px 14px!important}"+
       "#hero79 .hero79hi b{white-space:normal!important;font-size:20px!important}"+
       "#hero79 .hero79hi small{display:none!important}"+
       "#hero79 .hero79pts{display:flex!important;align-items:center!important;gap:6px!important}"+
