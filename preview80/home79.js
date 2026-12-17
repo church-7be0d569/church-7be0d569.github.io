@@ -181,6 +181,8 @@
     });
   }
   function rows(h){
+    var box0=h.querySelector(".rows");if(box0&&box0.dataset.done79)return;
+    if(box0)box0.dataset.done79="1";
     var title=h.querySelector("h3");
     if(title&&title.textContent!=="أبرز المحتوى")title.textContent="أبرز المحتوى";
     var box=h.querySelector(".rows");if(!box)return;
