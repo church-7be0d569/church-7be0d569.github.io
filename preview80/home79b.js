@@ -191,7 +191,9 @@
       var sb=el("button",null,'<span style="font-size:13px">⤴</span> مشاركة الآية');
       sb.type="button";
       sb.style.cssText="flex:none;background:linear-gradient(135deg,#f0d79a,#c9a86a);color:#5e1520;border:0;border-radius:999px;padding:8px 14px;font:inherit;font-size:12.5px;font-weight:800;display:flex;align-items:center;gap:6px";
-      sb.onclick=function(){var t=verse+(ref?" — "+ref:"");try{if(navigator.share){navigator.share({text:t});return}}catch(e){}
+      sb.onclick=function(){var t=verse+(ref?" — "+ref:"");
+        try{if(typeof shareArt==="function"){shareArt(verse,ref||"");return}}catch(e){}
+        try{if(navigator.share){navigator.share({text:t});return}}catch(e){}
         try{navigator.clipboard.writeText(t);sb.textContent="اتنسخت"}catch(e){}};
       var dots=el("div");dots.style.cssText="display:flex;gap:5px";
       [1,0,0].forEach(function(on,i){var dt=el("span");dt.style.cssText="width:"+(on?16:6)+"px;height:6px;border-radius:999px;background:"+(on?"#e8c987":"rgba(232,201,135,.35)");dots.appendChild(dt)});
@@ -201,12 +203,13 @@
     }
 
     /* المربعات */
-    var tiles=[["الكتاب المقدس","book",function(){call("bib")}],
-               ["الصلوات","pray",function(){try{goK("prayers")}catch(e){}}],
-               ["مكتبة","lib",function(){try{libList("lib")}catch(e){}}],
-               ["المسابقة","trophy",function(){try{goK("quiz")}catch(e){}}],
-               ["اكتشف","comp",function(){try{goK("faith")}catch(e){}}],
-               ["الإيمان الكاثوليكي","cath",function(){try{cathGo()}catch(e){}}],
+    function h79go(){for(var i=0;i<arguments.length;i++){var f=arguments[i];try{if(typeof f==="function"){f();return true}}catch(e){}}return false}
+    var tiles=[["الكتاب المقدس","book",function(){h79go(window.books,function(){window.go&&go("bible")},function(){call("bib")})}],
+               ["الصلوات","pray",function(){h79go(window.pr,function(){window.go&&go("pray")})}],
+               ["مكتبة","lib",function(){h79go(function(){libList("lib")})}],
+               ["المسابقة","trophy",function(){h79go(function(){go("quiz")},window.quizcorner)}],
+               ["اكتشف","comp",function(){h79go(function(){go("faith")},window.cathHub)}],
+               ["الإيمان الكاثوليكي","cath",function(){h79go(window.cathHub,function(){go("cath")},function(){go("faith")})}],
                ["شمعة صلاة","candle",function(){location.href="shamaa.html"}]];
     var grid=el("div");grid.style.cssText="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:14px";
     tiles.forEach(function(t){
