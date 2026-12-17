@@ -163,7 +163,7 @@
     var g=h.querySelector(".grid");if(!g)return;
     var wantTiles="الكتاب المقدس|الصلوات|مكتبة|المسابقة|اكتشف|الإيمان الكاثوليكي";
     var haveTiles=[].map.call(g.children,function(x){var sp=x.querySelector("span");return sp?sp.textContent.trim():""}).join("|");
-    if(g.dataset.done79&&haveTiles===wantTiles)return;g.dataset.done79="1";
+    if(g.dataset.done79)return;g.dataset.done79="1";
     var items=[["الكتاب المقدس","book",bib],["الصلوات","pray",goK("prayers")],
       ["مكتبة","book",function(){try{libList("lib")}catch(e){}}],
       ["المسابقة","trophy",goK("quiz")],["اكتشف","ros",goK("faith")],
