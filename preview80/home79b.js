@@ -256,7 +256,7 @@
       ["الأعياد والأصوام","صوم الميلاد (حساب شرقي، ينتهي ٦ يناير): بعد "+ar79(daysTo(1,6))+" يوم","feast",function(){try{goK("year")}catch(e){}},"#7a1f2b","feast"],
       ["تسبحة كيهك","أجزاء تسبحة كل يوم من أيام الأسبوع","kiahk",function(){try{goK("kiahk")}catch(e){}},"#7a1f2b","kiahk"],
       ["البصخة المقدسة","أسبوع الآلام: ليلة ويوم لكل يوم","pascha",function(){try{goK("pascha")}catch(e){}},"#7a1f2b","pascha"],
-      ["الخولاجي","القداس الباسيلي - رفع بخور عشية وباكر","khoul",function(){try{tileGo79("الخولاجي")}catch(e){}},"#7a1f2b",""],
+      ["الخولاجي","القداس الباسيلي - رفع بخور عشية وباكر","khoul",function(){try{tileGo79("الخولاجي")}catch(e){}},"#7a1f2b","kat"],
       ["آياتي المفضلة","احفظ آياتك المفضلة","fav",function(){try{tileGo79("آياتي المفضلة")}catch(e){}},"#b08524","fav"]]));
 
     h.insertBefore(root,h.firstChild);
