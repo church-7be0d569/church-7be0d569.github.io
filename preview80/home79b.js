@@ -230,7 +230,7 @@
         var key=r[2],photo=r[5],gold=d?"#e8c987":"#7a1f2b";
         var svg='<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="'+gold+'" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">'+(IC[key]||IC.read)+'</svg>';
         var right = photo
-          ? '<img src="ph79-'+photo+'.jpg" alt="" style="width:92px;height:62px;border-radius:13px;object-fit:cover;flex:none">'
+          ? '<img src="ph79-'+photo+'.jpg?v=2" alt="" style="width:92px;height:62px;border-radius:13px;object-fit:cover;flex:none">'
           : '<span style="width:92px;height:62px;border-radius:13px;flex:none;display:flex;align-items:center;justify-content:center;border:1px solid '+(d?"rgba(232,201,135,.42)":"rgba(122,31,43,.22)")+';background:radial-gradient(120% 120% at 30% 20%,'+(d?"rgba(232,201,135,.16)":"rgba(122,31,43,.07)")+' 0%,'+(d?"#141a2e":"#fdf6e7")+' 70%)">'
             +'<svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="'+gold+'" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round">'+(IC[key]||IC.read)+'</svg></span>';
         var head = d ? '<span style="display:block;margin-bottom:4px;line-height:0">'+svg+'</span>' : '';
