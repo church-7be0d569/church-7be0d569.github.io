@@ -118,5 +118,6 @@
     h.style.setProperty("margin-top","0","important");
     h.style.setProperty("padding-bottom","150px","important");
   }
-  setInterval(build,700);setTimeout(build,250);
+  function settle(){var b=document.getElementById("b79");if(!b)return;var t=b.getBoundingClientRect().top;if(Math.abs(t)>0.5){var cur=parseFloat(b.style.marginTop)||0;b.style.marginTop=(cur-t)+"px"}}
+  setInterval(function(){build();settle()},700);setTimeout(function(){build();settle()},250);
 })();
