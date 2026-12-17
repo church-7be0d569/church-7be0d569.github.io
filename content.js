@@ -46,7 +46,7 @@
           if(url.indexOf('/dev/ping')>=0){
             var now=Date.now(), lp=0;
             try{ lp=parseInt(localStorage.getItem('png_t_v1')||'0',10)||0; }catch(e){}
-            if(lp && now-lp < 300000){
+            if(lp && now-lp < 900000){
               return Promise.resolve(new Response('{"ok":true}',{status:200,headers:{'content-type':'application/json'}}));
             }
             try{ localStorage.setItem('png_t_v1', String(now)); }catch(e){}
