@@ -195,7 +195,7 @@
 
     function section(title,rows){
       var w=el("div");w.style.marginTop="18px";
-      var hd=el("div",null,'<b style="font-size:16px">'+title+'</b>');
+      var hd=el("div",null,'<b style="font-size:16px">'+title+'</b><span style="width:4px;height:18px;border-radius:2px;background:#7a1f2b;flex:none"></span>');
       hd.style.cssText="display:flex;justify-content:space-between;align-items:center;color:"+C.ttl+";padding:0 2px 8px";
       w.appendChild(hd);
       rows.forEach(function(r){
