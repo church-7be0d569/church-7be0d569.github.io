@@ -224,7 +224,7 @@
     if(hdr0){var tx0=(hdr0.textContent||"").replace(/\s+/g," ");
       var m1=tx0.match(/[\u0621-\u064A]+،?\s*[\u0660-\u0669\d]+\s*[\u0621-\u064A]+\s*[\u0660-\u0669\d]{4}/);
       var m2=tx0.match(/[\u0660-\u0669\d]+\s*[\u0621-\u064A]+\s*[\u0660-\u0669\d]{4}/);
-      dt=[m1?m1[0]:"",m2?m2[0]:""].filter(Boolean).join(" · ");}
+      var p1=m1?m1[0]:"",p2=m2?m2[0]:"";if(p2===p1)p2="";dt=[p1,p2].filter(Boolean).join(" · ");}
     var dte=bar.querySelector(".hero79dt");
     if(!dte&&dt){dte=document.createElement("span");dte.className="hero79dt";bar.appendChild(dte)}
     if(dte)dte.textContent=dt;
@@ -255,7 +255,7 @@
       "#h61 .gt{min-height:104px!important}";
     document.head.appendChild(st);
     if(!window.__hd79){window.__hd79=setInterval(function(){[].forEach.call(document.querySelectorAll("header,#hg73,#hc73"),function(e){if(e.closest&&e.closest("#hero79"))return;if(/نقاط|أهلاً/.test(e.textContent||""))e.style.setProperty("display","none","important")});try{window.__tidy79&&window.__tidy79()}catch(e){}
-      try{(function(){var map={"بودكاست":"pod","قراءات اليوم":"read","بداية اليوم ونهايته":"dawn","القطمارس":"kat","تسبحة كيهك":"kiahk","البصخة المقدسة":"pascha","الأعياد والأصوام":"feast","آياتي المفضلة":"fav"};
+      try{(function(){var map={"بودكاست":"pod","قراءات اليوم":"read","بداية اليوم ونهايته":"dawn","القطمارس":"kat","تسبحة كيهك":"kiahk","البصخة المقدسة":"pascha","الأعياد والأصوام":"feast","آياتي المفضلة":"fav","الخولاجي":"read"};
         var m=isDark()?"dark":"light";
         [].forEach.call(document.querySelectorAll("#h61 .rows .row"),function(r){
           var b=r.querySelector("b");if(!b)return;var nm=b.textContent.replace(/[\u064B-\u0652]/g,"").trim();
