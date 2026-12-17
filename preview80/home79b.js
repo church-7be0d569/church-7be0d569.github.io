@@ -57,8 +57,8 @@
     khoul:'<path d="M8 3h8l-1 4H9z"/><path d="M9 7c0 3-2 3-2 6a5 5 0 0 0 10 0c0-3-2-3-2-6"/><path d="M6 21h12"/><path d="M12 14v4"/>',
     fav:'<path d="M12 20s-7-4.3-7-9a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 4.7-7 9-7 9z"/>',
     agpeya:'<path d="M6 4h8a2 2 0 0 1 2 2v14H8a2 2 0 0 1-2-2z"/><path d="M16 4h2a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-2"/><circle cx="10.5" cy="8" r="0.9"/><circle cx="10.5" cy="11.5" r="0.9"/><circle cx="10.5" cy="15" r="0.9"/>',
-    psalms:'<path d="M4 20c4-1 6-4 6-8V6"/><path d="M10 6c3 0 5 2 5 5s-2 4-4 4"/><path d="M10 6l6-2v5"/><path d="M4 20h4"/>',
-    synax:'<path d="M7 4h8a3 3 0 0 1 3 3v10a3 3 0 0 1-3 3H7z"/><path d="M7 4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2"/><path d="M11 8h4"/><path d="M11 12h4"/><circle cx="10" cy="16" r="0.9"/>'
+    psalms:'<path d="M5 19V7a2 2 0 0 1 2-2h11"/><path d="M5 19c5 0 11-3 13-9"/><path d="M9 6v11"/><path d="M12.5 6v9.5"/><path d="M16 6v6.5"/>',
+    synax:'<circle cx="12" cy="12" r="8"/><path d="M12 8.2v7.6"/><path d="M9 11.2h6"/>'
   };
   function rowIcon(key,C,d){
     var col=d?"#e8c987":"#7a1f2b", bg=d?"rgba(232,201,135,.10)":"rgba(122,31,43,.07)";
