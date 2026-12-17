@@ -85,25 +85,29 @@
 
     /* التحية والتاريخ تحت الصورة */
     var who=el("div");
-    who.style.cssText="display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 2px 2px;color:"+C.txt;
-    /* الاسم + الصورة */
-    var hi=el("div");hi.style.cssText="display:flex;align-items:center;gap:10px;min-width:0";
+    who.style.cssText="display:flex;align-items:flex-start;justify-content:space-between;gap:10px;padding:12px 2px 2px;color:"+C.txt;
+    /* الصورة + الاسم في صف، والتاريخ تحتهم */
+    var blk=el("div");blk.style.cssText="display:flex;flex-direction:column;gap:6px;min-width:0;flex:1 1 auto";
+    var row=el("div");row.style.cssText="display:flex;align-items:center;gap:10px;min-width:0";
     var pic=ph79();
     var av=el("div");
-    av.style.cssText="width:46px;height:46px;border-radius:999px;flex:none;border:2px solid #c9a86a;box-shadow:0 0 0 2px rgba(201,168,106,.25);overflow:hidden;display:flex;align-items:center;justify-content:center;background:"+(d?"#1b2340":"#f3e4c8")+";color:"+(d?"#e8c987":"#7a1f2b")+";font-weight:800;font-size:19px";
+    av.style.cssText="width:46px;height:46px;border-radius:999px;flex:none;border:2px solid #c9a86a;box-shadow:0 0 0 2px rgba(201,168,106,.22);overflow:hidden;display:flex;align-items:center;justify-content:center;background:"+(d?"#1b2340":"#f3e4c8")+";color:"+(d?"#e8c987":"#7a1f2b")+";font-weight:800;font-size:19px";
     if(pic){av.innerHTML='<img src="'+pic+'" alt="" style="width:100%;height:100%;object-fit:cover">'}
     else{av.textContent=(name||"؟").trim().charAt(0)}
-    var nm=el("div");
-    nm.innerHTML='<b style="display:block;font-size:20px;font-weight:800;color:'+C.ttl+'">'+(name?"أهلاً "+name:"أهلاً بك")+'</b>'
-      +'<span style="display:block;font-size:11.5px;opacity:.82;margin-top:3px">'+(dates?dates+' · ':'')+cop79()+'</span>';
-    hi.appendChild(av);hi.appendChild(nm);
+    var nm=el("b",null,(name?"أهلاً "+name:"أهلاً بك"));
+    nm.style.cssText="font-size:20px;font-weight:800;color:"+C.ttl+";white-space:nowrap;overflow:hidden;text-overflow:ellipsis";
+    row.appendChild(av);row.appendChild(nm);
+    var dt=el("span",null,(dates?dates+" · ":"")+cop79());
+    dt.style.cssText="display:block;font-size:11.5px;opacity:.82;white-space:nowrap;overflow:hidden;text-overflow:ellipsis";
+    blk.appendChild(row);blk.appendChild(dt);
     /* كارت النقاط شمال */
-    var chip=el("div",null,'<span style="display:flex;flex-direction:column;line-height:1.15"><span style="font-size:11px;opacity:.95">نقاطي</span><b style="font-weight:800;font-size:16px">'+(pts||"0")+'</b></span>'
-      +'<span style="font-size:16px;opacity:.8">‹</span>');
-    chip.style.cssText="display:flex;align-items:center;gap:8px;background:linear-gradient(135deg,#7a1f2b,#5e1520);border:1px solid #c9a86a;border-radius:16px;padding:6px 12px 6px 8px;color:#f3d98b;flex:none";
-    var star=el("span",null,'★');star.style.cssText="width:28px;height:28px;border-radius:999px;background:linear-gradient(135deg,#f0d79a,#c9a86a);color:#7a1f2b;display:flex;align-items:center;justify-content:center;font-size:15px;flex:none";
-    chip.insertBefore(star,chip.firstChild);
-    who.appendChild(hi);who.appendChild(chip);root.appendChild(who);
+    var chip=el("div");
+    chip.style.cssText="display:flex;align-items:center;gap:7px;background:linear-gradient(135deg,#7a1f2b,#5e1520);border:1px solid #c9a86a;border-radius:16px;padding:5px 9px;color:#f3d98b;flex:none;white-space:nowrap";
+    var star=el("span",null,"★");star.style.cssText="width:26px;height:26px;border-radius:999px;background:linear-gradient(135deg,#f0d79a,#c9a86a);color:#7a1f2b;display:flex;align-items:center;justify-content:center;font-size:14px;flex:none";
+    var lab=el("span",null,'<span style="display:block;font-size:10.5px;opacity:.95;line-height:1.1">نقاطي</span><b style="display:block;font-size:15px;font-weight:800;line-height:1.15">'+(pts||"0")+'</b>');
+    var chev=el("span",null,"‹");chev.style.cssText="font-size:15px;opacity:.8";
+    chip.appendChild(star);chip.appendChild(lab);chip.appendChild(chev);
+    who.appendChild(blk);who.appendChild(chip);root.appendChild(who);
 
     /* آية اليوم */
     if(verse){
