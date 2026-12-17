@@ -183,7 +183,6 @@
   }
   function rows(h){
     var box=h.querySelector(".rows");if(!box)return;
-    box.style.setProperty("display","none","important");
     var title=h.querySelector("h3");
     if(title&&title.textContent!=="خدمات اليوم")title.textContent="خدمات اليوم";
     if(title&&title.parentElement&&!h.querySelector(".all79")){
@@ -255,7 +254,17 @@
       "#h61 .vban{padding:16px 16px 16px 112px!important;min-height:170px!important;overflow:visible!important}"+
       "#h61 .gt{min-height:104px!important}";
     document.head.appendChild(st);
-    if(!window.__hd79){window.__hd79=setInterval(function(){[].forEach.call(document.querySelectorAll("header,#hg73,#hc73"),function(e){if(e.closest&&e.closest("#hero79"))return;if(/نقاط|أهلاً/.test(e.textContent||""))e.style.setProperty("display","none","important")});try{window.__tidy79&&window.__tidy79()}catch(e){} },800)}
+    if(!window.__hd79){window.__hd79=setInterval(function(){[].forEach.call(document.querySelectorAll("header,#hg73,#hc73"),function(e){if(e.closest&&e.closest("#hero79"))return;if(/نقاط|أهلاً/.test(e.textContent||""))e.style.setProperty("display","none","important")});try{window.__tidy79&&window.__tidy79()}catch(e){}
+      try{(function(){var map={"بودكاست":"pod","قراءات اليوم":"read","بداية اليوم ونهايته":"dawn","القطمارس":"kat","تسبحة كيهك":"kiahk","البصخة المقدسة":"pascha","الأعياد والأصوام":"feast","آياتي المفضلة":"fav"};
+        var m=isDark()?"dark":"light";
+        [].forEach.call(document.querySelectorAll("#h61 .rows .row"),function(r){
+          var b=r.querySelector("b");if(!b)return;var nm=b.textContent.replace(/[\u064B-\u0652]/g,"").trim();
+          var key=map[nm];if(!key)return;
+          var im=r.querySelector("img"),want="thumb79-"+key+"-"+m+".jpg";
+          if(!im){im=document.createElement("img");im.className="th79";r.insertBefore(im,r.firstChild)}
+          if(im.getAttribute("src")!==want&&(!im.complete||im.naturalWidth===0||/logo-mark|points|star|chip/i.test(im.getAttribute("src")||"")))im.src=want;
+          if(im.getAttribute("src")!==want&&nm==="الأعياد والأصوام")im.src=want;
+        });})()}catch(e){} },800)}
   }
   function ensure(){
     if(window.__e79busy)return;
