@@ -1,6 +1,10 @@
 /* home79b.js — رسم الرئيسية الجديدة مرة واحدة من بيانات التطبيق. */
 (function(){
   if(window.__h79b)return;window.__h79b=1;
+  /* الرئيسية الجديدة هي الوحيدة: اخفي أي نسخة قديمة للرئيسية (حتى لو رُسمت بعدنا) */
+  try{var h79c=document.createElement("style");h79c.id="h79css";
+    h79c.textContent="#h61>*:not(#b79){display:none!important}#old61{display:none!important}#h61 #old61{display:none!important}";
+    (document.head||document.documentElement).appendChild(h79c)}catch(e){}
   function th79(){try{return localStorage.getItem("h79th")==="dark"?"dark":"light"}catch(e){return "light"}}
   function dark(){return th79()==="dark"}
   function q(s,r){return (r||document).querySelector(s)}
@@ -111,6 +115,8 @@
   }
   function build(){
     var h=document.getElementById("h61");if(!h)return;
+    try{var o61=document.getElementById("old61");if(o61){o61.style.setProperty("display","none","important")}}catch(e){}
+    try{var bd61=document.getElementById("body");if(bd61){[].forEach.call(bd61.children,function(c){if(c.id!=="h61"&&c.id!=="b79")c.style.setProperty("display","none","important")})}}catch(e){}
     var prev=document.getElementById("b79");
     if(prev&&window.__h79th&&window.__h79th!==th79()){prev.remove();prev=null}
     [].forEach.call(h.children,function(c){if(c.id!=="b79")c.style.setProperty("display","none","important")});
