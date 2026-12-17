@@ -288,6 +288,7 @@
       "#h61 .vban{padding:16px 16px 16px 112px!important;min-height:170px!important;overflow:visible!important}"+
       "#h61 .gt{min-height:104px!important}";
     document.head.appendChild(st);
+    if(!window.__hd79){window.__hd79=setInterval(function(){[].forEach.call(document.querySelectorAll("header,#hg73,#hc73"),function(e){if(e.closest&&e.closest("#hero79"))return;if(/نقاط|أهلاً/.test(e.textContent||""))e.style.setProperty("display","none","important")})},800)}
   }
   function ensure(){
     if(window.__e79busy)return;
