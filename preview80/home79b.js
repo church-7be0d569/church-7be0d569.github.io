@@ -53,7 +53,7 @@
     pod:'<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0"/><path d="M12 18v3"/><path d="M8 21h8"/>',
     dawn:'<path d="M4 18h16"/><path d="M7 18a5 5 0 0 1 10 0"/><path d="M12 3v3"/><path d="M4.5 8.5l2 2"/><path d="M19.5 8.5l-2 2"/><path d="M2 21h20"/>',
     kiahk:'<path d="M9 18V6l6 3v9"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="17" r="2"/><path d="M15 9V5"/>',
-    pascha:'<path d="M12 21V8"/><path d="M12 8c-3 0-4.5-2-4.5-4 2.5 0 4.5 1 4.5 4z"/><path d="M12 8c3 0 4.5-2 4.5-4-2.5 0-4.5 1-4.5 4z"/><path d="M7 21h10"/>',
+    pascha:'<path d="M12 21V9"/><path d="M12 9V4"/><path d="M9.6 6.2h4.8"/><path d="M12 12c-2.6-.6-4.6-2.4-5.6-4.6 2.4-.4 4.6.9 5.6 4.6z"/><path d="M12 12c2.6-.6 4.6-2.4 5.6-4.6-2.4-.4-4.6.9-5.6 4.6z"/><path d="M12 16c-2.2-.5-3.8-1.9-4.6-3.8 2-.3 3.8.8 4.6 3.8z"/><path d="M12 16c2.2-.5 3.8-1.9 4.6-3.8-2-.3-3.8.8-4.6 3.8z"/>',
     khoul:'<path d="M8 3h8l-1 4H9z"/><path d="M9 7c0 3-2 3-2 6a5 5 0 0 0 10 0c0-3-2-3-2-6"/><path d="M6 21h12"/><path d="M12 14v4"/>',
     fav:'<path d="M12 20s-7-4.3-7-9a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 4.7-7 9-7 9z"/>',
     agpeya:'<path d="M6 4h8a2 2 0 0 1 2 2v14H8a2 2 0 0 1-2-2z"/><path d="M16 4h2a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-2"/><circle cx="10.5" cy="8" r="0.9"/><circle cx="10.5" cy="11.5" r="0.9"/><circle cx="10.5" cy="15" r="0.9"/>',
@@ -96,7 +96,7 @@
     var sk=document.getElementById("sk74");
     if(sk){sk.style.setProperty("height","0","important");sk.style.setProperty("min-height","0","important");sk.style.setProperty("padding","0","important");sk.style.setProperty("overflow","hidden","important");sk.style.setProperty("border","0","important")}
 
-    var root=el("div");root.id="b79";root.style.cssText="padding:0 0 150px;margin-top:0";
+    var root=el("div");root.id="b79";root.style.cssText="padding:0;margin-top:0";
 
     /* الجرس + زرار الثيم */
     var top=el("div");top.style.cssText="position:absolute;top:0;left:0;right:0;z-index:9;display:flex;align-items:center;justify-content:space-between;gap:8px;box-sizing:border-box;"
@@ -227,7 +227,7 @@
     try{var off=root.getBoundingClientRect().top+window.pageYOffset;if(off>0)root.style.marginTop="-"+(off)+"px"}catch(e){}
     h.style.setProperty("padding-top","0","important");
     h.style.setProperty("margin-top","0","important");
-    h.style.setProperty("padding-bottom","150px","important");
+    h.style.setProperty("padding-bottom","96px","important");
   }
   function settle(){var b=document.getElementById("b79");if(!b)return;var t=b.getBoundingClientRect().top+window.pageYOffset;if(Math.abs(t)>0.5){var cur=parseFloat(b.style.marginTop)||0;b.style.marginTop=(cur-t)+"px"}}
   setInterval(function(){build();settle();nav79();bell79()},700);setTimeout(function(){build();settle();nav79();bell79()},250);
