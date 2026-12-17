@@ -262,8 +262,9 @@
     if(!nm){var hn=document.querySelector("#hg73 #hnm10");if(hn&&hn.textContent.trim())nm=hn.textContent.trim().split(/\s+/)[0]}
     var b=bar.querySelector("b");if(b)b.textContent=nm?("أهلاً "+nm):"أهلاً بك";
     var sm=bar.querySelector("small");if(sm)sm.textContent="";
-    var d1=document.querySelector(".sk-hnm10pv")||document.querySelector("#hnm10")||document.querySelector("#hc73 .d1");
-    var pts=d1?(d1.textContent.match(/[\d\u0660-\u0669]+/)||[""])[0]:"";
+    var hd=document.querySelector("header");
+    var mm=hd?((hd.innerText||"").replace(/\s+/g," ").match(/نقاطي\s*([0-9\u0660-\u0669]+)/)):null;
+    var pts=mm?mm[1]:"";
     var chip=document.querySelector("#hero79 .hero79pts");
     if(chip)chip.innerHTML='<span class="st">&#9733;</span><span class="lbl">نقاطي</span><span class="n">'+(pts||"0")+'</span>';
   }
