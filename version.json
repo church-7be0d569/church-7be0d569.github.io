@@ -1,17 +1,19 @@
 {
- "apk": 106,
- "url": "https://church-7be0d569.github.io/church-app-v107.apk",
- "path": "church-app-v107.apk",
+ "apk": 110,
+ "url": "https://church-7be0d569.github.io/church-app-v110.apk",
+ "path": "church-app-v110.apk",
  "notes_ar": [
-  "التشخيص بقى يتجمّع ويتبعت مرة كل دقيقة بدل ما يبعت مع كل خطوة",
-  "نبضة الجهاز بقت مرة كل ١٥ دقيقة بدل كل دقيقة",
-  "التطبيق بقى أخف على الشبكة وأسرع في الفتح"
+  "الرئيسية الجديدة بقت هي الرئيسية الوحيدة — مفيش نسخة قديمة تحتها",
+  "المربعات السبعة كلها بتفتح: الكتاب المقدس، الصلوات، المكتبة، المسابقة، اكتشف، الإيمان الكاثوليكي، الشمعة",
+  "مشاركة آية اليوم بقت تبعت صورة الكارت مش نص",
+  "غلاف البودكاست وصورة آياتي المفضلة الجديدة"
  ],
  "notes_en": [
-  "Diagnostics are now batched once a minute instead of sent at every step",
-  "The device heartbeat is now every 15 minutes instead of every minute",
-  "The app uses less network and opens faster"
+  "The new home is the only home now - no old home underneath",
+  "All seven tiles open: Bible, Prayers, Library, Quiz, Discover, Catholic faith, Candle",
+  "Sharing the verse of the day now sends the card image, not text",
+  "New podcast cover and favourites image"
  ],
- "size": 49453585,
- "sha256": "e9f12f4de33166d15c24ce6b54177903164c4dabb633625dc490017b6774a63d"
+ "size": 50512024,
+ "sha256": "0563dd0ae325ac015118179c4b14d47bf2b205fd1777ff3080802f04b35daeb8"
 }
