@@ -175,7 +175,7 @@
     var imgIcons={book:1,pray:1,ros:1,candle:1,ppl:1,trophy:1};
     items.forEach(function(it){
       var b=document.createElement("button");b.className="gt"+(it[3]?" "+it[3]:"");b.type="button";
-      var icon=(okIcon[it[1]]||imgIcons[it[1]])
+      var icon=false
         ? '<img class="ic79" data-ic79="'+it[1]+'" src="icon79-'+it[1]+'-'+(isDark()?"dark":"light")+'.jpg" alt="" onerror="this.style.display=\'none\'">'
         : (I[it[1]]||I.book||"");
       b.innerHTML=icon+"<span>"+it[0]+"</span>";b.onclick=it[2];g.appendChild(b);
@@ -264,7 +264,7 @@
     var b=bar.querySelector("b");if(b)b.textContent=nm?("أهلاً "+nm):"أهلاً بك";
     var sm=bar.querySelector("small");if(sm)sm.textContent="";
     var hd=document.querySelector("header");
-    var mm=hd?((hd.innerText||"").replace(/\s+/g," ").match(/نقاطي\s*([0-9\u0660-\u0669]+)/)):null;
+    var mm=hd?((hd.textContent||"").replace(/\s+/g," ").match(/نقاطي\s*([0-9\u0660-\u0669]+)/)):null;
     var pts=mm?mm[1]:"";
     var chip=document.querySelector("#hero79 .hero79pts");
     if(chip)chip.innerHTML='<span class="st">&#9733;</span><span class="lbl">نقاطي</span><span class="n">'+(pts||"0")+'</span>';
@@ -274,7 +274,7 @@
     var st=document.createElement("style");st.id="home79css2";
     st.textContent="body.h61on main#app,body.h61on #h61,body.h61on .app{padding-bottom:118px!important}"+
       "#nav61{position:fixed!important;bottom:0!important;left:0!important;right:0!important;z-index:60!important}"+
-      "#hero79 .hero79bar{display:flex!important;align-items:flex-end!important;justify-content:space-between!important;gap:10px!important;padding:12px 14px 14px!important}"+
+      "body.h61on header.h73{display:none!important}#hero79 .hero79bar{display:flex!important;align-items:flex-end!important;justify-content:space-between!important;gap:10px!important;padding:12px 14px 14px!important}"+
       "#hero79 .hero79hi b{white-space:normal!important;font-size:20px!important}"+
       "#hero79 .hero79hi small{display:none!important}"+
       "#hero79 .hero79pts{display:flex!important;align-items:center!important;gap:6px!important}"+
