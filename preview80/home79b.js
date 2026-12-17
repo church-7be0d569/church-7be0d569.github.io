@@ -54,7 +54,15 @@
     /* الجرس + زرار الثيم */
     var top=el("div");top.style.cssText="position:absolute;top:0;left:0;right:0;z-index:9;display:flex;align-items:center;justify-content:space-between;gap:8px;box-sizing:border-box;padding:8px 12px 0;min-height:40px";
     var left=el("div");left.style.cssText="display:flex;align-items:center;gap:8px";
-    var bell=q(".nt-bell");if(bell){bell.style.setProperty("display","flex","important");left.appendChild(bell)}
+    var bell=q(".nt-bell");if(bell){bell.style.setProperty("display","flex","important");
+      bell.style.setProperty("width","40px","important");bell.style.setProperty("height","40px","important");
+      bell.style.setProperty("align-items","center","important");bell.style.setProperty("justify-content","center","important");
+      bell.style.setProperty("border-radius","999px","important");
+      bell.style.setProperty("background",d?"#1b2340":"#7a1f2b","important");
+      bell.style.setProperty("border","1.5px solid #c9a86a","important");
+      bell.style.setProperty("box-shadow","0 2px 8px rgba(0,0,0,.28)","important");
+      bell.style.setProperty("font-size","18px","important");bell.style.setProperty("line-height","1","important");
+      left.appendChild(bell)}
     var tb=el("button",null,d?"☀ فاتح":"☾ غامق");tb.type="button";
     tb.style.cssText="flex:none;box-sizing:border-box;white-space:nowrap;background:"+(d?"rgba(20,26,46,.9)":"rgba(255,255,255,.9)")+";border:1px solid "+C.bd+";border-radius:999px;padding:5px 12px;font:inherit;font-size:12.5px;color:"+C.txt;
     tb.onclick=function(){try{localStorage.setItem("h79th",dark()?"light":"dark")}catch(e){}
