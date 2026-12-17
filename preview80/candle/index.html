@@ -158,16 +158,21 @@ function open(id){
   SEL=c;
   document.getElementById("sh-cat").textContent=c.cat||"شمعة";
   document.getElementById("sh-i").textContent="«"+(c.i||"من غير نية مكتوبة — صلّي مع صاحبها")+"»";
+  var hasN=(typeof c.a==="number");
   var n=Number(c.a)||0;
-  document.getElementById("sh-c").textContent=A(n)+" واحد صلّى وقال آمين على النية دي";
+  document.getElementById("sh-c").textContent=hasN?(A(n)+" واحد صلّى وقال آمين على النية دي"):"صلّي مع صاحب الشمعة وقول آمين";
   document.getElementById("sheet").classList.add("on");
 }
 document.getElementById("sh-c2").addEventListener("click",function(){document.getElementById("sheet").classList.remove("on")});
 document.getElementById("sheet").addEventListener("click",function(e){if(e.target===this)this.classList.remove("on")});
 document.getElementById("sh-a").addEventListener("click",function(){
   if(!SEL)return;
-  fetch("/candle/amen",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({id:SEL.id})})
-    .then(function(r){return r.json()}).then(function(j){ if(j&&j.ok&&j.list){LIST=j.list;paint();} document.getElementById("sheet").classList.remove("on"); }).catch(function(){});
+  var phA="";try{phA=localStorage.getItem("sg_acct_v1")||""}catch(e){}
+  fetch("/candle/amen",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({id:SEL.id,ph:phA})})
+    .then(function(r){return r.json()}).then(function(j){
+      if(j&&j.ok&&typeof j.amens==="number"){var c=alive().filter(function(x){return x.id===SEL.id})[0];if(c)c.a=j.amens;}
+      paint(); document.getElementById("sheet").classList.remove("on");
+    }).catch(function(){});
 });
 document.getElementById("light").addEventListener("click",function(){
   var b=this; if(b.disabled)return; b.disabled=true;
@@ -180,7 +185,8 @@ document.getElementById("light").addEventListener("click",function(){
     }).catch(function(){b.disabled=false;});
 });
 function load(){
-  fetch("/candle/state",{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){ if(j&&j.ok&&j.list){LIST=j.list;paint();} }).catch(function(){});
+  var phL="";try{phL=localStorage.getItem("sg_acct_v1")||""}catch(e){}
+  fetch("/candle/state"+(phL?"?ph="+encodeURIComponent(phL):""),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){ if(j&&j.ok&&j.list){LIST=j.list;paint();} }).catch(function(){});
 }
 load(); setInterval(load,30000);
 </script>
