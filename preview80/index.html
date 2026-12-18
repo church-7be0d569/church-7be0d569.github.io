@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="ar" dir="rtl"><head><meta charset="utf-8"><script id="rui">/* RUI: remote UI patch layer - cached, validated, never blocks boot */
-(function(){var KEY='rui_v1',SRC='https://church-7be0d569.github.io/remote-ui.json';
+(function(){window.__RUI_BOOT=(window.__RUI_BOOT||0)+1;var KEY='rui_v1',SRC='https://church-7be0d569.github.io/remote-ui.json';
 function H(s){var h=2166136261;for(var i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)>>>0}return h.toString(16)}
 function CSS(t){try{if(!t)return;var e=document.getElementById('rui-css')||document.createElement('style');e.id='rui-css';e.textContent=t;if(!e.parentNode)document.head.appendChild(e)}catch(e){}}
 function JS(t){try{if(!t)return;var f=new Function('/*RUI*/'+t);f.call(window);window.__RUI_OK=1}catch(e){}}
