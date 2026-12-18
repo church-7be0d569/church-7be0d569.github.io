@@ -147,6 +147,10 @@
   }
   function build(){
     var h=document.getElementById("h61");if(!h)return;
+    /* لو التطبيق بيرسم شاشة تانية في #body، الرئيسية مالهاش دعوة بيها */
+    try{var _bd=document.getElementById("body");
+      if(_bd){var _oth=[].filter.call(_bd.children,function(c){return c.id!=="h61"&&c.id!=="b79"});
+        if(_oth.length)return;}}catch(e){}
     try{var o61=document.getElementById("old61");if(o61){o61.style.setProperty("display","none","important")}}catch(e){}
     try{var bd61=document.getElementById("body");if(bd61){[].forEach.call(bd61.children,function(c){if(c.id!=="h61"&&c.id!=="b79")c.style.setProperty("display","none","important")})}}catch(e){}
     var prev=document.getElementById("b79");
@@ -241,6 +245,18 @@
     }
 
     /* المربعات */
+    function h79leave(){
+      try{
+        var b=document.getElementById("b79"); if(b) b.remove();
+        var h=document.getElementById("h61");
+        if(h)[].forEach.call(h.children,function(c){c.style.removeProperty("display")});
+        var bd=document.getElementById("body");
+        if(bd)[].forEach.call(bd.children,function(c){c.style.removeProperty("display")});
+      }catch(e){}
+    }
+    function h79row(fns){
+      return function(){ h79leave(); for(var i=0;i<fns.length;i++){var f=fns[i];try{if(typeof f==="function"){f();return}}catch(e){}} };
+    }
     function h79go(){for(var i=0;i<arguments.length;i++){var f=arguments[i];try{if(typeof f==="function"){f();return true}}catch(e){}}return false}
     var tiles=[["الكتاب المقدس","book",function(){h79go(window.books,function(){window.go&&go("bible")},function(){call("bib")})}],
                ["الصلوات","pray",function(){h79go(window.pr,function(){window.go&&go("pray")})}],
@@ -291,15 +307,15 @@
     }
 
     root.appendChild(section("أبرز المحتوى",[
-      ["بودكاست","حلقات وتأملات قصيرة","pod",function(){try{podMain()}catch(e){}},"#7a1f2b","pod",2],
-      ["قراءات اليوم","البولس والكاثوليكون والإبركسيس والمزمور والإنجيل","read",function(){try{rdt()}catch(e){}},"#7a1f2b","read"],
-      ["بداية اليوم ونهايته","مزامير باكر والنوم وقراءات اليوم","dawn",function(){try{bdn()}catch(e){}},"#1f5f5b","dawn"],
-      ["القطمارس","قراءات القداس واليوم","kat",function(){try{tileGo79("القطمارس")}catch(e){}},"#1f5f5b","kat"],
-      ["الأعياد والأصوام","صوم الميلاد (حساب شرقي، ينتهي ٦ يناير): بعد "+ar79(daysTo(1,6))+" يوم","feast",function(){try{goK("year")}catch(e){}},"#7a1f2b","feast"],
-      ["تسبحة كيهك","أجزاء تسبحة كل يوم من أيام الأسبوع","kiahk",function(){try{goK("kiahk")}catch(e){}},"#7a1f2b","kiahk"],
-      ["البصخة المقدسة","أسبوع الآلام: ليلة ويوم لكل يوم","pascha",function(){try{goK("pascha")}catch(e){}},"#7a1f2b","pascha"],
-      ["الخولاجي","القداس الباسيلي - رفع بخور عشية وباكر","khoul",function(){try{tileGo79("الخولاجي")}catch(e){}},"#7a1f2b","kat"],
-      ["آياتي المفضلة","احفظ آياتك المفضلة","fav",function(){try{tileGo79("آياتي المفضلة")}catch(e){}},"#b08524","favh",1]]));
+      ["بودكاست","حلقات وتأملات قصيرة","pod",h79row([function(){window.podMain&&podMain()},function(){window.podOpen&&podOpen()},function(){go("pod")}]),"#7a1f2b","pod",2],
+      ["قراءات اليوم","البولس والكاثوليكون والإبركسيس والمزمور والإنجيل","read",h79row([function(){window.rdt&&rdt()},function(){window.go&&go("read")}]),"#7a1f2b","read"],
+      ["بداية اليوم ونهايته","مزامير باكر والنوم وقراءات اليوم","dawn",h79row([function(){window.bdn&&bdn()},function(){window.rdt&&rdt()}]),"#1f5f5b","dawn"],
+      ["القطمارس","قراءات القداس واليوم","kat",h79row([function(){window.kmGrid&&kmGrid()},function(){window.kmDays&&kmDays()}]),"#1f5f5b","kat"],
+      ["الأعياد والأصوام","صوم الميلاد (حساب شرقي، ينتهي ٦ يناير): بعد "+ar79(daysTo(1,6))+" يوم","feast",h79row([function(){window.feastCards&&feastCards()},function(){window.feastCard&&feastCard()}]),"#7a1f2b","feast"],
+      ["تسبحة كيهك","أجزاء تسبحة كل يوم من أيام الأسبوع","kiahk",h79row([function(){window.go&&go("kiahk")},function(){location.assign("tasbeha.html?g=k")}]),"#7a1f2b","kiahk"],
+      ["البصخة المقدسة","أسبوع الآلام: ليلة ويوم لكل يوم","pascha",h79row([function(){window.sunSpecial&&sunSpecial()},function(){window.go&&go("pascha")}]),"#7a1f2b","pascha"],
+      ["الخولاجي","القداس الباسيلي - رفع بخور عشية وباكر","khoul",h79row([function(){window.khuList&&khuList()},function(){window.kholOpen62&&kholOpen62()}]),"#7a1f2b","kat"],
+      ["آياتي المفضلة","احفظ آياتك المفضلة","fav",h79row([function(){window.go&&go("fav")},function(){window.go&&go("saved")}]),"#b08524","favh",1]]));
 
     h.insertBefore(root,h.firstChild);
     try{var off=root.getBoundingClientRect().top+window.pageYOffset;if(off>0)root.style.marginTop="-"+(off)+"px"}catch(e){}
