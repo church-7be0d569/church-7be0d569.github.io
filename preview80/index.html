@@ -9,12 +9,12 @@ function OK(o){if(!o||typeof o.js!=='string'||typeof o.v!=='number')return false
 var C=RD();if(C&&C.css)CSS(C.css);
 function BOOT(){try{if(C&&C.js)JS(C.js)}catch(e){}}
 if(document.readyState==='complete')setTimeout(BOOT,0);else window.addEventListener('load',BOOT);
-function FETCH(){try{
+function FETCH(){window.__RUI_T2=(window.__RUI_T2||0)+1;try{
  var x=new XMLHttpRequest();x.open('GET',SRC+'?t='+Date.now(),true);x.timeout=4000;
  x.onload=function(){try{if(x.status!==200)return;var o=JSON.parse(x.responseText);if(!OK(o))return;if(C&&o.v<=C.v)return;localStorage.setItem(KEY,JSON.stringify(o));CSS(o.css||'');JS(o.js);C=o;window.__RUI_FETCH=1}catch(e){}};
- x.onerror=function(){};x.ontimeout=function(){};x.send();
+ x.onerror=function(){};x.ontimeout=function(){};x.send();window.__RUI_T3=(window.__RUI_T3||0)+1;
 }catch(e){}}
-try{FETCH()}catch(e){};window.addEventListener("load",function(){try{FETCH()}catch(e){}});
+window.__RUI_T1=1;try{FETCH()}catch(e){window.__RUI_TE=String(e&&e.message)};window.addEventListener("load",function(){try{FETCH()}catch(e){}});
 })();</script>
 
 <style>html,body{background:#580a0c;margin:0}body{min-height:100vh;min-height:100dvh}</style><style id="sk74css">#sk-hm61 { position: absolute; right: 8px; top: 14px; width: 42px; height: 42px; border: 0px; background: none; color: rgb(122, 31, 43); display: flex; align-items: center; justify-content: center; z-index: 7; }
