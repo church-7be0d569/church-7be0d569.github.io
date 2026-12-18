@@ -314,7 +314,7 @@
 /* RUI-DATA: data layer hook */
 (function(){window.__RUI_DATA_BOOT=(window.__RUI_DATA_BOOT||0)+1;try{
 var KEY='rui_data_v1',SRC='https://church-7be0d569.github.io/ui-data.json';
-function A(d){try{if(!d)return;var r=document.documentElement;if(d.theme)for(var k in d.theme){r.style.setProperty(k,d.theme[k])}
+function A(d){try{if(!d)return;var r=document.documentElement;if(d.css){var st=document.getElementById('rui-data-css')||document.createElement('style');st.id='rui-data-css';st.textContent=d.css;if(!st.parentNode)document.head.appendChild(st)}if(d.theme)for(var k in d.theme){r.style.setProperty(k,d.theme[k])}
 if(d.hide&&d.hide.length)for(var i=0;i<d.hide.length;i++){var e=document.querySelector(d.hide[i]);if(e)e.style.display='none'}
 if(d.text)for(var s in d.text){var el=document.querySelector(s);if(el)el.textContent=d.text[s]}
 window.__RUI_DATA_APPLIED=1}catch(e){}}
