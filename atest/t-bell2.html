@@ -1,0 +1,17 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>bell rule v9 proof</title>
+<style>#h79left{position:relative;display:flex;flex-direction:column;gap:6px;padding:8px}</style></head><body>
+<div id="h79left">
+  <button class="nt-bell" id="nt-bell" style="width:40px;height:40px;position:relative">🔔<span class="nt-badge" style="position:absolute;top:0;right:0;background:red;color:#fff">3</span></button>
+  <button id="goldbell" style="width:54px;height:54px;border:2px solid gold;border-radius:999px"><svg width="20" height="20"><circle cx="10" cy="10" r="8"/></svg></button>
+</div>
+<div id="out" style="position:fixed;bottom:4px;left:4px;background:#eee;padding:4px">…</div>
+<script>
+try{localStorage.clear()}catch(e){}
+setTimeout(function(){
+  var dead=document.getElementById("nt-bell"), live=document.getElementById("goldbell");
+  var r={deadInDom:!!dead, liveInDom:!!live, liveBadge:(live&&live.querySelector(".nt-badge")||{}).textContent||"", removed:window.__bellRemoved||"", moved:window.__bellMoved||"", liveTop:(live&&live.style.transform)||""};
+  var s=JSON.stringify(r); document.getElementById("out").textContent=s; window.__result=s;
+},9000);
+</script>
+<script src="loader.js"></script>
+</body></html>
