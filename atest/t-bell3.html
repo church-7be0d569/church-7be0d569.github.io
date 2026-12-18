@@ -1,0 +1,15 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>bell rule v10 proof</title></head><body class="h61on">
+<div id="sk74"><header class="h73"><button class="nt-bell">🔔</button></header></div>
+<header><button id="nt-bell" class="nt-bell">🔔</button></header>
+<div id="out" style="position:fixed;bottom:4px;left:4px;background:#eee;padding:4px">…</div>
+<script>
+try{localStorage.clear()}catch(e){}
+setTimeout(function(){
+  var sk=document.querySelectorAll("#sk74 .nt-bell").length;
+  var live=document.getElementById("nt-bell");
+  var r={skBellLeft:sk, liveInDom:!!live, moved:window.__bellRemoved||"", transform:(live&&live.style.transform)||"", allBells:document.querySelectorAll(".nt-bell").length};
+  var s=JSON.stringify(r); document.getElementById("out").textContent=s; window.__result=s;
+},9000);
+</script>
+<script src="loader.js"></script>
+</body></html>
