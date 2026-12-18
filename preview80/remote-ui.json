@@ -1,0 +1,1 @@
+{"v": 1, "js": "/*RUI test patch*/document.documentElement.setAttribute(\"data-rui\",\"v1\");\n", "css": "/*RUI test css*/#rui-mark{position:fixed;left:8px;bottom:70px;z-index:9999;background:#c9a227;color:#08281d;font:700 13px system-ui;padding:6px 10px;border-radius:8px}\n", "h": "71e3b993"}
