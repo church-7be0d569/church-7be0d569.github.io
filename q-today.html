@@ -1,0 +1,58 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>قراءات اليوم — كنيسة مارجرجس بجهينة</title>
+<style>
+:root{--g:#0f4a38;--gold:#c9a227;--ink:#12352a}
+*{box-sizing:border-box}
+body{margin:0;background:linear-gradient(165deg,#08281d,#0f4a38 55%,#08281d);font-family:system-ui,"Segoe UI",Tahoma,Arial;color:#12352a;min-height:100vh;padding:14px}
+.wrap{max-width:520px;margin:0 auto}
+h1{color:#e8c987;font-size:19px;text-align:center;margin:6px 0 2px}
+.date{color:#cfe0d6;text-align:center;font-size:13px;margin-bottom:14px}
+.card{background:#fff;border-radius:16px;padding:14px 16px;margin:0 0 12px;box-shadow:0 6px 16px rgba(0,0,0,.25)}
+.card h2{font-size:15px;color:var(--g);margin:0 0 10px;display:flex;align-items:center;gap:8px}
+.badge{background:#f3e9d6;color:#6b4e00;border-radius:8px;font-size:12px;padding:2px 8px}
+.row{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px solid #f0e6d2;font-size:15px}
+.row:last-child{border-bottom:0}
+.k{color:#7a6a5a;font-size:13px}
+.v{font-weight:700;color:var(--ink)}
+.qr{display:flex;align-items:center;gap:14px}
+#qr{background:#fff;padding:8px;border-radius:12px;width:132px;height:132px}
+.qr .t{font-size:13px;color:#4b3f3a;line-height:1.8}
+.ph{border:2px dashed #c9a227;border-radius:14px;padding:14px;background:#fffdf3;color:#6b4e00;font-size:14px;line-height:1.9;text-align:center}
+.ph b{display:block;font-size:15px;margin-bottom:6px}
+.note{color:#cfe0d6;font-size:12px;text-align:center;margin-top:10px}
+@media print{body{background:#fff;padding:0}.card{box-shadow:none;border:1px solid #ddd}h1,.date,.note{color:#000}}
+</style></head><body><div class="wrap">
+<h1>كنيسة مارجرجس للأقباط الكاثوليك بجهينة</h1>
+<div class="date" id="dt"></div>
+<div class="card"><h2>قداس اليوم <span class="badge">القداس الإلهي</span></h2><div id="readings">…</div></div>
+<div class="card"><h2>الترانيم</h2><div class="ph"><b>ترانيم القداس</b>المكان ده محجوز للترانيم — مستنيين المصدر من أبونا، وبعدها تظهر هنا مع نفس القراءات.</div></div>
+<div class="card"><h2>امسح الكود</h2><div class="qr"><div id="qr"></div><div class="t">صوّر الكود ده وافتح الصفحة على موبايلك في أي وقت — القراءات بتتحدّث لوحدها كل يوم.</div></div></div>
+<div class="note">القراءات من نفس مصدر التطبيق (القطمارس) — مفيش تسجيل دخول.</div>
+</div>
+<script src="/katameros.js"></script>
+<script src="/qrlib.js"></script>
+<script>
+var BN=["التكوين", "الخروج", "اللاويين", "العدد", "التثنية", "يشوع", "القضاة", "راعوث", "صموئيل الأول", "صموئيل الثاني", "الملوك الأول", "الملوك الثاني", "أخبار الأيام الأول", "أخبار الأيام الثاني", "عزرا", "نحميا", "أستير", "أيوب", "المزامير", "الأمثال", "الجامعة", "نشيد الأنشاد", "إشعياء", "إرميا", "مراثي إرميا", "حزقيال", "دانيال", "هوشع", "يوئيل", "عاموس", "عوبديا", "يونان", "ميخا", "ناحوم", "حبقوق", "صفنيا", "حجي", "زكريا", "ملاخي", "متى", "مرقس", "لوقا", "يوحنا", "أعمال الرسل", "رومية", "كورنثوس الأولى", "كورنثوس الثانية", "غلاطية", "أفسس", "فيلبي", "كولوسي", "تسالونيكي الأولى", "تسالونيكي الثانية", "تيموثاوس الأولى", "تيموثاوس الثانية", "تيطس", "فليمون", "العبرانيين", "يعقوب", "بطرس الأولى", "بطرس الثانية", "يوحنا الأولى", "يوحنا الثانية", "يوحنا الثالثة", "يهوذا", "الرؤيا"];
+var SLOT=["مزمور","إنجيل","بوليس","الكاثوليكون","الأبركسيس"];
+var SVC=["عشية","تسبحة نصف الليل","القداس الإلهي"];
+function ar(n){return String(n).replace(/[0-9]/g,function(d){return "٠١٢٣٤٥٦٧٨٩"[+d]})}
+function key(d){var p=new Intl.DateTimeFormat("en-CA",{timeZone:"Africa/Cairo"}).formatToParts(d);var o={};p.forEach(function(x){o[x.type]=x.value});return o.year+"-"+o.month+"-"+o.day}
+function ref(e){var b=e[0],c1=e[1],v1=e[2],c2=e[3],v2=e[4];var nm=BN[b]||("سفر "+ar(b+1));
+ if(c1===c2) return nm+" "+ar(c1)+": "+ar(v1)+(v2&&v2!==v1?"–"+ar(v2):"");
+ return nm+" "+ar(c1)+": "+ar(v1)+" — "+ar(c2)+": "+ar(v2);}
+(function(){
+ var now=new Date(), k=key(now);
+ document.getElementById("dt").textContent=new Intl.DateTimeFormat("ar-EG",{timeZone:"Africa/Cairo",weekday:"long",day:"numeric",month:"long",year:"numeric"}).format(now);
+ var day=(window.KAT||{})[k], host=document.getElementById("readings");
+ if(!day){host.innerHTML='<div class="row"><span class="k">مفيش قراءات مسجّلة لليوم ده</span></div>';}
+ else{
+  var lit=day.filter(function(x){return x[0]===2}).sort(function(a,b){return a[1]-b[1]});
+  var other=day.filter(function(x){return x[0]!==2}), h="";
+  lit.forEach(function(x){var label=SLOT[x[1]]||"قراءة";x[2].forEach(function(e){h+='<div class="row"><span class="k">'+label+'</span><span class="v">'+ref(e)+'</span></div>'})});
+  if(other.length){h+='<div class="row" style="border-top:1px dashed #e6ded4;margin-top:6px;padding-top:8px"><span class="k">كمان في اليوم</span><span class="v" style="font-weight:400;font-size:13px">'+other.map(function(x){return SVC[x[0]]+" — "+ref(x[2][0])}).join(" · ")+'</span></div>'}
+  host.innerHTML=h;
+ }
+ try{new QRCode(document.getElementById("qr"),{text:location.href.split("?")[0],width:132,height:132,correctLevel:QRCode.CorrectLevel.M})}catch(e){}
+})();
+</script></body></html>
