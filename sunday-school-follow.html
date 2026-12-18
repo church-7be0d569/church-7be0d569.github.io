@@ -1,0 +1,282 @@
+<!doctype html>
+<!--
+  متابعة مدارس الأحد للأهل — جاهزة للإضافة داخل قسم مدارس الأحد
+  ١) الصفحة مربوطة بزرار «متابعة ابني» داخل قسم مدارس الأحد فقط (extras67.js).
+  ٢) دلوقتي شغالة بوضع تجريبي محلي (localStorage) ببيانات مثال واضحة.
+  ٣) للربط الحقيقي: حط بيانات فايربيز بتاعة تطبيقك مكان FIREBASE_CONFIG تحت،
+     واعمل في Realtime Database عقدة sundaySchool فيها children/{code} لكل طفل،
+     وخلّي قواعد الأمان تسمح لولي الأمر يقرأ عقدة ابنه بالكود بس،
+     والخادم بس هو اللي يكتب الحضور والدروس.
+-->
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<title>متابعة ابني — مدارس الأحد</title>
+<style>
+  *{box-sizing:border-box;font-family:system-ui,'Segoe UI',Tahoma,sans-serif}
+  body{margin:0;background:#0d1220;color:#f5efe6;min-height:100vh;padding:18px 16px 40px}
+  .wrap{max-width:520px;margin:0 auto}
+  .back{background:none;border:0;color:#c9a86a;font-size:16px;cursor:pointer;padding:6px 0}
+  header{display:flex;justify-content:space-between;align-items:center;margin-top:4px}
+  h1{font-size:25px;margin:0}
+  .demo{background:#7a1f2b;border-radius:999px;padding:6px 14px;font-size:13px}
+  .tabs{display:flex;gap:8px;margin-top:18px;background:#171e33;border-radius:16px;padding:6px}
+  .tabs button{flex:1;border:0;border-radius:12px;padding:12px;background:transparent;color:#f5efe6;font-size:16px;font-weight:700;cursor:pointer}
+  .tabs button.on{background:#c9a86a;color:#23160a}
+  .codebar{display:flex;gap:8px;margin-top:14px}
+  .codebar input{flex:1;padding:13px;border-radius:12px;border:1px solid #2a3350;background:#171e33;color:#f5efe6;font-size:16px;text-align:center;letter-spacing:2px}
+  .codebar button{background:#7a1f2b;color:#fff;border:0;border-radius:12px;padding:0 22px;font-size:16px;font-weight:700;cursor:pointer}
+  .hint{font-size:13px;opacity:.75;margin-top:8px;text-align:center}
+  .week{display:flex;justify-content:space-between;margin-top:22px;background:#171e33;border-radius:20px;padding:16px 10px}
+  .day{text-align:center;flex:1}
+  .day .dot{width:34px;height:34px;margin:0 auto;border-radius:50%;background:#2a3350;display:flex;align-items:center;justify-content:center;font-size:15px;color:#8b93ad}
+  .day.present .dot{background:#c9a86a;color:#23160a;font-weight:800}
+  .day.absent .dot{background:#d92b2b;color:#fff;font-weight:800}
+  .day.absent span{color:#ff6b6b;font-weight:700}
+  .day.today .dot{outline:2px solid #f5efe6;outline-offset:2px}
+  .day span{display:block;font-size:12px;margin-top:6px;opacity:.85}
+  .who{display:flex;align-items:center;gap:14px;margin-top:18px}
+  .medal{width:86px;height:86px;flex:none;border-radius:50%;background:radial-gradient(circle at 35% 30%,#f3d894,#c9a86a 55%,#9a7a3f);color:#23160a;display:flex;flex-direction:column;align-items:center;justify-content:center;border:4px dashed rgba(35,22,10,.35)}
+  .medal b{font-size:26px;line-height:1}
+  .medal small{font-size:11px;font-weight:700}
+  .who h2{margin:0;font-size:22px}
+  .who p{margin:5px 0 0;opacity:.85;font-size:15px;line-height:1.6}
+  .status{display:inline-block;margin-top:8px;border-radius:999px;padding:4px 14px;font-size:14px;font-weight:700}
+  .status.present{background:#1e4d33;color:#b9f0cf}
+  .status.absent{background:#d92b2b;color:#fff}
+  .timeline{margin-top:26px;position:relative;padding-right:26px}
+  .timeline:before{content:"";position:absolute;right:8px;top:6px;bottom:6px;width:3px;background:linear-gradient(#c9a86a,#7a1f2b);border-radius:3px}
+  .event{position:relative;background:#171e33;border-radius:16px;padding:15px 17px;margin-bottom:14px}
+  .event:before{content:"";position:absolute;right:-24px;top:20px;width:13px;height:13px;border-radius:50%;background:#c9a86a;border:3px solid #0d1220}
+  .event.lesson:before{background:#c9a86a}
+  .event.verse:before{background:#e8c987}
+  .event.homework:before{background:#a03a2a}
+  .event small{color:#c9a86a;font-size:13px;font-weight:700}
+  .event h3{margin:5px 0 0;font-size:19px}
+  .event p{margin:7px 0 0;line-height:1.8;opacity:.92}
+  .event .when{float:left;font-size:13px;opacity:.7}
+  form{background:#171e33;border-radius:20px;padding:18px;margin-top:18px}
+  label{display:block;font-size:15px;margin:12px 0 6px}
+  input,select,textarea{width:100%;padding:13px;border-radius:12px;border:1px solid #2a3350;background:#0d1220;color:#f5efe6;font-size:16px}
+  .save{width:100%;margin-top:18px;background:#c9a86a;color:#23160a;border:0;border-radius:16px;padding:16px;font-size:18px;font-weight:800;cursor:pointer}
+  .msg{text-align:center;margin-top:12px;color:#b9f0cf;min-height:22px}
+  .hidden{display:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <button class="back" onclick="location.href='index.html'">← مدارس الأحد</button>
+  <header>
+    <h1>متابعة ابني</h1>
+    <div class="demo">وضع تجريبي</div>
+  </header>
+
+  <div class="tabs">
+    <button id="tabParent" class="on" onclick="show('parent')">ولي الأمر</button>
+    <button id="tabServant" onclick="show('servant')">الخادم</button>
+  </div>
+
+  <section id="parentView">
+    <div class="codebar">
+      <input id="code" placeholder="كود الطفل" maxlength="12" value="MINA-101">
+      <button onclick="loadChild()">عرض</button>
+    </div>
+    <div class="hint">للتجربة: الكود MINA-101 أو MARIAM-102 — كل ولي أمر يشوف ابنه بس</div>
+
+    <div class="week" id="week"></div>
+
+    <div class="who">
+      <div class="medal"><b id="points">٠</b><small>نقطة</small></div>
+      <div>
+        <h2 id="childName">—</h2>
+        <p id="childMeta">—</p>
+        <span class="status present" id="todayStatus">—</span>
+      </div>
+    </div>
+
+    <div class="timeline" id="timeline"></div>
+  </section>
+
+  <section id="servantView" class="hidden">
+    <form id="servantForm">
+      <label>كود الطفل</label>
+      <input id="sCode" value="MINA-101" maxlength="12" required>
+      <label>حضور النهاردة</label>
+      <select id="sPresent">
+        <option value="present">حاضر</option>
+        <option value="absent">غائب</option>
+      </select>
+      <label>درس اليوم</label>
+      <input id="sLesson" placeholder="مثال: الابن الضال ومحبة الآب" maxlength="80">
+      <label>آية الحفظ</label>
+      <textarea id="sVerse" rows="2" placeholder="نص الآية" maxlength="200"></textarea>
+      <label>واجب الأسبوع</label>
+      <input id="sHomework" placeholder="مثال: تلوين صورة الابن الضال" maxlength="80">
+      <label>نقاط تضاف</label>
+      <input id="sPoints" type="number" min="0" max="200" value="10">
+      <button class="save" type="submit">حفظ وتحديث متابعة الأهل</button>
+      <div class="msg" id="msg"></div>
+    </form>
+  </section>
+</div>
+
+<script>
+  // ===== إعدادات فايربيز (للربط الحقيقي) =====
+  // حط هنا نفس بيانات فايربيز بتاعة تطبيقك، واعمل عقدة sundaySchool/children/{code}
+  // في Realtime Database، وخلّي القواعد تسمح بقراءة عقدة الطفل بالكود بس.
+  const FIREBASE_CONFIG = null; // مثال: { databaseURL: "https://YOUR-PROJECT-default-rtdb.firebaseio.com" }
+
+  const KEY = 'ssFollowDemoV1';
+  const ar = n => String(n).replace(/\d/g, d => '٠١٢٣٤٥٦٧٨٩'[d]);
+  const esc = s => String(s || '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  
+  function seed() {
+    return {
+      'MINA-101': {
+        name: 'مينا بيتر', className: 'فصل سنة تالتة', servant: 'أستاذ جورج',
+        points: 320, today: 'present',
+        week: ['present','present','absent','present','present'],
+        month: 'حضور الشهر: ١١ من ١٢',
+        events: [
+          {type:'lesson', when:'النهاردة', title:'درس اليوم: الابن الضال ومحبة الآب', text:'اتكلمنا عن محبة الآب اللي بيستنى ابنه ويرجع له.'},
+          {type:'verse', when:'النهاردة', title:'آية الحفظ', text:'«هكذا يكون فرح في السماء بخاطئ واحد يتوب»'},
+          {type:'homework', when:'الأسبوع ده', title:'الواجب', text:'تلوين صورة الابن الضال وإحضارها الجمعة الجاية.'},
+          {type:'lesson', when:'الجمعة اللي فاتت', title:'درس: السامري الصالح', text:'مين هو قريبي؟ وازاي أساعد غيري.'},
+          {type:'lesson', when:'من أسبوعين', title:'درس: زكا العشار', text:'يسوع يزور بيت زكا ويغير حياته.'}
+        ]
+      },
+      'MARIAM-102': {
+        name: 'مريم سامح', className: 'فصل سنة أولى', servant: 'أستاذة ناردين',
+        points: 210, today: 'absent',
+        week: ['present','absent','present','present','absent'],
+        month: 'حضور الشهر: ٩ من ١٢',
+        events: [
+          {type:'lesson', when:'النهاردة', title:'درس اليوم: يسوع يحب الأطفال', text:'«دعوا الأولاد يأتون إليّ».'},
+          {type:'verse', when:'النهاردة', title:'آية الحفظ', text:'«أنا هو نور العالم»'},
+          {type:'homework', when:'الأسبوع ده', title:'الواجب', text:'رسم يسوع مع الأطفال.'}
+        ]
+      }
+    };
+  }
+  function load() {
+    try { return JSON.parse(localStorage.getItem(KEY)) || seed(); }
+    catch (e) { return seed(); }
+  }
+  function save(db) { localStorage.setItem(KEY, JSON.stringify(db)); }
+  let db = load(); save(db);
+  let currentCode = 'MINA-101';
+
+  function show(which) {
+    document.getElementById('parentView').classList.toggle('hidden', which !== 'parent');
+    document.getElementById('servantView').classList.toggle('hidden', which !== 'servant');
+    document.getElementById('tabParent').classList.toggle('on', which === 'parent');
+    document.getElementById('tabServant').classList.toggle('on', which === 'servant');
+  }
+
+  function renderWeek(child) {
+    // مدارس الأحد عندنا يوم الجمعة: الشريط يعرض آخر ٥ جمعات
+    const fridays = [];
+    const d = new Date();
+    d.setDate(d.getDate() - ((d.getDay() + 2) % 7)); // آخر جمعة (اليوم لو جمعة)
+    for (let i = 4; i >= 0; i--) { const f = new Date(d); f.setDate(d.getDate() - i * 7); fridays.push(f); }
+    document.getElementById('week').innerHTML = fridays.map((f, i) => {
+      const st = child.week[i] || 'none';
+      const mark = st === 'present' ? '✓' : st === 'absent' ? '✕' : '·';
+      const label = i === 4 ? 'آخر جمعة' : 'جمعة ' + ar(f.getDate()) + '/' + ar(f.getMonth() + 1);
+      return '<div class="day ' + st + (i === 4 ? ' today' : '') + '"><div class="dot">' + mark + '</div><span>' + label + '</span></div>';
+    }).join('');
+  }
+
+  function loadChild() {
+    const code = document.getElementById('code').value.trim().toUpperCase();
+    const child = db[code];
+    if (!child) { alert('الكود ده مش موجود. للتجربة جرّب MINA-101'); return; }
+    currentCode = code;
+    renderWeek(child);
+    document.getElementById('points').textContent = ar(child.points);
+    document.getElementById('childName').textContent = child.name;
+    document.getElementById('childMeta').textContent = child.className + ' · خادم الفصل: ' + child.servant + ' · ' + child.month;
+    const st = document.getElementById('todayStatus');
+    st.textContent = child.today === 'present' ? 'حاضر النهاردة' : 'غائب النهاردة';
+    st.className = 'status ' + child.today;
+    const labels = {lesson:'درس', verse:'آية حفظ', homework:'واجب'};
+    document.getElementById('timeline').innerHTML = child.events.map(e =>
+      '<div class="event ' + e.type + '"><span class="when">' + esc(e.when) + '</span><small>' + labels[e.type] + '</small><h3>' + esc(e.title) + '</h3><p>' + esc(e.text) + '</p></div>'
+    ).join('');
+  }
+
+  document.getElementById('servantForm').addEventListener('submit', e => {
+    e.preventDefault();
+    const code = document.getElementById('sCode').value.trim().toUpperCase();
+    const child = db[code];
+    if (!child) { document.getElementById('msg').textContent = 'الكود ده مش موجود في التجربة.'; return; }
+    child.today = document.getElementById('sPresent').value;
+    child.week[new Date().getDay()] = child.today;
+    child.points += Number(document.getElementById('sPoints').value || 0);
+    const lesson = document.getElementById('sLesson').value.trim();
+    const verse = document.getElementById('sVerse').value.trim();
+    const hw = document.getElementById('sHomework').value.trim();
+    if (hw) child.events.unshift({type:'homework', when:'الأسبوع ده', title:'الواجب', text:hw});
+    if (verse) child.events.unshift({type:'verse', when:'النهاردة', title:'آية الحفظ', text:verse});
+    if (lesson) child.events.unshift({type:'lesson', when:'النهاردة', title:'درس اليوم: ' + lesson, text:''});
+    save(db);
+    document.getElementById('code').value = code;
+    loadChild();
+    document.getElementById('msg').textContent = 'اتحفظ، وولي الأمر هيشوف التحديث في شاشة المتابعة.';
+    e.target.reset();
+    document.getElementById('sCode').value = code;
+  });
+
+  loadChild();
+</script>
+<script>
+(function(){
+  var API="https://church-push.parish-7be0d569.workers.dev";
+  function ph(){try{return localStorage.getItem("sg_acct_v1")||""}catch(e){return ""}}
+  function $(id){return document.getElementById(id)}
+  function msg(t){var m=$("msg");if(m){m.textContent=t;m.style.display="block";setTimeout(function(){m.style.display="none"},3500)}}
+  function esc(x){return String(x==null?"":x).replace(/[<>&"]/g,function(c){return {"<":"&lt;",">":"&gt;","&":"&amp;",'"':"&quot;"}[c]})}
+  function render(kids){
+    var box=$("timeline"), nm=$("childName"), meta=$("childMeta"), st=$("todayStatus");
+    if(!kids||!kids.length){ if(nm)nm.textContent="مفيش ابن مربوط"; if(meta)meta.textContent="لو خادم فصلك ادالك كود، اكتبه تحت"; if(box)box.innerHTML=""; if(st)st.textContent=""; return; }
+    var k=kids[0];
+    if(nm)nm.textContent=k.name||"";
+    if(meta)meta.textContent=(kids.length>1?("+"+(kids.length-1)+" ابن تاني"):"");
+    var att=k.att||[];
+    if(st)st.textContent=att.length?(att[0].p?"حضر آخر مرة":"غاب آخر مرة"):"مفيش حضور مسجل";
+    if(box)box.innerHTML=att.length?att.map(function(a){
+      return '<div style="display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid #eee"><span>'+esc(a.d)+'</span><span style="font-weight:700;color:'+(a.p?"#0f4a38":"#a33")+'">'+(a.p?"حضر":"غاب")+'</span></div>';
+    }).join(""):'<div style="color:#777;padding:8px 0">مفيش سجل حضور لحد الآن</div>';
+  }
+  function load(){
+    var p=ph(); if(!p){render([]);return}
+    fetch(API+"/ss/mine?ph="+encodeURIComponent(p)+"&t="+Date.now(),{cache:"no-store"})
+      .then(function(r){return r.json()}).then(function(j){render((j&&j.kids)||[])}).catch(function(){render([])});
+  }
+  document.addEventListener("DOMContentLoaded",function(){
+    load();
+    var b=document.getElementById("bindBtn");
+    if(!b){
+      var c=$("code");
+      if(c&&c.parentNode){
+        b=document.createElement("button"); b.id="bindBtn"; b.type="button";
+        b.textContent="ربط"; b.style.cssText="margin-top:8px;padding:10px 18px;border-radius:12px;border:1px solid #c9a227;background:#0f4a38;color:#fff;font:700 14px system-ui";
+        b.onclick=function(){
+          var v=(c.value||"").replace(/\D/g,"");
+          if(v.length!==6){msg("الكود ٦ أرقام");return}
+          fetch(API+"/ss/bind",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({ph:ph(),code:v})})
+            .then(function(r){return r.json()}).then(function(j){
+              if(j&&j.ok){msg("تم الربط");c.value="";load()}
+              else msg(j&&j.error==="used"?"الكود مستعمل":(j&&j.error==="expired"?"الكود انتهى":"الكود مش صح"));
+            }).catch(function(){msg("مش قادر أوصل")});
+        };
+        c.parentNode.appendChild(b);
+      }
+    }
+  });
+})();
+</script>
+</body>
+</html>
