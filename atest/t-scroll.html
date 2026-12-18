@@ -9,7 +9,7 @@ function setT(t){document.querySelector("#body h2").textContent=t}
 setTimeout(function(){ window.scrollTo(0,700); window.__res.scrolledTo=window.pageYOffset;
   setTimeout(function(){ setT("شاشة فرعية"); window.scrollTo(0,0);
     setTimeout(function(){ setT("قائمة القديسين");
-      setTimeout(function(){ window.__res.restoredTo=window.pageYOffset;
+      setTimeout(function(){ window.__res.restoredTo=window.pageYOffset; try{window.__res.dbg=window.__bkDebug&&window.__bkDebug()}catch(e){}
         var s=JSON.stringify(window.__res); document.getElementById("out").textContent=s; window.__result=s;
       },1600);
     },900);
