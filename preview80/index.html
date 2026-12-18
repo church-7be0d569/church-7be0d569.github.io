@@ -14,7 +14,7 @@ function FETCH(){window.__RUI_T2=(window.__RUI_T2||0)+1;try{
  x.onload=function(){try{if(x.status!==200)return;var o=JSON.parse(x.responseText);if(!OK(o))return;if(C&&o.v<=C.v)return;localStorage.setItem(KEY,JSON.stringify(o));CSS(o.css||'');JS(o.js);C=o;window.__RUI_FETCH=1}catch(e){}};
  x.onerror=function(){};x.ontimeout=function(){};x.send();window.__RUI_T3=(window.__RUI_T3||0)+1;
 }catch(e){}}
-window.__RUI_T1=1;try{FETCH()}catch(e){window.__RUI_TE=String(e&&e.message)};window.addEventListener("load",function(){try{FETCH()}catch(e){}});
+window.__RUI_T1=1;[2000,5000,10000,20000].forEach(function(d){setTimeout(function(){if(!window.__RUI_FETCH)try{FETCH()}catch(e){}},d)});window.addEventListener("load",function(){setTimeout(function(){if(!window.__RUI_FETCH)try{FETCH()}catch(e){}},600)});
 })();</script>
 
 <style>html,body{background:#580a0c;margin:0}body{min-height:100vh;min-height:100dvh}</style><style id="sk74css">#sk-hm61 { position: absolute; right: 8px; top: 14px; width: 42px; height: 42px; border: 0px; background: none; color: rgb(122, 31, 43); display: flex; align-items: center; justify-content: center; z-index: 7; }
