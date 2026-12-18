@@ -38,7 +38,7 @@ if(S==="rollback"){
     return REAL(u);
   };
 }
-if(S==="kill"){ localStorage.setItem("patch_v1", JSON.stringify({v:"1",c:goodBundle}));
+if(S==="kill"){ if(Q.get("second")!=="1") localStorage.setItem("patch_v1", JSON.stringify({v:"1",c:goodBundle}));
   window.fetch=function(u){ u=String(u);
     if(u.indexOf("/patch/state")>=0) return Promise.resolve({json:function(){return Promise.resolve({ok:true,v:"1",kill:true})}});
     return Promise.resolve({text:function(){return Promise.resolve("")}});
@@ -102,6 +102,9 @@ if(S==="kill"){ localStorage.setItem("patch_v1", JSON.stringify({v:"1",c:goodBun
     okCalled = false;
     if (!run(code, tag)) fallback(tag);
   }
+
+  /* 0) a kill switch set on an earlier open stops any bundle before it runs */
+  if (ls(KILL) === "1") { ldel(KEY); ldel(PREV); return; }
 
   /* 1) a verified bundle saved from an earlier open runs first: works with no network */
   var cached = ls(KEY);
