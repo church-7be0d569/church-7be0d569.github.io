@@ -311,3 +311,16 @@
   function settle(){var b=document.getElementById("b79");if(!b)return;var t=b.getBoundingClientRect().top+window.pageYOffset;if(Math.abs(t)>0.5){var cur=parseFloat(b.style.marginTop)||0;b.style.marginTop=(cur-t)+"px"}}
   setInterval(function(){build();settle();nav79();bell79()},700);setTimeout(function(){build();settle();nav79();bell79()},250);
 })();
+/* RUI-DATA: data layer hook */
+(function(){try{
+var KEY='rui_data_v1',SRC='https://church-7be0d569.github.io/ui-data.json';
+function A(d){try{if(!d)return;var r=document.documentElement;if(d.theme)for(var k in d.theme){r.style.setProperty(k,d.theme[k])}
+if(d.hide&&d.hide.length)for(var i=0;i<d.hide.length;i++){var e=document.querySelector(d.hide[i]);if(e)e.style.display='none'}
+if(d.text)for(var s in d.text){var el=document.querySelector(s);if(el)el.textContent=d.text[s]}
+window.__RUI_DATA_APPLIED=1}catch(e){}}
+function GO(){try{var x=new XMLHttpRequest();x.open('GET',SRC+'?t='+Date.now(),true);x.timeout=5000;
+x.onload=function(){try{if(x.status!==200)return;var d=JSON.parse(x.responseText);if(!d||typeof d.v!=='number')return;localStorage.setItem(KEY,JSON.stringify(d));A(d);window.__RUI_DATA_FETCH=1}catch(e){}};
+x.send()}catch(e){}}
+try{var c=localStorage.getItem(KEY);if(c)A(JSON.parse(c))}catch(e){}
+setTimeout(GO,4000);
+}catch(e){window.__RUI_DATA_ERR=String(e&&e.message)}})();
