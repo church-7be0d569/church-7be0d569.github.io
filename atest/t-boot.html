@@ -1,0 +1,22 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>boot proof</title>
+<style>body{font:16px system-ui;padding:16px}#home{padding:14px;border:1px solid #ccc;border-radius:10px}</style></head><body>
+<div id="home">الرئيسية الأصلية (من الأصول) — لو ظهر السطر ده يبقى التطبيق رسم</div>
+<div id="out" style="margin-top:12px;color:#555">…</div>
+<script>
+window.__boot="ok";
+var Q=new URLSearchParams(location.search), S=Q.get("s")||"bundle";
+function done(k,v){var R={s:S,boot:window.__boot||"",mark:window.__bundleMark||"",home:!!document.getElementById("home"),res:k+"="+v};document.getElementById("out").textContent=JSON.stringify(R);window.__result=JSON.stringify(R);}
+try{localStorage.clear()}catch(e){}
+var REAL=window.fetch;
+if(S==="nobundle"){ window.fetch=function(u){u=String(u);
+  if(u.indexOf("/patch/state")>=0) return Promise.resolve({json:function(){return Promise.resolve({ok:true,v:"",kill:false})}});
+  return Promise.resolve({text:function(){return Promise.resolve("")}});}; }
+if(S==="tampered"){ window.fetch=function(u){u=String(u);
+  if(u.indexOf("/patch/state")>=0) return Promise.resolve({json:function(){return Promise.resolve({ok:true,v:"2",kill:false})}});
+  if(u.indexOf("/patch/bundle")>=0) return Promise.resolve({text:function(){return Promise.resolve("window.__bundleMark=\"TAMPERED\";")}});
+  if(u.indexOf("/patch/sig")>=0) return Promise.resolve({text:function(){return Promise.resolve("AAAA")}});
+  return REAL(u);}; }
+setTimeout(function(){done("after","6s")},6000);
+</script>
+<script src="loader.js"></script>
+</body></html>
