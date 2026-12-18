@@ -38,9 +38,10 @@ var SLOT=["مزمور","إنجيل","بوليس","الكاثوليكون","ال�
 var SVC=["عشية","تسبحة نصف الليل","القداس الإلهي"];
 function ar(n){return String(n).replace(/[0-9]/g,function(d){return "٠١٢٣٤٥٦٧٨٩"[+d]})}
 function key(d){var p=new Intl.DateTimeFormat("en-CA",{timeZone:"Africa/Cairo"}).formatToParts(d);var o={};p.forEach(function(x){o[x.type]=x.value});return o.year+"-"+o.month+"-"+o.day}
+function L(s){return "\u2066"+s+"\u2069"}
 function ref(e){var b=e[0],c1=e[1],v1=e[2],c2=e[3],v2=e[4];var nm=BN[b]||("سفر "+ar(b+1));
- if(c1===c2) return nm+" "+ar(c1)+": "+ar(v1)+(v2&&v2!==v1?"–"+ar(v2):"");
- return nm+" "+ar(c1)+": "+ar(v1)+" — "+ar(c2)+": "+ar(v2);}
+ if(c1===c2) return nm+" "+L(ar(c1)+":"+ar(v1)+(v2&&v2!==v1?"–"+ar(v2):""));
+ return nm+" "+L(ar(c1)+":"+ar(v1))+" — "+L(ar(c2)+":"+ar(v2));}
 (function(){
  var now=new Date(), k=key(now);
  document.getElementById("dt").textContent=new Intl.DateTimeFormat("ar-EG",{timeZone:"Africa/Cairo",weekday:"long",day:"numeric",month:"long",year:"numeric"}).format(now);
