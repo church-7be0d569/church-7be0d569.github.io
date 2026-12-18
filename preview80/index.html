@@ -1,28 +1,28 @@
 <!doctype html>
-<html lang="ar" dir="rtl"><head><meta charset="utf-8"><script id="rui">/* RUI: remote UI patch layer - cached, validated, never blocks boot */
-(function(){window.__RUI_BOOT=(window.__RUI_BOOT||0)+1;var KEY='rui_v1',SRC='https://church-7be0d569.github.io/remote-ui.json';
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><script id="rui">/* RUI: data/patch layer - everything is set up after load, because boot-time hooks are wiped */
+(function(){var KEY='rui_v1',SRC='https://church-7be0d569.github.io/remote-ui.json';
 function H(s){var h=2166136261;for(var i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)>>>0}return h.toString(16)}
 function CSS(t){try{if(!t)return;var e=document.getElementById('rui-css')||document.createElement('style');e.id='rui-css';e.textContent=t;if(!e.parentNode)document.head.appendChild(e)}catch(e){}}
 function JS(t){try{if(!t)return;var f=new Function('/*RUI*/'+t);f.call(window);window.__RUI_OK=1}catch(e){}}
 function RD(){try{var r=localStorage.getItem(KEY);if(!r)return null;var o=JSON.parse(r);if(!o||typeof o.js!=='string')return null;if(H(o.js+'\u0000'+(o.css||''))!==o.h)return null;return o}catch(e){return null}}
 function OK(o){if(!o||typeof o.js!=='string'||typeof o.v!=='number')return false;if(o.js.length>300000||(o.css||'').length>200000)return false;if(H(o.js+'\u0000'+(o.css||''))!==o.h)return false;if(o.js.indexOf('RUI')<0)return false;return true}
-var C=RD();if(C&&C.css)CSS(C.css);
-function BOOT(){try{if(C&&C.js)JS(C.js)}catch(e){}}
-if(document.readyState==='complete')setTimeout(BOOT,0);else window.addEventListener('load',BOOT);
-function FETCH(){window.__RUI_T2=(window.__RUI_T2||0)+1;try{
- var x=new XMLHttpRequest();x.open('GET',SRC+'?t='+Date.now(),true);x.timeout=4000;
- x.onload=function(){try{if(x.status!==200)return;var o=JSON.parse(x.responseText);if(!OK(o))return;if(C&&o.v<=C.v)return;localStorage.setItem(KEY,JSON.stringify(o));CSS(o.css||'');JS(o.js);C=o;window.__RUI_FETCH=1}catch(e){}};
- x.onerror=function(){};x.ontimeout=function(){};x.send();window.__RUI_T3=(window.__RUI_T3||0)+1;
-}catch(e){}}
-window.__RUI_T1=1;
-function TICK(){try{if(window.__RUI_FETCH)return;FETCH()}catch(e){}}
-document.addEventListener("animationiteration",function(e){if(e&&e.animationName==="ruiTick")TICK()},true);
-window.addEventListener("load",function(){
-  try{var st=document.createElement("style");st.textContent="@keyframes ruiTick{from{opacity:.99}to{opacity:1}}#rui-tick{position:fixed;left:0;bottom:0;width:1px;height:1px;opacity:0;pointer-events:none;animation:ruiTick 3s linear infinite}";document.head.appendChild(st);
-  var d=document.createElement("div");d.id="rui-tick";document.body.appendChild(d);window.__RUI_TICKEL=1}catch(e){}
-});
-[2000,6000,15000].forEach(function(x){setTimeout(TICK,x)});
+var C=null;
+function FETCH(){try{
+ var x=new XMLHttpRequest();x.open('GET',SRC+'?t='+Date.now(),true);x.timeout=5000;
+ x.onload=function(){try{if(x.status!==200)return;var o=JSON.parse(x.responseText);if(!OK(o))return;if(C&&o.v<=C.v)return;localStorage.setItem(KEY,JSON.stringify(o));CSS(o.css||'');JS(o.js);C=o;window.__RUI_FETCH=1}catch(e){window.__RUI_ERR=String(e&&e.message)}};
+ x.send();
+}catch(e){window.__RUI_ERR=String(e&&e.message)}}
+function START(){
+ if(window.__RUI_STARTED)return;window.__RUI_STARTED=1;
+ C=RD(); if(C&&C.css)CSS(C.css); if(C&&C.js)JS(C.js);
+ try{var st=document.createElement('style');st.textContent='@keyframes ruiTick{from{opacity:.99}to{opacity:1}}#rui-tick{position:fixed;left:0;bottom:0;width:1px;height:1px;opacity:0;pointer-events:none;animation:ruiTick 3s linear infinite}';document.head.appendChild(st);
+ var d=document.createElement('div');d.id='rui-tick';document.body.appendChild(d);
+ document.addEventListener('animationiteration',function(e){if(e&&e.animationName==='ruiTick'&&!window.__RUI_FETCH)FETCH()},true);window.__RUI_TICKEL=1}catch(e){}
+ FETCH();[3000,9000,20000].forEach(function(t){setTimeout(function(){if(!window.__RUI_FETCH)FETCH()},t)});
+}
+if(document.readyState==='complete')START();else window.addEventListener('load',START);
 })();</script>
+
 
 <style>html,body{background:#580a0c;margin:0}body{min-height:100vh;min-height:100dvh}</style><style id="sk74css">#sk-hm61 { position: absolute; right: 8px; top: 14px; width: 42px; height: 42px; border: 0px; background: none; color: rgb(122, 31, 43); display: flex; align-items: center; justify-content: center; z-index: 7; }
 #sk-hm61 svg { width: 28px; height: 28px; fill: none; stroke: currentcolor; stroke-width: 2.2; stroke-linecap: round; }
