@@ -100,6 +100,17 @@
     bell.style.setProperty("box-shadow","0 2px 8px rgba(0,0,0,.28)","important");
     bell.style.setProperty("font-size","18px","important");bell.style.setProperty("line-height","1","important");
     bell.style.setProperty("visibility","visible","important");bell.style.setProperty("opacity","1","important");
+    /* جرس واحد مرسوم مرة واحدة: SVG بدل الإيموجي (الإيموجي كان بيترسم مرتين) */
+    bell.style.setProperty("font-size","0px","important");bell.style.setProperty("background-image","none","important");
+    if(!bell.querySelector("svg.h79b")){
+      [].forEach.call(bell.childNodes,function(n){if(n.nodeType===3)try{n.remove()}catch(e){}});
+      var sv=document.createElementNS("http://www.w3.org/2000/svg","svg");
+      sv.setAttribute("class","h79b");sv.setAttribute("viewBox","0 0 24 24");sv.setAttribute("width","22");sv.setAttribute("height","22");
+      sv.setAttribute("fill","none");sv.setAttribute("stroke",dark()?"#e8c987":"#ffffff");sv.setAttribute("stroke-width","1.8");
+      sv.setAttribute("stroke-linecap","round");sv.setAttribute("stroke-linejoin","round");
+      sv.innerHTML='<path d="M6 17V11a6 6 0 0 1 12 0v6l1.6 2H4.4z"/><path d="M10 21a2 2 0 0 0 4 0"/>';
+      bell.insertBefore(sv,bell.firstChild);
+    } else { var s0=bell.querySelector("svg.h79b"); if(s0)s0.setAttribute("stroke",dark()?"#e8c987":"#ffffff"); }
     /* النقطة الحمراء على الجرس الجديد نفسه */
     var badge=document.querySelector(".nt-badge");
     if(badge){
