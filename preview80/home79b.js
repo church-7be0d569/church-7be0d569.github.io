@@ -83,9 +83,13 @@
     }catch(e){}
   }
   function bell79(){
-    var bell=document.querySelector(".nt-bell"),row=document.getElementById("h79left");
+    var bell=document.getElementById("nt-bell")||document.querySelector(".nt-bell");
+    var row=document.getElementById("h79left");
     if(!bell||!row)return;
+    /* جرس واحد بس: أي جرس تاني يتخفي */
+    [].forEach.call(document.querySelectorAll(".nt-bell"),function(b){if(b!==bell){b.style.setProperty("display","none","important")}});
     if(bell.parentElement!==row){try{row.appendChild(bell)}catch(e){}}
+    bell.style.setProperty("position","relative","important");
     var d=dark();
     bell.style.setProperty("display","flex","important");
     bell.style.setProperty("width","40px","important");bell.style.setProperty("height","40px","important");
@@ -96,6 +100,23 @@
     bell.style.setProperty("box-shadow","0 2px 8px rgba(0,0,0,.28)","important");
     bell.style.setProperty("font-size","18px","important");bell.style.setProperty("line-height","1","important");
     bell.style.setProperty("visibility","visible","important");bell.style.setProperty("opacity","1","important");
+    /* النقطة الحمراء على الجرس الجديد نفسه */
+    var badge=document.querySelector(".nt-badge");
+    if(badge){
+      if(badge.parentElement!==bell){try{bell.appendChild(badge)}catch(e){}}
+      badge.style.setProperty("position","absolute","important");
+      badge.style.setProperty("top","-5px","important");badge.style.setProperty("right","-5px","important");
+      badge.style.setProperty("left","auto","important");
+      badge.style.setProperty("min-width","12px","important");badge.style.setProperty("height","12px","important");
+      badge.style.setProperty("border-radius","999px","important");
+      badge.style.setProperty("background","#b3192b","important");
+      badge.style.setProperty("border","2px solid "+(d?"#0e1526":"#fffdf8"),"important");
+      badge.style.setProperty("box-sizing","content-box","important");
+      badge.style.setProperty("box-shadow","0 1px 4px rgba(0,0,0,.35)","important");
+      badge.style.setProperty("font-size","0px","important");
+      badge.style.setProperty("color","transparent","important");
+      badge.style.setProperty("display","block","important");
+    }
     var mb=document.getElementById("m79");
     if(!mb){mb=el("button");mb.id="m79";mb.type="button";mb.setAttribute("aria-label","القائمة");mb.onclick=menu79;
       mb.innerHTML='<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>';}
