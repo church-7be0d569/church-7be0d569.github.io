@@ -147,13 +147,13 @@
   }
   function build(){
     var h=document.getElementById("h61");if(!h)return;
-    /* لو التطبيق بيرسم شاشة تانية في #body، الرئيسية مالهاش دعوة بيها */
-    try{var _bd=document.getElementById("body");
-      if(_bd){var _oth=[].filter.call(_bd.children,function(c){return c.id!=="h61"&&c.id!=="b79"});
-        if(_oth.length)return;}}catch(e){}
     try{var o61=document.getElementById("old61");if(o61){o61.style.setProperty("display","none","important")}}catch(e){}
     try{var bd61=document.getElementById("body");if(bd61){[].forEach.call(bd61.children,function(c){if(c.id!=="h61"&&c.id!=="b79")c.style.setProperty("display","none","important")})}}catch(e){}
     var prev=document.getElementById("b79");
+    /* بعد ما الرئيسية تكون اترسمت: لو التطبيق بيرسم شاشة تانية، مالنهاش دعوة بيها */
+    if(prev){try{var _bd=document.getElementById("body");
+      if(_bd){var _oth=[].filter.call(_bd.children,function(c){return c.id!=="h61"&&c.id!=="b79"});
+        if(_oth.length)return;}}catch(e){}}
     if(prev&&window.__h79th&&window.__h79th!==th79()){prev.remove();prev=null}
     [].forEach.call(h.children,function(c){if(c.id!=="b79")c.style.setProperty("display","none","important")});
     if(prev)return;
