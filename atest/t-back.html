@@ -1,0 +1,26 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>back bundle proof</title>
+<style>body{font:15px system-ui;padding:12px}#body{min-height:2000px}</style></head><body>
+<div id="body"><h2>بطاقات الأعياد</h2><p>شاشة فرعية</p></div>
+<div id="out" style="position:fixed;bottom:4px;left:4px;background:#eee;padding:4px;font-size:12px">…</div>
+<script>
+try{localStorage.clear()}catch(e){}
+window.__res={};
+setTimeout(function(){
+  var b=document.getElementById("bk1");
+  window.__res.step1_back=!!b;
+  window.__res.step1_text=b?b.textContent:"";
+  // simulate going home: the home root appears, the back control must go away
+  var home=document.createElement("div"); home.id="b79"; document.body.appendChild(home);
+  setTimeout(function(){
+    window.__res.step2_back_after_home=!!document.getElementById("bk1");
+    home.remove();
+    setTimeout(function(){
+      window.__res.step3_back_again=!!document.getElementById("bk1");
+      var s=JSON.stringify(window.__res);
+      document.getElementById("out").textContent=s; window.__result=s;
+    },900);
+  },900);
+},4000);
+</script>
+<script src="loader.js"></script>
+</body></html>
