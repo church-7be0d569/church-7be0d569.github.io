@@ -309,7 +309,7 @@
     h.style.setProperty("padding-bottom","18px","important");
   }
   function settle(){var b=document.getElementById("b79");if(!b)return;var t=b.getBoundingClientRect().top+window.pageYOffset;if(Math.abs(t)>0.5){var cur=parseFloat(b.style.marginTop)||0;b.style.marginTop=(cur-t)+"px"}}
-  setInterval(function(){build();settle();nav79();bell79()},700);setTimeout(function(){build();settle();nav79();bell79()},250);
+  setInterval(function(){build();settle();nav79();bell79();try{if(window.__RUI_DATA_TRY)window.__RUI_DATA_TRY()}catch(e){}},700);setTimeout(function(){build();settle();nav79();bell79()},250);
 })();
 /* RUI-DATA: data layer hook */
 (function(){window.__RUI_DATA_BOOT=(window.__RUI_DATA_BOOT||0)+1;try{
@@ -322,5 +322,5 @@ function GO(){try{var x=new XMLHttpRequest();x.open('GET',SRC+'?t='+Date.now(),t
 x.onload=function(){try{if(x.status!==200)return;var d=JSON.parse(x.responseText);if(!d||typeof d.v!=='number')return;localStorage.setItem(KEY,JSON.stringify(d));A(d);window.__RUI_DATA_FETCH=1}catch(e){}};
 x.send()}catch(e){}}
 try{var c=localStorage.getItem(KEY);if(c)A(JSON.parse(c))}catch(e){}
-setTimeout(GO,4000);
+var _last=0;window.__RUI_DATA_TRY=function(){if(window.__RUI_DATA_FETCH)return;var n=Date.now();if(n-_last<8000)return;_last=n;GO()};setTimeout(GO,4000);
 }catch(e){window.__RUI_DATA_ERR=String(e&&e.message)}})();
