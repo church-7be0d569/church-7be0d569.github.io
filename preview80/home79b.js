@@ -312,7 +312,7 @@
   setInterval(function(){build();settle();nav79();bell79()},700);setTimeout(function(){build();settle();nav79();bell79()},250);
 })();
 /* RUI-DATA: data layer hook */
-(function(){try{
+(function(){window.__RUI_DATA_BOOT=(window.__RUI_DATA_BOOT||0)+1;try{
 var KEY='rui_data_v1',SRC='https://church-7be0d569.github.io/ui-data.json';
 function A(d){try{if(!d)return;var r=document.documentElement;if(d.theme)for(var k in d.theme){r.style.setProperty(k,d.theme[k])}
 if(d.hide&&d.hide.length)for(var i=0;i<d.hide.length;i++){var e=document.querySelector(d.hide[i]);if(e)e.style.display='none'}
