@@ -181,7 +181,7 @@
     var hero=el("div");
     hero.style.cssText="border-radius:0 0 24px 24px;overflow:hidden;margin:0;line-height:0;background:"+(d?"#101a30":"#f3e4c8");
     var himg=el("img");
-    himg.src="hero79-"+th+".jpg";himg.alt="";
+    himg.src="hero79-"+th+".jpg?v=2";himg.alt="";
     himg.style.cssText="display:block;width:100%;height:auto";
     hero.appendChild(himg);
     root.appendChild(hero);
