@@ -1,20 +1,20 @@
 <!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>scroll restore proof</title>
-<style>body{font:15px system-ui;padding:12px}#body{min-height:2600px}</style></head><body>
-<div id="body"><h2>قائمة القديسين</h2><div style="height:2400px"></div></div>
+<style>body{font:15px system-ui;padding:12px}#body{min-height:3000px}</style></head><body>
+<div id="body"><h2>قائمة القديسين</h2><div style="height:2800px"></div></div>
 <div id="out" style="position:fixed;bottom:4px;left:4px;background:#eee;padding:4px;font-size:12px">…</div>
 <script>
 try{localStorage.clear()}catch(e){}
 window.__res={};
 function setT(t){document.querySelector("#body h2").textContent=t}
+function fin(){try{window.__res.dbg=window.__bkDebug&&window.__bkDebug()}catch(e){}
+  var s=JSON.stringify(window.__res); document.getElementById("out").textContent=s; window.__result=s;}
 setTimeout(function(){ window.scrollTo(0,700); window.__res.scrolledTo=window.pageYOffset;
-  setTimeout(function(){ setT("شاشة فرعية"); window.scrollTo(0,0);
+  setTimeout(function(){ window.__res.beforeSwitch=window.pageYOffset; setT("شاشة فرعية"); window.scrollTo(0,0);
     setTimeout(function(){ setT("قائمة القديسين");
-      setTimeout(function(){ window.__res.restoredTo=window.pageYOffset; try{window.__res.dbg=window.__bkDebug&&window.__bkDebug()}catch(e){}
-        var s=JSON.stringify(window.__res); document.getElementById("out").textContent=s; window.__result=s;
-      },1600);
-    },900);
-  },700);
-},4000);
+      setTimeout(function(){ window.__res.restoredTo=window.pageYOffset; fin(); },5000);
+    },4000);
+  },4000);
+},5000);
 </script>
 <script src="loader.js"></script>
 </body></html>
