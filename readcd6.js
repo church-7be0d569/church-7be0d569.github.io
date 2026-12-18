@@ -89,15 +89,15 @@ function marksSync(push){
 function hookGo(){if(typeof window.rd!=='function'||typeof window.go!=='function')return false;if(window.rd.__rd)return true;sessRestore();setInterval(sessSave,20000);
  try{marksSync(1)}catch(e){}
  wrap('go',function(s){flush();if(String(s)==='bible')mark()});
- wrap('rd',function(i,c){flush();var bn='';try{bn=NAMES[i]||''}catch(e){}var cn=(parseInt(c,10)||0)+1;var n=Date.now();SESS={b:bn,c:cn,t:n,day:dayOf(n)};sessSave();live()});
+ wrap('rd',function(i,c){flush();try{marksPush()}catch(e){}try{kfixSync()}catch(e){}var bn='';try{bn=NAMES[i]||''}catch(e){}var cn=(parseInt(c,10)||0)+1;var n=Date.now();SESS={b:bn,c:cn,t:n,day:dayOf(n)};sessSave();live()});
  try{document.addEventListener('visibilitychange',function(){if(document.visibilityState==='hidden'){pause()}else{resume();kfixSync()}})}catch(e){}
  try{window.addEventListener('pagehide',function(){window.__rdLeave=1;flush(Date.now(),0);window.__rdLeave=0;sessSave()})}catch(e){}
  ['books','chs','home'].forEach(function(n){wrap(n,stopT)});
- try{setInterval(kfixSync,1200)}catch(e){}
- try{var _kb=document.getElementById('body');if(_kb&&window.MutationObserver){new MutationObserver(function(){kfixSync()}).observe(_kb,{childList:true,subtree:true})}}catch(e){}
+ /* ١٨ ديسمبر: شيلنا kfixSync كل ١.٢ ثانية — كانت بترجف الصفحة */
+ /* ١٨ ديسمبر: شيلنا مراقب #body */
  return true}
 if(!hookGo())[300,900,1800,3000,5000].forEach(function(t){setTimeout(hookGo,t)});
-setInterval(tick,1500);setInterval(live,45000);document.addEventListener('DOMContentLoaded',tick);[800,1600,2600,4000,6000,8000].forEach(function(t){setTimeout(tick,t)});
+setInterval(tick,30000);setInterval(live,45000);document.addEventListener('DOMContentLoaded',tick);[800,1600,2600,4000,6000,8000].forEach(function(t){setTimeout(tick,t)});
 }catch(e){}})();
 
 /* ——— طابور إعادة إرسال القراءة ———

@@ -325,7 +325,15 @@
     h.style.setProperty("padding-bottom","18px","important");
   }
   function settle(){var b=document.getElementById("b79");if(!b)return;var t=b.getBoundingClientRect().top+window.pageYOffset;if(Math.abs(t)>0.5){var cur=parseFloat(b.style.marginTop)||0;b.style.marginTop=(cur-t)+"px"}}
-  setInterval(function(){build();settle();nav79();bell79();try{if(window.__RUI_DATA_TRY)window.__RUI_DATA_TRY()}catch(e){}},700);setTimeout(function(){build();settle();nav79();bell79()},250);
+  function __t79(){try{build()}catch(e){}try{settle()}catch(e){}try{nav79()}catch(e){}try{bell79()}catch(e){}try{if(window.__RUI_DATA_TRY)window.__RUI_DATA_TRY()}catch(e){}}
+  /* ١٨ ديسمبر: شيلنا الحلقة كل ٧٠٠ مللي — الصفحة كانت بترجف.
+     بنرسم مرة، وبعدها عند التنقّل بس (رجوع/هاش/تغيير شاشة/رجوع للتطبيق). */
+  __t79();setTimeout(__t79,300);setTimeout(__t79,900);
+  try{window.addEventListener("popstate",function(){setTimeout(__t79,60)})}catch(e){}
+  try{window.addEventListener("hashchange",function(){setTimeout(__t79,60)})}catch(e){}
+  try{document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")setTimeout(__t79,60)})}catch(e){}
+  try{var _g79=window.go;if(typeof _g79==="function"){window.go=function(){var r=_g79.apply(this,arguments);setTimeout(__t79,60);return r}}}catch(e){}
+  try{var _h79=window.home;if(typeof _h79==="function"){window.home=function(){var r=_h79.apply(this,arguments);setTimeout(__t79,60);return r}}}catch(e){}setTimeout(function(){build();settle();nav79();bell79()},250);
 })();
 /* RUI-DATA: data layer hook */
 (function(){window.__RUI_DATA_BOOT=(window.__RUI_DATA_BOOT||0)+1;try{

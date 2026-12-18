@@ -505,8 +505,11 @@ var im=new Image();im.onload=function(){try{var c=document.createElement("canvas
     if(/^01[0125]\d{8}$/.test(ph))fetch(P+"/ph/del",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({phone:ph})}).catch(function(){});
   }
   window.sgpaint=paint;
-  setInterval(paint,900);
+  /* ١٨ ديسمبر: شيلنا الرسم كل ٩٠٠ مللي (رجفة). رسمة عند التحميل + عند الرجوع للتطبيق بس */
+  paint();
   setTimeout(paint,700);
+  setTimeout(paint,1800);
+  try{document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")setTimeout(paint,60)})}catch(e){}
 })();
 
 /* play-time points: every change of wq_pts is sent to the server as a signed amount within about a second */

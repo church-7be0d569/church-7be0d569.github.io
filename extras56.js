@@ -6,7 +6,10 @@
       {t:"الْعَهْد الْجَدِيد",s:"أسفار العهد الجديد",go:"bible",fn2:"nt"}
     ]},
     {t:"الْكُتُب الطَّقْسِيَّة",items:[
-      {t:"الْخُولَاجِي",s:"الْقُدَّاس الْبَاسِيلِي — رَفْع بَخُور عَشِيَّة وَبَاكِر",href:"./kholagy.html"}
+      {t:"الْخُولَاجِي",s:"الْقُدَّاس الْبَاسِيلِي — رَفْع بَخُور عَشِيَّة وَبَاكِر",href:"./kholagy.html"},
+      {t:"كِتَاب الْجَنَازِيز",s:"نُصُوص الْجَنَاز",fn:"__rite6"},
+      {t:"النُّصُوص الْمُنَقَّحَة لِرُتْبَة سِرّ الزَّوَاج",s:"رِسَالَة الْبَطْرِيَرْكِيَّة — فِبْرَايِر ١٩٩٤",fn:"__rite7"},
+      {t:"كِتَاب طَقُوس سِرَّي الْمَعْمُودِيَّة وَالْمَيْرُون",s:"النُّصُوص الْمُنَقَّحَة",fn:"__rite8"}
     ]},
     {t:"خُطَط الْقِرَاءَة",items:[
       {t:"خُطَط الْقِرَاءَة",s:"اقرأ بهدوء — خطة لكل أسبوع",fn:"plansView"}
@@ -68,7 +71,18 @@
       }
     }
   }
+  window.__rite6=function(){try{libOpen(6,"pray")}catch(e){}};
+  window.__rite7=function(){try{libOpen(7,"pray")}catch(e){}};
+  window.__rite8=function(){try{libOpen(8,"pray")}catch(e){}};
   css();
   build();
-  setInterval(build,1200);
+  /* مفيش مؤقت: نبني مرة، وبعد كده عند التنقّل بس */
+  try{window.addEventListener("popstate",function(){setTimeout(build,60)})}catch(e){}
+  try{window.addEventListener("hashchange",function(){setTimeout(build,60)})}catch(e){}
+  try{
+    var _g56=window.go;
+    if(typeof _g56==="function"){window.go=function(){var r=_g56.apply(this,arguments);try{setTimeout(build,60)}catch(e){}return r}}
+    var _h56=window.home;
+    if(typeof _h56==="function"){window.home=function(){var r=_h56.apply(this,arguments);try{setTimeout(build,60)}catch(e){}return r}}
+  }catch(e){}
 })();
