@@ -115,10 +115,14 @@ function content(){
   try{
     if(document.getElementById("b79"))return 1;
     var a=document.getElementById("app");if(!a)return 0;
+    var ca=getComputedStyle(a);
+    if(ca.visibility==="hidden"||ca.display==="none"||ca.opacity==="0")return 0;
     var f=a.firstElementChild;if(!f)return 0;
+    var cf=getComputedStyle(f);
+    if(cf.visibility==="hidden"||cf.display==="none"||cf.opacity==="0")return 0;
     var h=f.getBoundingClientRect().height;
     var t=(a.innerText||"").replace(/\s+/g," ").trim();
-    return (h>80&&t.length>15)?1:0;
+    return (h>150&&t.length>15)?1:0;
   }catch(e){return 0}
 }
 var rea=0;
