@@ -17,6 +17,8 @@ h1 #name{color:#ffd97a;font-size:54px}
 .verse{margin-top:16px;font-family:'Noto Naskh Arabic','Amiri',serif;font-size:19px;line-height:2;text-shadow:0 2px 14px rgba(0,0,0,.9)}
 .verse small{display:block;font-family:'Noto Sans Arabic',Tahoma,sans-serif;font-size:12.5px;color:#ffe1a1;margin-top:2px}
 .btns{display:flex;gap:10px}
+.notify{display:none;width:100%;margin-bottom:10px;border-radius:16px;padding:13px 0;font:inherit;font-size:15px;font-weight:800;cursor:pointer;background:rgba(0,0,0,.35);border:1.5px solid #ffd97a;color:#ffe1a1}
+.notify.on{display:block}
 .btn{flex:1;border-radius:16px;padding:14px 0;font:inherit;font-size:15.5px;font-weight:800;cursor:pointer;border:0}
 .main{background:#c9a227;color:#1c1405}
 .ghost{background:rgba(0,0,0,.35);border:1.5px solid rgba(255,255,255,.65);color:#fff}
@@ -41,6 +43,7 @@ h1 #name{color:#ffd97a;font-size:54px}
     <h1><span id="title"></span><br>يا <span id="name"></span></h1>
     <p class="verse"><span id="verse"></span><small id="ref"></small></p>
   </div>
+  <button class="notify" id="notifyBtn" type="button">🔔 فعّل إشعار المعايدة الساعة ١٢ بالليل</button>
   <div class="btns">
     <button class="btn main" id="forOther" type="button">عيّد على حد باسمه</button>
     <button class="btn ghost" id="share" type="button">مشاركة</button>
@@ -76,17 +79,14 @@ h1 #name{color:#ffd97a;font-size:54px}
   var ORDER=["xmas","newyear","easter"];
   var qs=new URLSearchParams(location.search);
 
-  function easterSunday(y){ /* Western/Catholic computus */
-    var a=y%19,b=Math.floor(y/100),c=y%100,d=Math.floor(b/4),e=b%4,
-        f=Math.floor((b+8)/25),g=Math.floor((b-f+1)/3),
-        h=(19*a+b-d-g+15)%30,i=Math.floor(c/4),k=c%4,
-        l=(32+2*e+2*i-h-k)%7,m=Math.floor((a+11*h+22*l)/451),
-        mo=Math.floor((h+l-7*m+114)/31),da=((h+l-7*m+114)%31)+1;
-    return new Date(y,mo-1,da);
+  function easterSunday(y){ /* Eastern (Orthodox/Coptic) computus: Julian date + 13 days */
+    var a=y%4,b=y%7,c=y%19,d=(19*c+15)%30,e=(2*a+4*b-d+34)%7,
+        mo=Math.floor((d+e+114)/31),da=((d+e+114)%31)+1;
+    return new Date(y,mo-1,da+13);
   }
   function feastOn(date){
     var y=date.getFullYear(),m=date.getMonth(),d=date.getDate();
-    if(m===11&&d===25)return "xmas";
+    if(m===0&&d===7)return "xmas"; /* عيد الميلاد ٧ يناير (شرقي) */
     if(m===0&&d===1)return "newyear";
     var e=easterSunday(y);
     if(m===e.getMonth()&&d===e.getDate())return "easter";
@@ -94,8 +94,8 @@ h1 #name{color:#ffd97a;font-size:54px}
   }
   function nearestFeast(date){
     var y=date.getFullYear(),cands=[
-      ["xmas",new Date(y,11,25)],["newyear",new Date(y,0,1)],
-      ["easter",easterSunday(y)],["xmas",new Date(y+1,11,25)],
+      ["xmas",new Date(y,0,7)],["newyear",new Date(y,0,1)],
+      ["easter",easterSunday(y)],["xmas",new Date(y+1,0,7)],
       ["newyear",new Date(y+1,0,1)],["easter",easterSunday(y+1)]];
     cands=cands.filter(function(c){return c[1]>=new Date(y,date.getMonth(),date.getDate())});
     cands.sort(function(a,b){return a[1]-b[1]});
@@ -177,6 +177,25 @@ h1 #name{color:#ffd97a;font-size:54px}
 
   render();
   if(!shownName)openPanel("mine");
+
+  /* إذن إشعار معايدة منتصف الليل (ليلة العيد، والتطبيق مفتوح) */
+  var notifyBtn=document.getElementById("notifyBtn");
+  function refreshNotifyBtn(){
+    if(("Notification" in window)&&Notification.permission==="default")
+      notifyBtn.className="notify on";
+    else notifyBtn.className="notify";
+  }
+  notifyBtn.onclick=function(){
+    try{
+      var done=function(p){
+        refreshNotifyBtn();
+        say(p==="granted"?"تمام، هنعيّد عليك الساعة ١٢ بالليل ليلة العيد":"الإشعارات مش مفعّلة، المعايدة هتظهر أول ما تفتح التطبيق يوم العيد");
+      };
+      var r=Notification.requestPermission(done);
+      if(r&&r.then)r.then(done).catch(function(){});
+    }catch(e){}
+  };
+  refreshNotifyBtn();
 })();
 </script>
 </body></html>
