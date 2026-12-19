@@ -1,19 +1,21 @@
 {
- "apk": 110,
- "url": "https://church-7be0d569.github.io/church-app-v110.apk",
- "path": "church-app-v110.apk",
+ "apk": 124,
+ "url": "https://church-7be0d569.github.io/church-app-v124.apk",
+ "path": "church-app-v124.apk",
  "notes_ar": [
-  "الرئيسية الجديدة بقت هي الرئيسية الوحيدة — مفيش نسخة قديمة تحتها",
-  "المربعات السبعة كلها بتفتح: الكتاب المقدس، الصلوات، المكتبة، المسابقة، اكتشف، الإيمان الكاثوليكي، الشمعة",
-  "مشاركة آية اليوم بقت تبعت صورة الكارت مش نص",
-  "غلاف البودكاست وصورة آياتي المفضلة الجديدة"
+  "الرقم بيمشي مع صفحة الشمعة — شمعة صلاة بقت تعرف صاحبها",
+  "عدّاد آمين بقى بيعرض الرقم الحقيقي من السيرفر",
+  "الصفر بيظهر صح مش مربع",
+  "رسالة الخطأ بقت: حصل خطأ غير متوقع في الشاشة دي — بدل الكلام عن ملفات ناقصة",
+  "الرئيسية القديمة المحفوظة على الجهاز بقت بتتخطى، فمش بترسم فوق الجديدة"
  ],
  "notes_en": [
-  "The new home is the only home now - no old home underneath",
-  "All seven tiles open: Bible, Prayers, Library, Quiz, Discover, Catholic faith, Candle",
-  "Sharing the verse of the day now sends the card image, not text",
-  "New podcast cover and favourites image"
+  "The candle page carries the phone number with it",
+  "The amen counter shows the real server number",
+  "The zero glyph renders correctly",
+  "Error notice says an unexpected error on this screen, not a missing-file story",
+  "A cached old home is skipped instead of painted over the new one"
  ],
- "size": 50512024,
- "sha256": "0563dd0ae325ac015118179c4b14d47bf2b205fd1777ff3080802f04b35daeb8"
+ "size": 51003905,
+ "sha256": "9c8521bfb6a6a7634b81bbc5749a1c01be95895b822064ebb429a858b0779b1a"
 }
