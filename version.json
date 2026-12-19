@@ -1,21 +1,21 @@
 {
- "apk": 124,
- "url": "https://church-7be0d569.github.io/church-app-v124.apk",
- "path": "church-app-v124.apk",
+ "apk": 125,
+ "url": "https://church-7be0d569.github.io/church-app-v125.apk",
+ "path": "church-app-v125.apk",
  "notes_ar": [
-  "الرقم بيمشي مع صفحة الشمعة — شمعة صلاة بقت تعرف صاحبها",
-  "عدّاد آمين بقى بيعرض الرقم الحقيقي من السيرفر",
+  "الرئيسية القديمة المحفوظة على الجهاز مش هتترسم تاني — حتى لو كانت مخلوطة بالجديدة",
+  "الهيدر القديم مش هيظهر قبل ما الرئيسية الجديدة تشتغل",
+  "الرقم بيمشي مع صفحة الشمعة، وعدّاد آمين بيعرض رقم السيرفر",
   "الصفر بيظهر صح مش مربع",
-  "رسالة الخطأ بقت: حصل خطأ غير متوقع في الشاشة دي — بدل الكلام عن ملفات ناقصة",
-  "الرئيسية القديمة المحفوظة على الجهاز بقت بتتخطى، فمش بترسم فوق الجديدة"
+  "رسالة الخطأ بقت: حصل خطأ غير متوقع في الشاشة دي"
  ],
  "notes_en": [
-  "The candle page carries the phone number with it",
-  "The amen counter shows the real server number",
+  "A cached old home is never painted again, even a mixed one",
+  "The old header cannot paint before the new home is up",
+  "The candle page carries the number; the amen counter shows the server number",
   "The zero glyph renders correctly",
-  "Error notice says an unexpected error on this screen, not a missing-file story",
-  "A cached old home is skipped instead of painted over the new one"
+  "Error notice: an unexpected error on this screen"
  ],
  "size": 51003905,
- "sha256": "9c8521bfb6a6a7634b81bbc5749a1c01be95895b822064ebb429a858b0779b1a"
+ "sha256": "1f52482c96b290d44ffe6ff9113c3d45555e42dfaa1dca52b7177b80a5c28a81"
 }

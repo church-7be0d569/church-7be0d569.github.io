@@ -97,3 +97,14 @@ inflated - but the number can be quietly low, and the same pattern is used by th
 What it needs: one entry per candle instead of one blob for all of them (`candle:<id>`), so a press touches only
 its own candle; the list is then assembled from the keys on read. That removes the shared-blob race without
 adding a database.
+
+## 8. Stamp the home cache instead of guessing at its contents
+2026-12-19. The home cache (home_html_v1) is validated by looking for strings inside it - the new home's
+marker b79, and the old home's signatures (<header>, «نسخة تجريبية», logo-mark). That works, but it is
+inference: a future home that happens to contain one of those strings would lose its cache, and a mixed
+cache with no header at all still paints.
+
+What it needs: write the cache under a stamped key (home_html_v2) or prefix it with a version marker the
+writer controls, and paint only a stamped cache. Then the check is exact instead of a guess. Deliberately
+NOT done on 19 Dec: a new key means the first open after the update paints nothing from cache, and that
+was not a change to stack on top of a fix whose whole job was to stop something painting.
