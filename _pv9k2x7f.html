@@ -4,7 +4,7 @@
 var L=[];try{L=JSON.parse(sessionStorage.getItem('__rl')||'[]')}catch(e){L=[]}
 function push(w){try{L.push(w+' :: '+String((new Error()).stack||'').replace(/\n/g,' <- ').slice(0,420))}catch(e){}
  try{sessionStorage.setItem('__rl',JSON.stringify(L))}catch(e){}}
-try{['reload','replace','assign'].forEach(function(k){var o=Location.prototype[k];if(typeof o==='function'){Location.prototype[k]=function(){push('Location.'+k);return o.apply(this,arguments)}}})}catch(e){push('locpatch:'+(e&&e.message))}
+try{['reload','replace','assign'].forEach(function(k){try{var d=Object.getOwnPropertyDescriptor(Location.prototype,k);if(!d||typeof d.value!=='function'){push('locnopatch '+k);return}Object.defineProperty(Location.prototype,k,{configurable:true,enumerable:d.enumerable,value:function(){push('Location.'+k);return d.value.apply(this,arguments)}});if(Location.prototype[k].toString().indexOf('push')<0)push('locfail '+k)}catch(e){push('locpatch '+k+':'+(e&&e.message))}})}catch(e){push('locouter:'+(e&&e.message))}
 try{['go','pushState','replaceState'].forEach(function(k){var o=History.prototype[k];if(typeof o==='function'){History.prototype[k]=function(){push('History.'+k);return o.apply(this,arguments)}}})}catch(e){push('histpatch:'+(e&&e.message))}
 try{window.addEventListener('pagehide',function(){push('pagehide nav='+(((performance.getEntriesByType('navigation')[0]||{}).type)||'?'))})}catch(e){}
 try{window.addEventListener('beforeunload',function(){push('beforeunload nav='+(((performance.getEntriesByType('navigation')[0]||{}).type)||'?'))})}catch(e){}
