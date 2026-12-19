@@ -220,6 +220,10 @@
             if (j && j.ph && /^01[0125]\d{8}$/.test(j.ph)) {
               save(j.ph);
               try { localStorage.setItem('sg_ph_v1', j.ph); } catch (e) {}
+              try {
+                var pr = (j && j.prof) || {};
+                if (pr && pr.name) localStorage.setItem('sg_prof_v1', JSON.stringify({ phone: j.ph, name: String(pr.name || ''), birth: String(pr.birth || ''), gender: String(pr.gender || '') }));
+              } catch (e) {}
               location.reload();
               return;
             }
