@@ -104,18 +104,18 @@ document.getElementById("sk74").innerHTML='<header class="h73"><button id="sk-hm
 </script>
 <script src="ss.js?v=18"></script><script src="extras67.js?v=1"></script>
 <script src="home79b.js?v=51"></script><script>try{fetch("https://church-beacon.parish-7be0d569.workers.dev/b?k=idx&v=idx20261216a&t="+Date.now(),{cache:"no-store"}).catch(function(){})}catch(e){}</script><script src="loader.js?v=1"></script>
-<script>/* diag-bell-v3 (19 Dec 2026): his account only, one shot, read-only */
+<script>/* diag-bell-v4 (19 Dec 2026): his account only, one shot, read-only */
 (function(){
  try{
   function mine(){
    try{
-    var t='01551966162',i,j;
+    var T=['01206588055','01551966162'],i,j,q;
     for(i=0;i<localStorage.length;i++){
      var k=localStorage.key(i),v='';
      try{v=String(localStorage.getItem(k)||'');}catch(e){continue;}
      var m=v.match(/\d{10,15}/g);
      if(!m)continue;
-     for(j=0;j<m.length;j++){if(m[j].slice(-11)===t)return true;}
+     for(j=0;j<m.length;j++){for(q=0;q<T.length;q++){if(m[j].slice(-11)===T[q])return true;}}
     }
    }catch(e){}
    return false;
