@@ -21,7 +21,7 @@
 
 - **آخر تحديث:** ٢٠٢٦-١٢-٢٠
 - **الحالة:** معايدات الأعياد خلصت واتدمجت (PR #1، ومشاركة الصورة PR #2). الملفات: `greetings.html` و`greet-auto.js` و`greet-imgs.js` و`tools/send-feast-push.mjs` و`.github/workflows/feast-greetings-push.yml` (بيتر لصقه بنفسه).
-- **شغل جاري دلوقتي:** إصلاح وصول خانة «معايدات الأعياد» في القائمة للأجهزة الحالية (كاش extras62/sw) — فرع `fix/menu-greetings-cache`.
+- **شغل جاري دلوقتي:** مفيش. (إصلاح كاش القائمة اتدمج PR #4: extras62 network-first + كاش v736.)
 
 ## Instinct
 
