@@ -87,15 +87,15 @@ document.getElementById("sk74").innerHTML='<header class="h73"><button id="sk-hm
 window.__b79wait=1;
 var d=document.documentElement;
 var o=document.createElement("div");o.id="bootp79";
-var base="position:fixed;top:0;right:0;bottom:0;left:0;z-index:2147482500;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:14px;text-align:center;direction:rtl;visibility:visible!important;background:#580a0c;color:#f3cd6b;font-family:Tajawal,system-ui,Tahoma,Arial,sans-serif;transition:opacity .18s ease;";
-o.setAttribute("style",base+"opacity:1;pointer-events:auto");
+var base="position:fixed;top:0;right:0;bottom:0;left:0;z-index:2147482500;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:14px;text-align:center;direction:rtl;visibility:visible!important;background:#580a0c;color:#f3cd6b;font-family:Tajawal,system-ui,Tahoma,Arial,sans-serif;";
+o.setAttribute("style",base+"display:flex;pointer-events:auto");
 o.innerHTML='<img src="intro-logo.png" alt="" style="width:96px;height:96px"><div style="font-size:19px;font-weight:700;line-height:1.7">كنيسة مارجرجس للأقباط الكاثوليك بجهينة</div><div id="boots79" style="opacity:.7;font-size:14px">بيتفتح…</div>';
 document.body.appendChild(o);
 setTimeout(function(){var q=document.getElementById("boots79");if(q&&o.parentNode)q.textContent="النت بطيء… بنكمّل التحميل"},9000);
 var t0=Date.now(),shown=1;
 function paint(want){
   if(want===shown)return;shown=want;
-  o.setAttribute("style",base+(want?"opacity:1;pointer-events:auto":"opacity:0;pointer-events:none"));
+  o.setAttribute("style",base+(want?"display:flex;pointer-events:auto":"display:none;pointer-events:none"));
   window.__b79wait=want?1:0;
 }
 function content(){
