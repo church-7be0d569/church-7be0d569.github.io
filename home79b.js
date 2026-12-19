@@ -264,7 +264,7 @@
                ["المسابقة","trophy",function(){h79go(function(){go("quiz")},window.quizcorner)}],
                ["اكتشف","comp",function(){h79go(function(){go("faith")},window.cathHub)}],
                ["الإيمان الكاثوليكي","cath",function(){h79go(window.cathHub,function(){go("cath")},function(){go("faith")})}],
-               ["شمعة صلاة","candle",function(){location.href="shamaa.html"}]];
+               ["شمعة صلاة","candle",function(){location.href="shamaa.html"+(window.__ph122&&__ph122()?("#ph="+__ph122()):"")}]];
     var grid=el("div");grid.style.cssText="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:14px";
     tiles.forEach(function(t){
       var b=el("button");b.type="button";

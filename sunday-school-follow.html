@@ -234,7 +234,9 @@
 <script>
 (function(){
   var API="https://church-push.parish-7be0d569.workers.dev";
-  function ph(){try{return localStorage.getItem("sg_acct_v1")||""}catch(e){return ""}}
+  /* ١٩ ديسمبر: اللينك ثم localStorage ثم الكوكي */
+  function __ph122(){try{var q=(location.hash.match(/[#&]ph=(01[0125]\d{8})/)||[])[1]||"";if(!q)q=(location.search.match(/[?&]ph=(01[0125]\d{8})/)||[])[1]||"";if(/^01[0125]\d{8}$/.test(q)){try{localStorage.setItem("sg_acct_v1",q)}catch(e){}return q}var v=String(localStorage.getItem("sg_acct_v1")||"").replace(/\D/g,"");if(/^01[0125]\d{8}$/.test(v))return v;var m=null;try{m=document.cookie.match(/(?:^|;\s*)sg_acct_v1=([^;]+)/)}catch(e){}var c=m?decodeURIComponent(m[1]).replace(/\D/g,""):"";if(/^01[0125]\d{8}$/.test(c)){try{localStorage.setItem("sg_acct_v1",c)}catch(e){}return c}return ""}catch(e){return ""}}
+  function ph(){try{return __ph122()}catch(e){return ""}}
   function $(id){return document.getElementById(id)}
   function msg(t){var m=$("msg");if(m){m.textContent=t;m.style.display="block";setTimeout(function(){m.style.display="none"},3500)}}
   function esc(x){return String(x==null?"":x).replace(/[<>&"]/g,function(c){return {"<":"&lt;",">":"&gt;","&":"&amp;",'"':"&quot;"}[c]})}

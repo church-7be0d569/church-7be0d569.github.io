@@ -72,7 +72,7 @@
         border: 1px solid rgba(212, 175, 55, .28);
         border-radius: 18px;
       }
-      .stat b { display: block; font-size: 1.7rem; font-weight: 800; color: var(--gold-soft); line-height: 1.15; font-variant-numeric: tabular-nums; }
+      .stat b { display: block; font-size: 1.7rem; font-weight: 800; color: var(--gold-soft); line-height: 1.15; font-variant-numeric: tabular-nums; font-family: "Amiri", "Tajawal", serif; } /* ١٩ ديسمبر: الصفر كان بيطلع معيّن لأن الخط ماعندهوش ٠ */
       .stat span { font-size: .9rem; color: var(--cream-dim); }
 
       /* ---------- Altar ---------- */
@@ -485,7 +485,9 @@
     <script>
       /* وصول لبيانات الكنيسة (مفتاح مجمّع واحد) — بديل Firebase */
       var API = "https://church-push.parish-7be0d569.workers.dev";
-      function myPhone(){ try { var v=localStorage.getItem("sg_acct_v1")||""; v=String(v).replace(/\D/g,""); return v; } catch(e){ return ""; } }
+      /* ١٩ ديسمبر: الرقم بيسافر مع الصفحة في اللينك، وبعده localStorage، وبعده الكوكي */
+      function __ph122(){try{var q=(location.hash.match(/[#&]ph=(01[0125]\d{8})/)||[])[1]||"";if(!q)q=(location.search.match(/[?&]ph=(01[0125]\d{8})/)||[])[1]||"";if(/^01[0125]\d{8}$/.test(q)){try{localStorage.setItem("sg_acct_v1",q)}catch(e){}return q}var v=String(localStorage.getItem("sg_acct_v1")||"").replace(/\D/g,"");if(/^01[0125]\d{8}$/.test(v))return v;var m=null;try{m=document.cookie.match(/(?:^|;\s*)sg_acct_v1=([^;]+)/)}catch(e){}var c=m?decodeURIComponent(m[1]).replace(/\D/g,""):"";if(/^01[0125]\d{8}$/.test(c)){try{localStorage.setItem("sg_acct_v1",c)}catch(e){}return c}return ""}catch(e){return ""}}
+      function myPhone(){ return __ph122(); }
       var db = (function(){
         var listeners = [];
         function emit(v){ listeners.forEach(function(f){ try{ f(v); }catch(e){} }); }

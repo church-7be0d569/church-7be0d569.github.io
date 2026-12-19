@@ -69,6 +69,31 @@
     try { var v = localStorage.getItem(S.KEY) || ''; if (v) return v; } catch (e) {}
     var c = getCk(); return /^01[0125]\d{8}$/.test(c) ? c : '';
   }
+  /* ١٩ ديسمبر: أثر تالت مش في localStorage — IndexedDB. لو الـlocalStorage اتمسح،
+     الرقم لسه موجود هنا. القراءة غير متزامنة، فبنستخدمها في init قبل أي قرار. */
+  function idbSet(v) {
+    try {
+      if (!window.indexedDB || !/^01[0125]\d{8}$/.test(String(v || ''))) return;
+      var rq = indexedDB.open('sgidb', 1);
+      rq.onupgradeneeded = function () { try { rq.result.createObjectStore('k'); } catch (e) {} };
+      rq.onsuccess = function () { try { rq.result.transaction('k', 'readwrite').objectStore('k').put(String(v), 'ph'); } catch (e) {} };
+    } catch (e) {}
+  }
+  function idbGet(cb) {
+    try {
+      if (!window.indexedDB) return cb('');
+      var rq = indexedDB.open('sgidb', 1);
+      rq.onupgradeneeded = function () { try { rq.result.createObjectStore('k'); } catch (e) {} };
+      rq.onerror = function () { cb(''); };
+      rq.onsuccess = function () {
+        try {
+          var g = rq.result.transaction('k', 'readonly').objectStore('k').get('ph');
+          g.onsuccess = function () { cb(String(g.result || '')); };
+          g.onerror = function () { cb(''); };
+        } catch (e) { cb(''); }
+      };
+    } catch (e) { cb(''); }
+  }
   function anyTrace() {
     try {
       if (localStorage.getItem('sg_acct_v1') || localStorage.getItem('sg_prof_v1') || localStorage.getItem('sg_ph_v1')) return true;
@@ -78,7 +103,7 @@
   function save(phone) {
     var v = phone || '1';
     try { localStorage.setItem(S.KEY, v); } catch (e) {}
-    if (/^01[0125]\d{8}$/.test(v)) setCk(v);
+    if (/^01[0125]\d{8}$/.test(v)) { setCk(v); idbSet(v); }
   }
 
   function css() {
@@ -253,6 +278,22 @@
 
   // تشغيل تلقائي: لو الجهاز مش مسجّل، الشاشة تفتح لوحدها وتمنع استخدام التطبيق.
   S.init = function () {
+    /* ١٩ ديسمبر: قبل أي قرار، دوّر على الأثر في IndexedDB كمان (القراءة غير متزامنة).
+       لو لقيناه: نرجّعه للـlocalStorage والكوكي وما نفتحش الشاشة. */
+    if (!anyTrace()) {
+      idbGet(function (v) {
+        if (/^01[0125]\d{8}$/.test(v)) {
+          try { localStorage.setItem(S.KEY, v); } catch (e) {}
+          setCk(v);
+        }
+        S._decide();
+      });
+      return true;
+    }
+    return S._decide();
+  };
+
+  S._decide = function () {
     if (anyTrace()) {
       /* فيه أثر لحساب (محلي أو كوكي): ممنوع تفتح شاشة التسجيل، ولو المحلي ضاع نرجّعه من الكوكي */
       var _a = ''; try { _a = localStorage.getItem(S.KEY) || ''; } catch (e) {}
@@ -265,9 +306,10 @@
       var did = '';
       try { did = localStorage.getItem('dev_id_v1') || ''; } catch (e) {}
       if (/^[0-9a-f-]{20,64}$/i.test(did)) {
+        /* ١٩ ديسمبر: جهاز متسجّل قبل كده (فيه dev_id) وفقد أثره — يفتح ويشتغل للقراءة،
+           ومش بنقفل الشاشة عليه. التسجيل متاح من الزرار، مش بالعافية. */
         var openIt = function () {
-          if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { S.open(); });
-          else S.open();
+          try { window.__sgReadOnly = 1; } catch (e) {}
         };
         fetch('https://church-push.parish-7be0d569.workers.dev/dev/whoami', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ id: did }) })
           .then(function (r) { return r.json(); })
