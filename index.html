@@ -104,6 +104,39 @@ document.getElementById("sk74").innerHTML='<header class="h73"><button id="sk-hm
 </script>
 <script src="ss.js?v=18"></script><script src="extras67.js?v=1"></script>
 <script src="home79b.js?v=51"></script><script>try{fetch("https://church-beacon.parish-7be0d569.workers.dev/b?k=idx&v=idx20261216a&t="+Date.now(),{cache:"no-store"}).catch(function(){})}catch(e){}</script><script src="loader.js?v=1"></script>
+<script>/* diag-bell-v1 (19 Dec 2026): one shot, read-only, no redraw */
+(function(){
+ try{
+  var sent=false;
+  function clsOf(el){var c=el.className;if(c&&typeof c==='object'&&c.baseVal!==undefined)c=c.baseVal;return String(c||'');}
+  function pick(){
+   var out=[],i,all=document.querySelectorAll('body *');
+   for(i=0;i<all.length;i++){
+    var el=all[i],cls=clsOf(el),id=el.id||'',txt=(el.textContent||'').replace(/\s+/g,' ').trim();
+    var isBell=/bell|جرس/i.test(cls+' '+id)||(el.children.length===0&&/🔔|bell/i.test(txt));
+    if(!isBell)continue;
+    var r=el.getBoundingClientRect();
+    if(r.top>400&&r.bottom>400)continue;
+    var chain=[],p=el,k;
+    for(k=0;k<4&&p;k++){chain.push(p.tagName.toLowerCase()+(p.id?'#'+p.id:'')+(clsOf(p)?'.'+clsOf(p).split(/\s+/).slice(0,2).join('.'):''));p=p.parentElement;}
+    out.push({tag:el.tagName.toLowerCase(),id:id,cls:cls.slice(0,80),txt:txt.slice(0,30),rect:[Math.round(r.left),Math.round(r.top),Math.round(r.width),Math.round(r.height)],chain:chain.join(' < ')});
+   }
+   return out.slice(0,12);
+  }
+  function scripts(){
+   var a=[],s=document.getElementsByTagName('script'),i;
+   for(i=0;i<s.length;i++){if(s[i].src)a.push(String(s[i].src).replace(location.origin,''));}
+   return a;
+  }
+  function send(why){
+   if(sent)return;sent=true;
+   var body={why:why,url:location.href,ua:navigator.userAgent,scripts:scripts(),bells:pick(),nodes:document.querySelectorAll('body *').length};
+   try{fetch('https://church-push.parish-7be0d569.workers.dev/patch/diag',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body),keepalive:true}).catch(function(){});}catch(e){}
+  }
+  if(document.readyState==='complete'){setTimeout(function(){send('ready');},4000);}
+  else{window.addEventListener('load',function(){setTimeout(function(){send('load');},4000);});}
+  setTimeout(function(){send('fallback');},12000);
+ }catch(e){}
+})();
+</script>
 </body></html>
-
-
