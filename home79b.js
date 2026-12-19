@@ -155,7 +155,7 @@
       if(_bd){var _oth=[].filter.call(_bd.children,function(c){return c.id!=="h61"&&c.id!=="b79"});
         if(_oth.length)return;}}catch(e){}}
     if(prev&&window.__h79th&&window.__h79th!==th79()){prev.remove();prev=null}
-    [].forEach.call(h.children,function(c){if(c.id!=="b79")c.style.setProperty("display","none","important")});
+    
     if(prev)return;
     var name=nm79(),pts=pt79(),dates=dt79(),verse=vv("#h61 .vban .tx"),ref=vv("#h61 .vban .rf");
     var d=dark(),th=d?"dark":"light";
@@ -317,6 +317,7 @@
       ["الخولاجي","القداس الباسيلي - رفع بخور عشية وباكر","khoul",h79row([function(){window.khuList&&khuList()},function(){window.kholOpen62&&kholOpen62()}]),"#7a1f2b","kat"],
       ["آياتي المفضلة","احفظ آياتك المفضلة","fav",h79row([function(){window.go&&go("fav")},function(){window.go&&go("saved")}]),"#b08524","favh",1]]));
 
+    [].forEach.call(h.children,function(c){if(c.id!=="b79")c.style.setProperty("display","none","important")});
     h.insertBefore(root,h.firstChild);
     try{var off=root.getBoundingClientRect().top+window.pageYOffset;if(off>0)root.style.marginTop="-"+(off)+"px"}catch(e){}
     h.style.setProperty("padding-top","0","important");

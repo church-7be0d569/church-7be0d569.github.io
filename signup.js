@@ -315,13 +315,14 @@
           .then(function (r) { return r.json(); })
           .then(function (j) {
             if (j && j.ph && /^01[0125]\d{8}$/.test(j.ph)) {
+              var _b=(localStorage.getItem('sg_acct_v1')||'')+'|'+(localStorage.getItem('sg_ph_v1')||'')+'|'+(localStorage.getItem('sg_prof_v1')||'');
               save(j.ph);
               try { localStorage.setItem('sg_ph_v1', j.ph); } catch (e) {}
               try {
                 var pr = (j && j.prof) || {};
                 if (pr && pr.name) localStorage.setItem('sg_prof_v1', JSON.stringify({ phone: j.ph, name: String(pr.name || ''), birth: String(pr.birth || ''), gender: String(pr.gender || '') }));
               } catch (e) {}
-              location.reload();
+              try { var _a=(localStorage.getItem('sg_acct_v1')||'')+'|'+(localStorage.getItem('sg_ph_v1')||'')+'|'+(localStorage.getItem('sg_prof_v1')||''); if (_a!==_b) location.reload(); } catch (e) {}
               return;
             }
             openIt();
