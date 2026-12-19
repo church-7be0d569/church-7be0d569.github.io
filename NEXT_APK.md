@@ -108,3 +108,15 @@ What it needs: write the cache under a stamped key (home_html_v2) or prefix it w
 writer controls, and paint only a stamped cache. Then the check is exact instead of a guess. Deliberately
 NOT done on 19 Dec: a new key means the first open after the update paints nothing from cache, and that
 was not a change to stack on top of a fix whose whole job was to stop something painting.
+
+## 9. RULE: the APK goes up first, version.json moves last
+Never in the same commit. A phone that reads a version.json announcing N+1 while the file for N+1 is not yet
+reachable on its edge gets badfile, then retry, then a browser tab - which is exactly what his phone did at
+20:17 on 19 Dec, and it cost a build that never installed.
+
+The order, every release:
+1. Upload the APK to the site and commit it.
+2. Fetch it back over the public URL and check: HTTP 200, content-type application/vnd.android.package-archive,
+   content-length equal to the file size, and a Range request returning 206.
+3. Only then change version.json (apk, url, path, size, sha256) and commit that.
+4. Verify version.json live, then read the file back once more.
