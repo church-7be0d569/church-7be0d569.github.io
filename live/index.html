@@ -1,5 +1,19 @@
 <!doctype html>
-<html lang="ar" dir="rtl"><head><meta charset="utf-8"><style id="h79pre">/* ١٩ ديسمبر: الرئيسية القديمة بره التخطيط من أول بايت */
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><script>/* ٢٠ ديسمبر: المظهر يترسم من أول لحظة من اختيار الشخص نفسه — مفيش فرض لون */
+(function(){try{
+ var d=document.documentElement,raw=null,th=null;
+ try{raw=localStorage.getItem("th")}catch(e){}
+ if(raw!=null){try{th=JSON.parse(raw)}catch(e){th=String(raw)}if(typeof th!=="string")th=null;if(th)th=th.replace(/^"|"$/g,"")}
+ if(th!=="light"&&th!=="dark"&&th!=="auto")th=null;
+ if(!th){try{var h=localStorage.getItem("h79th");if(h==="dark"||h==="light")th=h}catch(e){}}
+ if(!th)return;
+ var dk=(th==="dark")||(th==="auto"&&window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches);
+ d.setAttribute("data-th",dk?"dark":"light");
+ var ac=null;try{ac=JSON.parse(localStorage.getItem("ac"))}catch(e){}
+ if(typeof ac==="string"&&/^[a-z]{3,12}$/.test(ac))d.setAttribute("data-ac",ac);
+ var fz=null;try{fz=JSON.parse(localStorage.getItem("fz"))}catch(e){}
+ if(typeof fz==="number"&&fz>0&&fz<3)d.style.setProperty("--z",fz);
+}catch(e){}})()</script><style id="h79pre">/* ١٩ ديسمبر: الرئيسية القديمة بره التخطيط من أول بايت */
 #old61{display:none!important}
 #h61>*:not(#b79){display:none!important}</style><style id="h79hdr">/* الهيدر الثابت قبل ما ياخد كلاس h73 */
 body>header:not(.h73){display:none!important}</style><script>/* احتياطي: لو hdr73 ما اشتغلش في ٢.٥ ثانية، نشيل قاعدة الهيدر عشان الهيدر يرجع بدل ما يختفي */
@@ -75,7 +89,7 @@ document.getElementById("sk74").innerHTML='<header class="h73"><button id="sk-hm
 <script src="plan365.js?v=1" onerror="rtry(this)"></script>
 <script src="app201.js?v=ec9b0d" onerror="rtry(this)"></script><script src="bk80.js?v=1" onerror="rtry(this)"></script><script src="news_feed.js?v=4" onerror="rtry(this)"></script>
 <script>document.write('<script src="'+(window.__NEW?"quiz2.js":"quiz.js")+'?v=143" onerror="rtry(this)"><\/script>')</script><script>(function(){try{if(typeof window.quiz==="function")return;var shim=function(){var b=document.getElementById("body");var n=document.createElement("div");n.className="note";n.textContent="جارٍ تحميل المسابقة...";if(b)b.insertBefore(n,b.firstChild);var t=0;function fail(){if(n&&n.parentNode)n.parentNode.removeChild(n);var d=document.createElement("div");d.className="note";d.innerHTML="المسابقة ما وصلتش كاملة. اضغط جرّب تاني."+'<div style="margin-top:8px"><button class="tkb" onclick="quiz()">جرّب تاني</button></div>';if(b)b.insertBefore(d,b.firstChild)}function load(){t++;var s=document.createElement("script");s.src="quiz.js?v=162&r="+Date.now();s.onload=function(){if(typeof window.quiz==="function"&&window.quiz!==shim){try{if(n&&n.parentNode)n.parentNode.removeChild(n);window.quiz();return}catch(e){}}if(t<2){load();return}fail()};s.onerror=function(){if(t<2){load();return}fail()};document.head.appendChild(s)}load()};window.quiz=shim}catch(e){}})();</script>
-<script src="extras.js?v=136" onerror="rtry(this)"></script>
+<script src="extras.js?v=1a3af5" onerror="rtry(this)"></script>
 
 
 <script src="extras3.js?v=124" onerror="rtry(this)"></script>
@@ -107,7 +121,7 @@ document.getElementById("sk74").innerHTML='<header class="h73"><button id="sk-hm
 }catch(e){}})();
 </script>
 <script src="ss.js?v=18"></script><script src="extras67.js?v=1"></script>
-<script src="home79b.js?v=192252"></script><script>try{fetch("https://church-beacon.parish-7be0d569.workers.dev/b?k=idx&v=idx20261216a&t="+Date.now(),{cache:"no-store"}).catch(function(){})}catch(e){}</script>
+<script src="home79b.js?v=a2d8ed"></script><script>try{fetch("https://church-beacon.parish-7be0d569.workers.dev/b?k=idx&v=idx20261216a&t="+Date.now(),{cache:"no-store"}).catch(function(){})}catch(e){}</script>
 <script>/* diag-bell-v4 (19 Dec 2026): his account only, one shot, read-only */
 (function(){
  try{
@@ -157,4 +171,46 @@ document.getElementById("sk74").innerHTML='<header class="h73"><button id="sk-hm
  }catch(e){}
 })();
 </script>
-</body></html>
+<script>/* ٢٠ ديسمبر: الرجوع زي ما كان — الشاشة والتمرير، حتى لو كان على الرئيسية.
+   لو الاسترجاع فشل، الرئيسية عادي من غير أي رسالة. */
+(function(){try{
+ var K="last_screen_v1";
+ function save(){try{var k="";try{k=(typeof cur!=="undefined"&&cur)?String(cur):""}catch(e){}
+  if(!k)return;
+  localStorage.setItem(K,JSON.stringify({k:k,y:Math.round(window.scrollY||0),t:Date.now()}));}catch(e){}}
+ try{document.addEventListener("pagehide",save)}catch(e){}
+ try{document.addEventListener("visibilitychange",function(){try{if(document.visibilityState==="hidden")save()}catch(e){}})}catch(e){}
+ try{window.addEventListener("beforeunload",save)}catch(e){}
+ function goHome(){try{if(typeof home==="function")home()}catch(e){}}
+ function jump(y){try{if(y>0)window.scrollTo(0,y)}catch(e){}}
+ function waitFor(cond,cb,ticks){var n=0,t=setInterval(function(){n++;
+  try{if(cond()){clearInterval(t);cb();return}}catch(e){}
+  if(n>=ticks)clearInterval(t);},30);}
+ function restore(){try{
+  var o=null;try{o=JSON.parse(localStorage.getItem(K)||"null")}catch(e){}
+  if(!o||!o.k)return;
+  if(!o.t||Date.now()-o.t>6*3600e3)return;
+  var k=String(o.k),y=Math.round(Number(o.y)||0);
+  waitFor(function(){return typeof go==="function"},function(){
+   if(k!=="home"){
+    try{go(k)}catch(e){goHome();return}
+    /* ٢٠ ديسمبر: مانحكمش على الشاشة من أول نظرة — بعض الشاشات بتفضى #app وتملاه بعد مئات المللي.
+       بنستنى لحد ١.٥ ثانية لحد ما يبقى فيه محتوى، وبننزل للتمرير أول ما يظهر. ولو مفيش محتوى
+       خالص بعد المدة، ولسه إحنا على نفس الشاشة (المستخدم ماغيّرهاش)، بنرجع للرئيسية. */
+    var _n=0,_t=setInterval(function(){
+     _n++;
+     var _ok=false;
+     try{var a=document.getElementById("app"),b=document.getElementById("body");
+      _ok=!!(a&&a.childElementCount&&b&&b.innerHTML&&b.innerHTML.length>=50);}catch(e){}
+     if(_ok){clearInterval(_t);jump(y);return}
+     if(_n>=50){clearInterval(_t);
+      var _still=true;try{_still=(typeof cur==="undefined")||String(cur)===k}catch(e){}
+      if(_still)goHome();}
+    },30);
+    return;
+   }
+   waitFor(function(){return !!document.getElementById("b79")},function(){setTimeout(function(){jump(y)},60)},60);
+  },60);
+ }catch(e){}}
+ if(document.readyState==="loading"){try{document.addEventListener("DOMContentLoaded",restore)}catch(e){}}else{restore()}
+}catch(e){}})()</script></body></html>

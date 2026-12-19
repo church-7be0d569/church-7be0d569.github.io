@@ -16,7 +16,7 @@ let dark=th==="dark"||(th==="auto"&&window.matchMedia&&matchMedia("(prefers-colo
 d.dataset.th=dark?"dark":"light";d.dataset.ac=ac;d.style.setProperty("--z",z);
 const m=document.querySelector('meta[name=theme-color]');if(m)m.content=dark?"#1d1614":"#3b2a26"}
 applyLook();
-function setTh(v){SW("th",v);applyLook();settings()}
+function setTh(v){SW("th",v);try{localStorage.setItem("h79th",(v==="dark"||(v==="auto"&&window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches))?"dark":"light")}catch(e){}applyLook();settings()}
 function shareFont(){try{return localStorage.getItem("app_font_share_v1")||""}catch(e){return""}}
 function setFontApp(f){try{if(window.APPFONTS)APPFONTS.set(f)}catch(e){}settings()}
 function setFontShare(f){try{f?localStorage.setItem("app_font_share_v1",f):localStorage.removeItem("app_font_share_v1")}catch(e){}settings()}

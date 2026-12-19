@@ -1,21 +1,19 @@
 {
- "apk": 125,
- "url": "https://church-7be0d569.github.io/church-app-v125.apk",
- "path": "church-app-v125.apk",
+ "apk": 126,
+ "url": "https://church-7be0d569.github.io/church-app-v126.apk",
+ "path": "church-app-v126.apk",
  "notes_ar": [
-  "الرئيسية القديمة المحفوظة على الجهاز مش هتترسم تاني — حتى لو كانت مخلوطة بالجديدة",
-  "الهيدر القديم مش هيظهر قبل ما الرئيسية الجديدة تشتغل",
-  "الرقم بيمشي مع صفحة الشمعة، وعدّاد آمين بيعرض رقم السيرفر",
-  "الصفر بيظهر صح مش مربع",
-  "رسالة الخطأ بقت: حصل خطأ غير متوقع في الشاشة دي"
+  "المظهر بيفتح على اللي انت مختاره من أول لحظة — فاتح أو داكن أو تلقائي، من غير ومضة",
+  "لما ترجع للتطبيق بتلاقي نفس الشاشة ونفس مكان التمرير، حتى لو كنت في الرئيسية",
+  "الوضع في الرئيسية والإعدادات بقوا مفتاح واحد، فمش هيختلفوا تاني",
+  "الرئيسية القديمة المحفوظة مش هتترسم فوق الجديدة"
  ],
  "notes_en": [
-  "A cached old home is never painted again, even a mixed one",
-  "The old header cannot paint before the new home is up",
-  "The candle page carries the number; the amen counter shows the server number",
-  "The zero glyph renders correctly",
-  "Error notice: an unexpected error on this screen"
+  "The app opens in the theme you chose, light, dark or auto, from the first moment",
+  "Coming back lands on the same screen and scroll position, home included",
+  "The home toggle and the settings now write one choice, so they cannot disagree",
+  "A cached old home is never painted over the new one"
  ],
  "size": 51003905,
- "sha256": "1f52482c96b290d44ffe6ff9113c3d45555e42dfaa1dca52b7177b80a5c28a81"
+ "sha256": "7f5b6b8a13fd3f6885119c296aa1edfbefb88323fd2d6c9e4aad788caad82f23"
 }
