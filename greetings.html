@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>معايدات الأعياد — كنيسة مارجرجس بجهينة</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Noto Sans Arabic','Segoe UI',Tahoma,sans-serif;color:#fff;text-align:center;background:#0d1522}
+.card{height:100dvh;background:center/cover no-repeat;position:relative;display:flex;flex-direction:column;padding:22px 22px 28px;transition:background-image .3s}
+.card:before{content:"";position:absolute;inset:0;background:radial-gradient(90% 46% at 50% 52%,rgba(5,10,20,.62) 0%,rgba(5,10,20,.28) 55%,transparent 78%),linear-gradient(180deg,rgba(5,10,20,.35),transparent 26%,transparent 74%,rgba(5,10,20,.55))}
+.inner{position:relative;flex:1;display:flex;flex-direction:column}
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.back{width:42px;height:42px;flex:none;border-radius:50%;border:1.5px solid rgba(255,255,255,.65);background:rgba(0,0,0,.35);color:#fff;font-size:22px;line-height:1;cursor:pointer}
+.mid{flex:1;display:flex;flex-direction:column;justify-content:center}
+.small{color:#ffe1a1;font-size:15px;font-weight:800;text-shadow:0 2px 10px rgba(0,0,0,.85);margin-bottom:10px}
+h1{font-family:'Noto Naskh Arabic','Amiri',serif;font-size:46px;line-height:1.45;text-shadow:0 3px 18px rgba(0,0,0,.85)}
+h1 #name{color:#ffd97a;font-size:54px}
+.verse{margin-top:16px;font-family:'Noto Naskh Arabic','Amiri',serif;font-size:19px;line-height:2;text-shadow:0 2px 14px rgba(0,0,0,.9)}
+.verse small{display:block;font-family:'Noto Sans Arabic',Tahoma,sans-serif;font-size:12.5px;color:#ffe1a1;margin-top:2px}
+.btns{display:flex;gap:10px}
+.btn{flex:1;border-radius:16px;padding:14px 0;font:inherit;font-size:15.5px;font-weight:800;cursor:pointer;border:0}
+.main{background:#c9a227;color:#1c1405}
+.ghost{background:rgba(0,0,0,.35);border:1.5px solid rgba(255,255,255,.65);color:#fff}
+.panel{position:fixed;inset:0;background:rgba(5,10,20,.72);display:none;align-items:center;justify-content:center;padding:22px;z-index:9}
+.panel.on{display:flex}
+.box{background:#fffdf6;color:#3a2415;border-radius:24px;padding:26px 22px;width:100%;max-width:360px;text-align:center;box-shadow:0 18px 44px rgba(0,0,0,.4)}
+.box h2{font-size:20px;color:#7a1f2b;margin-bottom:8px}
+.box p{font-size:14px;color:#7a6a55;line-height:1.8;margin-bottom:16px}
+.box input{width:100%;border:1.5px solid #d9c9a2;border-radius:14px;padding:13px;font:inherit;font-size:17px;text-align:center;margin-bottom:14px;background:#fff}
+.box .row{display:flex;gap:10px}
+.box .btn.main{background:#7a1f2b;color:#fff}
+.box .btn.ghost{background:#fff;border:1.5px solid #d9c9a2;color:#7a1f2b}
+.toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:rgba(10,16,28,.92);color:#ffe1a1;border:1px solid rgba(255,217,122,.5);border-radius:999px;padding:10px 18px;font-size:14px;font-weight:700;display:none;z-index:10;white-space:nowrap}
+.toast.on{display:block}
+</style></head><body>
+<div class="card" id="card"><div class="inner">
+  <div class="top">
+    <button class="back" id="back" type="button" aria-label="رجوع">›</button>
+  </div>
+  <div class="mid">
+    <p class="small">كنيسة مارجرجس بجهينة بتعيّد عليك</p>
+    <h1><span id="title"></span><br>يا <span id="name"></span></h1>
+    <p class="verse"><span id="verse"></span><small id="ref"></small></p>
+  </div>
+  <div class="btns">
+    <button class="btn main" id="forOther" type="button">عيّد على حد باسمه</button>
+    <button class="btn ghost" id="share" type="button">مشاركة</button>
+  </div>
+</div></div>
+
+<div class="panel" id="panel"><div class="box">
+  <h2 id="panelTitle">عيّد على حد باسمه</h2>
+  <p id="panelText">اكتب اسم اللي عايز تعيّد عليه، والمعايدة هتتظبط باسمه.</p>
+  <input id="panelInput" type="text" autocomplete="name" placeholder="الاسم">
+  <div class="row">
+    <button class="btn main" id="panelOk" type="button">تمام</button>
+    <button class="btn ghost" id="panelCancel" type="button">إلغاء</button>
+  </div>
+</div></div>
+<div class="toast" id="toast"></div>
+
+<script src="greet-imgs.js?v=1"></script>
+<script>
+(function(){
+  "use strict";
+  var FEASTS={
+    xmas:{label:"عيد الميلاد",title:"ميلاد مجيد",
+      verse:"«أبشّركم بفرح عظيم يكون للشعب كله: وُلد لكم اليوم مخلّص في مدينة داود، وهو المسيح الرب»",
+      ref:"لوقا ٢ : ١٠ - ١١"},
+    newyear:{label:"راس السنة",title:"كل سنة وانت طيب",
+      verse:"«بارك إكليل السنة بجودك، وآثارك تقطر دسماً»",
+      ref:"مزمور ٦٥ : ١٢"},
+    easter:{label:"عيد القيامة",title:"المسيح قام، حقاً قام",
+      verse:"«لماذا تطلبن الحي بين الأموات؟ ليس هو ههنا، بل قام»",
+      ref:"لوقا ٢٤ : ٥ - ٦"}
+  };
+  var ORDER=["xmas","newyear","easter"];
+  var qs=new URLSearchParams(location.search);
+
+  function easterSunday(y){ /* Western/Catholic computus */
+    var a=y%19,b=Math.floor(y/100),c=y%100,d=Math.floor(b/4),e=b%4,
+        f=Math.floor((b+8)/25),g=Math.floor((b-f+1)/3),
+        h=(19*a+b-d-g+15)%30,i=Math.floor(c/4),k=c%4,
+        l=(32+2*e+2*i-h-k)%7,m=Math.floor((a+11*h+22*l)/451),
+        mo=Math.floor((h+l-7*m+114)/31),da=((h+l-7*m+114)%31)+1;
+    return new Date(y,mo-1,da);
+  }
+  function feastOn(date){
+    var y=date.getFullYear(),m=date.getMonth(),d=date.getDate();
+    if(m===11&&d===25)return "xmas";
+    if(m===0&&d===1)return "newyear";
+    var e=easterSunday(y);
+    if(m===e.getMonth()&&d===e.getDate())return "easter";
+    return null;
+  }
+  function nearestFeast(date){
+    var y=date.getFullYear(),cands=[
+      ["xmas",new Date(y,11,25)],["newyear",new Date(y,0,1)],
+      ["easter",easterSunday(y)],["xmas",new Date(y+1,11,25)],
+      ["newyear",new Date(y+1,0,1)],["easter",easterSunday(y+1)]];
+    cands=cands.filter(function(c){return c[1]>=new Date(y,date.getMonth(),date.getDate())});
+    cands.sort(function(a,b){return a[1]-b[1]});
+    return cands.length?cands[0][0]:"xmas";
+  }
+  function myName(){
+    try{var p=JSON.parse(localStorage.getItem("sg_prof_v1")||"null");
+      if(p&&p.name)return String(p.name).trim().split(/\s+/)[0];}catch(e){}
+    return "";
+  }
+  function saveName(n){
+    try{var p={};try{p=JSON.parse(localStorage.getItem("sg_prof_v1")||"null")||{}}catch(e){}
+      p.name=n;localStorage.setItem("sg_prof_v1",JSON.stringify(p));}catch(e){}
+  }
+
+  var feast=qs.get("feast");
+  if(!FEASTS[feast])feast=feastOn(new Date())||nearestFeast(new Date());
+  var shownName=(qs.get("name")||"").trim().split(/\s+/)[0]||myName();
+
+  var card=document.getElementById("card"),title=document.getElementById("title"),
+      nameEl=document.getElementById("name"),verse=document.getElementById("verse"),
+      ref=document.getElementById("ref"),
+      toast=document.getElementById("toast"),toastT=null;
+  function say(t){toast.textContent=t;toast.className="toast on";
+    clearTimeout(toastT);toastT=setTimeout(function(){toast.className="toast"},2600);}
+  function render(){
+    var f=FEASTS[feast];
+    card.style.backgroundImage="url('"+(window.GREET_IMGS&&GREET_IMGS[feast]||"")+"')";
+    title.textContent=f.title;
+    nameEl.textContent=shownName||"صديقي";
+    verse.textContent=f.verse;ref.textContent=f.ref;
+    document.title=f.title+" — كنيسة مارجرجس بجهينة";
+  }
+  var panel=document.getElementById("panel"),pTitle=document.getElementById("panelTitle"),
+      pText=document.getElementById("panelText"),pInput=document.getElementById("panelInput"),
+      panelMode="other";
+  function openPanel(mode){
+    panelMode=mode;
+    if(mode==="mine"){pTitle.textContent="اسمك إيه؟";
+      pText.textContent="اكتب اسمك عشان المعايدة توصلك باسمك، وهنحفظه عندك على الجهاز.";}
+    else{pTitle.textContent="عيّد على حد باسمه";
+      pText.textContent="اكتب اسم اللي عايز تعيّد عليه، والمعايدة هتتظبط باسمه.";}
+    pInput.value="";panel.className="panel on";
+    setTimeout(function(){pInput.focus()},60);
+  }
+  function closePanel(){panel.className="panel";}
+  document.getElementById("forOther").onclick=function(){openPanel("other");};
+  document.getElementById("panelCancel").onclick=closePanel;
+  panel.addEventListener("click",function(e){if(e.target===panel)closePanel();});
+  function panelDone(){
+    var n=pInput.value.trim().split(/\s+/)[0];
+    if(!n){pInput.focus();return;}
+    shownName=n;
+    if(panelMode==="mine")saveName(n);
+    closePanel();render();
+    if(panelMode==="other")say("المعايدة بقت باسم "+n+"، دوس مشاركة وابعتها له");
+  }
+  document.getElementById("panelOk").onclick=panelDone;
+  pInput.addEventListener("keydown",function(e){if(e.key==="Enter")panelDone();});
+
+  document.getElementById("share").onclick=function(){
+    var f=FEASTS[feast];
+    var url=location.origin+location.pathname+"?feast="+feast+
+      (shownName?"&name="+encodeURIComponent(shownName):"");
+    var text=f.title+" يا "+(shownName||"صديقي")+" 🎉\n"+f.verse+"\n"+f.ref+
+      "\n— كنيسة مارجرجس بجهينة\n"+url;
+    if(navigator.share){
+      navigator.share({title:f.title,text:text,url:url}).catch(function(){});
+    }else if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(function(){say("اتنسخت المعايدة، الصقها وابعتها");},
+        function(){location.href="https://wa.me/?text="+encodeURIComponent(text);});
+    }else{
+      location.href="https://wa.me/?text="+encodeURIComponent(text);
+    }
+  };
+  document.getElementById("back").onclick=function(){
+    if(history.length>1)history.back();else location.href="index.html";
+  };
+
+  render();
+  if(!shownName)openPanel("mine");
+})();
+</script>
+</body></html>

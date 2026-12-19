@@ -161,7 +161,7 @@
     function wheel(){if(typeof v41open==="function")v41open();else T("عجلة الآية")()}
     var G=[["",[["الرئيسية","home",A("home"),"on"],["القطمارس","book",T("القطمارس")]]],
      ["العبادة والصلوات",[["الصلوات","pray",A("prayers")],["الأجبية","book",A("ag")],["المسبحة","star",A("ros")],["درب الصليب","cross",A("way")],["شمعة صلاة","star",function(){location.href="shamaa.html"+(window.__ph122&&__ph122()?("#ph="+__ph122()):"")}],["نصلي معاً","cross",function(){location.href="https://church-push.parish-7be0d569.workers.dev/pray?v=2"}]]],
-     ["الطقوس والمواسم",[["الطقوس","cross",A("rites")],["شهر كيهك","hy",A("kiahk")],["السنة والأعياد","cal",A("year")]]],
+     ["الطقوس والمواسم",[["الطقوس","cross",A("rites")],["شهر كيهك","hy",A("kiahk")],["السنة والأعياد","cal",A("year")],["معايدات الأعياد","star",function(){location.href="greetings.html"}]]],
      ["الكتاب والقراءة",[["مكتبة الكنيسة","book",function(){try{libList("lib")}catch(e){}}],["الكتاب المقدس","book",bib],["القراءة اليومية","list",A("plan")],["الترانيم","hy",A("hym")]]],
      ["التعلم",[["اكتشف إيمانك","compass",A("faith")],["افهم القداس","cap",A("mass")],["أكاديمية الإيمان","cap",A("acad")]]],
      ["الكنيسة",[["سير القديسين","ppl",A("saint")],["مدارس الأحد","ppl",A("sund")]]],
