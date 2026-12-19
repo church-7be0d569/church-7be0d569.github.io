@@ -56,3 +56,34 @@ What the APK build needs:
   the news title and the link. Guard it so the current two-argument call still works.
 - The share button in the news card must call the page's `shni(i)` (window.shni in plus.js), not a native
   shortcut, so the page decides what to share.
+
+## 4. Preset amen counts on the candle page are not real
+Found 2026-12-19. shamaa.html carries a hard-coded starter list of candles with fixed counts
+(amens 14, 9, 7, 11, 18, 6, 8, 21). Those numbers come from nowhere: no server record backs them, and a
+press of آمين on one of those cards records nothing. On the screen they look exactly like a real count,
+which is how a member can read 7 or 3 where the server holds zero - that is what confused the candle
+report on 19 Dec (the real stored value for his two candles was 0, and `by` was empty).
+
+What the build/fix needs: a count that is not from the server must not be shown as a count. Either the
+starter candles carry no number until the server gives one, or they are not shown as candles at all.
+
+## 5. Every page that can fail must be able to tell us it did
+2026-12-19. shamaa.html has no error reporting at all (zero references to /patch/diag), so when that page
+breaks we are blind: the home screen reports, the candle page does not, and we had to reconstruct what
+happened from KV and from what the page sends.
+
+What it needs: the same error beacon the home page uses, on every page that can fail, carrying the page
+name, the file and the line. The member sees only a neutral line («حصل خطأ غير متوقع في الشاشة دي»);
+the file, the line and the original message stay in D1 for us. The wording must never invent a cause -
+on 19 Dec the app told us a missing-file story when the truth was an uncaught TypeError.
+
+## 6. One person, two phone formats = two identities
+2026-12-19. acctNormPhone turns "+201551966162" into "01551966162", which is a different hash from
+"01206588055" for the same person. The candle owner check compares those hashes, so a page that sends the
++20 form is treated as a stranger: the owner stops seeing his own count, and his own amen is counted as
+someone else's (proved on 19 Dec - a test press in the +20 form wrote amens 1 on his candle and had to be
+undone). The same split will hit points, Sunday-school tracking and any per-person record keyed by number.
+
+What it needs: one normaliser for every phone that enters the worker - the same canonical 11-digit local
+form - and a one-off pass over the stored keys that maps the +20 form onto the local one. No data loss:
+the local form wins, and nothing is deleted.
