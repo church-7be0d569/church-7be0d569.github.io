@@ -259,7 +259,7 @@
     }
     function h79go(){for(var i=0;i<arguments.length;i++){var f=arguments[i];try{if(typeof f==="function"){f();return true}}catch(e){}}return false}
     var tiles=[["الكتاب المقدس","book",function(){h79go(window.books,function(){window.go&&go("bible")},function(){call("bib")})}],
-               ["الصلوات","pray",function(){h79go(window.pr,function(){window.go&&go("pray")})}],
+               ["الصلوات","pray",function(){if(typeof go==="function"){go("prayers");return}h79go(window.pr,function(){window.go&&go("pray")})}],
                ["مكتبة","lib",function(){h79go(function(){libList("lib")})}],
                ["المسابقة","trophy",function(){h79go(function(){go("quiz")},window.quizcorner)}],
                ["اكتشف","comp",function(){h79go(function(){go("faith")},window.cathHub)}],
@@ -333,7 +333,15 @@
   try{window.addEventListener("hashchange",function(){setTimeout(__t79,60)})}catch(e){}
   try{document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")setTimeout(__t79,60)})}catch(e){}
   try{var _g79=window.go;if(typeof _g79==="function"){window.go=function(){var r=_g79.apply(this,arguments);setTimeout(__t79,60);return r}}}catch(e){}
-  try{var _h79=window.home;if(typeof _h79==="function"){window.home=function(){var r=_h79.apply(this,arguments);setTimeout(__t79,60);return r}}}catch(e){}setTimeout(function(){build();settle();nav79();bell79()},250);
+  try{var _h79=window.home;if(typeof _h79==="function"){window.home=function(){var r=_h79.apply(this,arguments);setTimeout(__t79,60);return r}}}catch(e){}setTimeout(function(){build();settle();nav79();bell79()},250);(function(){var __sn=0;function __save(){try{
+  if(__sn)return;
+  var c=(typeof cur!=="undefined"&&cur)?cur:"home";
+  if(c!=="home")return;
+  if(!document.getElementById("b79"))return;
+  var a=document.getElementById("app");
+  if(!a||a.innerHTML.length<800)return;
+  localStorage.setItem("home_html_v1",a.innerHTML);__sn=1;
+}catch(e){}}[1200,2500,4000,6000].forEach(function(ms){setTimeout(__save,ms)})})();
 })();
 /* RUI-DATA: data layer hook */
 (function(){window.__RUI_DATA_BOOT=(window.__RUI_DATA_BOOT||0)+1;try{

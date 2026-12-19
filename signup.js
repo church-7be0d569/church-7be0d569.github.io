@@ -6,6 +6,7 @@
   var S = {};
   S.ENDPOINT = "https://church-push.parish-7be0d569.workers.dev/acct/create";
   S.KEY = "sg_acct_v1";
+  S.LOGIN = "https://church-push.parish-7be0d569.workers.dev/acct/login";
   window.__devinfo = function () {
     var ua = navigator.userAgent || '';
     var o = { os: /iPhone|iPad/.test(ua) ? 'iOS' : (/Android/.test(ua) ? 'Android' : (/Windows/.test(ua) ? 'Windows' : (/Mac OS/.test(ua) ? 'macOS' : (/Linux/.test(ua) ? 'Linux' : '')))), br: window.NativePh ? 'new' : (window.Native ? 'old' : 'web') };
@@ -53,11 +54,31 @@
     return a;
   }
 
+  /* حساب في مكانين: localStorage + كوكي. الكوكي بتفضل في WebView حتى لو التخزين المحلي اتلخبط،
+     ومستقلة عن الـService Worker. بنقرا من أي واحد فيهم. (١٩ ديسمبر ٢٠٢٦) */
+  function setCk(v) {
+    try {
+      var d = new Date(); d.setTime(d.getTime() + 63072000000);
+      document.cookie = 'sg_acct_v1=' + encodeURIComponent(v) + '; expires=' + d.toUTCString() + '; path=/; SameSite=Lax';
+    } catch (e) {}
+  }
+  function getCk() {
+    try { var m = document.cookie.match(/(?:^|;\s*)sg_acct_v1=([^;]+)/); return m ? decodeURIComponent(m[1]) : ''; } catch (e) { return ''; }
+  }
   function saved() {
-    try { return localStorage.getItem(S.KEY) || ''; } catch (e) { return ''; }
+    try { var v = localStorage.getItem(S.KEY) || ''; if (v) return v; } catch (e) {}
+    var c = getCk(); return /^01[0125]\d{8}$/.test(c) ? c : '';
+  }
+  function anyTrace() {
+    try {
+      if (localStorage.getItem('sg_acct_v1') || localStorage.getItem('sg_prof_v1') || localStorage.getItem('sg_ph_v1')) return true;
+    } catch (e) {}
+    return /^01[0125]\d{8}$/.test(getCk());
   }
   function save(phone) {
-    try { localStorage.setItem(S.KEY, phone || '1'); } catch (e) {}
+    var v = phone || '1';
+    try { localStorage.setItem(S.KEY, v); } catch (e) {}
+    if (/^01[0125]\d{8}$/.test(v)) setCk(v);
   }
 
   function css() {
@@ -75,8 +96,8 @@
     var gender = '';
 
     var ov = el('<div class="sg-ov" id="sg-ov"><div class="sg-box">'
-      + '<div class="sg-h">إنشاء حساب</div>'
-      + '<div class="sg-sub">أربعة حقول فقط: رقم الموبايل، الاسم، تاريخ الميلاد، النوع.<br>رقم الموبايل هو مفتاح الحساب، وبه تدخل التطبيق بعد كده.</div>'
+      + '<div class="sg-h">الدخول برقم الموبايل</div>'
+      + '<div class="sg-sub">اكتب رقم الموبايل واضغط «دخول».<br>لو الرقم جديد هنطلب الاسم وتاريخ الميلاد والنوع مرة واحدة بس.</div>'
       + '<label class="sg-l" for="sg-phone">رقم الموبايل</label>'
       + '<input class="sg-i" id="sg-phone" type="tel" inputmode="numeric" autocomplete="tel" placeholder="01xxxxxxxxx" maxlength="14">'
       + '<label class="sg-l" for="sg-name">الاسم</label>'
@@ -86,7 +107,7 @@
       + '<label class="sg-l">النوع</label>'
       + '<div class="sg-row"><div class="sg-opt" id="sg-m">ذكر</div><div class="sg-opt" id="sg-f">أنثى</div></div>'
       + '<div class="sg-e" id="sg-err"></div>'
-      + '<button class="sg-btn" id="sg-send">إنشاء الحساب</button>'
+      + '<button class="sg-btn" id="sg-send">دخول</button>'
       + '<div id="sg-res"></div>'
       + '</div></div>');
 
@@ -169,7 +190,36 @@
       } catch (e) { try { localStorage.setItem('sg_pend_v1', '1'); } catch (e2) {} }
     }
 
+    function login(phone, cb) {
+      var body = { phone: phone };
+      try { var d = window.__devinfo ? window.__devinfo() : null; if (d && d.id) body.id = d.id; } catch (e) {}
+      try {
+        fetch(S.LOGIN, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) })
+          .then(function (r) { return r.json(); })
+          .then(function (j) { cb(j && j.ok && j.exists && j.prof ? j.prof : null); })
+          .catch(function () { cb(null); });
+      } catch (e) { cb(null); }
+    }
     btn.onclick = function () {
+      err.textContent = '';
+      var phone0 = normPhone($('sg-phone').value);
+      if (phoneOK(phone0)) {
+        btn.disabled = true; btn.textContent = 'جاري الدخول…';
+        login(phone0, function (prof) {
+          if (prof) { finish(prof); return; }
+          btn.disabled = false; btn.textContent = 'إنشاء الحساب';
+          var p0 = collect();
+          if (!p0) { err.textContent = 'الرقم ده جديد — اكتب الاسم وتاريخ الميلاد والنوع مرة واحدة بس.'; return; }
+          btn.disabled = true; btn.textContent = 'جاري إنشاء الحساب…';
+          sync(p0, function (good, j) {
+            if (good) { finish(p0); return; }
+            btn.disabled = false; btn.textContent = 'حاول تاني';
+            if (j && j.error === 'blocked') { err.textContent = 'الرقم ده موقوف ومينفعش يدخل التطبيق. لو شايف إن ده غلط كلّم كاهن الرعية.'; return; }
+            err.textContent = 'مش قادرين نوصل للسيرفر دلوقتي. اتأكد من الإنترنت واضغط حاول تاني.';
+          });
+        });
+        return;
+      }
       var p = collect();
       if (!p) return;
       btn.disabled = true;
@@ -203,7 +253,12 @@
 
   // تشغيل تلقائي: لو الجهاز مش مسجّل، الشاشة تفتح لوحدها وتمنع استخدام التطبيق.
   S.init = function () {
-    if (saved()) return false;
+    if (anyTrace()) {
+      /* فيه أثر لحساب (محلي أو كوكي): ممنوع تفتح شاشة التسجيل، ولو المحلي ضاع نرجّعه من الكوكي */
+      var _a = ''; try { _a = localStorage.getItem(S.KEY) || ''; } catch (e) {}
+      if (!_a) { var ck = getCk(); if (/^01[0125]\d{8}$/.test(ck)) save(ck); }
+      return false;
+    }
     /* استرجاع بحسب الجهاز (١٩ ديسمبر): لو الجهاز متسجّل قبل كده، نرجّع الرقم من السيرفر
        بدل ما نفتح شاشة إنشاء حساب تاني. محاولة واحدة، ولو ما فيش ربط نكمل عادي. */
     try {
