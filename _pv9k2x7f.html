@@ -1,5 +1,15 @@
 <!doctype html>
-<html lang="ar" dir="rtl"><head><link rel="preload" as="image" href="_pvlogo79.png" fetchpriority="high"><style>html{background:#580a0c}body{background:#580a0c}</style><meta charset="utf-8"><script>/* ١٩ ديسمبر: المظهر يترسم من أول لحظة من اختيار الشخص نفسه — مفيش فرض لون */
+<html lang="ar" dir="rtl"><head><script>/* ١٩ ديسمبر: فخ لإعادة التحميل — يسجل مين نادى إيه بالملف والسطر، ويفضل في sessionStorage */
+(function(){try{
+var L=[];try{L=JSON.parse(sessionStorage.getItem('__rl')||'[]')}catch(e){L=[]}
+function push(w){try{L.push(w+' :: '+String((new Error()).stack||'').replace(/\n/g,' <- ').slice(0,420))}catch(e){}
+ try{sessionStorage.setItem('__rl',JSON.stringify(L))}catch(e){}}
+try{['reload','replace','assign'].forEach(function(k){var o=Location.prototype[k];if(typeof o==='function'){Location.prototype[k]=function(){push('Location.'+k);return o.apply(this,arguments)}}})}catch(e){push('locpatch:'+(e&&e.message))}
+try{['go','pushState','replaceState'].forEach(function(k){var o=History.prototype[k];if(typeof o==='function'){History.prototype[k]=function(){push('History.'+k);return o.apply(this,arguments)}}})}catch(e){push('histpatch:'+(e&&e.message))}
+try{window.addEventListener('pagehide',function(){push('pagehide nav='+(((performance.getEntriesByType('navigation')[0]||{}).type)||'?'))})}catch(e){}
+try{window.addEventListener('beforeunload',function(){push('beforeunload nav='+(((performance.getEntriesByType('navigation')[0]||{}).type)||'?'))})}catch(e){}
+try{window.__RLLOG=L}catch(e){}
+})()</script><link rel="preload" as="image" href="_pvlogo79.png" fetchpriority="high"><style>html{background:#580a0c}body{background:#580a0c}</style><meta charset="utf-8"><script>/* ١٩ ديسمبر: المظهر يترسم من أول لحظة من اختيار الشخص نفسه — مفيش فرض لون */
 (function(){try{
  var d=document.documentElement,raw=null,th=null;
  try{raw=localStorage.getItem("th")}catch(e){}
