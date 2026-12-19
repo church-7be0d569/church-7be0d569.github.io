@@ -156,20 +156,73 @@ h1 #name{color:#ffd97a;font-size:54px}
   document.getElementById("panelOk").onclick=panelDone;
   pInput.addEventListener("keydown",function(e){if(e.key==="Enter")panelDone();});
 
+  /* مشاركة الكارت كصورة نفسها: نرسمه على canvas ونبعته PNG */
+  function wrapLines(ctx,text,maxW){
+    var words=text.split(/\s+/),lines=[],cur="";
+    for(var i=0;i<words.length;i++){
+      var t=cur?cur+" "+words[i]:words[i];
+      if(ctx.measureText(t).width>maxW&&cur){lines.push(cur);cur=words[i];}
+      else cur=t;
+    }
+    if(cur)lines.push(cur);
+    return lines;
+  }
+  function renderCardPng(){
+    return new Promise(function(resolve,reject){
+      var f=FEASTS[feast],W=1080,H=1350;
+      var img=new Image();
+      img.onload=function(){
+        try{
+          var c=document.createElement("canvas");c.width=W;c.height=H;
+          var x=c.getContext("2d");
+          var sc=Math.max(W/img.width,H/img.height);
+          x.drawImage(img,(W-img.width*sc)/2,(H-img.height*sc)/2,img.width*sc,img.height*sc);
+          var g=x.createRadialGradient(W/2,H*0.52,80,W/2,H*0.52,W*0.75);
+          g.addColorStop(0,"rgba(5,10,20,.62)");g.addColorStop(.55,"rgba(5,10,20,.28)");g.addColorStop(1,"rgba(5,10,20,0)");
+          x.fillStyle=g;x.fillRect(0,0,W,H);
+          var g2=x.createLinearGradient(0,0,0,H);
+          g2.addColorStop(0,"rgba(5,10,20,.35)");g2.addColorStop(.26,"rgba(5,10,20,0)");
+          g2.addColorStop(.74,"rgba(5,10,20,0)");g2.addColorStop(1,"rgba(5,10,20,.55)");
+          x.fillStyle=g2;x.fillRect(0,0,W,H);
+          x.textAlign="center";x.direction="rtl";
+          x.shadowColor="rgba(0,0,0,.85)";x.shadowBlur=18;x.shadowOffsetY=3;
+          var y=H*0.34;
+          x.fillStyle="#ffe1a1";x.font="800 40px 'Noto Sans Arabic',Tahoma,sans-serif";
+          x.fillText("كنيسة مارجرجس بجهينة بتعيّد عليك",W/2,y);y+=110;
+          x.fillStyle="#ffffff";x.font="700 104px 'Noto Naskh Arabic','Amiri',serif";
+          var tl=wrapLines(x,f.title,W-160);
+          tl.forEach(function(l){x.fillText(l,W/2,y);y+=150;});
+          x.fillStyle="#ffd97a";x.font="700 118px 'Noto Naskh Arabic','Amiri',serif";
+          x.fillText("يا "+(shownName||"صديقي"),W/2,y+10);y+=130;
+          x.fillStyle="#ffffff";x.font="400 46px 'Noto Naskh Arabic','Amiri',serif";
+          wrapLines(x,f.verse,W-200).forEach(function(l){x.fillText(l,W/2,y);y+=88;});
+          x.fillStyle="#ffe1a1";x.font="700 34px 'Noto Sans Arabic',Tahoma,sans-serif";
+          x.fillText(f.ref,W/2,y+6);
+          c.toBlob(function(b){b?resolve(b):reject(new Error("blob"));},"image/png");
+        }catch(e){reject(e);}
+      };
+      img.onerror=reject;
+      img.src=(window.GREET_IMGS&&GREET_IMGS[feast])||"";
+    });
+  }
+  window.__renderGreetCard=renderCardPng;
   document.getElementById("share").onclick=function(){
     var f=FEASTS[feast];
-    var url=location.origin+location.pathname+"?feast="+feast+
-      (shownName?"&name="+encodeURIComponent(shownName):"");
-    var text=f.title+" يا "+(shownName||"صديقي")+" 🎉\n"+f.verse+"\n"+f.ref+
-      "\n— كنيسة مارجرجس بجهينة\n"+url;
-    if(navigator.share){
-      navigator.share({title:f.title,text:text,url:url}).catch(function(){});
-    }else if(navigator.clipboard&&navigator.clipboard.writeText){
-      navigator.clipboard.writeText(text).then(function(){say("اتنسخت المعايدة، الصقها وابعتها");},
-        function(){location.href="https://wa.me/?text="+encodeURIComponent(text);});
-    }else{
-      location.href="https://wa.me/?text="+encodeURIComponent(text);
-    }
+    say("بنجهّز صورة المعايدة…");
+    renderCardPng().then(function(blob){
+      var file=new File([blob],"معايدة-"+f.label+".png",{type:"image/png"});
+      if(navigator.canShare&&navigator.canShare({files:[file]})){
+        return navigator.share({files:[file],title:f.title});
+      }
+      var a=document.createElement("a");
+      a.href=URL.createObjectURL(blob);a.download=file.name;
+      document.body.appendChild(a);a.click();a.remove();
+      setTimeout(function(){URL.revokeObjectURL(a.href)},4000);
+      say("نزّلت صورة المعايدة، ابعتها من عندك");
+    }).catch(function(e){
+      if(e&&e.name==="AbortError")return;
+      say("مش عارفين نجهّز الصورة، جرّب تاني");
+    });
   };
   document.getElementById("back").onclick=function(){
     if(history.length>1)history.back();else location.href="index.html";
