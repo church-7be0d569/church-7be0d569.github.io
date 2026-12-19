@@ -114,18 +114,17 @@ function paint(want){
 function content(){
   try{
     if(document.getElementById("b79"))return 1;
-    var a=document.getElementById("app");if(!a)return 0;
-    var ca=getComputedStyle(a);
+    var ap=document.getElementById("app");if(!ap)return 0;
+    var bd=document.getElementById("body")||ap.firstElementChild;if(!bd)return 0;
+    var r=bd.getBoundingClientRect();if(r.height<100||r.width<50)return 0;
+    var cb=getComputedStyle(bd);
+    if(cb.visibility==="hidden"||cb.display==="none"||cb.opacity==="0")return 0;
+    var ca=getComputedStyle(ap);
     if(ca.visibility==="hidden"||ca.display==="none"||ca.opacity==="0")return 0;
-    var f=a.firstElementChild;if(!f)return 0;
-    var cf=getComputedStyle(f);
-    if(cf.visibility==="hidden"||cf.display==="none"||cf.opacity==="0")return 0;
-    var h=f.getBoundingClientRect().height;
-    var t=(a.innerText||"").replace(/\s+/g," ").trim();
-    return (h>150&&t.length>15)?1:0;
+    var t=(bd.innerText||"").replace(/\s+/g," ").trim();
+    return t.length>15?1:0;
   }catch(e){return 0}
 }
-var rea=0;
 function chk(){try{
   if(!o.parentNode&&document.body&&rea<20){rea++;document.body.appendChild(o)}
   paint(d.classList.contains("ld")||!content()?1:0);
