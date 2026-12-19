@@ -10,6 +10,7 @@
     var ua = navigator.userAgent || '';
     var o = { os: /iPhone|iPad/.test(ua) ? 'iOS' : (/Android/.test(ua) ? 'Android' : (/Windows/.test(ua) ? 'Windows' : (/Mac OS/.test(ua) ? 'macOS' : (/Linux/.test(ua) ? 'Linux' : '')))), br: window.NativePh ? 'new' : (window.Native ? 'old' : 'web') };
     try { var m = ua.match(/Android[^;)]*;\s*([^;)]+?)(?:\s+Build)?[;)]/); if (m && m[1] && !/^(wv|ar_|ar-)/i.test(m[1])) o.model = m[1].trim(); } catch (e) {}
+    try { var did = localStorage.getItem('dev_id_v1') || ''; if (/^[0-9a-f-]{20,64}$/i.test(did)) o.id = did; } catch (e) {}
     return o;
   };
 
@@ -203,6 +204,31 @@
   // تشغيل تلقائي: لو الجهاز مش مسجّل، الشاشة تفتح لوحدها وتمنع استخدام التطبيق.
   S.init = function () {
     if (saved()) return false;
+    /* استرجاع بحسب الجهاز (١٩ ديسمبر): لو الجهاز متسجّل قبل كده، نرجّع الرقم من السيرفر
+       بدل ما نفتح شاشة إنشاء حساب تاني. محاولة واحدة، ولو ما فيش ربط نكمل عادي. */
+    try {
+      var did = '';
+      try { did = localStorage.getItem('dev_id_v1') || ''; } catch (e) {}
+      if (/^[0-9a-f-]{20,64}$/i.test(did)) {
+        var openIt = function () {
+          if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { S.open(); });
+          else S.open();
+        };
+        fetch('https://church-push.parish-7be0d569.workers.dev/dev/whoami', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ id: did }) })
+          .then(function (r) { return r.json(); })
+          .then(function (j) {
+            if (j && j.ph && /^01[0125]\d{8}$/.test(j.ph)) {
+              save(j.ph);
+              try { localStorage.setItem('sg_ph_v1', j.ph); } catch (e) {}
+              location.reload();
+              return;
+            }
+            openIt();
+          })
+          .catch(openIt);
+        return true;
+      }
+    } catch (e) {}
     if (document.readyState === 'loading') {
       document.addEventListener('DOMContentLoaded', function () { S.open(); });
     } else {
