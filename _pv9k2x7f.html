@@ -111,6 +111,7 @@ function paint(want){
   o.setAttribute("style",base+(want?"display:flex;pointer-events:auto":"display:none;pointer-events:none"));
   window.__b79wait=want?1:0;
 }
+var __ov=[],__ovt0=Date.now();setInterval(function(){try{if(__ov.length<240){var ap=document.getElementById("app"),bd=document.getElementById("body");var sp=document.getElementById("bootp79");var r=bd?bd.getBoundingClientRect():null;var cb=bd?getComputedStyle(bd):null,ca=ap?getComputedStyle(ap):null,cs=sp?getComputedStyle(sp):null;__ov.push([Date.now()-__ovt0,bd?1:0,r?Math.round(r.height):-1,bd?(bd.innerText||"").trim().length:-1,ap?ap.children.length:-1,(cb?cb.visibility+"/"+cb.display+"/"+cb.opacity:"-"),(ca?ca.visibility+"/"+ca.display+"/"+ca.opacity:"-"),(cs?cs.display:"-")]);if(__ov.length%4===0)localStorage.setItem("__ovlog",JSON.stringify(__ov))}}catch(e){}},250);
 function content(){
   try{
     if(document.getElementById("b79"))return 1;
