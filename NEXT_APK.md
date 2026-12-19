@@ -120,3 +120,12 @@ The order, every release:
    content-length equal to the file size, and a Range request returning 206.
 3. Only then change version.json (apk, url, path, size, sha256) and commit that.
 4. Verify version.json live, then read the file back once more.
+
+## 10. The home takes about eight seconds to draw from scratch on his phone
+2026-12-19, seen in his 38-second recording: after a return, with no cached home to paint, #app stayed empty
+with only the bottom nav for roughly eight seconds before the home appeared. That is not a cache problem -
+it is how long the fresh render takes on an RMX1801.
+
+What it needs: the home must not depend on a chain of scripts finishing before anything appears. Either it
+draws its shell first and fills the cards in afterwards, or the work that blocks it moves off the critical
+path. Whatever we do around it, a phone that takes eight seconds to draw its home screen will feel broken.
