@@ -1,0 +1,30 @@
+name: feast-greetings-push
+permissions:
+  contents: write
+on:
+  schedule:
+    - cron: "0 21 * * *"
+    - cron: "0 22 * * *"
+  workflow_dispatch:
+    inputs:
+      feast:
+        description: "تجربة يدوية: newyear أو xmas أو easter"
+        type: choice
+        options: [newyear, xmas, easter]
+        default: newyear
+jobs:
+  send:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: send feast greeting push
+        env:
+          FCM_SA: ${{ secrets.FCM_SA }}
+          FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+          FCM_TOPIC: ${{ vars.FCM_TOPIC }}
+          GH: ${{ secrets.GITHUB_TOKEN }}
+          FORCE_FEAST: ${{ github.event_name == 'workflow_dispatch' && inputs.feast || '' }}
+        run: node tools/send-feast-push.mjs
