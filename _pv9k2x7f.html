@@ -98,12 +98,19 @@ function paint(want){
   o.setAttribute("style",base+(want?"opacity:1;pointer-events:auto":"opacity:0;pointer-events:none"));
   window.__b79wait=want?1:0;
 }
+function content(){
+  try{
+    if(document.getElementById("b79"))return 1;
+    var a=document.getElementById("app");if(!a)return 0;
+    var f=a.firstElementChild;if(!f)return 0;
+    var h=f.getBoundingClientRect().height;
+    var t=(a.innerText||"").replace(/\s+/g," ").trim();
+    return (h>80&&t.length>15)?1:0;
+  }catch(e){return 0}
+}
 function chk(){try{
-  var a=document.getElementById("app");
-  var kids=a?a.childElementCount:0;
-  var b79=!!document.getElementById("b79");
-  var ld=d.classList.contains("ld");
-  paint(b79?0:((kids===0||ld)?1:0));
+  if(!o.parentNode&&document.body)document.body.appendChild(o);
+  paint(d.classList.contains("ld")||!content()?1:0);
 }catch(e){}
 if(Date.now()-t0<45000)setTimeout(chk,100)}
 setTimeout(chk,40);
