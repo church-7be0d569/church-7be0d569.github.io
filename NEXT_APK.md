@@ -87,3 +87,13 @@ undone). The same split will hit points, Sunday-school tracking and any per-pers
 What it needs: one normaliser for every phone that enters the worker - the same canonical 11-digit local
 form - and a one-off pass over the stored keys that maps the +20 form onto the local one. No data loss:
 the local form wins, and nothing is deleted.
+
+## 7. pray:candles is read-modify-write, not atomic
+2026-12-19. Every candle write loads the whole `pray:candles` object from KV, changes one entry and writes the
+whole thing back. Two presses that overlap (two people, or a press during any other write) can both read the
+old value and one of them is lost: the count under-reports. It never over-reports, so nobody's number is
+inflated - but the number can be quietly low, and the same pattern is used by the points path.
+
+What it needs: one entry per candle instead of one blob for all of them (`candle:<id>`), so a press touches only
+its own candle; the list is then assembled from the keys on read. That removes the shared-blob race without
+adding a database.
