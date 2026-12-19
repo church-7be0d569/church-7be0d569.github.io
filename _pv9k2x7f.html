@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ar" dir="rtl"><head><meta charset="utf-8"><script>/* ١٩ ديسمبر: المظهر يترسم من أول لحظة من اختيار الشخص نفسه — مفيش فرض لون */
+<html lang="ar" dir="rtl"><head><style>html{background:#580a0c}body{background:#580a0c}</style><meta charset="utf-8"><script>/* ١٩ ديسمبر: المظهر يترسم من أول لحظة من اختيار الشخص نفسه — مفيش فرض لون */
 (function(){try{
  var d=document.documentElement,raw=null,th=null;
  try{raw=localStorage.getItem("th")}catch(e){}
@@ -89,7 +89,7 @@ var d=document.documentElement;
 var o=document.createElement("div");o.id="bootp79";
 var base="position:fixed;top:0;right:0;bottom:0;left:0;z-index:2147482500;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:14px;text-align:center;direction:rtl;visibility:visible!important;background:#580a0c;color:#f3cd6b;font-family:Tajawal,system-ui,Tahoma,Arial,sans-serif;";
 o.setAttribute("style",base+"display:flex;pointer-events:auto");
-o.innerHTML='<img src="intro-logo.png" alt="" style="width:96px;height:96px"><div style="font-size:19px;font-weight:700;line-height:1.7">كنيسة مارجرجس للأقباط الكاثوليك بجهينة</div><div id="boots79" style="opacity:.7;font-size:14px">بيتفتح…</div>';
+o.innerHTML='<div style="width:140px;height:140px;background:url(intro-logo.png) center/contain no-repeat;background-size:contain"></div><div style="font-size:19px;font-weight:700;line-height:1.7">كنيسة مارجرجس</div><div style="font-size:16px;font-weight:700;line-height:1.6;opacity:.95">للأقباط الكاثوليك</div><div style="font-size:16px;font-weight:700;line-height:1.6;opacity:.95">بجهينة</div><div id="boots79" style="opacity:.7;font-size:14px">بيتفتح…</div>';
 document.body.appendChild(o);
 setTimeout(function(){var q=document.getElementById("boots79");if(q&&o.parentNode)q.textContent="النت بطيء… بنكمّل التحميل"},9000);
 var t0=Date.now(),shown=1;
@@ -108,8 +108,9 @@ function content(){
     return (h>80&&t.length>15)?1:0;
   }catch(e){return 0}
 }
+var rea=0;
 function chk(){try{
-  if(!o.parentNode&&document.body)document.body.appendChild(o);
+  if(!o.parentNode&&document.body&&rea<20){rea++;document.body.appendChild(o)}
   paint(d.classList.contains("ld")||!content()?1:0);
 }catch(e){}
 if(Date.now()-t0<45000)setTimeout(chk,100)}
