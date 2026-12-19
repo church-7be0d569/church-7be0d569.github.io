@@ -8,6 +8,9 @@ try{['reload','replace','assign'].forEach(function(k){var o=Location.prototype[k
 try{['go','pushState','replaceState'].forEach(function(k){var o=History.prototype[k];if(typeof o==='function'){History.prototype[k]=function(){push('History.'+k);return o.apply(this,arguments)}}})}catch(e){push('histpatch:'+(e&&e.message))}
 try{window.addEventListener('pagehide',function(){push('pagehide nav='+(((performance.getEntriesByType('navigation')[0]||{}).type)||'?'))})}catch(e){}
 try{window.addEventListener('beforeunload',function(){push('beforeunload nav='+(((performance.getEntriesByType('navigation')[0]||{}).type)||'?'))})}catch(e){}
+try{var __hd=Object.getOwnPropertyDescriptor(Location.prototype,'href');if(__hd&&__hd.set){Object.defineProperty(Location.prototype,'href',{get:__hd.get,set:function(v){push('Location.href='+String(v));return __hd.set.call(this,v)},configurable:true,enumerable:__hd.enumerable})}}catch(e){push('hrefpatch:'+(e&&e.message))}
+try{var __wo=window.open;window.open=function(u){push('window.open='+String(u)+' target='+String(arguments[1]));return __wo.apply(this,arguments)}}catch(e){push('openpatch:'+(e&&e.message))}
+try{var __fs=HTMLFormElement.prototype.submit;HTMLFormElement.prototype.submit=function(){push('form.submit '+String(this.action));return __fs.apply(this,arguments)}}catch(e){push('formpatch:'+(e&&e.message))}
 try{window.__RLLOG=L}catch(e){}
 }catch(e){}})()</script><link rel="preload" as="image" href="_pvlogo79.png" fetchpriority="high"><style>html{background:#580a0c}body{background:#580a0c}</style><meta charset="utf-8"><script>/* ١٩ ديسمبر: المظهر يترسم من أول لحظة من اختيار الشخص نفسه — مفيش فرض لون */
 (function(){try{
