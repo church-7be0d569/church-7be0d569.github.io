@@ -258,4 +258,16 @@ document.getElementById("sk74").innerHTML='<header class="h73"><button id="sk-hm
  }catch(e){}}
  if(document.readyState==="loading"){try{document.addEventListener("DOMContentLoaded",restore)}catch(e){}}else{restore()}
 }catch(e){}})()</script>
-<script src="greet-auto.js?v=1"></script></body></html>
+<script src="greet-auto.js?v=1"></script><script>/* v136: زرار القائمة والجرس على الهيدر الجديد (h73) */
+(function(){try{
+function add(){try{var h=document.querySelector("body>header.h73");if(!h)return;
+ if(!h.querySelector("#hm61")){var b=document.createElement("button");b.id="hm61";b.setAttribute("aria-label","القائمة");
+  b.innerHTML='<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>';
+  b.style.cssText="background:none;border:0;color:inherit;display:flex;align-items:center;justify-content:center;width:42px;height:42px;flex:0 0 auto";
+  b.onclick=function(e){e.preventDefault();try{var d=document.getElementById("dr61");if(d){if(typeof paintPf==="function")paintPf();d.classList.add("open")}}catch(x){}};
+  h.insertBefore(b,h.firstChild);}
+ if(!h.querySelector("#nt-bell")&&window.Notif){var n=document.createElement("button");n.id="nt-bell";n.className="nt-bell";n.setAttribute("aria-label","الإشعارات");n.textContent="\uD83D\uDD14";n.style.cssText="background:none;border:0;color:inherit;font-size:20px;padding:0 6px";
+  n.onclick=function(e){e.preventDefault();try{window.Notif.open()}catch(x){}};h.appendChild(n);}
+}catch(e){}}
+setInterval(add,300);try{document.addEventListener("DOMContentLoaded",add)}catch(e){}
+}catch(e){}})();</script></body></html>
