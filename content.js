@@ -423,7 +423,7 @@ const PUSH_URL="https://church-push.parish-7be0d569.workers.dev";
   var said=0;
   function beacon(m){ try{ fetch(W+"/err",{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({items:[{k:'sgfix',u:'/sgfix',m:String(m).slice(0,60)}]}),keepalive:true}).catch(function(){}); }catch(e){} }
   function g(k){ try{ return localStorage.getItem(k)||''; }catch(e){ return ''; } }
-  function s(k,v){ try{ localStorage.setItem(k,v); return 1; }catch(e){ return 0; } }
+  function s(k,v){ var was=window.__ptq_off; try{ if(k==='wq_pts')window.__ptq_off=1; localStorage.setItem(k,v); window.__ptq_off=was; return 1; }catch(e){ window.__ptq_off=was; return 0; } }
   function ph(){
     var d=String(g('sg_acct_v1')||'').replace(/[^\d]/g,'');
     if(d.indexOf('0020')===0) d=d.slice(4);
