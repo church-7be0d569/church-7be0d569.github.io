@@ -21,15 +21,14 @@
     window.__wl = A;
   } catch (e) { return; }
 
-  function mark() { done = true; disarm(); }
+  function mark() { done = true; disarm(); s(KD, today()); }
   function disarm() { armed = false; for (var i = 0; i < EV.length; i++) window.removeEventListener(EV[i], first, true); }
-  function first() { if (done) return; try { var p = A.play(); if (p && p.then) p.then(null, function () {}); } catch (e) {} }
+  function first() { if (done) return; if (g(KD) === today()) return; try { var p = A.play(); if (p && p.then) p.then(null, function () {}); } catch (e) {} }
   function arm() { if (armed || done) return; armed = true; for (var i = 0; i < EV.length; i++) window.addEventListener(EV[i], first, true); }
 
   function playToday() {
     if (done) return;
     if (g(KD) === today()) return;
-    s(KD, today());
     arm();
     try { var p = A.play(); if (p && p.then) p.then(null, function () {}); } catch (e) {}
   }
