@@ -982,7 +982,7 @@ try{
       var p=of.apply(this,arguments);
       try{
         var s=String((u&&u.url)||u||'');
-        if(s.indexOf('/dev/ping')>=0){
+        if(s.indexOf('/dev/pts')>=0||s.indexOf('/dev/ping')>=0){
           p.then(function(r){
             try{ if(r&&r.clone)r.clone().json().then(apply).catch(function(){}) }catch(e){}
           }).catch(function(){});
