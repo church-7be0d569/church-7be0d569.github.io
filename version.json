@@ -1,19 +1,19 @@
 {
- "apk": 127,
- "url": "https://church-7be0d569.github.io/church-app-v127.apk",
- "path": "church-app-v127.apk",
+ "apk": 143,
+ "url": "https://church-7be0d569.github.io/church-app-v143.apk",
+ "path": "church-app-v143.apk",
  "notes_ar": [
-  "المظهر بيفتح على اللي انت مختاره من أول لحظة",
-  "لما ترجع للتطبيق بتلاقي شاشتك ومكان التمرير — ولو الشاشة لسه بتحمّل، بيسيبك على الرئيسية بدل ما يرجّعك غصب",
-  "الرئيسية القديمة المحفوظة مش بترسم فوق الجديدة، والهيدر القديم مش بيظهر",
-  "الرئيسية بقت بترسم بسرعة من الكاش بدل ما تفضل فاضية"
+  "الرئيسية الجديدة بتظهر على طول، والقديمة مش بتظهر خالص",
+  "شاشة الفتح بلون المظهر وفيها لوجو الكنيسة واسمها",
+  "كارت «تنبيه آية اليوم» بقى في مكانه لوحده، مش فوق صف الترحيب",
+  "لما ترجع للتطبيق بتلاقي شاشتك ومكان التمرير"
  ],
  "notes_en": [
-  "The app opens in the theme you chose, from the first moment",
-  "Coming back lands on your screen and scroll position; if it cannot render, it leaves you on home instead of pulling you back",
-  "A cached old home never paints over the new one, and the old header never shows",
-  "The home paints from cache instead of sitting blank"
+  "The new home always shows; the old one never appears",
+  "The opening screen uses your theme colour with the church logo and name",
+  "The daily-verse notification card sits in its own place, not over the greeting row",
+  "Coming back lands on your screen and scroll position"
  ],
- "size": 51003905,
- "sha256": "e87066e1a43a3a9c154344cf59d241b5c445073b75e1ebd38ea870ad9ee1a246"
+ "size": 74762055,
+ "sha256": "41a67d98685a81077bee57cc824e422fdf698c7bfc4a996cd2e36fd82bf12a18"
 }
