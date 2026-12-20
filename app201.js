@@ -41,13 +41,6 @@ send();
 }catch(e){}})();
 function schedCards(){return SCHED.map(c=>`<div class="tile mass"><b>${c.t}</b>${c.rows?`<table class="sch">${c.rows.map(r=>`<tr>${r.map(x=>`<td>${x}</td>`).join("")}</tr>`).join("")}</table>`:""}${c.note?`<span class="tag">${c.note}</span>`:""}</div>`).join("")}
 const app=document.getElementById("app");
-/* v134: الرئيسية ترسم فورًا من الكاش قبل أي شبكة — الهيكل والتاريخ والنقاط والآية والبلاطات */
-try{
-  if(app && !app.childElementCount){
-    var _hc=localStorage.getItem("home_html_v1")||"";
-    if(_hc.length>400 && _hc.indexOf("b79")>=0 && _hc.indexOf("نسخة تجريبية")<0){ app.innerHTML=_hc; try{window.__homeFast=1}catch(e){} }
-  }
-}catch(e){}
 let tab="nt",cur="home";
 const $=s=>document.querySelector(s);
 const TABS=[["home","الرئيسية"],["bible","الكتاب المقدس"],["khu","الخولاجي"],["lit","القداس"],["rites","الطقوس"],["kiahk","كيهك"],["hym","ترانيم"],["plan","القراءة اليومية"],["ros","المسبحة"],["way","درب الصليب"],["news","أخبار الكنيسة"],["ag","الأجبية"],["year","السنة والأعياد"],["lib","مكتبة"]];
