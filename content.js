@@ -954,3 +954,41 @@ try{
   }).catch(function(){});
  }
 }catch(e){}
+
+/* ===== ٢٠ ديسمبر ٢٠٢٦: نقاط التطبيق = نقاط السيستم =====
+   السيرفر هو المصدر: acct.pt من دفتر القيود. التطبيق كان بيحسب محليًا في wq_pts
+   وبيفضل على رقمه إلا لو وصل تعديل إداري، فالأرقام كانت تفرق.
+   هنا بنقرا رد /dev/ping (فيه pt) ونحط نفس الرقم محليًا، من غير ما نبعته تاني
+   (بنقفل __ptq_off وقت الكتابة عشان مايتحسبش كفرق جديد). */
+(function(){
+  try{
+    if(window.__ptSync)return; window.__ptSync=1;
+    function apply(j){
+      try{
+        if(!j||typeof j.pt!=='number'||j.pt<0||j.pt>1000000)return;
+        var cur=0; try{cur=parseInt(localStorage.getItem('wq_pts')||'0',10)||0}catch(e){cur=0}
+        if(j.pt===cur)return;
+        window.__ptq_off=1;
+        try{localStorage.setItem('wq_pts',String(j.pt))}catch(e){}
+        window.__ptq_off=0;
+        try{if(window.v44upd)v44upd()}catch(e){}
+        try{if(window.sgpaint)sgpaint()}catch(e){}
+        try{window.__ptc={n:'من السيرفر',t:Date.now()}}catch(e){}
+      }catch(e){}
+    }
+    var of=window.fetch;
+    if(typeof of!=='function')return;
+    window.fetch=function(u){
+      var p=of.apply(this,arguments);
+      try{
+        var s=String((u&&u.url)||u||'');
+        if(s.indexOf('/dev/ping')>=0){
+          p.then(function(r){
+            try{ if(r&&r.clone)r.clone().json().then(apply).catch(function(){}) }catch(e){}
+          }).catch(function(){});
+        }
+      }catch(e){}
+      return p;
+    };
+  }catch(e){}
+})();
