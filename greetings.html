@@ -167,7 +167,7 @@ h1 #name{color:#ffd97a;font-size:54px}
     if(cur)lines.push(cur);
     return lines;
   }
-  function renderCardPng(){
+  function renderCardCanvas(){
     return new Promise(function(resolve,reject){
       var f=FEASTS[feast],W=1080,H=1350;
       var img=new Image();
@@ -198,27 +198,48 @@ h1 #name{color:#ffd97a;font-size:54px}
           wrapLines(x,f.verse,W-200).forEach(function(l){x.fillText(l,W/2,y);y+=88;});
           x.fillStyle="#ffe1a1";x.font="700 34px 'Noto Sans Arabic',Tahoma,sans-serif";
           x.fillText(f.ref,W/2,y+6);
-          c.toBlob(function(b){b?resolve(b):reject(new Error("blob"));},"image/png");
+          resolve(c);
         }catch(e){reject(e);}
       };
       img.onerror=reject;
       img.src=(window.GREET_IMGS&&GREET_IMGS[feast])||"";
     });
   }
+  function renderCardPng(){
+    return renderCardCanvas().then(function(c){
+      return new Promise(function(resolve,reject){
+        c.toBlob(function(b){b?resolve(b):reject(new Error("blob"));},"image/png");
+      });
+    });
+  }
   window.__renderGreetCard=renderCardPng;
   document.getElementById("share").onclick=function(){
     var f=FEASTS[feast];
     say("بنجهّز صورة المعايدة…");
-    renderCardPng().then(function(blob){
-      var file=new File([blob],"معايدة-"+f.label+".png",{type:"image/png"});
-      if(navigator.canShare&&navigator.canShare({files:[file]})){
-        return navigator.share({files:[file],title:f.title});
+    var timeout=new Promise(function(_,reject){
+      setTimeout(function(){reject(new Error("timeout"));},15000);
+    });
+    Promise.race([renderCardCanvas(),timeout]).then(function(c){
+      var name="معايدة-"+f.label+".png";
+      /* جوه التطبيق: طريقة مشاركة الصورة الخاصة بالتطبيق نفسه */
+      if(window.Native&&typeof Native.shareImage==="function"){
+        Native.shareImage(c.toDataURL("image/png").split(",")[1],name);
+        say("اختر هتبعت المعايدة لمين");
+        return;
       }
-      var a=document.createElement("a");
-      a.href=URL.createObjectURL(blob);a.download=file.name;
-      document.body.appendChild(a);a.click();a.remove();
-      setTimeout(function(){URL.revokeObjectURL(a.href)},4000);
-      say("نزّلت صورة المعايدة، ابعتها من عندك");
+      return new Promise(function(resolve,reject){
+        c.toBlob(function(b){b?resolve(b):reject(new Error("blob"));},"image/png");
+      }).then(function(blob){
+        var file=new File([blob],name,{type:"image/png"});
+        if(navigator.canShare&&navigator.canShare({files:[file]})){
+          return navigator.share({files:[file],title:f.title});
+        }
+        var a=document.createElement("a");
+        a.href=URL.createObjectURL(blob);a.download=file.name;
+        document.body.appendChild(a);a.click();a.remove();
+        setTimeout(function(){URL.revokeObjectURL(a.href)},4000);
+        say("نزّلت صورة المعايدة، ابعتها من عندك");
+      });
     }).catch(function(e){
       if(e&&e.name==="AbortError")return;
       say("مش عارفين نجهّز الصورة، جرّب تاني");
