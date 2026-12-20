@@ -329,6 +329,7 @@
   function __t79(){try{build()}catch(e){}try{settle()}catch(e){}try{nav79()}catch(e){}try{bell79()}catch(e){}try{if(window.__RUI_DATA_TRY)window.__RUI_DATA_TRY()}catch(e){}}
   /* ١٨ ديسمبر: شيلنا الحلقة كل ٧٠٠ مللي — الصفحة كانت بترجف.
      بنرسم مرة، وبعدها عند التنقّل بس (رجوع/هاش/تغيير شاشة/رجوع للتطبيق). */
+  try{window.__t79=__t79}catch(e){}
   __t79();setTimeout(__t79,300);setTimeout(__t79,900);
   try{window.addEventListener("popstate",function(){setTimeout(__t79,60)})}catch(e){}
   try{window.addEventListener("hashchange",function(){setTimeout(__t79,60)})}catch(e){}
