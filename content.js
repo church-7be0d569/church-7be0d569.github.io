@@ -348,7 +348,7 @@ const PUSH_URL="https://church-push.parish-7be0d569.workers.dev";
   function beacon(m){ try{ var k=String(m).slice(0,60); if(_b[k])return; _b[k]=1;
     fetch(W+"/err",{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({items:[{k:'sgfix',u:'/sgfix',m:k}]}),keepalive:true}).catch(function(){}); }catch(e){} }
   function g(k){ try{ return localStorage.getItem(k)||''; }catch(e){ return ''; } }
-  function s(k,v){ try{ localStorage.setItem(k,v); return 1; }catch(e){ return 0; } }
+  function s(k,v){ var was=window.__ptq_off; try{ if(k==='wq_pts')window.__ptq_off=1; localStorage.setItem(k,v); window.__ptq_off=was; return 1; }catch(e){ window.__ptq_off=was; return 0; } }
   function ph(){ var d=String(g('sg_acct_v1')||'').replace(/\D/g,''); if(d.length===12&&d.slice(0,2)==='20')d=d.slice(2); if(d.length===10&&d.charAt(0)==='1')d='0'+d; return /^01[0125]\d{8}$/.test(d)?d:''; }
   function dev(){ var k='dev_id_v1',id=g(k); if(/^[0-9a-f-]{20,64}$/i.test(id))return id;
     try{ if(window.crypto&&crypto.randomUUID) id=crypto.randomUUID(); }catch(e){}
