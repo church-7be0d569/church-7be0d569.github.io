@@ -321,7 +321,7 @@
     h.insertBefore(root,h.firstChild);
     try{var off=root.getBoundingClientRect().top+window.pageYOffset;if(off>0)root.style.marginTop="-"+(off)+"px"}catch(e){}
     h.style.setProperty("padding-top","0","important");
-    try{document.body.style.setProperty("padding-bottom","0","important")}catch(e){}
+    try{document.body.style.setProperty("padding-bottom","calc(78px + env(safe-area-inset-bottom,0px))","important")}catch(e){}
     h.style.setProperty("margin-top","0","important");
     h.style.setProperty("padding-bottom","18px","important");
   }
