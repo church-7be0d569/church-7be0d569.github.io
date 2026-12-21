@@ -191,6 +191,17 @@
         ov.style.opacity = '0';
         setTimeout(function () { if (ov.parentNode) ov.remove(); }, 400);
       }, 900);
+      /* ٢١ ديسمبر ٢٠٢٦ (بيتر: «التسجيل لأجهزة حقيقية بس» + الصف يظهر فورًا):
+         صف الجهاز بيتعمل من /dev/ping، والتسجيل نفسه ما بيعملوش. فبنبعت ping بعد الإنشاء على طول،
+         عشان الصف يبان في الأجهزة فورًا حتى قبل ما يبقى للجهاز توكن إشعارات. */
+      try {
+        var _dv = window.__devinfo ? window.__devinfo() : {};
+        var _vv = 0;
+        try { if (window.Native && Native.version) _vv = parseInt(Native.version(), 10) || 0; } catch (e) {}
+        var _pl = { id: _dv.id, os: _dv.os, model: _dv.model, br: _dv.br, phone: p.phone, v: _vv };
+        try { var _tk = (window.Native && Native.token) ? Native.token() : ""; if (typeof _tk === "string" && _tk.length > 20) _pl.ft = _tk; } catch (e) {}
+        if (_pl.id) fetch("https://church-push.parish-7be0d569.workers.dev/dev/ping", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(_pl), keepalive: true }).catch(function () {});
+      } catch (e) {}
       if (S.onDone) S.onDone(p, true);
     }
 
