@@ -992,3 +992,23 @@ try{
     };
   }catch(e){}
 })();
+
+/* ===== هامش أسفل الشاشة فوق شريط التنقل (٢٢ ديسمبر ٢٠٢٦) =====
+   التطبيق المثبّت بيشغّل مستندًا مدمجًا في الـAPK ممكن يكون أقدم من الموقع،
+   فقاعدة الـnavpad في index.html مش بتوصل له. هنا بنتأكد إن المحتوى مش تحت الشريط:
+   لو الهامش المحسوب أقل من ٧٠px نضبطه ٧٨px. لو الجهاز حديث والـcalc شغّال،
+   القيمة ٧٨px أصلًا فمفيش أي كتابة. */
+(function(){
+  if(window.__nvpad97)return;window.__nvpad97=1;
+  function fix(){
+    try{
+      var b=document.body;if(!b)return;
+      var v=parseFloat(getComputedStyle(b).paddingBottom)||0;
+      if(v<70)b.style.setProperty("padding-bottom","78px","important");
+    }catch(e){}
+  }
+  try{fix()}catch(e){}
+  try{document.addEventListener("DOMContentLoaded",fix)}catch(e){}
+  try{window.addEventListener("load",fix)}catch(e){}
+  try{setInterval(fix,1500)}catch(e){}
+})();
