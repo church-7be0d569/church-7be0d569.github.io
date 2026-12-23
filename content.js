@@ -1233,3 +1233,55 @@ try{
     window.__lrmSync=sync; window.__lrmPaint=paint;
   }catch(e){}
 })();
+/* ===== حذف المتكرر من القائمة الجانبية — ٢٣ ديسمبر ٢٠٢٦ (بأمر بيتر: «احذف المتكرر»)
+   بيشيل من القائمة الجانبية (#dr61) البنود اللي نفسها موجودة في الرئيسية، وكمان نسخة
+   «درب الصليب» المكررة جوه القائمة. مفيش أي حاجة تانية بتتغير، ومفيش حاجة بتتمسح من الرئيسية. */
+(function(){
+  try{
+    if(window.__drdup1) return; window.__drdup1=1;
+    var DROP=['القطمارس','الصلوات','شمعة صلاة','شهر كيهك','مكتبة الكنيسة','الكتاب المقدس',
+              'اكتشف ايمانك','الخولاجي','آياتي المفضلة',
+              'الوردية','الاسرار السبعه','قول قديس كل يوم','تعليم الكنيسه','تراتيل والحان'];
+    function nz(x){
+      return String(x||'')
+        .replace(/[\u064B-\u0652\u0670\u0640\u06D6-\u06ED]/g,'')
+        .replace(/[\u0623\u0625\u0622\u0671]/g,'\u0627')
+        .replace(/\u0649/g,'\u064A').replace(/\u0629/g,'\u0647')
+        .replace(/\s+/g,' ').trim();
+    }
+    var SET={}; DROP.forEach(function(x){ SET[nz(x)]=1 });
+    function run(){
+      var d=document.getElementById('dr61'); if(!d) return 0;
+      var way=0, n=0;
+      [].slice.call(d.querySelectorAll('.it')).forEach(function(b){
+        var t=nz(b.textContent||'');
+        if(t==='\u062F\u0631\u0628 \u0627\u0644\u0635\u0644\u064A\u0628'){ way++; if(way>1){ b.remove(); n++; } return; }
+        if(SET[t]){ b.remove(); n++; }
+      });
+      // شيل أي عنوان مجموعة فضل فاضي بعد الحذف
+      [].slice.call(d.querySelectorAll('.gp')).forEach(function(g){
+        var nx=g.nextElementSibling, empty=true;
+        while(nx && !nx.classList.contains('gp')){
+          if(nx.classList && nx.classList.contains('it')){ empty=false; break; }
+          nx=nx.nextElementSibling;
+        }
+        if(empty) g.remove();
+      });
+      return n;
+    }
+    var busy=false;
+    function kick(){
+      if(busy) return; busy=true;
+      try{ run(); }catch(e){}
+      setTimeout(function(){ try{ run(); }catch(e){} busy=false; },400);
+    }
+    try{
+      var mo=new MutationObserver(function(){
+        if(document.getElementById('dr61')) kick();
+      });
+      mo.observe(document.documentElement,{childList:true,subtree:true});
+    }catch(e){}
+    setInterval(function(){ if(document.getElementById('dr61')) kick(); },2500);
+    setTimeout(kick,1500);
+  }catch(e){}
+})();
