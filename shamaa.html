@@ -682,11 +682,19 @@
           backdrop.classList.add("open");
         });
       }
+      function syncAmenBtn() {
+        var b = document.getElementById("amenBtn");
+        if (!b) return;
+        var c = candles[openIndex] || {};
+        if (c.iam) { b.textContent = "قلت آمين \u2713"; b.disabled = true; b.style.opacity = ".6"; }
+        else { b.textContent = "آمين، يا رب استجب"; b.disabled = false; b.style.opacity = ""; }
+      }
       function updateSheetAmens() {
         var c = candles[openIndex];
         document.getElementById("sheetAmens").textContent =
           (typeof c.amens !== "number" || c.amens === 0) ? "لسه محدش قال آمين، كن أول واحد يصلّي معاه"
                         : arNum(c.amens) + " واحد صلّى وقال آمين على النية دي";
+        syncAmenBtn();
       }
       function closeSheet() {
         sheet.classList.remove("open");
@@ -696,7 +704,11 @@
       }
       document.getElementById("amenBtn").addEventListener("click", function () {
         if (openIndex < 0) return;
-        if (typeof candles[openIndex].amens === 'number') candles[openIndex].amens++;
+        var _c = candles[openIndex];
+        if (_c.iam || !_c.id) { updateSheetAmens(); return; }
+        _c.iam = true;
+        _c.amens = (typeof _c.amens === 'number' ? _c.amens : 0) + 1;
+        syncAmenBtn();
         if (db && candles[openIndex].id) {
           db.ref("candles/" + candles[openIndex].id + "/amens").transaction(function (v) { return (v || 0) + 1; });
         }
@@ -726,7 +738,7 @@
             if ((v.createdAt || 0) < cutoff) return;
             list.push({ id: child.key, text: v.text || "", name: v.name || "", cat: v.cat || "نية خاصة",
                         color: v.color || "white", amens: v.amens || 0, createdAt: v.createdAt || 0,
-                        mine: !!mineIds[child.key] });
+                        mine: !!mineIds[child.key], iam: !!v.iam });
           });
           list.sort(function (a, b) { return b.createdAt - a.createdAt; });
           candles = list;
