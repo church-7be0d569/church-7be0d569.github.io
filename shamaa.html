@@ -543,18 +543,18 @@
       };
 
       var candles = [
-        { text: "من أجل شفاء كل مريض بيتألم", cat: "شفاء", color: "white", amens: 14 },
-        { text: "ربنا يحفظ أولادنا ويرجعهم بالسلامة", cat: "العيلة", color: "red", amens: 9 },
-        { text: "من أجل سلام في بيوتنا وقلوبنا", cat: "سلام", color: "blue", amens: 7 },
-        { text: "شكراً يا رب على كل نعمة", cat: "شكر", color: "gold", amens: 11 },
-        { text: "راحة لنفوس أهالينا الراقدين", cat: "راحة نفس", color: "white", amens: 18 },
-        { text: "توفيق في الامتحانات لكل الطلبة", cat: "نجاح", color: "gold", amens: 6 },
-        { text: "من أجل كنيستنا وخدمتها", cat: "الكنيسة", color: "red", amens: 8 },
-        { text: "نية في القلب، يا رب أنت عارفها", cat: "نية خاصة", color: "white", amens: 21 },
-        { text: "من أجل كل واحد وحيد أو حزين", cat: "سلام", color: "blue", amens: 12 },
-        { text: "شفاء وعافية لكل تعبان", cat: "شفاء", color: "white", amens: 5 },
-        { text: "بركة في الرزق والشغل", cat: "نجاح", color: "gold", amens: 4 },
-        { text: "من أجل أمهاتنا، ربنا يخليهم لينا", cat: "العيلة", color: "red", amens: 16 }
+        { text: "من أجل شفاء كل مريض بيتألم", cat: "شفاء", color: "white", amens: null },
+        { text: "ربنا يحفظ أولادنا ويرجعهم بالسلامة", cat: "العيلة", color: "red", amens: null },
+        { text: "من أجل سلام في بيوتنا وقلوبنا", cat: "سلام", color: "blue", amens: null },
+        { text: "شكراً يا رب على كل نعمة", cat: "شكر", color: "gold", amens: null },
+        { text: "راحة لنفوس أهالينا الراقدين", cat: "راحة نفس", color: "white", amens: null },
+        { text: "توفيق في الامتحانات لكل الطلبة", cat: "نجاح", color: "gold", amens: null },
+        { text: "من أجل كنيستنا وخدمتها", cat: "الكنيسة", color: "red", amens: null },
+        { text: "نية في القلب، يا رب أنت عارفها", cat: "نية خاصة", color: "white", amens: null },
+        { text: "من أجل كل واحد وحيد أو حزين", cat: "سلام", color: "blue", amens: null },
+        { text: "شفاء وعافية لكل تعبان", cat: "شفاء", color: "white", amens: null },
+        { text: "بركة في الرزق والشغل", cat: "نجاح", color: "gold", amens: null },
+        { text: "من أجل أمهاتنا، ربنا يخليهم لينا", cat: "العيلة", color: "red", amens: null }
       ];
 
       var selectedCat = "نية خاصة";
@@ -603,7 +603,7 @@
           line.className = "shelf-line";
           shelvesEl.appendChild(line);
         }
-        var totalAmens = candles.reduce(function (a, c) { return a + c.amens; }, 0);
+        var totalAmens = candles.reduce(function (a, c) { return a + (typeof c.amens === 'number' ? c.amens : 0); }, 0);
         candleCountEl.textContent = arNum(candles.length);
         amenCountEl.textContent = arNum(totalAmens);
       }
@@ -685,7 +685,7 @@
       function updateSheetAmens() {
         var c = candles[openIndex];
         document.getElementById("sheetAmens").textContent =
-          c.amens === 0 ? "لسه محدش قال آمين، كن أول واحد يصلّي معاه"
+          (typeof c.amens !== "number" || c.amens === 0) ? "لسه محدش قال آمين، كن أول واحد يصلّي معاه"
                         : arNum(c.amens) + " واحد صلّى وقال آمين على النية دي";
       }
       function closeSheet() {
@@ -696,7 +696,7 @@
       }
       document.getElementById("amenBtn").addEventListener("click", function () {
         if (openIndex < 0) return;
-        candles[openIndex].amens++;
+        if (typeof candles[openIndex].amens === 'number') candles[openIndex].amens++;
         if (db && candles[openIndex].id) {
           db.ref("candles/" + candles[openIndex].id + "/amens").transaction(function (v) { return (v || 0) + 1; });
         }
@@ -736,5 +736,8 @@
 
       render();
     </script>
-  </body>
+  <script>/* ٢٣ ديسمبر: إبلاغ أخطاء صفحة الشموع — كانت بتفشل في صمت */
+(function(){try{window.addEventListener('error',function(e){try{fetch('https://church-push.parish-7be0d569.workers.dev/patch/diag',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({page:'shamaa',file:String((e.filename||'')).slice(-70),line:e.lineno||0,col:e.colno||0,msg:String((e.message||'')).slice(0,160)}),keepalive:true}).catch(function(){})}catch(_){}});window.addEventListener('unhandledrejection',function(e){try{fetch('https://church-push.parish-7be0d569.workers.dev/patch/diag',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({page:'shamaa',rej:String((e.reason&&(e.reason.message||e.reason))||'').slice(0,160)}),keepalive:true}).catch(function(){})}catch(_){}})}catch(e){}})();
+</script>
+</body>
 </html>

@@ -247,9 +247,9 @@ function apkAuto(j){
   if(!(window.Native&&Native.version&&Native.download))return;
   var dk="updDone"+j.apk,tk="updTry"+j.apk;
   try{if(sessionStorage.getItem(dk)==="1")return}catch(e){}
-  var n=0;try{n=parseInt(sessionStorage.getItem(tk),10)||0}catch(e){}
-  if(n>=2)return;
-  try{sessionStorage.setItem(tk,String(n+1))}catch(e){}
+  var n=0;try{n=parseInt(localStorage.getItem(tk)||sessionStorage.getItem(tk)||"0",10)||0}catch(e){}
+  if(n>=3){try{apkStrip("التحديث مش بيتثبت على الموبايل ده. من إعدادات الموبايل: اسمح للتطبيق إنه يثبّت تطبيقات، وبعدين اضغط «حاول تاني».",{buttons:[["حاول تاني",apkRetry],["نزّل من المتصفح",apkBrowser]]})}catch(e){}return}
+  try{localStorage.setItem(tk,String(n+1));sessionStorage.setItem(tk,String(n+1))}catch(e){}
   updReport("auto");
   apkGo(j);
  }catch(e){}
@@ -272,7 +272,7 @@ document.addEventListener("visibilitychange",function(){try{
  if(document.hidden||!UPD.doneAt)return;
  setTimeout(function(){try{
   var j=window.__apkNew,v=parseInt(Native.version(),10)||0;
-  if(j&&v>0&&v<j.apk&&UPD.ni!=="ni"+j.apk){UPD.ni="ni"+j.apk;apkFail("notinstalled")}
+  if(j&&v>0&&v<j.apk&&UPD.ni!=="ni"+j.apk){UPD.ni="ni"+j.apk;try{localStorage.setItem("updTry"+j.apk,"3")}catch(e){}apkFail("notinstalled")}
  }catch(e){}},1500);
 }catch(e){}});
 apkCheck();

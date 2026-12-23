@@ -14,7 +14,7 @@ function bar(){if(onQuiz())return null;var d=document.getElementById('rcd');if(d
  var vb=document.querySelector('#body .vban')||b.querySelector('.vban');var par=vb?vb.parentNode:(b.querySelector('main')||b); d.style.flex='0 0 auto';d.style.width='100%';d.style.boxSizing='border-box'; if(vb)par.insertBefore(d,vb.nextSibling);else par.insertBefore(d,par.firstChild);
  d.querySelector('#rcdb').onclick=function(){try{go('bible')}catch(e){};tick()};return d}
 function nat(fn){try{if(window.Native&&typeof window.Native[fn]==='function')window.Native[fn]()}catch(e){}}
-var armed=0;
+var armed=0;try{document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible'){armed=0;setTimeout(tick,300)}});window.addEventListener('pageshow',function(){armed=0;setTimeout(tick,300)});setInterval(function(){armed=0;tick()},1800000)}catch(e){}
 function onQuiz(){try{return (typeof cur!=='undefined'&&cur==='quiz')||!!document.querySelector('.qq')||!!document.querySelector('.qo')||!!document.getElementById('doq')||!!document.querySelector('.dop')||!!document.querySelector('#doq .dtx')}catch(e){return false}}
 function tick(){if(!armed){armed=1;try{if(read())nat('rdOff');else nat('rdArm')}catch(e){}}
  var d=document.getElementById('rcd');if(read()||!inWindow()||onQuiz()){if(d&&d.parentNode)d.parentNode.removeChild(d);return}
