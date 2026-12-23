@@ -1,25 +1,15 @@
 {
- "apk": 145,
- "url": "https://church-7be0d569.github.io/church-app-v145.apk",
- "path": "church-app-v145.apk",
+ "apk": 147,
+ "url": "https://church-7be0d569.github.io/church-app-v147.apk",
+ "path": "church-app-v147.apk",
  "notes_ar": [
-  "الرصيد بقى بيظهر زي ما هو على السيرفر، حتى لو بالسالب",
-  "النقطة مش بتضيع لو النت قطع: بتتبعت لوحدها لما الشبكة ترجع أو ترجع للتطبيق",
-  "منبّه ٧ مساءً بيتسلّح تاني مع كل فتح للتطبيق وبعد الريستارت",
-  "آية اليوم بترن على السايلنت بنغمة المنبه، ولما التطبيق مفتوح بتشغّل الكلام كمان",
-  "لو التحديث فشل في التثبيت، التطبيق مابيعيدش تنزيله من الأول ويقولك تعمل إيه",
-  "أرقام آمين الثابتة في شموع الصلاة اتشالت — الأرقام بقت من السيرفر بس",
-  "صفحة الشموع بقت تبلّغ عن أخطائها لو حصلت"
+  "زر «آمين» في شمعة الصلاة بيتقفل بعد ما تقوله، وبيبان «قلت آمين ✓»",
+  "صفحات الصلاة والمعايدات وأسبوع الآلام بقت بتحدّث نفسها من غير ما تنزّل نسخة جديدة"
  ],
  "notes_en": [
-  "The points balance now shows exactly what the server holds, including negative values",
-  "A point is no longer lost when the connection drops: it is retried when the network or the app returns",
-  "The 7pm reminder re-arms on every app open and after a reboot",
-  "The daily verse rings on silent with the alarm tone, and speaks when the app is open",
-  "A failed install no longer restarts the whole download; it tells you what to fix",
-  "The hard-coded amen counts on the prayer candles are gone; counts come from the server only",
-  "The candle page now reports its own errors"
+  "The Amen button on the prayer candle locks once you have said it and shows \"I said Amen\"",
+  "The prayer, greeting and Holy Week pages now update themselves without a new download"
  ],
- "size": 66532587,
- "sha256": "06a2e6f8878b5bc149be87a28cb29a5553b1b08d69ca7af4b4213b7902973247"
+ "size": 66536683,
+ "sha256": "a1f8dc9122e5ef6def4e70d27e8b1d98fa961fa1d8289e7cfeb8f1ef5352df97"
 }
