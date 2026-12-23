@@ -1,19 +1,25 @@
 {
- "apk": 144,
- "url": "https://church-7be0d569.github.io/church-app-v144.apk",
- "path": "church-app-v144.apk",
+ "apk": 145,
+ "url": "https://church-7be0d569.github.io/church-app-v145.apk",
+ "path": "church-app-v145.apk",
  "notes_ar": [
-  "التطبيق بقى بياخد الشل من الموقع نفسه: أي تعديل في الشكل بيوصلك من غير نسخة جديدة",
-  "شريط التنقل السفلي مش بيغطي آخر المحتوى في أي شاشة، في الفاتح والغامق",
-  "زرار الرجوع بيرجّعك شاشة لورا بدل ما يقفل التطبيق",
-  "تصليح خطأ كان بيظهر في كل مرة تفتح التطبيق (تحميل المسابقة)"
+  "الرصيد بقى بيظهر زي ما هو على السيرفر، حتى لو بالسالب",
+  "النقطة مش بتضيع لو النت قطع: بتتبعت لوحدها لما الشبكة ترجع أو ترجع للتطبيق",
+  "منبّه ٧ مساءً بيتسلّح تاني مع كل فتح للتطبيق وبعد الريستارت",
+  "آية اليوم بترن على السايلنت بنغمة المنبه، ولما التطبيق مفتوح بتشغّل الكلام كمان",
+  "لو التحديث فشل في التثبيت، التطبيق مابيعيدش تنزيله من الأول ويقولك تعمل إيه",
+  "أرقام آمين الثابتة في شموع الصلاة اتشالت — الأرقام بقت من السيرفر بس",
+  "صفحة الشموع بقت تبلّغ عن أخطائها لو حصلت"
  ],
  "notes_en": [
-  "The app now carries the current site shell, so visual fixes reach you without a new version",
-  "The bottom bar no longer covers content on any screen, in light or dark",
-  "Back returns to the previous screen instead of closing the app",
-  "Fixed a script error that fired on every app open (quiz loader)"
+  "The points balance now shows exactly what the server holds, including negative values",
+  "A point is no longer lost when the connection drops: it is retried when the network or the app returns",
+  "The 7pm reminder re-arms on every app open and after a reboot",
+  "The daily verse rings on silent with the alarm tone, and speaks when the app is open",
+  "A failed install no longer restarts the whole download; it tells you what to fix",
+  "The hard-coded amen counts on the prayer candles are gone; counts come from the server only",
+  "The candle page now reports its own errors"
  ],
  "size": 66532587,
- "sha256": "d82d69a45b1b086f87bc99d56b8407a25f0881291d939dcdead3e545cb69a9d8"
+ "sha256": "06a2e6f8878b5bc149be87a28cb29a5553b1b08d69ca7af4b4213b7902973247"
 }
