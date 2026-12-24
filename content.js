@@ -1390,3 +1390,37 @@ try{
     setTimeout(step,120);
   }catch(e){}
 })();
+
+/* doq live: the doctrine quiz bank comes from doqlive.js on the site instead of the copy inside the APK.
+   doq.js itself is not on the APK's live list, so the interceptor always answers it from assets/www.
+   We fetch doqlive.js (a name that is neither in assets nor on that list, so it comes from the network),
+   keep a copy in localStorage for offline, and run that copy at the moment lazy88 appends doq.js.
+   The injected copy sets window.__doq1, so the copy from the APK returns immediately and changes nothing.
+   If the fetch fails and there is no saved copy, nothing is injected and the APK copy runs as before. */
+try{(function(){
+  if(window.__doqlv1)return; window.__doqlv1=1;
+  var KEY="doqlv1", txt=null, ready=0;
+  try{ var c=localStorage.getItem(KEY); if(c&&c.length>20000){ txt=c; ready=1 } }catch(e){}
+  function take(t){
+    try{
+      if(!t||t.length<20000||t===txt) return;
+      txt=t; ready=1;
+      try{ localStorage.setItem(KEY,t) }catch(e){}
+    }catch(e){}
+  }
+  try{
+    var x=new XMLHttpRequest();
+    x.open("GET","doqlive.js?ts="+Date.now(),true);
+    x.onload=function(){ try{ if(x.status===200&&x.responseText) take(x.responseText) }catch(e){} };
+    x.send();
+  }catch(e){}
+  var ap=Node.prototype.appendChild;
+  Node.prototype.appendChild=function(n){
+    try{
+      if(ready&&txt&&n&&n.tagName==="SCRIPT"&&n.src&&/\/doq\.js(\?|$)/.test(n.src)&&!window.__doq1){
+        try{ var s=document.createElement("script"); s.textContent=txt; ap.call(document.head||document.documentElement,s) }catch(e){}
+      }
+    }catch(e){}
+    return ap.call(this,n);
+  };
+})();}catch(e){}
