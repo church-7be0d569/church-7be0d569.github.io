@@ -1286,19 +1286,39 @@ try{
   }catch(e){}
 })();
 
-/* __vsrc1 — ٢٤ ديسمبر ٢٠٢٦: كارت «آية اليوم» رجع للرئيسية.
-   من v141 الرئيسية القديمة مش بتترسم، فالمصدر اللي home79b.js بيقرا منه الآية
-   (`#h61 .vban .tx`) مبقاش موجود، والكارت بقى يتخطى بصمت (الكود عنده: if(verse)).
-   الحل: (١) بنغذّي نفس المصدر من vodCard() — نفس دالة آية اليوم في التطبيق
-   (VOD + الترجمة اليسوعية) — فلو الرئيسية اترسمت من جديد الكارت ييجي لوحده.
-   (٢) ولو الرئيسية مرسومة خلاص ومفيش كارت، بنحط الكارت بنفس الشكل بالظبط
-   (نفس ستايلات home79b) في مكانه قبل المربعات. ولما الكارت الأصلي يظهر،
-   بنشيل اللي أنا حاططه. مفيش أي تغيير تاني. */
+/* __vsrc1 — ٢٤ ديسمبر ٢٠٢٦: كارت «آية اليوم» على الرئيسية، مستقل عن أي سكربت صفحة.
+   من v141 الرئيسية القديمة مش بتترسم، فمصدر النص اللي home79b.js بيقرا منه
+   (`#h61 .vban .tx`) مبقاش موجود. وعلى جهاز بيتر اتأكدنا إن `vodCard` و`__t79`
+   مش موجودين أصلًا، فالاعتماد عليهم ممنوع.
+   المصدر: vod.json — نفس الملف الحيّ اللي التطبيق بياخده (٣٦٥ آية)، ونفس ترتيب
+   الاختيار اللي في sw.js: (عدد أيام UTC) % طول القائمة.
+   الترتيب: الشبكة → كاش الـsw → نسخة محفوظة في localStorage (لما النت مقفول).
+   لو مفيش أي مصدر، مفيش كارت — ومفيش أي حاجة بتتكسر. */
 (function(){
   try{
     if(window.__vsrc1) return; window.__vsrc1=1;
-    var n=0, done=false;
+    var LS='vod365', n=0;
     function iso(s){ return String(s||'').replace(/[\u2066-\u2069]/g,'').trim() }
+    function dayIdx(len){ try{ return Math.floor(Date.now()/864e5) % len }catch(e){ return 0 } }
+    function pick(list){ try{ if(!list||!list.length) return null; var x=list[dayIdx(list.length)]; if(!x||!x.t) return null; return {t:String(x.t).trim(), r:iso(x.r||'')} }catch(e){ return null } }
+    function fromLS(){ try{ var v=localStorage.getItem(LS); return v?pick(JSON.parse(v)):null }catch(e){ return null } }
+    function saveLS(txt){ try{ localStorage.setItem(LS,txt) }catch(e){} }
+    function viaCache(cb){
+      try{
+        if(!window.caches||!caches.match) return cb(null);
+        caches.match('vod.json',{ignoreSearch:true}).then(function(r){ return r?r.text():null }).then(function(t){ cb(t) },function(){ cb(null) });
+      }catch(e){ cb(null) }
+    }
+    function get(cb){
+      var done=false;
+      function fin(v){ if(done) return; done=true; cb(v) }
+      try{
+        fetch('vod.json?t='+Date.now(),{cache:'no-store'}).then(function(r){ return r.ok?r.text():null }).then(function(t){
+          if(t){ var p=pick(JSON.parse(t)); if(p){ saveLS(t); return fin(p) } }
+          viaCache(function(t2){ if(t2){ try{ var p2=pick(JSON.parse(t2)); if(p2) return fin(p2) }catch(e){} } fin(fromLS()) });
+        }).catch(function(){ viaCache(function(t2){ if(t2){ try{ var p2=pick(JSON.parse(t2)); if(p2) return fin(p2) }catch(e){} } fin(fromLS()) }) });
+      }catch(e){ fin(fromLS()) }
+    }
     function mine(){ return document.getElementById('vcard79') }
     function nativeCard(){
       var b=document.getElementById('b79'); if(!b) return false;
@@ -1307,27 +1327,6 @@ try{
         if(m && (e===m || m.contains(e))) continue;
         if((e.textContent||'').indexOf('\u0622\u064A\u064E\u0629\u064F \u0627\u0644\u064A\u064E\u0648\u0645')>=0 && e.children.length===0) return true}
       return false;
-    }
-    function src(){
-      try{
-        if(typeof vodCard!=='function') return null;
-        var t=document.createElement('div'); t.innerHTML=vodCard();
-        var vt=t.querySelector('.vt'), sp=t.querySelectorAll('span');
-        var tx=vt?String(vt.textContent||'').trim():'';
-        if(!tx) return null;
-        return {t:tx, r:sp.length?iso(sp[sp.length-1].textContent):''};
-      }catch(e){ return null }
-    }
-    function feed(){
-      var h=document.getElementById('h61'); if(!h) return;
-      var s=src(); if(!s) return;
-      var tx=h.querySelector('.vban .tx'), rf=h.querySelector('.vban .rf');
-      if(tx&&rf){ if(String(tx.textContent||'')!==s.t){tx.textContent=s.t; rf.textContent=s.r} return }
-      var old=h.querySelector('.vban'); if(old) old.parentNode.removeChild(old);
-      var vb=document.createElement('div'); vb.className='vban'; vb.style.display='none';
-      var a=document.createElement('div'); a.className='tx'; a.textContent=s.t;
-      var b=document.createElement('div'); b.className='rf'; b.textContent=s.r;
-      vb.appendChild(a); vb.appendChild(b); h.appendChild(vb);
     }
     function el(t,c,h){var e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e}
     function buildCard(s){
@@ -1354,29 +1353,30 @@ try{
       vc.appendChild(vh);vc.appendChild(vt);vc.appendChild(vr);vc.appendChild(vf);
       return vc;
     }
-    function place(){
-      var b=document.getElementById('b79'); if(!b) return false;
+    function place(s){
+      if(!s) return false;
       if(nativeCard()){ var m=mine(); if(m&&m.parentNode) m.parentNode.removeChild(m); return true }
       if(mine()) return true;
-      var s=src(); if(!s) return false;
-      var card=buildCard(s);
-      /* مكانه: بعد صف الترحيب/النقاط وقبل المربعات */
-      var anchor=null, kids=b.children;
-      for(var i=0;i<kids.length;i++){ if((kids[i].textContent||'').indexOf('نقاطي')>=0){ anchor=kids[i]; break } }
-      if(!anchor){ for(var j=0;j<kids.length;j++){ if(kids[j].querySelector&&kids[j].querySelector('button')){ anchor=kids[j-1]||null; break } } }
-      if(anchor && anchor.nextSibling) b.insertBefore(card,anchor.nextSibling);
-      else if(anchor) b.appendChild(card);
-      else b.appendChild(card);
-      return true;
+      var b=document.getElementById('b79'), card=buildCard(s);
+      if(b){
+        var anchor=null, kids=b.children;
+        for(var i=0;i<kids.length;i++){ if((kids[i].textContent||'').indexOf('نقاطي')>=0){ anchor=kids[i]; break } }
+        if(anchor && anchor.nextSibling) b.insertBefore(card,anchor.nextSibling);
+        else b.appendChild(card);
+        return true;
+      }
+      var h=document.getElementById('h61');
+      if(h){ h.appendChild(card); return true }
+      var bd=document.getElementById('body')||document.querySelector('main');
+      if(bd){ if(bd.firstChild) bd.insertBefore(card,bd.firstChild); else bd.appendChild(card); return true }
+      return false;
     }
     function step(){
-      if(done) return; n++;
-      try{ feed() }catch(e){}
-      var nat=false; try{ nat=nativeCard() }catch(e){}
-      if(nat){ var m=mine(); if(m&&m.parentNode) m.parentNode.removeChild(m); done=true; return }
-      try{ place() }catch(e){}
-      if(n<260) setTimeout(step,700);
+      n++;
+      if(nativeCard()){ var m=mine(); if(m&&m.parentNode) m.parentNode.removeChild(m); return }
+      if(!mine()){ get(function(s){ try{ place(s) }catch(e){} }) }
+      if(n<240) setTimeout(step,800);
     }
-    setTimeout(step,150);
+    setTimeout(step,120);
   }catch(e){}
 })();
