@@ -1346,24 +1346,24 @@ try{
     function el(t,c,h){var e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e}
     function buildCard(s){
       var vc=el('div'); vc.id='vcard79';
-      vc.style.cssText='position:relative;margin:14px 0 0;border:1.5px solid #c9a86a;border-radius:22px;padding:14px 14px 12px;overflow:hidden;color:#f3d98b;'
+      vc.style.cssText='position:relative;margin:10px 0 0;border:1.5px solid #c9a86a;border-radius:15px;padding:8px 10px 7px;overflow:hidden;color:#f3d98b;'
         +'background:linear-gradient(150deg,#101a30,#1b2340 55%,#2a2033);box-shadow:0 6px 20px rgba(0,0,0,.28)';
-      var vh=el('div',null,'<span style="display:inline-flex;align-items:center;gap:6px;border:1px solid #c9a86a;border-radius:999px;padding:4px 12px;color:#f3d98b;font-size:12.5px;font-weight:700;background:rgba(0,0,0,.25)">'
-        +'<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="#e8c987" stroke-width="1.8"><path d="M4 5h6a2 2 0 0 1 2 2v12a2 2 0 0 0-2-2H4z"/><path d="M20 5h-6a2 2 0 0 0-2 2v12a2 2 0 0 1 2-2h6z"/></svg>آيَةُ الْيَوْمِ</span>');
+      var vh=el('div',null,'<span style="display:inline-flex;align-items:center;gap:6px;border:1px solid #c9a86a;border-radius:999px;padding:2px 8px;color:#f3d98b;font-size:10.5px;font-weight:700;background:rgba(0,0,0,.25)">'
+        +'<svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="#e8c987" stroke-width="1.8"><path d="M4 5h6a2 2 0 0 1 2 2v12a2 2 0 0 0-2-2H4z"/><path d="M20 5h-6a2 2 0 0 0-2 2v12a2 2 0 0 1 2-2h6z"/></svg>آيَةُ الْيَوْمِ</span>');
       vh.style.cssText='display:flex;justify-content:flex-start';
       var vt=el('div',null,s.t);
-      vt.style.cssText='font-size:22px;line-height:1.7;font-weight:800;color:#f0d79a;text-align:center;margin:12px 0 8px';
+      vt.style.cssText='font-size:14.5px;line-height:1.5;font-weight:800;color:#f0d79a;text-align:center;margin:6px 0 3px';
       var vr=el('div',null,s.r?('<span style="opacity:.7">✦</span> '+s.r+' <span style="opacity:.7">✦</span>'):'');
-      vr.style.cssText='text-align:center;font-size:12.5px;color:#e8c987;margin-bottom:12px';
+      vr.style.cssText='text-align:center;font-size:10.5px;color:#e8c987;margin-bottom:4px';
       var vf=el('div'); vf.style.cssText='display:flex;align-items:center;justify-content:space-between;gap:8px';
-      var sb=el('button',null,'<span style="font-size:13px">⤴</span> مشاركة الآية'); sb.type='button';
-      sb.style.cssText='flex:none;background:linear-gradient(135deg,#f0d79a,#c9a86a);color:#5e1520;border:0;border-radius:999px;padding:8px 14px;font:inherit;font-size:12.5px;font-weight:800;display:flex;align-items:center;gap:6px';
+      var sb=el('button',null,'<span style="font-size:12px">⤴</span> مشاركة الآية'); sb.type='button';
+      sb.style.cssText='flex:none;background:linear-gradient(135deg,#f0d79a,#c9a86a);color:#5e1520;border:0;border-radius:999px;padding:4px 10px;font:inherit;font-size:11px;font-weight:800;display:flex;align-items:center;gap:5px';
       sb.onclick=function(){var t=s.t+(s.r?' — '+s.r:'');
         try{if(typeof shareArt==='function'){shareArt(s.t,s.r||'');return}}catch(e){}
         try{if(navigator.share){navigator.share({text:t});return}}catch(e){}
         try{navigator.clipboard.writeText(t);sb.textContent='اتنسخت'}catch(e){}};
-      var dots=el('div'); dots.style.cssText='display:flex;gap:5px';
-      [1,0,0].forEach(function(on){var dt=el('span');dt.style.cssText='width:'+(on?16:6)+'px;height:6px;border-radius:999px;background:'+(on?'#e8c987':'rgba(232,201,135,.35)');dots.appendChild(dt)});
+      var dots=el('div'); dots.style.cssText='display:flex;gap:4px;align-items:center';
+      [1,0,0].forEach(function(on){var dt=el('span');dt.style.cssText='width:'+(on?13:5)+'px;height:5px;border-radius:999px;background:'+(on?'#e8c987':'rgba(232,201,135,.35)');dots.appendChild(dt)});
       vf.appendChild(sb);vf.appendChild(dots);
       vc.appendChild(vh);vc.appendChild(vt);vc.appendChild(vr);vc.appendChild(vf);
       return vc;
