@@ -1285,3 +1285,98 @@ try{
     setTimeout(kick,1500);
   }catch(e){}
 })();
+
+/* __vsrc1 — ٢٤ ديسمبر ٢٠٢٦: كارت «آية اليوم» رجع للرئيسية.
+   من v141 الرئيسية القديمة مش بتترسم، فالمصدر اللي home79b.js بيقرا منه الآية
+   (`#h61 .vban .tx`) مبقاش موجود، والكارت بقى يتخطى بصمت (الكود عنده: if(verse)).
+   الحل: (١) بنغذّي نفس المصدر من vodCard() — نفس دالة آية اليوم في التطبيق
+   (VOD + الترجمة اليسوعية) — فلو الرئيسية اترسمت من جديد الكارت ييجي لوحده.
+   (٢) ولو الرئيسية مرسومة خلاص ومفيش كارت، بنحط الكارت بنفس الشكل بالظبط
+   (نفس ستايلات home79b) في مكانه قبل المربعات. ولما الكارت الأصلي يظهر،
+   بنشيل اللي أنا حاططه. مفيش أي تغيير تاني. */
+(function(){
+  try{
+    if(window.__vsrc1) return; window.__vsrc1=1;
+    var n=0, done=false;
+    function iso(s){ return String(s||'').replace(/[\u2066-\u2069]/g,'').trim() }
+    function mine(){ return document.getElementById('vcard79') }
+    function nativeCard(){
+      var b=document.getElementById('b79'); if(!b) return false;
+      var all=b.querySelectorAll('span,div'), m=mine();
+      for(var i=0;i<all.length;i++){var e=all[i];
+        if(m && (e===m || m.contains(e))) continue;
+        if((e.textContent||'').indexOf('\u0622\u064A\u064E\u0629\u064F \u0627\u0644\u064A\u064E\u0648\u0645')>=0 && e.children.length===0) return true}
+      return false;
+    }
+    function src(){
+      try{
+        if(typeof vodCard!=='function') return null;
+        var t=document.createElement('div'); t.innerHTML=vodCard();
+        var vt=t.querySelector('.vt'), sp=t.querySelectorAll('span');
+        var tx=vt?String(vt.textContent||'').trim():'';
+        if(!tx) return null;
+        return {t:tx, r:sp.length?iso(sp[sp.length-1].textContent):''};
+      }catch(e){ return null }
+    }
+    function feed(){
+      var h=document.getElementById('h61'); if(!h) return;
+      var s=src(); if(!s) return;
+      var tx=h.querySelector('.vban .tx'), rf=h.querySelector('.vban .rf');
+      if(tx&&rf){ if(String(tx.textContent||'')!==s.t){tx.textContent=s.t; rf.textContent=s.r} return }
+      var old=h.querySelector('.vban'); if(old) old.parentNode.removeChild(old);
+      var vb=document.createElement('div'); vb.className='vban'; vb.style.display='none';
+      var a=document.createElement('div'); a.className='tx'; a.textContent=s.t;
+      var b=document.createElement('div'); b.className='rf'; b.textContent=s.r;
+      vb.appendChild(a); vb.appendChild(b); h.appendChild(vb);
+    }
+    function el(t,c,h){var e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e}
+    function buildCard(s){
+      var vc=el('div'); vc.id='vcard79';
+      vc.style.cssText='position:relative;margin:14px 0 0;border:1.5px solid #c9a86a;border-radius:22px;padding:14px 14px 12px;overflow:hidden;color:#f3d98b;'
+        +'background:linear-gradient(150deg,#101a30,#1b2340 55%,#2a2033);box-shadow:0 6px 20px rgba(0,0,0,.28)';
+      var vh=el('div',null,'<span style="display:inline-flex;align-items:center;gap:6px;border:1px solid #c9a86a;border-radius:999px;padding:4px 12px;color:#f3d98b;font-size:12.5px;font-weight:700;background:rgba(0,0,0,.25)">'
+        +'<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="#e8c987" stroke-width="1.8"><path d="M4 5h6a2 2 0 0 1 2 2v12a2 2 0 0 0-2-2H4z"/><path d="M20 5h-6a2 2 0 0 0-2 2v12a2 2 0 0 1 2-2h6z"/></svg>آيَةُ الْيَوْمِ</span>');
+      vh.style.cssText='display:flex;justify-content:flex-start';
+      var vt=el('div',null,s.t);
+      vt.style.cssText='font-size:22px;line-height:1.7;font-weight:800;color:#f0d79a;text-align:center;margin:12px 0 8px';
+      var vr=el('div',null,'<span style="opacity:.7">✦</span> '+(s.r||'')+' <span style="opacity:.7">✦</span>');
+      vr.style.cssText='text-align:center;font-size:12.5px;color:#e8c987;margin-bottom:12px';
+      var vf=el('div'); vf.style.cssText='display:flex;align-items:center;justify-content:space-between;gap:8px';
+      var sb=el('button',null,'<span style="font-size:13px">⤴</span> مشاركة الآية'); sb.type='button';
+      sb.style.cssText='flex:none;background:linear-gradient(135deg,#f0d79a,#c9a86a);color:#5e1520;border:0;border-radius:999px;padding:8px 14px;font:inherit;font-size:12.5px;font-weight:800;display:flex;align-items:center;gap:6px';
+      sb.onclick=function(){var t=s.t+(s.r?' — '+s.r:'');
+        try{if(typeof shareArt==='function'){shareArt(s.t,s.r||'');return}}catch(e){}
+        try{if(navigator.share){navigator.share({text:t});return}}catch(e){}
+        try{navigator.clipboard.writeText(t);sb.textContent='اتنسخت'}catch(e){}};
+      var dots=el('div'); dots.style.cssText='display:flex;gap:5px';
+      [1,0,0].forEach(function(on){var dt=el('span');dt.style.cssText='width:'+(on?16:6)+'px;height:6px;border-radius:999px;background:'+(on?'#e8c987':'rgba(232,201,135,.35)');dots.appendChild(dt)});
+      vf.appendChild(sb);vf.appendChild(dots);
+      vc.appendChild(vh);vc.appendChild(vt);vc.appendChild(vr);vc.appendChild(vf);
+      return vc;
+    }
+    function place(){
+      var b=document.getElementById('b79'); if(!b) return false;
+      if(nativeCard()){ var m=mine(); if(m&&m.parentNode) m.parentNode.removeChild(m); return true }
+      if(mine()) return true;
+      var s=src(); if(!s) return false;
+      var card=buildCard(s);
+      /* مكانه: بعد صف الترحيب/النقاط وقبل المربعات */
+      var anchor=null, kids=b.children;
+      for(var i=0;i<kids.length;i++){ if((kids[i].textContent||'').indexOf('نقاطي')>=0){ anchor=kids[i]; break } }
+      if(!anchor){ for(var j=0;j<kids.length;j++){ if(kids[j].querySelector&&kids[j].querySelector('button')){ anchor=kids[j-1]||null; break } } }
+      if(anchor && anchor.nextSibling) b.insertBefore(card,anchor.nextSibling);
+      else if(anchor) b.appendChild(card);
+      else b.appendChild(card);
+      return true;
+    }
+    function step(){
+      if(done) return; n++;
+      try{ feed() }catch(e){}
+      var nat=false; try{ nat=nativeCard() }catch(e){}
+      if(nat){ var m=mine(); if(m&&m.parentNode) m.parentNode.removeChild(m); done=true; return }
+      try{ place() }catch(e){}
+      if(n<260) setTimeout(step,700);
+    }
+    setTimeout(step,150);
+  }catch(e){}
+})();
