@@ -1437,3 +1437,54 @@ try{(function(){
     return ap.call(this,n);
   };
 })();}catch(e){}
+
+/* __rdcd1 — ٢٤ ديسمبر ٢٠٢٦: كارت «العدّاد» جوه التطبيق (احتياطي لتذكير القراءة).
+   بيظهر في الرئيسية بس، من ٧ م لحد نص الليل (توقيت القاهرة)، ولو قراية اليوم ما اتسجلتش.
+   بيعدّ h:m:s على نص الليل، وبيتحسب من الساعة كل ثانية (مش تراكمي، فمفيش وقت غلط بعد القفل).
+   مش بيتشال بزرار. بيختفي لوحده أول ما القراية تتسجل، أو لو الوقت خرج من النافذة، أو لو خرجنا من الرئيسية.
+   مفيش أي شبكة: بيقرأ نفس مفتاح readcd.js المحلي (rd_YYYY-MM-DD). */
+try{(function(){
+  if(window.__rdcd1) return; window.__rdcd1=1;
+  var ID='rdcd79', tick=null, last='', barHidden=0;
+  function ar(n){ return String(n).replace(/\d/g,function(d){ return '٠١٢٣٤٥٦٧٨٩'[d] }) }
+  function p2(n){ return (n<10?'0':'')+n }
+  function cnow(){ try{ return new Date(new Date().toLocaleString('en-US',{timeZone:'Africa/Cairo'})) }catch(e){ return new Date() } }
+  function dkey(){ var d=cnow(); return 'rd_'+d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2) }
+  function done(){ try{ return localStorage.getItem(dkey())==='1' }catch(e){ return false } }
+  function left(){ var n=cnow(), e=new Date(n.getFullYear(),n.getMonth(),n.getDate()+1,0,0,0,0); return Math.max(0,Math.round((e-n)/1000)) }
+  function inWindow(){ var n=cnow(); return (n.getHours()*60+n.getMinutes())>=1140 }
+  function host(){ return document.getElementById('body') }
+  function anchor(){ var b=document.getElementById('b79'); if(b) return b; var vb=document.querySelector('#body .vban'); return vb||null }
+  function bar(flag){ try{
+    if(flag){ var b=document.getElementById('rcd'); if(b&&!barHidden){ b.setAttribute('data-rdcd-old',b.style.display||''); b.style.display='none'; barHidden=1 } }
+    else if(barHidden){ var b2=document.getElementById('rcd'); if(b2) b2.style.display=b2.getAttribute('data-rdcd-old')||''; barHidden=0 }
+  }catch(e){} }
+  function kill(){ var d=document.getElementById(ID); if(d&&d.parentNode) d.parentNode.removeChild(d); last=''; bar(0) }
+  function build(){
+    var d=document.createElement('div'); d.id=ID;
+    d.style.cssText='margin:12px 0 0;padding:14px 16px;border-radius:18px;background:#6b1f2a;color:#fff;box-shadow:0 6px 18px rgba(107,31,42,.28);text-align:center;font-family:inherit';
+    d.innerHTML='<div style="font-size:13.5px;opacity:.92;margin-bottom:6px">القراية لسه مستنياك</div>'
+      +'<div id="rdcdt79" style="font-size:30px;font-weight:800;letter-spacing:1px;line-height:1.15">٠٠:٠٠:٠٠</div>'
+      +'<div style="font-size:12px;opacity:.85;margin-top:6px">باقي على آخر اليوم</div>';
+    return d;
+  }
+  function render(){
+    try{
+      if(!inWindow()||done()){ kill(); return }
+      var h=host(); if(!h){ kill(); return }
+      var d=document.getElementById(ID);
+      if(!d){ var a=anchor(); d=build(); if(a&&a.parentNode) a.parentNode.insertBefore(d,a.nextSibling); else h.insertBefore(d,h.firstChild) }
+      bar(1);
+      var s=left(), hh=Math.floor(s/3600), mm=Math.floor((s%3600)/60), ss=s%60;
+      var txt=ar(p2(hh))+':'+ar(p2(mm))+':'+ar(p2(ss));
+      if(txt!==last){ last=txt; var t=document.getElementById('rdcdt79'); if(t) t.textContent=txt }
+    }catch(e){}
+  }
+  function start(){ if(tick) return; tick=setInterval(render,1000); render() }
+  function stop(){ if(tick){ clearInterval(tick); tick=null } }
+  try{
+    document.addEventListener('visibilitychange',function(){ if(document.hidden) stop(); else start() });
+    window.addEventListener('pagehide',stop); window.addEventListener('pageshow',start);
+  }catch(e){}
+  start();
+})();}catch(e){}
