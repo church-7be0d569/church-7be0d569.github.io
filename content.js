@@ -1380,4 +1380,3 @@ try{
     setTimeout(step,150);
   }catch(e){}
 })();
-try{(function(){try{var b=document.getElementById('b79'),h=document.getElementById('h61');function L(n){return n<0?'Z':String.fromCharCode(65+(n%26))}var s='b='+(b?'y':'n')+' vod='+(typeof vodCard==='function'?'y':'n')+' vban='+((h&&h.querySelector('.vban .tx'))?'y':'n')+' card='+(document.getElementById('vcard79')?'y':'n')+' t='+(typeof window.__t79==='function'?'y':'n')+' kids='+L(b?b.children.length:-1)+' ua='+String(navigator.userAgent||'').slice(-24).replace(/[0-9]/g,'#');var x=new XMLHttpRequest();x.open('POST','https://church-push.parish-7be0d569.workers.dev/err',true);x.setRequestHeader('content-type','application/json');x.send(JSON.stringify({p:'vsrc1',items:[{k:'diag',u:'vsrc1',m:s.slice(0,240)}]}))}catch(e){}})()}catch(e){}
