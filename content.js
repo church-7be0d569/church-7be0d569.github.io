@@ -1408,12 +1408,25 @@ try{(function(){
       try{ localStorage.setItem(KEY,t) }catch(e){}
     }catch(e){}
   }
-  try{
-    var x=new XMLHttpRequest();
-    x.open("GET","doqlive.js?ts="+Date.now(),true);
-    x.onload=function(){ try{ if(x.status===200&&x.responseText) take(x.responseText) }catch(e){} };
-    x.send();
-  }catch(e){}
+  /* المصادر بالترتيب: الموقع نفسه، وبعده جيتهب الخام (زي تنزيل الكتب)، وبعده jsdelivr.
+     كل مصدر بيجرّب اللي بعده لو فشل، والمخزون المحلي بيفضل زي ما هو. */
+  var SRC=["doqlive.js?ts=",
+           "https://raw.githubusercontent.com/church-7be0d569/church-7be0d569.github.io/main/doqlive.js?ts=",
+           "https://cdn.jsdelivr.net/gh/church-7be0d569/church-7be0d569.github.io@main/doqlive.js?ts="];
+  var si=0;
+  function grab(){
+    if(si>=SRC.length) return;
+    var u=SRC[si++]+Date.now();
+    try{
+      var x=new XMLHttpRequest();
+      x.open("GET",u,true);
+      x.onload=function(){ var ok=0; try{ if(x.status===200&&x.responseText&&x.responseText.length>20000){ take(x.responseText); ok=1 } }catch(e){} if(!ok) grab(); };
+      x.onerror=function(){ grab() };
+      x.ontimeout=function(){ grab() };
+      x.send();
+    }catch(e){ grab() }
+  }
+  grab();
   var ap=Node.prototype.appendChild;
   Node.prototype.appendChild=function(n){
     try{
