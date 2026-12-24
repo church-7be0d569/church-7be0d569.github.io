@@ -1287,37 +1287,52 @@ try{
 })();
 
 /* __vsrc1 — ٢٤ ديسمبر ٢٠٢٦: كارت «آية اليوم» على الرئيسية، مستقل عن أي سكربت صفحة.
-   من v141 الرئيسية القديمة مش بتترسم، فمصدر النص اللي home79b.js بيقرا منه
-   (`#h61 .vban .tx`) مبقاش موجود. وعلى جهاز بيتر اتأكدنا إن `vodCard` و`__t79`
-   مش موجودين أصلًا، فالاعتماد عليهم ممنوع.
-   المصدر: vod.json — نفس الملف الحيّ اللي التطبيق بياخده (٣٦٥ آية)، ونفس ترتيب
-   الاختيار اللي في sw.js: (عدد أيام UTC) % طول القائمة.
-   الترتيب: الشبكة → كاش الـsw → نسخة محفوظة في localStorage (لما النت مقفول).
-   لو مفيش أي مصدر، مفيش كارت — ومفيش أي حاجة بتتكسر. */
+   من v141 الرئيسية القديمة مش بتترسم، ومصدر النص القديم (`#h61 .vban .tx`) مبقاش موجود.
+   وعلى جهاز بيتر `vodCard` و`__t79` مش موجودين أصلًا.
+   نفس مصدر إشعار الساعة ١٠ بالحرف: الوركر بيقرأ vodjs.js (`window.VODJS`) ويختار
+   بالفهرس = (عدد أيام تاريخ القاهرة) % طول القائمة. الكارت بيعمل نفس الحساب بالظبط،
+   ولو vodjs.js مش متاح بيرجع لـvod.json (نفس الترتيب) وبيحفظ نسخة محلية للنت المقطوع.
+   لو مفيش أي مصدر: مفيش كارت — ومفيش أي حاجة بتتكسر. */
 (function(){
   try{
     if(window.__vsrc1) return; window.__vsrc1=1;
-    var LS='vod365', n=0;
+    var LS='vod365', LSJ='vodjs365', n=0;
     function iso(s){ return String(s||'').replace(/[\u2066-\u2069]/g,'').trim() }
-    function dayIdx(len){ try{ return Math.floor(Date.now()/864e5) % len }catch(e){ return 0 } }
-    function pick(list){ try{ if(!list||!list.length) return null; var x=list[dayIdx(list.length)]; if(!x||!x.t) return null; return {t:String(x.t).trim(), r:iso(x.r||'')} }catch(e){ return null } }
-    function fromLS(){ try{ var v=localStorage.getItem(LS); return v?pick(JSON.parse(v)):null }catch(e){ return null } }
-    function saveLS(txt){ try{ localStorage.setItem(LS,txt) }catch(e){} }
-    function viaCache(cb){
-      try{
-        if(!window.caches||!caches.match) return cb(null);
-        caches.match('vod.json',{ignoreSearch:true}).then(function(r){ return r?r.text():null }).then(function(t){ cb(t) },function(){ cb(null) });
-      }catch(e){ cb(null) }
-    }
+    function dayIdx(len){ try{
+      var now=new Date(new Date().toLocaleString("en-US",{timeZone:"Africa/Cairo"}));
+      var d=Math.floor(Date.UTC(now.getFullYear(),now.getMonth(),now.getDate())/864e5);
+      return d % len;
+    }catch(e){ try{ return Math.floor(Date.now()/864e5)%len }catch(e2){ return 0 } } }
+    function fromVodjs(txt){ try{ var m=/window\.VODJS=(\[[\s\S]*?\]);/.exec(txt); if(!m) return null;
+      var a=JSON.parse(m[1]); if(!a||!a.length) return null;
+      var t=a[dayIdx(a.length)]; return t?{t:String(t).trim(), r:''}:null }catch(e){ return null } }
+    function fromVodjson(txt){ try{ var a=JSON.parse(txt); if(!a||!a.length) return null;
+      var x=a[dayIdx(a.length)]; if(!x||!x.t) return null; return {t:String(x.t).trim(), r:iso(x.r||'')} }catch(e){ return null } }
+    function ls(k){ try{ return localStorage.getItem(k) }catch(e){ return null } }
+    function save(k,v){ try{ localStorage.setItem(k,v) }catch(e){} }
+    function cached(key,fn){ try{
+      if(!window.caches||!caches.match) return Promise.resolve(null);
+      return caches.match(key,{ignoreSearch:true}).then(function(r){ return r?r.text():null }).then(function(t){ return t?fn(t):null },function(){ return null });
+    }catch(e){ return Promise.resolve(null) } }
     function get(cb){
-      var done=false;
-      function fin(v){ if(done) return; done=true; cb(v) }
+      var done=false; function fin(v){ if(done) return; done=true; cb(v) }
+      function fallback(){
+        cached('vodjs.js',fromVodjs).then(function(v){ if(v) return fin(v);
+          cached('vod.json',fromVodjson).then(function(v2){ if(v2) return fin(v2);
+            var l=ls(LSJ); var a=l?fromVodjs(l):null; if(a) return fin(a);
+            var l2=ls(LS); var b=l2?fromVodjson(l2):null; fin(b);
+          });
+        });
+      }
       try{
-        fetch('vod.json?t='+Date.now(),{cache:'no-store'}).then(function(r){ return r.ok?r.text():null }).then(function(t){
-          if(t){ var p=pick(JSON.parse(t)); if(p){ saveLS(t); return fin(p) } }
-          viaCache(function(t2){ if(t2){ try{ var p2=pick(JSON.parse(t2)); if(p2) return fin(p2) }catch(e){} } fin(fromLS()) });
-        }).catch(function(){ viaCache(function(t2){ if(t2){ try{ var p2=pick(JSON.parse(t2)); if(p2) return fin(p2) }catch(e){} } fin(fromLS()) }) });
-      }catch(e){ fin(fromLS()) }
+        fetch('vod.json?t='+Date.now(),{cache:'no-store'}).then(function(r){ return r.ok?r.text():null }).then(function(t2){
+          if(t2){ var v2=fromVodjson(t2); if(v2){ save(LS,t2); return fin(v2) } }
+          fetch('vodjs.js?t='+Date.now(),{cache:'no-store'}).then(function(r){ return r.ok?r.text():null }).then(function(t){
+            if(t){ var v=fromVodjs(t); if(v){ save(LSJ,t); return fin(v) } }
+            fallback();
+          }).catch(fallback);
+        }).catch(fallback);
+      }catch(e){ fallback() }
     }
     function mine(){ return document.getElementById('vcard79') }
     function nativeCard(){
@@ -1338,7 +1353,7 @@ try{
       vh.style.cssText='display:flex;justify-content:flex-start';
       var vt=el('div',null,s.t);
       vt.style.cssText='font-size:22px;line-height:1.7;font-weight:800;color:#f0d79a;text-align:center;margin:12px 0 8px';
-      var vr=el('div',null,'<span style="opacity:.7">✦</span> '+(s.r||'')+' <span style="opacity:.7">✦</span>');
+      var vr=el('div',null,s.r?('<span style="opacity:.7">✦</span> '+s.r+' <span style="opacity:.7">✦</span>'):'');
       vr.style.cssText='text-align:center;font-size:12.5px;color:#e8c987;margin-bottom:12px';
       var vf=el('div'); vf.style.cssText='display:flex;align-items:center;justify-content:space-between;gap:8px';
       var sb=el('button',null,'<span style="font-size:13px">⤴</span> مشاركة الآية'); sb.type='button';
@@ -1361,8 +1376,7 @@ try{
       if(b){
         var anchor=null, kids=b.children;
         for(var i=0;i<kids.length;i++){ if((kids[i].textContent||'').indexOf('نقاطي')>=0){ anchor=kids[i]; break } }
-        if(anchor && anchor.nextSibling) b.insertBefore(card,anchor.nextSibling);
-        else b.appendChild(card);
+        if(anchor && anchor.nextSibling) b.insertBefore(card,anchor.nextSibling); else b.appendChild(card);
         return true;
       }
       var h=document.getElementById('h61');
