@@ -1371,19 +1371,15 @@ try{
     function place(s){
       if(!s) return false;
       if(nativeCard()){ var m=mine(); if(m&&m.parentNode) m.parentNode.removeChild(m); return true }
-      if(mine()) return true;
-      var b=document.getElementById('b79'), card=buildCard(s);
-      if(b){
-        var anchor=null, kids=b.children;
-        for(var i=0;i<kids.length;i++){ if((kids[i].textContent||'').indexOf('نقاطي')>=0){ anchor=kids[i]; break } }
-        if(anchor && anchor.nextSibling) b.insertBefore(card,anchor.nextSibling); else b.appendChild(card);
-        return true;
-      }
-      var h=document.getElementById('h61');
-      if(h){ h.appendChild(card); return true }
-      var bd=document.getElementById('body')||document.querySelector('main');
-      if(bd){ if(bd.firstChild) bd.insertBefore(card,bd.firstChild); else bd.appendChild(card); return true }
-      return false;
+      var b=document.getElementById('b79'), cur=mine();
+      /* الكارت جوه الرئيسية بس: لو اتحط بره أو الرئيسية اختفت، يتشال */
+      if(cur && (!b || cur.parentNode!==b)){ cur.parentNode.removeChild(cur); cur=null }
+      if(!b) return false;
+      if(cur) return true;
+      var card=buildCard(s), anchor=null, kids=b.children;
+      for(var i2=0;i2<kids.length;i2++){ if((kids[i2].textContent||'').indexOf('نقاطي')>=0){ anchor=kids[i2]; break } }
+      if(anchor && anchor.nextSibling) b.insertBefore(card,anchor.nextSibling); else b.appendChild(card);
+      return true;
     }
     function step(){
       n++;
