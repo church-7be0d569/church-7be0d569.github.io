@@ -1540,11 +1540,11 @@ function patchHome(){
     var root=document.getElementById("b79");if(!root)return;
     var btns=root.querySelectorAll("button");
     for(var i=0;i<btns.length;i++){var b=btns[i];var t=stripT(b.textContent);
-      if(t.indexOf("قراءات اليوم")>=0&&!b.dataset.rdk){
+      if(t.indexOf("قراءات اليوم")>=0&&t.indexOf("مزامير باكر")<0&&t.indexOf("بداية اليوم")<0&&!b.dataset.rdk){
         var c=b.cloneNode(true);c.dataset.rdk="1";
         var els=c.querySelectorAll("*"),ttl=null,dsc=null;
         for(var j=0;j<els.length;j++){var e=els[j];if(e.children.length)continue;var s=stripT(e.textContent);
-          if(!ttl&&s.indexOf("قراءات اليوم")>=0){ttl=e;continue}
+          if(!ttl&&s==="قراءات اليوم"){ttl=e;continue}
           if(!dsc&&s.indexOf("البولس والكاثوليكون")>=0){dsc=e}}
         if(ttl)ttl.textContent="الْقَرَّاءَاتُ";
         if(dsc)dsc.textContent="قراءات النهاردة";
