@@ -1488,3 +1488,4 @@ try{(function(){
   }catch(e){}
   start();
 })();}catch(e){}
+window.sunJump=function(li){/* قراءات الآحاد: الدالة في extras64.js جوه IIFE والأزرار بتناديها من الـglobal */var t=document.getElementById("kr"+li+"_0")||document.querySelector('[id^="kr'+li+'_"]');if(t)t.scrollIntoView({behavior:"smooth",block:"start"})};

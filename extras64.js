@@ -49,6 +49,7 @@ function curSun(){var t=TODAY();while(dowOf(t)!==0)t--;return t}
 function gdate(n){var g=new Date(n*864e5);return AR(g.getUTCDate())+"/"+AR(g.getUTCMonth()+1)+"/"+AR(g.getUTCFullYear())}
 function sunName(n,idx,m){var o=match(n);return o?o.n:("الأحد "+ORD[idx-1]+" من "+CM[m])}
 function sunJump(li){var t=document.getElementById("kr"+li+"_0");if(t)t.scrollIntoView({behavior:"smooth",block:"start"})}
+window.sunJump=sunJump;
 window.__sunBack="sunList()";
 window.sunRd=function(n){
 var o=match(n);
