@@ -3,6 +3,16 @@
 (function(){
 if(window.__rdOpenInject)return;window.__rdOpenInject=1;
 
+/* 0) مكان الكارت: بعد صورة الهيرو مباشرة (تحت الهيدر ومايتغطاش) */
+function _rdPlace(d,host){
+  try{
+    if(!d||!host||d.parentNode!==host)return;
+    var im=host.querySelector("img"),hero=null;
+    if(im){var n=im;while(n&&n.parentNode!==host)n=n.parentNode;if(n&&n.parentNode===host)hero=n;}
+    if(hero){var ref=hero.nextSibling||null;if(ref!==d)host.insertBefore(d,ref);}
+  }catch(e){}
+}
+
 /* 1) تصحيح مزمور الأحد الثالث من كيهك: 85:9-10 (بدري آيتين) -> 85:11-12 */
 var MAP=[[18,85,9,85,10,84]];
 function fixX(x){
@@ -81,10 +91,10 @@ function backHome(){
         d.style.cssText='margin:10px 0 4px;padding:12px 14px;border-radius:16px;background:#fff8e6;border:1px solid #e6d9bf;display:flex;color:#3b2a26;align-items:center;gap:10px;font-family:inherit';
         d.innerHTML='<div style="flex:1"><b style="display:block;font-size:15px;color:#6b1f2a">قراءات اليوم لسه</b><span id="rcdt" style="font-size:13px;color:#7a6a64"></span></div><button type="button" id="rcdb" style="border:0;border-radius:12px;background:#6b1f2a;color:#fff;font:700 14px/1 inherit;padding:11px 14px">افتح الكتاب المقدس</button>';
         d.style.flex='0 0 auto'; d.style.width='100%'; d.style.boxSizing='border-box'; d.style.margin='0 0 12px';
-        var _ref=(host.children[1]?host.children[1].nextSibling:host.firstChild);
-        host.insertBefore(d,_ref);
+        _rdPlace(d,host);
         d.querySelector('#rcdb').onclick=function(){try{window.go&&go('bible')}catch(e){};setTimeout(keep,600)};
       }
+      _rdPlace(d,host);
       var t=d.querySelector('#rcdt'); if(t)t.textContent='فاضل '+txt(mins())+' على آخر اليوم';
     }catch(e){}
   }
