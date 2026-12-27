@@ -308,9 +308,9 @@
 
     root.appendChild(section("أبرز المحتوى",[
       ["بودكاست","حلقات وتأملات قصيرة","pod",h79row([function(){window.podMain&&podMain()},function(){window.podOpen&&podOpen()},function(){go("pod")}]),"#7a1f2b","pod",2],
-      ["قراءات اليوم","البولس والكاثوليكون والإبركسيس والمزمور والإنجيل","read",h79row([function(){window.rdt&&rdt()},function(){window.go&&go("read")}]),"#7a1f2b","read"],
+      ["القراءات","قراءات النهاردة","read",h79row([function(){window.rdToday&&rdToday()},function(){window.rdt&&rdt()}]),"#7a1f2b","read"],
       ["بداية اليوم ونهايته","مزامير باكر والنوم وقراءات اليوم","dawn",h79row([function(){window.bdn&&bdn()},function(){window.rdt&&rdt()}]),"#1f5f5b","dawn"],
-      ["القطمارس","قراءات القداس واليوم","kat",h79row([function(){window.kmGrid&&kmGrid()},function(){window.kmDays&&kmDays()}]),"#1f5f5b","kat"],
+      ["القطمارس","القطمارس — تصفح أي يوم","kat",h79row([function(){window.kmGrid&&kmGrid()},function(){window.kmDays&&kmDays()}]),"#1f5f5b","kat"],
       ["الأعياد والأصوام","صوم الميلاد (حساب شرقي، ينتهي ٦ يناير): بعد "+ar79(daysTo(1,6))+" يوم","feast",h79row([function(){window.feastCards&&feastCards()},function(){window.feastCard&&feastCard()}]),"#7a1f2b","feast"],
       ["تسبحة كيهك","أجزاء تسبحة كل يوم من أيام الأسبوع","kiahk",h79row([function(){window.go&&go("kiahk")},function(){location.assign("tasbeha.html?g=k")}]),"#7a1f2b","kiahk"],
       ["البصخة المقدسة","أسبوع الآلام: ليلة ويوم لكل يوم","pascha",h79row([function(){window.sunSpecial&&sunSpecial()},function(){window.go&&go("pascha")}]),"#7a1f2b","pascha"],

@@ -1518,7 +1518,7 @@ wrapK();var _w=setInterval(function(){wrapK();if(wrapped)clearInterval(_w)},400)
 /* 2) منطق فتح النهاردة: أحد أو عيد له قراءة أحد -> طقم الأحد/العيد، غير كده -> طقم اليوم */
 function copMD(n){try{var c=copDate(n);return [c.m,c.d]}catch(e){return [-1,-1]}}
 var FIX=[[3,29],[4,10],[4,11],[10,5],[11,13]]; /* الميلاد، ١٠ طوبة، الغطاس، الرسل، التجلي */
-window.rdOpen=function(){
+window.rdToday=function(){
   var n=TODAY(),md=copMD(n),sun=false;
   try{sun=(dowOf(n)===0)}catch(e){}
   if(!sun){for(var i=0;i<FIX.length;i++){if(md[0]===FIX[i][0]&&md[1]===FIX[i][1]){sun=true;break}}}
@@ -1566,7 +1566,7 @@ function patchHome(){
           if(!dsc&&s.indexOf("البولس والكاثوليكون")>=0){dsc=e}}
         if(ttl)ttl.textContent="الْقَرَّاءَاتُ";
         if(dsc)dsc.textContent="قراءات النهاردة";
-        c.onclick=function(){window.rdOpen&&window.rdOpen()};
+        c.onclick=function(){window.rdToday&&window.rdToday()};
         b.parentNode.replaceChild(c,b);
       }
       if(t.indexOf("القطمارس")>=0&&t.indexOf("قراءات القداس واليوم")>=0&&!b.dataset.katk){
