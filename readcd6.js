@@ -96,8 +96,13 @@ function hookGo(){if(typeof window.rd!=='function'||typeof window.go!=='function
  /* ١٨ ديسمبر: شيلنا kfixSync كل ١.٢ ثانية — كانت بترجف الصفحة */
  /* ١٨ ديسمبر: شيلنا مراقب #body */
  return true}
-if(!hookGo())[300,900,1800,3000,5000].forEach(function(t){setTimeout(hookGo,t)});
-setInterval(tick,30000);setInterval(live,45000);document.addEventListener('DOMContentLoaded',tick);[800,1600,2600,4000,6000,8000].forEach(function(t){setTimeout(tick,t)});
+/* ٢٧ ديسمبر ٢٠٢٦: b10.js بيتحمّل بعدنا فبيلغي اللف — نحاول لحد ما ينجح، ونعيد اللف لو اتلغى */
+var _hooked=0;
+function hookTry(){try{if(hookGo())_hooked=1}catch(e){}}
+if(!hookGo())[300,900,1800,3000,5000].forEach(function(t){setTimeout(hookTry,t)});
+(function(){var iv=setInterval(function(){hookTry();if(_hooked)clearInterval(iv)},1500);setTimeout(function(){clearInterval(iv)},120000)})();
+setInterval(function(){try{if(typeof window.rd==='function'&&!window.rd.__rd)hookTry()}catch(e){}},10000);
+setInterval(tick,5000);setInterval(live,45000);document.addEventListener('DOMContentLoaded',tick);[800,1600,2600,4000,6000,8000].forEach(function(t){setTimeout(tick,t)});
 }catch(e){}})();
 
 /* ——— طابور إعادة إرسال القراءة ———

@@ -59,6 +59,37 @@ function backHome(){
   setTimeout(function(){clearInterval(iv)},30000);
 })();
 
+/* 2ج) كارت العدّاد (قراءات اليوم لسه): يعيد نفسه لو اتمسح من الشاشة.
+   نفس الشكل والسلوك بتاع readcd6، ومحصور في العدّاد — مفيش أي لمس للنقاط أو السلسلة. */
+(function(){
+  function cairoH(){try{var p=new Intl.DateTimeFormat('en-GB',{timeZone:'Africa/Cairo',hour:'2-digit',hour12:false}).formatToParts(new Date());for(var i=0;i<p.length;i++)if(p[i].type==='hour')return parseInt(p[i].value,10)%24}catch(e){return new Date().getHours()}}
+  function key(){var d=new Date();return 'rd_'+d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2)}
+  function mins(){var h=cairoH(),mi=new Date().getMinutes();return Math.max(0,(24-h)*60-mi)}
+  function ar(n){return String(n).replace(/\d/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[d]})}
+  function txt(m){var h=Math.floor(m/60),mm=m%60;return (h?ar(h)+(h>=3&&h<=10?' ساعات ':' ساعة '):'')+(mm?ar(mm)+' دقيقة':'')+(h||mm?'':'أقل من دقيقة')}
+  function keep(){
+    try{
+      if(typeof cur==='undefined'||cur!=='home')return;
+      if(localStorage.getItem(key())==='1')return;
+      if(cairoH()<19)return;
+      if(document.querySelector('.qq,.qo,#doq,.dop'))return;
+      var b=document.getElementById('body'); if(!b)return;
+      var d=document.getElementById('rcd');
+      if(!d){
+        d=document.createElement('div'); d.id='rcd';
+        d.style.cssText='margin:10px 0 4px;padding:12px 14px;border-radius:16px;background:#fff8e6;border:1px solid #e6d9bf;display:flex;color:#3b2a26;align-items:center;gap:10px;font-family:inherit';
+        d.innerHTML='<div style="flex:1"><b style="display:block;font-size:15px;color:#6b1f2a">قراءات اليوم لسه</b><span id="rcdt" style="font-size:13px;color:#7a6a64"></span></div><button type="button" id="rcdb" style="border:0;border-radius:12px;background:#6b1f2a;color:#fff;font:700 14px/1 inherit;padding:11px 14px">افتح الكتاب المقدس</button>';
+        var vb=document.querySelector('#body .vban'); var par=vb?vb.parentNode:(b.querySelector('main')||b);
+        d.style.flex='0 0 auto'; d.style.width='100%'; d.style.boxSizing='border-box';
+        if(vb)par.insertBefore(d,vb.nextSibling); else par.insertBefore(d,par.firstChild);
+        d.querySelector('#rcdb').onclick=function(){try{window.go&&go('bible')}catch(e){};setTimeout(keep,600)};
+      }
+      var t=d.querySelector('#rcdt'); if(t)t.textContent='فاضل '+txt(mins())+' على آخر اليوم';
+    }catch(e){}
+  }
+  setInterval(keep,5000); setTimeout(keep,1500); setTimeout(keep,4000); setTimeout(keep,9000);
+})();
+
 /* 3) كارت الرئيسية: «القراءات» + وصف «قراءات النهاردة»، ووصف «القطمارس» */
 function stripT(s){return (s||"").replace(/[\u064B-\u0652\u0670]/g,"")}
 function patchHome(){
