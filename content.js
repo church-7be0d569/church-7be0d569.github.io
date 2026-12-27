@@ -1498,7 +1498,8 @@ if(window.__rdOpenInject)return;window.__rdOpenInject=1;
 /* 0) مكان الكارت: بعد صورة الهيرو مباشرة (تحت الهيدر ومايتغطاش) */
 function _rdPlace(d,host){
   try{
-    if(!d||!host||d.parentNode!==host)return;
+    if(!d||!host)return;
+    if(d.parentNode!==host)host.appendChild(d);
     var im=host.querySelector("img"),hero=null;
     if(im){var n=im;while(n&&n.parentNode!==host)n=n.parentNode;if(n&&n.parentNode===host)hero=n;}
     if(hero){var ref=hero.nextSibling||null;if(ref!==d)host.insertBefore(d,ref);}
