@@ -1570,11 +1570,10 @@ function patchHome(){
         b.parentNode.replaceChild(c,b);
       }
       if(t.indexOf("القطمارس")>=0&&t.indexOf("قراءات القداس واليوم")>=0&&!b.dataset.katk){
-        var k=b.cloneNode(true);k.dataset.katk="1";
-        var ke=k.querySelectorAll("*");
+        /* تغيير الوصف في نفس العنصر — من غير clone، عشان onclick (property) ميضيعش */
+        var ke=b.querySelectorAll("*");
         for(var q=0;q<ke.length;q++){var x=ke[q];if(x.children.length)continue;
-          if(stripT(x.textContent).indexOf("قراءات القداس واليوم")>=0){x.textContent="القطمارس — تصفح أي يوم";break}}
-        b.parentNode.replaceChild(k,b);
+          if(stripT(x.textContent).indexOf("قراءات القداس واليوم")>=0){x.textContent="القطمارس — تصفح أي يوم";b.dataset.katk="1";break}}
       }
     }
   }catch(e){}
