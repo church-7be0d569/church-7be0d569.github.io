@@ -1533,6 +1533,24 @@ function backHome(){
   f();setTimeout(f,300);setTimeout(f,1200);
 }
 
+/* 2ب) قفل احتياطي: أي جلسة قراءة لازم تكون سفر من أسفار الكتاب المقدس.
+   صفحة القراءات/القطمارس مش بتفتح جلسة أصلاً، والقفل ده يمنع أي جلسة مش كتابية من الأساس. */
+(function(){
+  var iv=setInterval(function(){
+    try{
+      if(typeof window.__rdSess==="function"&&!window.__rdSess.__gb){
+        var o=window.__rdSess;
+        var g=function(b,c){
+          try{ if(!window.NAMES||window.NAMES.indexOf(String(b))<0) return; }catch(e){ return }
+          return o.apply(this,arguments);
+        };
+        g.__gb=1; window.__rdSess=g; clearInterval(iv);
+      }
+    }catch(e){}
+  },500);
+  setTimeout(function(){clearInterval(iv)},30000);
+})();
+
 /* 3) كارت الرئيسية: «القراءات» + وصف «قراءات النهاردة»، ووصف «القطمارس» */
 function stripT(s){return (s||"").replace(/[\u064B-\u0652\u0670]/g,"")}
 function patchHome(){
