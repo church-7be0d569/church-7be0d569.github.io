@@ -119,7 +119,6 @@ function draw(){
   if(cur.single){ h+='<div class="ssbar"><button onclick="window.ssList()">→ كل المراحل</button></div>'; h+='<h2 style="margin:6px 4px 2px;font-size:17px;color:#7a1f2b">'+esc(b.t)+'</h2>'; }
   else { h+='<div class="ssbar">'+D.bands.map(function(x,i){return '<button class="'+(i===cur.b?'on':'')+'" data-b="'+i+'">'+esc(x.t)+'</button>'}).join('')+'</div>'; }
   if(b.subs.length>1){ h+='<div class="ssbar sub">'+b.subs.map(function(x,i){return '<button class="'+(i===cur.s?'on':'')+'" data-s="'+i+'">'+esc(x.t)+'</button>'}).join('')+'</div>'; }
-  h+='<span class="ssrev">قيد المراجعة عند أبونا</span>';
   h+='<div class="ssver">نسخة التطبيق '+esc(String(APPV()))+' · بيانات '+esc(String((D&&D.ver)||'-'))+' · فيديوهات '+esc(String(Object.keys(VIDS_STATIC).length))+'</div>';
   try{ if(!window.__ssSeen){ window.__ssSeen=1; var nv=0; try{ nv=parseInt(Native.version(),10)||0 }catch(e){}
     if(window.__sgD) window.__sgD('ss open build='+(window.BUILD||0)+' native='+nv+' data='+((D&&D.ver)||0)+' vids='+Object.keys(VIDS_STATIC).length); } }catch(e){}
