@@ -76,7 +76,26 @@ function fetchData(){
       .then(function(r){ clearTimeout(tm); if(!r.ok) throw 0; return r.json(); })
       .then(function(j){ if(!j||!validLes(j.les))return; try{ if(j.vids&&typeof j.vids==='object') D.vids=j.vids; }catch(e){} var cur=(CACHE&&CACHE.ver)||0;
         if((j.ver||0)>(cur||0)){ writeCache(j.ver,j.les,j.vids); CACHE={ver:j.ver,les:j.les,vids:j.vids}; D.ver=j.ver; applyLes(j.les); } })
-      .catch(function(){});
+      .catch(function(){ xhrData(); });
+  }catch(e){}
+}
+/* ٢٨ ديسمبر: لو fetch اتفشل (غلاف الموقع بيرفض الرابط) بنجيب البيانات بـXHR */
+function xhrData(){
+  try{
+    if(typeof XMLHttpRequest!=='function')return;
+    var x=new XMLHttpRequest();
+    x.open('GET','https://church-push.parish-7be0d569.workers.dev/ss/data.json?x='+Date.now(),true);
+    x.timeout=15000;
+    x.onload=function(){
+      if(x.status!==200)return;
+      var j=null;try{j=JSON.parse(x.responseText)}catch(e){return}
+      if(!j||!validLes(j.les))return;
+      try{ if(j.vids&&typeof j.vids==='object') D.vids=j.vids; }catch(e){}
+      var cur=(CACHE&&CACHE.ver)||0;
+      if((j.ver||0)>(cur||0)){ writeCache(j.ver,j.les,j.vids); CACHE={ver:j.ver,les:j.les,vids:j.vids}; D.ver=j.ver; applyLes(j.les); }
+    };
+    x.onerror=function(){};x.ontimeout=function(){};
+    x.send();
   }catch(e){}
 }
 
@@ -184,9 +203,9 @@ function lesson(name){
   h+='<div class="sscard"><h3>الهدف من اللقاء</h3><p>'+esc(L.hd)+'</p></div>';
   h+='<div class="sscard versecard"><h3>الآية</h3><b>«'+esc(L.txt)+'»</b><div class="vsrc">('+esc(L.b)+' '+esc(L.c)+': '+esc(L.v1)+'–'+esc(L.v2)+' — النص الموجود في التطبيق)</div></div>';
   h+='<div class="sscard"><h3>هدف الدرس</h3><ul>'+L.ah.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul></div>';
-  h+='<div class="sscard"><h3>التجهيزات <span class="ssug">مقترح للمراجعة</span></h3><ul>'+L.tj.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul></div>'; if(L.vm&&L.vm.length)h+='<div class="sscard"><h3>وسائل الإيضاح <span class="ssug">مقترح للمراجعة</span></h3><ul>'+L.vm.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul></div>';
+  h+='<div class="sscard"><h3>التجهيزات</h3><ul>'+L.tj.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul></div>'; if(L.vm&&L.vm.length)h+='<div class="sscard"><h3>وسائل الإيضاح</h3><ul>'+L.vm.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul></div>';
   h+='<div class="sscard"><h3>خطة المدرّس (خطوة خطوة)</h3><ol>'+L.pl.map(function(x){return '<li><b>'+esc(x[0])+':</b> '+esc(x[1])+'</li>'}).join('')+'</ol></div>';
-  h+='<div class="sscard"><h3>النشاط <span class="ssug">مقترح للمراجعة</span></h3><ol>'+L.ns.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ol></div>';
+  h+='<div class="sscard"><h3>النشاط</h3><ol>'+L.ns.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ol></div>';
   h+='<div class="sscard"><h3>أسئلة (مع إجابات إرشادية)</h3>'+L.qa.map(function(x,i){return '<div class="ssqa"><b>'+(i+1)+') '+esc(x[0])+'</b><div class="ssa">'+esc(x[1])+'</div></div>'}).join('')+'</div>';
   h+='<div class="sscard"><h3>الختام</h3><p>'+esc(L.cl)+'</p></div>';
   h+='<div class="sssrc">المصدر: '+esc(L.src||'التعليم المسيحي للكنيسة الكاثوليكية — الفقرات '+ (L.cc||'') +' · نص الآية من الكتاب المقدس في التطبيق')+'</div>';
