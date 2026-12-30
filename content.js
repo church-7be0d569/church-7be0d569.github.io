@@ -1499,6 +1499,9 @@ try{(function(){
     }catch(e){}
   }
   function start(){ if(tick) return; tick=setInterval(render,1000); render() }
+  /* ٣٠ ديسمبر ٢٠٢٦: أي إعادة رسم للرئيسية بتمسح الكارت، فبنرجّعه في نفس اللحظة
+     (مش بعد ثانية) عن طريق مراقبة تغيّر الصفحة. مفيش أي تغيير في الشكل. */
+  try{ if(window.MutationObserver){ var mo=new MutationObserver(function(){ try{ render() }catch(e){} }); mo.observe(document.body,{childList:true,subtree:false}); } }catch(e){}
   function stop(){ if(tick){ clearInterval(tick); tick=null } }
   try{
     document.addEventListener('visibilitychange',function(){ if(document.hidden) stop(); else start() });
