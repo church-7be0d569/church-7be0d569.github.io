@@ -1455,6 +1455,23 @@ try{(function(){
   function inWindow(){ var n=cnow(); return (n.getHours()*60+n.getMinutes())>=1140 }
   function host(){ return document.getElementById('body') }
   function anchor(){ var b=document.getElementById('b79'); if(b) return b; var vb=document.querySelector('#body .vban'); return vb||null }
+  /* ٣٠ ديسمبر ٢٠٢٦: الكارت كان بيتحط جوه #body جنب #b79، و#body بيتمسح ويتعاد رسمه،
+     فالكارت كان بيختفي في التطبيق. بقى جوه #b79 نفسه بعد صورة الهيرو — نفس المكان بالظبط على الشاشة. */
+  function inB79(d){ var b=document.getElementById('b79'); return !!(b&&b.contains(d)) }
+  function place(d,a,h){
+    try{
+      var b=document.getElementById('b79');
+      if(b){
+        if(d.parentNode!==b) b.appendChild(d);
+        var im=b.querySelector('img'),hero=null;
+        if(im){ var n=im; while(n&&n.parentNode!==b) n=n.parentNode; if(n&&n.parentNode===b) hero=n }
+        if(hero){ var ref=hero.nextSibling||null; if(ref!==d) b.insertBefore(d,ref) }
+        return;
+      }
+      if(a&&a.parentNode){ if(d.parentNode!==a.parentNode||d.previousSibling!==a) a.parentNode.insertBefore(d,a.nextSibling) }
+      else if(h&&d.parentNode!==h) h.insertBefore(d,h.firstChild);
+    }catch(e){}
+  }
   function bar(flag){ try{
     if(flag){ var b=document.getElementById('rcd'); if(b&&!barHidden){ b.setAttribute('data-rdcd-old',b.style.display||''); b.style.display='none'; barHidden=1 } }
     else if(barHidden){ var b2=document.getElementById('rcd'); if(b2) b2.style.display=b2.getAttribute('data-rdcd-old')||''; barHidden=0 }
@@ -1473,7 +1490,8 @@ try{(function(){
       if(!inWindow()||done()){ kill(); return }
       var h=host(); if(!h){ kill(); return }
       var d=document.getElementById(ID);
-      if(!d){ var a=anchor(); d=build(); if(a&&a.parentNode) a.parentNode.insertBefore(d,a.nextSibling); else h.insertBefore(d,h.firstChild) }
+      if(!d){ var a=anchor(); d=build(); place(d,a,h) }
+      else if(d.parentNode&&!inB79(d)) place(d,anchor(),h)
       bar(1);
       var s=left(), hh=Math.floor(s/3600), mm=Math.floor((s%3600)/60), ss=s%60;
       var txt=ar(p2(hh))+':'+ar(p2(mm))+':'+ar(p2(ss));
